@@ -120,3 +120,14 @@ public import AlmostIdempotent.Inputs.QuaternionSpectrum
 public import AlmostIdempotent.Jordan.Polynomial.Words
 public import AlmostIdempotent.Jordan.Polynomial.Cohn
 public import AlmostIdempotent.Jordan.Polynomial.Glennie
+public import AlmostIdempotent.Jordan.Hom
+public import AlmostIdempotent.Jordan.Quadratic
+public import AlmostIdempotent.Jordan.Frame
+public import AlmostIdempotent.Jordan.OneGenerated
+public import AlmostIdempotent.Jordan.Spectral
+public import AlmostIdempotent.Jordan.SquareCone
+public import AlmostIdempotent.Jordan.FiniteOrderNorm
+public import AlmostIdempotent.Jordan.Products
+public import AlmostIdempotent.Jordan.FunctionalCalculus
+public import AlmostIdempotent.Jordan.JBOrder
+public import AlmostIdempotent.Jordan.PositiveMap
