@@ -18,7 +18,6 @@ AlmostIdempotent/Factorization/QuadraticTransfer.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/RectangularLift.lean
 AlmostIdempotent/Factorization/RepairSums.lean
-AlmostIdempotent/Factorization/Requirements.lean
 AlmostIdempotent/Factorization/Reversal.lean
 AlmostIdempotent/Factorization/Sandwich.lean
 AlmostIdempotent/Factorization/SignedLegs.lean
