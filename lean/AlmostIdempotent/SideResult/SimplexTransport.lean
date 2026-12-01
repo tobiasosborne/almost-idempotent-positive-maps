@@ -58,7 +58,7 @@ theorem diagonalSquare {n d : ℕ} {C : Submodule ℝ (Herm d)} {r : ℝ}
 
 /-- Polarize the square error at x±y, ⟨1⟩4 ⟨2⟩3. -/
 theorem diagonalProduct {n d : ℕ} {C : Submodule ℝ (Herm d)} {r : ℝ}
-    (p : DiagonalPair C n r) (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C)
+    (p : DiagonalPair C n r) (hr : 0 ≤ r) (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C)
     (x y : C) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     ‖p.f ⟨jordanMul x.val y.val, hm _ x.property _ y.property⟩ - p.f x * p.f y‖ ≤ 6 * r := by
   sorry
