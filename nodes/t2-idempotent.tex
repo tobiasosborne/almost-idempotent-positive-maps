@@ -1,16 +1,18 @@
-\nodehead{t2-idempotent}{A first exact idempotent}{draft}
-{dictionary entries on order-unit spaces and $\varepsilon$-JB-algebras}
+\nodehead{t2-idempotent}{A first exact idempotent in the norm-only class}{draft}
+{dictionary entry on norm-only $\varepsilon$-JB-algebras,
+\texttt{t2-class-unit} for reduction to an exact unit}
 \begin{statement}
-Let $A$ be an $\varepsilon$-JB-algebra with $\dim A>1$ and
-$0\le\varepsilon<1/2$. There are nonzero elements $p,q$ with
-$p+q=e$, $p^2=p$, $q^2=q$, and $pq=0$.
-Put $d_\varepsilon=((1-\varepsilon)^{-1/2}-1)/2$. For $r=p,q$ one has
+Let $A$ be a norm-only $\varepsilon$-JB-algebra of dimension greater than
+one with exact unit $e$ and $0\le\varepsilon\le\varepsilon_0=1/4$.
+There are nonzero $p,q\in A$ with $p+q=e$, $p^2=p$, $q^2=q$, and $pq=0$.
+They satisfy
 \[
- (1+\varepsilon)^{-1}\le\norm r\le 1+d_\varepsilon,
- \qquad -d_\varepsilon e\le r\le(1+d_\varepsilon)e.
+ (1+\varepsilon)^{-1}\le\norm r\le 1+\tfrac43\varepsilon
+ \quad(r=p,q),\qquad
+ \norm{e-2p}\le\sqrt{\frac{1+\varepsilon}{1-\varepsilon}}
+ \le 1+\tfrac43\varepsilon .
 \]
-There are complementary elements of the order interval $[0,e]$ within
-$d_\varepsilon$ of $p,q$, respectively.
+Here $\varepsilon$ is the defect for the product with exact unit.
 \end{statement}
 \begin{proof}
 \step{1}{1} There is a nonscalar $v$ with $v^2\in\R e+\R v$.
@@ -41,24 +43,31 @@ $v$ is nonscalar.
 \step{1}{2} $A$ contains a nonscalar $s$ with $s^2=e$.
 \pf For $v$ from step $\langle1\rangle1$, set $y=v-\beta e/2$.
 Bilinearity and the exact unit give $y^2=\kappa e$ with
-$\kappa=\alpha+\beta^2/4$. The order-unit norm has $\norm e=1$, and the
-square-norm and square-positivity axioms give
+$\kappa=\alpha+\beta^2/4$. Since $y$ is nonscalar, the lower square-norm
+bound gives $\norm{y^2}\ge(1-\varepsilon)\norm y^2>0$.
+If $\kappa<0$, put $z=\sqrt{-\kappa}\,e$. Then $z^2=-y^2$ since
+$e^2=e$. Applying the norm-only inequality for the sum of these two
+squares and then the lower square-norm bound to both $y$ and $z$ gives
 \[
- |\kappa|\ge(1-\varepsilon)\norm y^2,\qquad
- \kappa\ge-\varepsilon\norm y^2.
+ \norm{y^2}\le\varepsilon(\norm y^2+\norm z^2)
+ \le \frac{2\varepsilon}{1-\varepsilon}\norm{y^2}.
 \]
-Since $y$ is nonscalar and $1-\varepsilon>\varepsilon$, these force
-$\kappa>0$. Take $s=y/\sqrt\kappa$.
-\step{1}{3} $p=(e+s)/2$ and $q=(e-s)/2$ satisfy the stated identities
-and estimates.
-\pf Expanding their products using $s^2=e$ gives $p^2=p$, $q^2=q$,
-$pq=0$. Nonscalarity of $s$ gives $p,q\ne0$. For either $r=p,q$,
-$\norm r=\norm{r^2}\le(1+\varepsilon)\norm r^2$ gives the lower norm
-bound. Applied to $s$, the lower square-norm bound gives
-$\norm s\le(1-\varepsilon)^{-1/2}$. The two order bounds and the upper
-norm bound follow from $-\norm{s}e\le s\le\norm{s}e$.
-\qedstep{1} \pf The pair $(e\pm\sqrt{1-\varepsilon}\,s)/2$ sums to $e$
-and lies in $[0,e]$ by step $\langle1\rangle3$. The distance to the
-respective idempotent is $(1-\sqrt{1-\varepsilon})\norm{s}/2
-\le d_\varepsilon$. All bounds use only $\varepsilon$.
+The coefficient is at most $2/3$, a contradiction. Thus $\kappa>0$,
+and $s=y/\sqrt\kappa$ has the asserted properties.
+\step{1}{3} $p=(e+s)/2$ and $q=(e-s)/2$ have the asserted products and norms.
+\pf Expanding their products using $es=s$ and $s^2=e$ gives $p^2=p$,
+$q^2=q$ and $pq=0$. Nonscalarity of $s$ gives $p,q\ne0$.
+For either $r=p,q$, the product bound gives
+$\norm r=\norm{r^2}\le(1+\varepsilon)\norm r^2$.
+The lower square-norm bound on $s$ and the dictionary bound on $\norm e$ give
+\[
+ \norm s\le\sqrt{\frac{\norm e}{1-\varepsilon}}
+ \le\sqrt{1+\frac{2\varepsilon}{1-\varepsilon}}
+ \le 1+\frac{\varepsilon}{1-\varepsilon}
+ \le 1+\tfrac43\varepsilon .
+\]
+Since $\norm e\le1+\varepsilon$, the triangle inequality gives
+$\norm r\le(\norm e+\norm s)/2\le 1+\tfrac43\varepsilon$.
+\qedstep{1} \pf The pair in step $\langle1\rangle3$ sums to $e$ and
+$e-2p=-s$, giving the symmetry estimate with the same universal constant.
 \end{proof}

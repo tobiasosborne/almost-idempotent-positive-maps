@@ -9,7 +9,7 @@ Nothing is proved unless its row says `accepted`.
 | n1-spectral | [⟨1⟩2⟨2⟩1] P²=P, P1=1, ‖P−Φ‖_sa ≤ (3/2)((1−4η)^{-1/2}−1); (R,•) satisfies the product-bound, square-norm, square-positivity axioms at O(η) | Kitaev Prop. 3.1 (input) | draft (review r1) | Astra |
 | n1-weighted-kadison | [⟨1⟩2⟨2⟩2] for states ω=ρΦ, range contraction b, hermitian z: \|ω(b∘z)\| ≲ ‖Pz‖ + √η ω(z²)^{1/2} + η‖z‖ | n1-spectral | draft (review r1) | Astra |
 | n1-holes | [⟨1⟩2⟨2⟩3] holes h=r∘s−P(r∘s) are doubly small: ‖P(b∘h)‖, ‖P(u∘(b∘h))‖ = O(η) (disputed: three drafts vs one √η draft) | n1-weighted-kadison | draft (review r1) | Astra |
-| n1-jordan | [⟨1⟩2⟨2⟩4] Jordan-identity defect of (R,•) is O(η); with n1-spectral: N1 with ε ≤ Cη | n1-spectral, n1-holes | draft (review r1) | Astra |
+| n1-jordan | [⟨1⟩2⟨2⟩4] Jordan-identity defect of (R,•) is O(η); with n1-spectral: N1 with ε ≤ Cη | n1-spectral, n1-holes | accepted (reviewer Opus; uses n1-spectral, n1-holes as stated) | Astra |
 | n1-sharp | [⟨1⟩2⟨2⟩5] the linear rate is optimal (Jordan defect ≥ cη on an M₄ family; square-norm defect ≥ η/2 on spin family) | n1-spectral | draft (review r1) | Astra |
 | **Side result S** | | | | |
 | s-corner | [⟨1⟩3⟨2⟩1] positive unital idempotent E on B(H), e = support of invariant state: r↦ere is an isometric unital Jordan embedding of (E(B(H)_sa), E(·∘·)) into (eB(H)e)_sa | Effros–Størmer Lemma 1.2, Thm 1.4 (input) | accepted (reviewer Neon) | Astra |
@@ -17,7 +17,7 @@ Nothing is proved unless its row says `accepted`.
 | s-simplex | [⟨1⟩3⟨2⟩2–3] simplex family: UCP entanglement-breaking Φ, small cb defect, distance ≥ 1/64 to every positive unital idempotent | s-corner | draft (review r1) | Astra |
 | **N2** (norm-only class, dictionary v1) | | | | |
 | t2-class-unit | ordered ε-JB ⊂ norm-only 2ε-JB; the unit of a norm-only ε-algebra can be made exact at cost O(ε) | dictionary | open | Astra |
-| t2-idempotent | [⟨1⟩4⟨2⟩1] every norm-only ε-JB-algebra of dim > 1 (ε ≤ ε₀) has an exact nontrivial idempotent. Earlier draft (ordered class) superseded; being restated | t2-class-unit | open (restating) | Astra |
+| t2-idempotent | [⟨1⟩4⟨2⟩1] every norm-only ε-JB-algebra of dim > 1 (ε ≤ ε₀) has an exact nontrivial idempotent. Earlier draft (ordered class) superseded; being restated | t2-class-unit | draft (review r1) | Astra |
 | t2-peirce | [⟨1⟩4⟨2⟩2] for a δ-idempotent p in a norm-only ε-algebra: ‖2L_p³−3L_p²+L_p‖ ≤ C(ε+δ); exact Peirce projections with errors C(ε+δ). Earlier draft (exact p, ordered) superseded; being restated | t2-class-unit | open (restating) | Astra |
 | t2-rank2 | [⟨1⟩4⟨2⟩3] rank-two recognition, norm-only class, uniform in dim Q_{1/2}. Being restated | t2-peirce | open (restating) | Astra |
 | t2-bounded-dim | [F2a] dim ≤ d ⇒ ω_d(ε)-isomorphic to a JB-algebra (compactness), norm-only class; partial result. Being restated | t2-class-unit | open (restating) | Astra |
