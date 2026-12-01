@@ -4,7 +4,6 @@ AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Jordan/Peirce.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/N1/BinomialSeries.lean
-AlmostIdempotent/N1/HoleSquares.lean
 AlmostIdempotent/N1/JordanDefect.lean
 AlmostIdempotent/N1/RangeAlgebra.lean
 AlmostIdempotent/N1/WeightedKadison.lean
