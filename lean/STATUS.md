@@ -52,15 +52,29 @@ Quot.sound]` only; every other main theorem still on `sorryAx`.
 
 None registered yet; each will be a named statement in `Inputs/`.
 
-## Interface authoring in flight
-
-| layer | author | output |
-|---|---|---|
-| N2 chain (Approx, Resets, Structure) | Astra | `Approx/*`, `Resets/*`, `Structure/*`, `docs/layers/N2.md` |
-| N3 + side result | Astra | `Factorization/*`, `SideResult/*`, `Inputs/*`, `docs/layers/N3.md`, `Side.md` |
-
 ## Jordan library
 
 Design A adopted (`docs/layers/Jordan.md`; design B discarded). Core interface files merged:
 `Jordan/Basic`, `Jordan/JBAlgebra`, `Jordan/Peirce`, `Jordan/Models/Instances` (sorry). The
 `HermMat` norm instances are gated by the closed inductive `HermMat.StandardCase`.
+
+## In flight (2026-12-01, ~35 workers)
+
+* N2 chain: Approx (ClassUnit; Peirce+Compression; RankTwo), Resets (C-reset chain; Infinitesimal/
+  Averaging/Spin; Matrix — blocked on quaternionic spectral theorem, re-dispatch after it lands;
+  Albert; DirectSum/Newton/Bijective), Structure (Anchor/Column*; Assembly/Components/Maximal;
+  Certificates/Threshold — replay interface being fixed: Python verifier and Lean `Replay`
+  disagreed on seed costs; Composition/Grid*; Corners/CornerBounds/MixedProjection/NormTest;
+  InitialBlocks/LocalTable). Held: Approx/FirstIdempotent (topology), Structure/Links (Adams).
+* N3 and side result: every Factorization/SideResult file has an owner.
+* Jordan library: algebra-and-spectra interfaces; algebraic models; Cohn/Glennie; Basic, Peirce,
+  spin JB laws done.
+* Inputs: EvenTangentField (two routes: Tucker/Astra, alternative/Sol); QuaternionSpectrum.
+* Topology: Track A — node `t2-approx-hurwitz` (topology-free n ∈ {1,2,4,8}) being written, then
+  reviewed; Track B — Adams/Hopf library (low priority, `AIPM_LOWPRI=1`).
+
+## Unproved literature inputs (each to be proved)
+
+`Inputs/EvenTangentField`, `Inputs/QuaternionSpectrum`, `Inputs/Cohn`, `Inputs/EffrosStormer`,
+`Inputs/HancheOlsenStormer`, `Inputs/McCrimmon`, `Structure/Composition.divisionDimensions`
+(Adams-type), plus the exact-Jordan facts in `*/JordanRequirements.lean`.
