@@ -21,6 +21,7 @@ square root of the supremum of the squares. This includes the empty family.
 
 namespace AlmostIdempotent.N2
 
+/-- Products are contractive in the supremum norm on a finite family. -/
 private theorem piMulBound {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, NormedAddCommGroup (X i)] [∀ i, Mul (X i)] [∀ i, IsJBNorm (X i)]
     (x y : ∀ i, X i) : ‖x * y‖ ≤ ‖x‖ * ‖y‖ := by
@@ -29,6 +30,7 @@ private theorem piMulBound {ι : Type*} [Fintype ι] {X : ι → Type*}
   exact (IsJBNorm.norm_mul_le (x i) (y i)).trans
     (mul_le_mul (norm_le_pi_norm x i) (norm_le_pi_norm y i) (norm_nonneg _) (norm_nonneg _))
 
+/-- Coordinatewise squares and products give the finite family its JB norm laws. -/
 private local instance {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, NormedAddCommGroup (X i)] [∀ i, Mul (X i)] [∀ i, IsJBNorm (X i)] :
     IsJBNorm (∀ i, X i) where
@@ -46,6 +48,7 @@ private local instance {ι : Type*} [Fintype ι] {X : ι → Type*}
     apply (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2
     exact fun i ↦ (IsJBNorm.norm_sq_le (x i) (y i)).trans (norm_le_pi_norm (x*x+y*y) i)
 
+/-- The maximum of two JB norms satisfies the JB norm axioms. -/
 private local instance {X Y : Type*} [NormedAddCommGroup X] [Mul X] [IsJBNorm X]
     [NormedAddCommGroup Y] [Mul Y] [IsJBNorm Y] : IsJBNorm (X × Y) where
   norm_mul_le x y := by
