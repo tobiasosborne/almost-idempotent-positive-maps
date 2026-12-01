@@ -53,7 +53,13 @@ public import AlmostIdempotent.Structure.Assembly
 public import AlmostIdempotent.Structure.BlockTypes
 public import AlmostIdempotent.Structure.Certificates
 public import AlmostIdempotent.Structure.Column
+public import AlmostIdempotent.Structure.Column.Dimensions
 public import AlmostIdempotent.Structure.ColumnCompression
+public import AlmostIdempotent.Structure.ColumnCompression.Adapted
+public import AlmostIdempotent.Structure.ColumnCompression.Approximation
+public import AlmostIdempotent.Structure.ColumnCompression.Map
+public import AlmostIdempotent.Structure.ColumnCompression.Source
+public import AlmostIdempotent.Structure.ColumnCompression.Support
 public import AlmostIdempotent.Structure.ColumnFormula
 public import AlmostIdempotent.Structure.Components
 public import AlmostIdempotent.Structure.Composition

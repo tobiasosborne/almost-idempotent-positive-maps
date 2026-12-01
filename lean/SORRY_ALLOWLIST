@@ -57,7 +57,7 @@ AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Assembly.lean
 AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
-AlmostIdempotent/Structure/Column.lean
+AlmostIdempotent/Structure/ColumnCompression/Source.lean
 AlmostIdempotent/Structure/Components.lean
 AlmostIdempotent/Structure/Composition.lean
 AlmostIdempotent/Structure/CornerBounds.lean

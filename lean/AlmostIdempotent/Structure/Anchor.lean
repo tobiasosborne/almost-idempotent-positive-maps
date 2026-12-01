@@ -122,6 +122,7 @@ private theorem anchorCut (spec : HermitianSpectralTheorem K)
       linarith [H.nonneg])
   · linarith [norm_le_norm_sub_add c a, H.small]
 
+omit [Nontrivial K] in
 /-- A fixed point of the cut is detected by the ambient singleton projection. -/
 private theorem detectCut (S : Finset (Fin r)) (i : Fin r) (hi : i ∈ S)
     (α : HermMat K S.card ≃ₗ[ℝ] d.B S)
