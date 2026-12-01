@@ -13,29 +13,29 @@
 \newcommand{\risk}[1]{\emph{Risk: #1.}}
 \newcommand{\fb}[1]{\emph{Fallback:} #1}
 
-\title{Argument plan, version 1: almost-idempotent positive maps}
-\author{}\date{2026-12-01 \quad (revised after council round 1)}
+\title{Argument plan, version 2: almost-idempotent positive maps}
+\author{}\date{2026-12-01 \quad (revised after council round 2)}
 \begin{document}\maketitle\vspace{-3em}
 
-\paragraph{Status words.} Nothing in this plan is \emph{accepted}. \stt{drafted} = a complete argument exists
-and its node is in review; \stt{explored} = an argument exists in \texttt{explore/}, unreviewed;
-\stt{cited} = literature input; \stt{open} = no proof; \stt{guess} = expectation. Notation is in
-\texttt{dictionary.tex}; node status is in \texttt{dag.md}.
+\paragraph{Status words.} \stt{accepted} = the node has passed review (\texttt{dag.md}); \stt{drafted} = a
+complete argument exists and its node is in review; \stt{explored} = an argument exists in
+\texttt{explore/}, unreviewed; \stt{cited} = literature input; \stt{open} = no proof. Only \stt{accepted}
+counts as proved. Notation is in \texttt{dictionary.tex}.
 
 \section*{0. What is known going in}
 \begin{enumerate}[label=(\roman*)]
-\item \textbf{N1 holds at the linear rate $\Theta(\eta)$} \stt{drafted, three independent arguments}; one draft
-obtained only $\sqrt\eta$.
-\item \textbf{Side result S}: a nearby exact positive unital idempotent need not exist \stt{drafted}; the
-completely positive case is in the literature (Tian, Zenodo 10.5281/zenodo.22906336, Thm.~1.1).
-\item \textbf{Kitaev's Newton scheme does not Jordanise as it stands.} \stt{explored} There are unital
-$\delta_k$-inclusions $S_{2k}\to H_{4^k}(\mathbb C)$ of spin factors into an \emph{exact} JB-algebra,
-$\delta_k=\pi/k^2$, at distance $\ge1/k$ from every exact inclusion; and the best right inverse of the
-linearised (coboundary) equation on $S_m$ has norm $\Theta(m)$. So an error reduction that moves the map by
-only $O(\delta)$ is false for such inclusions, and the linearised equation is not solvable dimension-freely.
-The literal Jordan analogue of Kitaev's diagonal decays on spin factors ($2/(m+1)$) and on $H_n(\R)$
-(council probe). These inclusions are \emph{not full}: the spin factor is a small subalgebra of a large
-simple algebra. The plan is organised so that it never has to correct such an inclusion (rule~R below).
+\item \textbf{N1 at the linear rate} $\varepsilon\le485\eta$ \stt{drafted}; sharpness of the rate \stt{accepted}.
+\item \textbf{Side result S} (no nearby exact positive unital idempotent in general) \stt{accepted}.
+\item \textbf{Correcting a non-full inclusion is hopeless.} There are unital $\delta_k$-inclusions of spin
+factors $S_{2k}$ into an \emph{exact} matrix JB-algebra, $\delta_k=\pi/k^2$, at distance of order
+$1/k\approx\sqrt{\delta_k}$ from every exact inclusion, and the linearised (coboundary) equation on $S_m$
+has no right inverse of norm below order $m$ \stt{drafted}. With the image of the unit prescribed, spin
+inclusions of defect $O(1/m)$ can be at distance $\ge2-2/m$ from every exact unital inclusion
+\stt{drafted}. The literal Jordan analogue of Kitaev's diagonal decays on spin factors and on
+$H_n(\R)$. In all these examples the algebra is a small subalgebra of a large simple one.
+\item \textbf{Correcting a bijective map looks fine.} For a $\delta$-isomorphism from any finite-dimensional
+JB-algebra onto $A$ there is a $C\varepsilon$-isomorphism from the same algebra, with explicit universal
+constants and no restriction on ranks, spin dimensions or number of blocks \stt{explored}.
 \end{enumerate}
 
 \section*{1. Targets (as in \texttt{NORTHSTAR.md})}
@@ -43,170 +43,181 @@ $\Phi$ is positive unital on $B(H)$, $\dim H<\infty$, $\norm{\Phi^2-\Phi}\le\eta
 idempotent, $R=P(B(H)_{sa})$, $a\bullet b=P(a\circ b)$. Constants are universal.
 \begin{description}[leftmargin=1.5em]
 \item[T1 (=N1)] $(R,\bullet)$ is an ordered $\varepsilon$-JB-algebra with $\varepsilon\le C\eta$; the rate is optimal.
-\item[T2 (=N2)] Every finite-dimensional \emph{norm-only} $\varepsilon$-JB-algebra is $C\varepsilon$-isomorphic
-to a JB-algebra.
-\item[T3 (=N3)] There are a finite-dimensional JC-algebra $J$ and positive unital $\Delta:J\to B(H)_{sa}$,
-$\Upsilon:B(H)_{sa}\to J$ with the three factorization errors $\le\omega(\eta)$ for a universal modulus
-$\omega\to0$. Stretch goal: $\omega(\eta)=C\eta$.
-\item[S (side result)] No universal bound on the distance from $\Phi$ to the positive unital idempotents.
-Banked; not on the critical path.
+\item[T2 (=N2)] Every finite-dimensional \emph{norm-only} $\varepsilon$-JB-algebra with
+$\varepsilon\le\varepsilon_*$ is $C\varepsilon$-isomorphic to a JB-algebra. The route below gives a
+universal $C$ and a universal but non-effective $\varepsilon_*$; an effective threshold is a stretch goal.
+\item[T3 (=N3)] A finite-dimensional JC-algebra $J$ and positive unital $\Delta:J\to B(H)_{sa}$,
+$\Upsilon:B(H)_{sa}\to J$ with the three factorization errors $\le\omega(\eta)$, $\omega\to0$ universal.
+Stretch goal: $\omega(\eta)=C\eta$.
+\item[S (side result)] Banked; not on the critical path.
 \end{description}
 
 \section*{2. The plan}
 \st{1}\textbf{Definitions.}
 \sst{1} \emph{Ordered $\varepsilon$-JB-algebra} (output of T1, setting of T3): finite-dimensional Archimedean
-order-unit space with its order-unit norm, an exactly unital commutative product, and product bound
+order-unit space with its order-unit norm, an exactly unital commutative product, product bound
 $1+\varepsilon$, square norm $\ge1-\varepsilon$, $x^2\ge-\varepsilon\norm x^2e$, Jordan-identity defect
 $\le\varepsilon$.
 \sst{2} \emph{Norm-only $\varepsilon$-JB-algebra} (setting of T2): a finite-dimensional real Banach space with a
-commutative product and a unit $e$ such that $\norm{xy}\le(1+\varepsilon)\norm x\norm y$,
+commutative product and unit $e$, $\norm{xy}\le(1+\varepsilon)\norm x\norm y$,
 $\norm{x^2}\ge(1-\varepsilon)\norm x^2$,
 $\norm{x^2}\le\norm{x^2+y^2}+\varepsilon(\norm x^2+\norm y^2)$, Jordan-identity defect
 $\le\varepsilon\norm x^3\norm y$; the unit may be approximate ($\norm{ex-x}\le\varepsilon\norm x$,
-$|\norm e-1|\le\varepsilon$), as in Kitaev's definition, so that corners stay in the class. At
-$\varepsilon=0$ with exact unit this is HOS Def.~3.1.4.
-\sst{3} Ordered $\Rightarrow$ norm-only with $2\varepsilon$ \stt{drafted in a council report}; the unit can be
-made exact at cost $O(\varepsilon)$ (analogue of Kitaev Prop.~5.1) \stt{open}. \risk{low}
-\sst{4} A $\delta$-\emph{inclusion} $v:J\to A$ of an exact JB-algebra need not be unital; $p=v(1_J)$ is then a
-$\delta$-idempotent. It is \emph{full} if $\dim Q_1(p)A=\dim J$ (its image fills the corner of $p$), and
-\emph{frame-full} if $J=\bigoplus_kJ_k$ and each $v|_{J_k}$ is full.
+$|\norm e-1|\le\varepsilon$). At $\varepsilon=0$ with exact unit this is HOS Def.~3.1.4.
+\sst{3} A $\delta$-\emph{inclusion} $v:J\to A$ of an exact JB-algebra need not be unital; a
+$\delta$-\emph{isomorphism} is a bijective one.
 
 \st{2}\textbf{T1: linear N1.} Uses Kitaev Prop.~3.1 (binomial calculus in the ordinary norm).
 \sst{1} $P^2=P$, $P1=1$, $\norm{P-\Phi}_{sa}=O(\eta)$; Kadison gives the three non-Jordan axioms at $O(\eta)$.
 \stt{drafted} \risk{low}
 \sst{2} \emph{Weighted Kadison estimate}: for $\omega=\rho\Phi$, a range contraction $b$, hermitian $z$:
 $|\omega(b\circ z)|\lesssim\norm{Pz}+\sqrt\eta\,\omega(z^2)^{1/2}+\eta\norm z$. \stt{drafted} \risk{medium}
-\sst{3} \emph{Holes are doubly small}: for holes $h=r\circ s-P(r\circ s)$, $k$ likewise, and range elements
-$b,u$: $\norm{P(b\circ h)}$, $\norm{P(u\circ(b\circ h))}$ and the mixed term $\norm{P(h\circ k)}$ are all
-$O(\eta)$. \stt{drafted in three variants} \risk{medium; the drafters split here}
-\sst{4} Expand the projected Jordan identity into ambient words; all residuals are covered by $\langle2\rangle3$.
-\stt{drafted} \quad $\langle2\rangle$5 Sharpness of the rate. \stt{drafted}
+\sst{3} \emph{Holes are doubly small}: for holes $h=r\circ s-P(r\circ s)$, $k$ likewise, range elements $b,u$:
+$\norm{P(b\circ h)}$, $\norm{P(u\circ(b\circ h))}$ and the mixed term $\norm{P(h\circ k)}$ are $O(\eta)$.
+\stt{drafted} \risk{medium; the drafters split here}
+\sst{4} Expand the projected Jordan identity into ambient words; all residuals are covered by
+$\langle2\rangle3$. \stt{drafted} \quad $\langle2\rangle$5 Sharpness. \stt{accepted}
 \par\fb{if $\langle2\rangle3$ fails, single-hole Cauchy--Schwarz gives $\varepsilon=O(\sqrt\eta)$; everything
 downstream reads $\sqrt\eta$ for $\eta$.}
 
 \st{3}\textbf{S: the rounding obstruction.} Corner lemma (Effros--St{\o}rmer Lemma~1.2, Thm.~1.4), rank lock,
-dimension count; spin family (distance $\ge1/3$) and simplex family (UCP, distance $\ge1/64$).
-\stt{drafted} \risk{low}
+dimension count; spin and simplex families. \stt{accepted}
 
 \st{4}\textbf{T2: the structure theorem.} The hard part. $A$ is a norm-only $\varepsilon$-JB-algebra.
 
-\noindent\textbf{Rule R.} Corners are always taken in $A$ itself, relative to the image of the current,
-freshly corrected inclusion; there is no recursion on corners of corners (errors would compound as
-$C^k\varepsilon$). A correction (``reset'') is only ever applied to (a) an inclusion of a commutative
-algebra $\ell_\infty^n$, or (b) a frame-full inclusion. By 0(iii) nothing else can be expected to work.
+\noindent\textbf{Rule R.} (1) Every corner is taken in $A$ itself, relative to the image of the current
+corrected inclusion; no corners of corners (errors would compound as $C^k\varepsilon$). (2) A correction
+(``reset'') is applied only to an inclusion of a commutative algebra $\ell_\infty^n$ or to a bijective map
+onto a corner. The examples in 0(iii) show that corrections of non-full inclusions of non-commutative
+algebras fail; nothing is known against the two permitted kinds. (3) No reset is required to stay close to
+the map it replaces: the construction keeps its coordinates in the exact domain $J$ and gives each bijective
+reset the corner itself as codomain, so closeness is never used.
 
-\sst{1} \emph{First idempotent}: a norm-only $\varepsilon$-JB-algebra of dimension $>1$ (approximate unit
-allowed) contains an exact nontrivial idempotent of its own product. \stt{drafted for the ordered class; to
-be restated} \risk{low--medium}
-\sst{2} \emph{Peirce splitting for $\delta$-idempotents}: if $\norm{p^2-p}\le\delta$ then
-$\norm{2L_p^3-3L_p^2+L_p}\le C(\varepsilon+\delta)$; exact commuting projections $Q_0,Q_{1/2},Q_1$; the Peirce
-multiplication rules hold up to $C(\varepsilon+\delta)$; the corner $Q_1A$ with product $Q_1(xy)$ is a
-norm-only $C(\varepsilon+\delta)$-JB-algebra with approximate unit. For the image of an $\ell_\infty^n$-inclusion:
-a joint decomposition $A=\bigoplus_{i\le j}A_{ij}$ with projections bounded \emph{uniformly in $n$}.
-\stt{drafted for one exact idempotent} \risk{medium}
-\sst{3} \emph{Reset, common form.} For an inclusion $v:J\to A$ of type (a) or (b) with error
-$\delta\le\delta_0$ there is a $C\varepsilon$-inclusion $v'$ of the same type with
-$\norm{v'-v}\le\kappa(\delta)$, $\kappa(\delta)\to0$, $C$ and $\kappa$ independent of $J$ and $A$. Only
-$\kappa(\delta_0)\le c_0$ is needed (it keeps fullness and Peirce dimensions); $\kappa(\delta)=O(\delta)$ is
-\emph{not} required and is false in general. Three instances, each its own node:
+\sst{1} \emph{Class lemmas}: ordered $\Rightarrow$ norm-only; the unit can be made exact by
+$x\star y=L_e^{-1}(xy)$ at cost $O(\varepsilon)$. \stt{drafted} \risk{low, but load-bearing: see
+$\langle2\rangle2$}
+\sst{2} \emph{First idempotent}: a norm-only $\varepsilon$-JB-algebra with \emph{exact} unit and dimension $>1$
+contains an exact nontrivial idempotent. \stt{drafted} With only an approximate unit this is false
+(a perturbed three-dimensional spin product, council round 2), so a corner's unit is made exact first and
+the idempotent is carried back as an $O(\varepsilon)$-idempotent of the original product. \risk{low--medium}
+\sst{3} \emph{Peirce splitting for one $\delta$-idempotent} $p$: $\norm{2L_p^3-3L_p^2+L_p}\le C(\varepsilon+\delta)$,
+exact projections $Q_0,Q_{1/2},Q_1$, corner $Q_1A$ a norm-only $C(\varepsilon+\delta)$-JB-algebra.
+\stt{accepted} No simultaneous decomposition over a whole frame is used anywhere (commuting individual
+Peirce projections can fail \stt{explored}).
+\sst{4} \emph{Rank-two recognition} (two one-dimensional corners $\Rightarrow$ spin factor at $O(\varepsilon)$,
+uniformly in dimension) and \emph{bounded dimension} ($\dim A\le d$ $\Rightarrow$ modulus $\omega_d$).
+\stt{accepted}
+\sst{5} \emph{Resets} (existence form). Two lemmas, each its own node:
 \begin{itemize}[leftmargin=4em]
-\item[C-reset] $J=\ell_\infty^n$, uniformly in $n$, any inclusion. Kitaev's proof (Lemma~8.2) uses
-$\varepsilon$-associativity of the target three times; the Jordan substitute to try is approximate
-associativity for operator-commuting elements (analogue of HOS 2.5.5). \stt{explored for bijective
-inclusions, $1000\varepsilon$; open in general} \risk{high}
-\item[B-reset] $J$ a single block, bijective onto a corner: spin factors \stt{explored, $41000\varepsilon$},
-$H_r(\R),H_r(\mathbb C),H_r(\mathbb H)$ uniformly in $r$ \stt{open}, $H_3(\mathbb O)$ (fixed dimension;
-rigidity of a semisimple Jordan algebra, \stt{cited, to be checked}). \risk{high for matrices}
-\item[S-reset] frame-full inclusions of direct sums with any number of blocks. \stt{open} \risk{high}
+\item[C-reset] a $\tau$-inclusion $\ell_\infty^n\to A$, any $n$, $\tau$ a fixed small constant, can be replaced
+by an $R\varepsilon$-inclusion of $\ell_\infty^n$. \stt{open} \risk{high}. Evidence: true for bijective
+inclusions \stt{explored}; true into an exact $B(K)_{sa}$ with constant $1100$ \stt{explored}; for an exact
+JC target it follows from stability of commuting sign symmetries (council, by hand). The whole difficulty
+is the non-associative approximate target: Kitaev's Lemma~8.2 uses $\varepsilon$-associativity three
+times. Tool to try: approximate associativity for operator-commuting elements (analogue of HOS 2.5.5).
+\item[B-reset] a $\delta$-isomorphism $J\to A$, $J$ any finite-dimensional JB-algebra (scalar, spin, matrix
+and exceptional blocks, any number and size), can be replaced by a $C\varepsilon$-isomorphism from the same
+$J$. \stt{explored, explicit constants} \risk{medium until reviewed; it is the step where a dimension-free
+right inverse is needed and where earlier attempts failed}
 \end{itemize}
-\par\noindent\hspace*{1.5em}\emph{Shortcut worth testing} \stt{explored}: any coarse dimension-free
-structure theorem (a $\delta_0$-isomorphism from some JB-algebra onto $A$), followed by a reset for
-\emph{bijective} inclusions, already gives T2; Stages 1--4 are one way to produce the coarse isomorphism.
-\sst{4} \emph{Stage 1, maximal commutative frame.} Start from $\R\to A$. Given a $C\varepsilon$-inclusion
-$v:\ell_\infty^n\to A$ with some corner $A_{ii}$ of dimension $>1$: take an exact nontrivial idempotent of
-that corner ($\langle2\rangle1$, $\langle2\rangle2$), extend $v$ to $\ell_\infty^{n+1}$ with error a fixed multiple of
-$\varepsilon$, apply C-reset. Terminates since $n\le\dim A$; constants do not depend on the number of rounds.
-Output: all $A_{ii}$ one-dimensional. \risk{inherits C-reset}
-\sst{5} \emph{Stage 2, links.} For a unit $x\in A_{ij}$, $x^2=c(p_i+p_j)+O(\varepsilon)$ with $c$ bounded below,
-so $x$ is a near-symmetry exchanging $p_i,p_j$; hence each $A_{ij}$ is $0$ or links $i$ to $j$, linking is
-transitive with uniform constants, and the indices split into components $I_1,\dots,I_m$ with
-$A_{ij}=0$ across components. \stt{open} \risk{medium}
-\sst{6} \emph{Stage 3, blocks.} For a component $I$ of size $r$, with corner $A_I$: $r=1$: $\R$. $r=2$:
-rank-two recognition gives a spin factor at $O(\varepsilon)$, uniformly in $\dim A_{12}$, with no reset
-\stt{drafted}. $r\ge3$: (i) multiplication around a triangle $A_{ij}\times A_{jk}\to A_{ik}$ is nonsingular,
-so all $\dim A_{ij}=d\in\{1,2,4,8\}$ (the theorem on real division algebras; \stt{cited, source to be
-fetched}); $d=8$ forces $r=3$. (ii) Every three-index corner has dimension $3+3d\le27$, so the
-bounded-dimension theorem \stt{drafted} identifies it with $H_3(\mathbb K)$. (iii) Extend one index at a
-time through the Peirce specialisation (the corner of the first $r-1$ indices acts on the real inner-product
-space $A_{1/2}(p_r)$; sub-problem: reset for maps into an exact $B(K)_{sa}$), applying B-reset to
-$H_{r-1}(\mathbb K)\oplus\R$ and then $H_r(\mathbb K)$ after each step. \stt{open} \risk{high}
-\sst{7} \emph{Stage 4, assembly.} $\norm{\sum_Ix_I}=(1+O(\varepsilon))\max_I\norm{x_I}$ uniformly in the number
-of blocks (analogue of Kitaev's merging, Lemma~9.1, Cor.~9.2), then S-reset. \stt{open} \risk{high}
-\sst{8} \emph{Adversary.} In parallel, search for norm-only $\varepsilon$-JB-algebras of growing dimension far
-from every JB-algebra, guided by 0(iii). A counterexample ends T2 as stated and is reported with the
-strongest row of the table in \S4.
+\sst{6} \emph{Uniformity principle.} A fixed-accuracy statement (``this explicit map is a $\tau$-inclusion'')
+is proved by contradiction: a sequence of failures with $\varepsilon_n\to0$ has a norm ultraproduct that is
+an exact JB-algebra, where the statement is a theorem of Hanche-Olsen--St{\o}rmer. Only maps given by
+explicit bounded formulas, or defined on a fixed finite-dimensional domain, are transferred back; nothing is
+lifted out of an infinite-dimensional limit. This is what makes $\varepsilon_*$ non-effective.
+\sst{7} \emph{Stage 1, maximal diagonal.} Take the largest $r$ with a $\tau$-inclusion $\ell_\infty^r\to A$;
+C-reset gives $v$ with error $R\varepsilon$. For each subset $S$, $p_S=v(1_S)$ is an $R\varepsilon$-idempotent;
+change the product by $O(R\varepsilon)$ so that $p_S$ is exact and take its corner with exact unit: an
+algebra $B_S\subseteq A$ of defect $\le D\varepsilon$, $D$ universal, defined directly in $A$ for every $S$.
+Maximality forces every singleton $B_i$ to be one-dimensional (otherwise split it by $\langle2\rangle2$).
+\sst{8} \emph{Stage 2, links and components.} For disjoint $S,T$ the mixed space $E_{S,T}$ is the range of the
+rounded operator $4L_{p_S}L_{p_T}$. Dimensions are exactly additive:
+$\dim B_{S\cup T}=\dim B_S+\dim B_T+\dim E_{S,T}$, $\dim E_{S\cup T,W}=\dim E_{S,W}+\dim E_{T,W}$. Linking
+($E_{i,j}\ne0$) is an equivalence relation; in a component all link dimensions agree,
+$k\in\{1,2,4,8\}$, and $k=8$ only for size three (HOS 2.7.8, 2.8.9, 2.8.20 in the exact limit).
+\sst{9} \emph{Stage 3, blocks.} Size one: $\R$. Size two: spin factor by $\langle2\rangle4$. Size three: a
+$\tau$-isomorphism $H_3(\mathbb K)\to B_S$ by $\langle2\rangle6$ (dimension $\le27$). Larger: \emph{whole-column
+extension}: from an isomorphism $H_m(\mathbb K)\to B_S$ and one more index $j$, an explicit formula in two
+anchor matrix units gives a $\tau$-isomorphism $H_{m+1}(\mathbb K)\to B_{S\cup\{j\}}$, uniformly in $m$; then
+B-reset in $B_{S\cup\{j\}}$.
+\sst{10} \emph{Stage 4, assembly.} For two unions of components $S,T$ the sum of the two maps, projected to
+$B_{S\cup T}$, is a $\tau$-isomorphism; B-reset in $B_{S\cup T}$. Each reset returns to the same error
+$RD\varepsilon$, so the depth of the binary tree does not matter; the last reset, in $A$, gives $R\varepsilon$.
+\par\noindent\hspace*{1.5em}Stages 1--4 exist as one conditional argument, T2 given the two resets
+\stt{explored}. \risk{medium--high: long, and every ultraproduct transfer must be checked}
+\sst{11} \emph{Adversary.} Search for norm-only $\varepsilon$-JB-algebras of growing dimension far from every
+JB-algebra. \stt{explored: no counterexample; a small associator forces a coordinate algebra at
+$2500\varepsilon$}
 
 \st{5}\textbf{T3: positive factorization.} Depends on T1 and T2.
 \sst{1} \emph{Signed legs}: from a $\delta$-isomorphism $v:J\to R$, $D_0=v$, $U_0=v^{-1}P$ satisfy $U_0D_0=I$,
 $D_0U_0=P$, product error $O(\delta)$. \stt{drafted} \risk{low}
-\sst{2} \emph{The model is special}: the JB-algebra $J$ that T2 produces for $R$ has no exceptional summand when
-$\eta\le\eta_0$ (ultraproduct of the ambient algebras, Effros--St{\o}rmer Thm.~1.4, HOS Cor.~2.8.5;
-non-explicit $\eta_0$). \stt{drafted} \risk{low}. This tests a model; it does not produce one, so it is no
-substitute for T2.
+\sst{2} \emph{The model is special}: the JB-algebra that T2 produces for $R$ has no exceptional summand when
+$\eta\le\eta_0$ (non-explicit $\eta_0$). \stt{accepted} This tests a model; it does not produce one.
 \sst{3} \emph{Product estimate is free}: $J$ JC, $\Delta,\Upsilon$ positive unital, $\norm{\Upsilon\Delta-I}\le t$
 $\Rightarrow$ $\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}\le3t$. \stt{drafted} \risk{low}
-\sst{4} \emph{Positive repair of the legs.} Encoder: commutative and spin \stt{drafted}; $H_r(\R)$ at rate
-$\sqrt{\eta+\delta}$ uniformly in $r$ \stt{explored}. Decoder: the Petz-type map
-$\Upsilon_W(X)=U_{\sigma^{-1/2}}\Delta^*(W^{1/2}XW^{1/2})$, $\sigma=\Delta^*(W)$, with $W$ an approximately
-invariant state, is positive and unital by construction; what is open is the single estimate
-$\norm{\Upsilon_W\Delta-I}\le\omega(\eta)$ (for a spin range: the Gram bound
-$\operatorname{tr}W^{1/2}s_iW^{1/2}s_j\ge(1-C\eta)\delta_{ij}$). A weighted-trace variant with error
-$O(q^3h)$ for frame size $q$ is \stt{explored}; uniformity in $q$ is open. A repair that ignores $\Phi$
-must cost $\ge\sqrt h$ \stt{drafted}. First test: the spin decoder at any dimension-free rate. \risk{high}
-\sst{5} \emph{Adversary}: search for positive unital $\Phi$ with small defect admitting no positive decoder at
-dimension-free cost.
+\sst{4} \emph{Positive repair of the legs.} Encoder $\Delta$ close to $v$: commutative \stt{drafted}, spin
+\stt{accepted}, $H_r(\R)$ at rate $\sqrt{\eta+\delta}$ \stt{explored}. Decoder: $\Upsilon=L\circ\Phi$ with
+$L$ a positive unital Petz-type left inverse, $L(X)=U_{\sigma^{-1/2}}\Delta^*(W^{1/2}XW^{1/2})$,
+$\sigma=\Delta^*(W)$. Composing with $\Phi$ is essential: $L\Delta=I$ alone does not give
+$\Delta L\approx\Phi$ (council round 2). With it,
+$\Upsilon-U_0=L(\Phi-P)+(Lv-I)U_0$, so both composition errors follow from $\norm{Lv-I}$ small. Spin
+ranges: linear errors $79(\eta+\delta)$, $102(\eta+\delta)$, uniform in dimension \stt{drafted}. Matrix
+blocks of unbounded rank: \stt{open}; the estimate is needed in operator norm (a Gram bound in normalised
+trace loses the rank). Sums of blocks: \stt{open}. \risk{high for matrix blocks}
+\sst{5} \emph{Adversary.} \stt{explored: no counterexample; no repair can depend on the norm of the signed
+decoder alone, so $\Phi$ must be used}
 
 \section*{3. What reduces to Kitaev}
 (1) UCP $\Phi$ with small \emph{cb} defect: Kitaev's Thm.~12.3 with the repaired diagonal gives T3 with an
-associative model \stt{cited + drafted}. (2) UCP $\Phi$ with only ordinary defect: the claim that Kitaev's
-Thm.~12.1 survives at matrix level one is \stt{drafted, unverified}; it gets its own node before use.
-(3) Completely copositive $\Phi$: $\Phi^2$ is UCP and close to $\Phi$, which gives a range model
-\stt{drafted}; factorization additionally needs the cb defect of $\Phi^2$. (4) A compatible UCP lift: needs
-a positive unital left inverse, containment of the lifted range, and the rate is in the lifted cb defect
-\stt{drafted}. Does not reduce \stt{drafted}: decomposable maps via a given decomposition, indecomposable
-maps, enveloping $C^*$-algebras, matrix amplification.
+associative model \stt{cited + drafted}. (2) UCP $\Phi$ with only ordinary defect: that Kitaev's Thm.~12.1
+survives at matrix level one is \stt{drafted, unverified}; own node before use. (3) Completely copositive
+$\Phi$: $\Phi^2$ is UCP and close to $\Phi$, giving a range model \stt{drafted}; factorization also needs the
+cb defect of $\Phi^2$. (4) A compatible UCP lift: needs a positive unital left inverse and containment of
+the lifted range; rate in the lifted cb defect \stt{drafted}. Does not reduce \stt{drafted}: decomposable
+maps via a given decomposition, indecomposable maps, enveloping $C^*$-algebras, matrix amplification.
 
 \section*{4. What the final theorem becomes if steps fail}
+Each row assumes that only the named step fails. Every conclusion holds below a smallness threshold; the
+threshold is universal unless the row says otherwise.
 \begin{center}\small
 \begin{tabular}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}\toprule
 What fails & What is still proved\\\midrule
-nothing & T1, T2 linear, T3 at the rate of the repair.\\
-$\langle1\rangle2\langle2\rangle3$ (linear holes) & everything, with $\sqrt\eta$ in place of $\eta$.\\
-B-reset for matrices, uniform in $r$ & T2 for algebras whose simple blocks have rank $\le r_0$ (any number
-of blocks, spin factors of any dimension), constant $C_{r_0}$.\\
-S-reset or Stage 4 & T2 for a bounded number of blocks, each as in the row above.\\
-C-reset & T2 with a constant depending on the rank (number of minimal idempotents), not on spin dimensions;
-unconditionally: a single spin block \stt{drafted} and bounded dimension $d$ with a modulus $\omega_d$
-\stt{drafted}. \emph{A dimension-free T2 has no fallback that avoids C-reset.}\\
+nothing & T1 linear; T2 with universal $C$ and non-effective universal $\varepsilon_*$; T3 at the rate of
+the repair.\\
+linear holes ($\langle1\rangle2\langle2\rangle3$) & everything, with $\sqrt\eta$ in place of $\eta$.\\
+B-reset for matrix blocks, uniformly in rank & T2 for algebras whose blocks have rank $\le r_0$ (any number
+of blocks, spin factors of any dimension), constants depending on $r_0$.\\
+whole-column extension & T2 for algebras whose components have size $\le3$: scalars, spin factors of any
+dimension, $3\times3$ blocks, any number of them.\\
+assembly (Stage 4) & T2 for a bounded number of components.\\
+C-reset & no dimension-free T2. Still proved: \emph{local rigidity} (an $A$ within $\delta_0$ of a
+JB-algebra $J$ is within $C\varepsilon$ of the same $J$; this is B-reset); hence T2 with universal $C$ for
+$\dim A\le d$ and $\varepsilon\le\varepsilon_d$; rank-two recognition. A threshold depending only on the
+rank would need C-reset at fixed $n$ uniformly in $\dim A$, which is \stt{open}.\\
 T2 is false (adversary) & the counterexample, plus the strongest row above that survives.\\
-positive repair, $\langle1\rangle5\langle2\rangle4$ & T3 with signed (non-positive) legs at the rate of T2;
-positive legs for commutative models (rate of the model), for fixed $\dim J$ (modulus independent of
-$\dim H$), and for maps with a compatible UCP lift.\\\bottomrule
+positive repair for matrix blocks & T3 with signed legs at the rate of T2; positive legs for commutative
+models, for a spin model, for fixed $\dim J$ (modulus independent of $\dim H$), and for maps with a
+compatible UCP lift.\\
+linear holes \emph{and} C-reset & factorization with positive legs and a modulus depending on $\dim R$ but
+not on $\dim H$.\\\bottomrule
 \end{tabular}\end{center}
 
 \section*{5. Advisor rulings}
-(1) Rounding to an exact idempotent is not pursued beyond S. (2) Main effort: C-reset first (everything
-dimension-free depends on it), then B-reset for matrices, then the spin decoder. (3) A non-explicit modulus,
-a rank- or dimension-dependent constant, or a restriction to special algebras is a partial result and is
-labelled as one.
+(1) Rounding to an exact idempotent is not pursued beyond S. (2) Order of work: review B-reset and the
+Stage 1--4 argument at once (together they carry T2 except for C-reset); attack C-reset with several
+independent provers; then the matrix decoder. (3) A non-effective threshold, a non-explicit modulus, a
+rank- or dimension-dependent constant, or a restriction to special algebras is labelled as such wherever
+the result is stated.
 
-\section*{6. Changes since version 0 (council round 1; IDs from the ledger)}
-M1, A1, C1, C4: norm-only class with approximate unit for T2; Peirce splitting for $\delta$-idempotents; no
-corner recursion (Rule~R); non-unital inclusions. M2, A6, C2: reset restated with a displacement bound and
-split into C-, B-, S-reset; commutative first; exceptional block included; the $O(\delta)$ displacement
-asked for by two seats is replaced by $\kappa(\delta)$ because 0(iii) refutes it. M3, A3, C6: frame extension
-split into Stages 1--4 with the dimension lemma and the Peirce specialisation named. M4: matrix diagonal
-recorded in 0(iii). M5: adversary steps $\langle1\rangle4\langle2\rangle8$, $\langle1\rangle5\langle2\rangle5$. M6, M9,
-C3: \S4. M7, C5, A2: T3 headline is a universal modulus; Petz decoder named. A4: $\langle1\rangle5\langle2\rangle2$
-reworded; the ``special algebras only'' fallback removed. A5: mixed-hole term added. M8, A7: \S3 tagged.
+\section*{6. Changes since version 1 (council round 2; IDs from the ledger)}
+A8: first idempotent needs an exact unit; unit exactification is load-bearing ($\langle1\rangle4\langle2\rangle1$--2).
+A1, C6, M10: the reset inside the Peirce representation is removed; whole-column extension followed by a
+bijective reset; Rule R reworded and justified by the drafted examples. M3: no simultaneous Peirce
+decomposition; Stages 1--4 rewritten in the partial-sum language of the drafted argument (corners $B_S$,
+rounded mixed operators, integer dimension counts, binary merges). A9, C5: the decoder is $L\circ\Phi$;
+spin decoder recorded as drafted; operator-norm estimate for matrix blocks. M6, C3: single-failure reading,
+thresholds, a two-failure row, the C-reset row made honest, a row for column extension. M2, A6: the
+displacement clause is dropped altogether (Rule R(3)); the drafted construction uses none. New since
+version 1: the bijective reset (0(iv)) and the conditional Stage 1--4 argument exist as explorations.
 \end{document}
