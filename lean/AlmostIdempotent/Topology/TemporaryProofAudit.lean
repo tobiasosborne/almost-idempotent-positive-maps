@@ -1,0 +1,7 @@
+module
+
+import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialLoop
+import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskContinuity
+
+#print axioms EquivariantKTheory.SignSymbol.exists_polynomialLoop
+#print axioms Polynomial.continuousOn_unitDiskFactor_det
