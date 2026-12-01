@@ -12,6 +12,9 @@ public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Bilinear
+public import AlmostIdempotent.ForMathlib.Topology.CubicalParity
+public import AlmostIdempotent.ForMathlib.Topology.CubicalDegree
+public import AlmostIdempotent.ForMathlib.Topology.EvenBoundary
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
