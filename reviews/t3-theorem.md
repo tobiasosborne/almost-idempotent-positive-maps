@@ -25,7 +25,7 @@ The five points I was asked to check all hold (details under Checked).
   `n1-weighted-kadison`), `t3-signed-legs`, `t3-no-albert`, `t3-product-free`, `t3-repair-sums`.
 - Literature: Kitaev Prop. 3.1 (via `n1-spectral`); Effros–Størmer Thm. 1.4(1) and HOS
   Cor. 2.8.5 (via `t3-no-albert`); HOS 3.2.4, 3.3.6, 3.3.10 (via `t3-product-free`); the
-  literature inputs of B-reset (HOS 2.9.6, 3.2.4, 3.3.3, 3.3.10, Philippe Thm. 2.2, Schafer
+  literature inputs of B-reset (HOS 2.9.6, 3.2.4, 3.3.3, 3.3.10, Loring Cor. 2.6 (corrected citation, commit `a63a114`), Schafer
   Thm. 4).
 - **Not a condition: `t3-repair-matrix`.** The header of `t3-repair-sums` cites it ("sandwich
   transfer and real lift, under review"). The √s conclusion used here comes from

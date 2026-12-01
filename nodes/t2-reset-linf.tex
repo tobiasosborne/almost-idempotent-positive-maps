@@ -106,13 +106,14 @@ The commutator claim follows from step $\langle2\rangle3$, summing over at
 most 64 pairs.
 
 \step{2}{5} The polynomial $H_i H_j-\delta_{ij}H_i$ is $M^2G_{ij}$
-with $|G_{ij}|_1\le10^{115}$, degree at most 30 (allowing the zero
-polynomial). Indeed divisibility follows from its double zeros. Its
-coefficient norm is at most $2\cdot10^{90}$, and $|M|_1\le(1+8/256)^8<2$,
+with $|G_{ij}|_1\le10^{115}$. Indeed the dividend has double zeros at
+the $t_j$, degree at most 30 if nonzero, and coefficient norm at most
+$2\cdot10^{90}$. Also $|M|_1\le(1+8/256)^8<2$,
 $|M^2|_1\le(1+8/256)^{16}<2$. Each monic long-division step costs a
 quotient coefficient of magnitude at most the current coefficient norm
-and multiplies the remainder bound by at most three. There are at most
-31 steps. Since $M(t)=0$, $\norm{M[u]}\le 4d$. By step $\langle2\rangle3$,
+and multiplies the remainder bound by at most three. Since
+$\deg G_{ij}\le30-2m\le28$ for a nonzero quotient, at most 29 steps suffice.
+Since $M(t)=0$, $\norm{M[u]}\le 4d$. By step $\langle2\rangle3$,
 $\norm{(M^2)[u]}\le32d^2+4\cdot10^{67}\eta$. Evaluate $M^2G_{ij}$
 by that same step, first multiplying $(M^2)[u]$ by $G_{ij}[u]$, and
 compare $H_i[u]H_j[u]$ to $(H_iH_j)[u]$. This gives

@@ -1,27 +1,23 @@
-\nodehead{t2-assembly}{Binary assembly and the conditional structure theorem}{accepted}
+\nodehead{t2-assembly}{Binary assembly and the N2 structure theorem}{accepted}
 {\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks},
-\texttt{t2-class-unit}, \texttt{t2-idempotent}; C-reset
-\texttt{t2-reset-linf} and B-reset \texttt{t2-reset-bijective}
-(\texttt{explore/reset-bijective.md}) as inputs}
+\texttt{t2-class-unit}, \texttt{t2-idempotent},
+\texttt{t2-reset-linf}, \texttt{t2-reset-bijective}}
 
 \begin{statement}
-Assume the class and exact-unit first-idempotent lemmas and the two
-existence-form resets of plan version 2, step $\langle1\rangle4$.
-Let $R_C,R_B$ and $t_C,t_B>0$ denote the output coefficients and
-fixed input radii of the resets, respectively. B-reset is for a
-unital bijection from the same exact JB-algebra onto a norm-only target,
-including a finite supremum direct sum as source. Then there exists a
-universal $\varepsilon_*>0$ such that every finite-dimensional norm-only
-$\varepsilon$-JB-algebra with $0\le\varepsilon\le\varepsilon_*$
-admits a dictionary $R_B\varepsilon$-isomorphism from a finite
-supremum direct sum of scalars, spin factors, classical Hermitian
-matrix algebras and $H_3(\Oc)$. The threshold obtained here is
-non-effective. With the coefficients in the cited B-reset draft,
-$R_B=4096\cdot10^{300003}$ suffices conditionally, including for
-sums containing exceptional blocks.
+There is a universal non-effective threshold $\varepsilon_*>0$ such that
+every finite-dimensional norm-only $\varepsilon$-JB-algebra with
+$0\le\varepsilon\le\varepsilon_*$ admits a dictionary
+$R_B\varepsilon$-isomorphism from a finite supremum direct sum of scalars,
+spin factors, classical Hermitian matrix algebras and $H_3(\Oc)$,
+where $R_B=4096\cdot10^{300003}$.
 \end{statement}
 \begin{proof}
-\step{1}{1} Fix all tolerances before assembling. Put
+\step{1}{1} Fix all tolerances before assembling.
+By \texttt{t2-reset-linf}, C-reset has output coefficient
+$R_C=10^{311}$ and input radius $t_C=10^{-320}$. By
+\texttt{t2-reset-bijective}, B-reset on an arbitrary finite sum has
+output coefficient $R_B$ as above and input radius $t_B=10^{-4}/(10^{300003})^2$.
+Put
 $R=\max(1,R_C,R_B)$, $\tau=\min(1/4,t_C/2,t_B/2)$,
 $b=1+192R$, $D=2\cdot10^{11}b$. Let $A_0$ denote the original
 target and $A$ its exactly unital, unit-norm-one normalization by

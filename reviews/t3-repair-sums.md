@@ -1,10 +1,12 @@
 # Review of t3-repair-sums — round 1
 Verdict: ACCEPT
 
-Reviewer: Claude Opus 5.5. Source reviewed: `explore/repair-matrix-2.md`. There is no
-`nodes/t3-repair-sums.tex` yet. Context read: `dag.md` row, `plan/plan.tex` v2 ⟨1⟩5⟨2⟩4,
+Reviewer: Claude Opus 5.5. Source reviewed: `explore/repair-matrix-2.md`. At the time of this review,
+`nodes/t3-repair-sums.tex` had yet to be transcribed. Context read: `dag.md` row, `plan/plan.tex` v2 ⟨1⟩5⟨2⟩4,
 `dictionary.tex`, `explore/repair-matrix.md` (and its review), `explore/repair-spin-decoder.md`,
 `nodes/t3-repair-spin-enc.tex`, council items A9 (`council/r2-astra.md`) and C5 (`council/r2-claude.md`).
+
+The subsequent [end-to-end audit](../audit/fable.md) checked the transcribed [TeX node](../nodes/t3-repair-sums.tex) line by line.
 
 ## Gaps
 None. I checked every step of ⟨1⟩1–⟨1⟩9 and the two closing remarks, and recomputed the constants.

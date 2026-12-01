@@ -1,6 +1,5 @@
 \nodehead{t3-repair-sums}{Positive repair for finite sums of matrix and spin factors}{accepted}
-{\texttt{n1-spectral}, \texttt{t3-signed-legs}, \texttt{t3-repair-matrix}
-(sandwich transfer, step ⟨1⟩3; real lift, step ⟨1⟩5; accepted)}
+{\texttt{n1-spectral}, \texttt{t3-signed-legs}}
 
 \begin{statement}
 Let $H$ be a finite-dimensional complex Hilbert space and $\Phi:\BH\to\BH$
@@ -17,6 +16,11 @@ $\Delta:J\to\BHsa$ and $\Upsilon:\BHsa\to J$ satisfying
 \[
  \norm{\Delta-v}\le14000\sqrt{s},\qquad
  \norm{\Upsilon-T}\le40000\sqrt{s}.
+\]
+The composition errors satisfy
+\[
+ \norm{\Upsilon\Delta-I_J}\le55000\sqrt{s},\qquad
+ \norm{\Delta\Upsilon-\Phi}_{sa}\le55000\sqrt{s}+\rho.
 \]
 Each of $\norm{\Delta\Upsilon-\Phi}_{sa}$, $\norm{\Upsilon\Delta-I_J}$
 and $\sup_{\norm{x},\norm{y}\le1}\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}$
@@ -37,9 +41,7 @@ All ambient map norms in the proof use self-adjoint inputs.
  \|\Phi(v(a)v(b)v(a))-v(U_a b)\|\le 340s\|a\|^2\|b\|. \tag{1}
 \]
 Here $U_a b=aba$ on the matrix blocks, including the quaternionic ones by
-associativity. The following is the sandwich transfer of
-\texttt{explore/repair-matrix.md}, steps $\langle1\rangle2$--$\langle1\rangle3$
-(accepted), written for the whole sum.
+associativity.
 
 \step{2}{1} For range contractions $A,B,C$ let
 $h(A,B)=A\circ B-P(A\circ B)$ and $G(A)=\Phi(A^2)-\Phi(A)^2$.
@@ -184,12 +186,15 @@ $t_\pm=\tau(p_\pm)$ and take values $\pm t_\pm$ on $y$.
 the real trace; for spins it follows directly from
 $\tau((a,w)\circ(b,z))=ab+w\cdot z$ and $a\ge|w|, b\ge|z|$
 on positives. If $t_\pm=0$, the corresponding positive functional vanishes,
-and we omit it from the sums and the block row below. Normalize each
-remaining functional by its weight and use $\langle1\rangle4$,
-$\langle2\rangle1$ to obtain densities $D_\pm$ within $2s$ of their composites with
-$T$. Thus
-$\mu=\sum t_\pm D_\pm$ satisfies $\|\mu-D\|_1\le4s$, and
-$\operatorname{Tr}D_\pm(I\mp B)\le\delta+2s\le3s$ since $Tv(y)=y$.
+and we omit it from the sums and the block row below. Divide each
+remaining functional by its weight to obtain a state $f_\pm$.
+By $\langle1\rangle4\langle2\rangle1$ there are densities $D_\pm$
+within $2s$ of $f_\pm T$. Thus
+$\mu=\sum t_\pm D_\pm$ satisfies $\|\mu-D\|_1\le4s$.
+Since $\operatorname{Tr}D_\pm=f_\pm T(I)=1$, comparison on
+$I\mp B$ costs at most $2s\|B\|\le2s$. Using $Tv(y)=y$ gives
+$f_\pm T(I\mp B)=1-1/(1+\delta)$ and hence
+$\operatorname{Tr}D_\pm(I\mp B)\le\delta+2s\le3s$.
 
 \step{2}{2} Form the block row $F=[\sqrt{t_+D_+},\sqrt{t_-D_-}]$
 and the sign operator $S$ on its columns. Then $FF^*=\mu$ and
@@ -436,8 +441,7 @@ on effects. The sum is positive and real linear, and the difference
 bound on contractions is at most twice this, below $206000s$.
 
 \step{2}{4} On a real block one anchor gives a decoder with error at most $6300s$.
-\pf Use the real lift of \texttt{explore/repair-matrix.md},
-step $\langle1\rangle5$ (accepted), in (3):
+\pf In (3) use the real lift
 \[
  A(u)=ue^{\mathsf T}+eu^{\mathsf T}-(e^{\mathsf T}u)ee^{\mathsf T}.
 \]

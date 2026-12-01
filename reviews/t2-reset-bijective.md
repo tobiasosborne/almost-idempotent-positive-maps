@@ -4,6 +4,8 @@ Verdict: ACCEPT
 Reviewer: Claude Opus 5.5 (xhigh). Proof reviewed: `explore/reset-bijective.md` §§1–6 (the theorem);
 §7 is commentary outside the node statement and was read but only lightly checked (see N7).
 
+The subsequent [end-to-end audit](../audit/fable.md) checked the transcribed [TeX node](../nodes/t2-reset-bijective.tex) line by line.
+
 ## Gaps
 None. Every step of §§1–6 checks: the claim is true, the justification is enough, and the constants
 are explicit and dimension-free. The items below are nits or scope notes. None of them changes the
