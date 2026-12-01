@@ -21,7 +21,7 @@ faithfulness notes: `lean/STATEMENTS.md`.
   total. Every `lake`/`lean` process runs in the systemd user slice `aipm-lean.slice`
   (`lean/infra/aipm-lean.slice`: `CPUQuota=600%`, `MemoryHigh=14G`, `MemoryMax=15G`,
   `MemorySwapMax=1G`), enforced by the kernel. On top, `scripts/lake.sh` admits at most 3
-  concurrent invocations (flock slots in `~/.cache/aipm-lean/slots`, `AIPM_SLOTS` to change) with
+  concurrent invocations (flock slots in `~/.cache/aipm-lean/slots`, `AIPM_SLOTS` to change; `AIPM_LOWPRI=1` restricts a build to the last slot at low CPU weight; `AIPM_ORCH=1`, used by `check.sh`, takes one reserved extra slot for pre-merge checks) with
   `LEAN_NUM_THREADS=2` each; others queue ("all build slots busy, waiting..."). Agents are not
   capped; only builds are. Write while you wait for a slot.
 * **Worker recipe** (in a fresh worktree):
