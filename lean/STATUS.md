@@ -23,19 +23,28 @@ none in anything it imports. Nothing else counts.
 |---|---|---|---|
 | `ForMathlib/Quaternion` | API | proved | orchestrator |
 | `Ambient/Defs` | defs | proved | orchestrator |
-| `Ambient/PositiveMap` | interface | sorry (5 lemmas) | — |
-| `Ambient/Kadison` | interface | sorry | — |
+| `Ambient/PositiveMap` | interface | sorry (5 lemmas) | Astra (in flight) |
+| `Ambient/Kadison` | interface | sorry | Astra (in flight) |
 | `OrderUnit/Defs` | defs | proved | orchestrator |
 | `Approx/Defs` | defs | proved | orchestrator |
 | `Constants` | defs | proved | orchestrator |
 | `Jordan/Models/JordanNorm` | defs | proved | orchestrator |
-| `Jordan/Models/SpinFactor` | defs + instance obligations | sorry (norm axioms) | — |
-| `Jordan/Models/Octonion` | defs + instance obligations | sorry (ring/star axioms) | — |
-| `Jordan/Models/HermMat` | defs + instance obligations | sorry (closure, norm axioms) | — |
+| `Jordan/Models/SpinFactor` | defs + instance obligations | sorry (norm axioms) | Sol (in flight) |
+| `Jordan/Models/Octonion` | defs + instance obligations | sorry (ring/star axioms) | Sol (in flight) |
+| `Jordan/Models/HermMat` | defs + instance obligations | sorry (closure: Sol in flight; norm axioms: Jordan library) | Sol |
 | `Jordan/Models/Model` | defs | proved | orchestrator |
-| `N1/Defs` | defs + linearity obligations | sorry | — |
+| `N1/Defs` | defs + linearity obligations | sorry | Sol (in flight) |
 | `Main` | statements | sorry | — |
 
 ## Inputs (literature results, to be proved like everything else)
 
 None registered yet; each will be a named statement in `Inputs/`.
+
+## Interface authoring in flight
+
+| layer | author | output |
+|---|---|---|
+| N1 | Astra | `N1/*`, `docs/layers/N1.md` |
+| N2 chain (Approx, Resets, Structure) | Astra | `Approx/*`, `Resets/*`, `Structure/*`, `docs/layers/N2.md` |
+| N3 + side result | Astra | `Factorization/*`, `SideResult/*`, `Inputs/*`, `docs/layers/N3.md`, `Side.md` |
+| exact Jordan library | Astra (design A) and Sol (design B), better one adopted | `Jordan/*`, `docs/layers/Jordan*.md` |
