@@ -63,3 +63,11 @@ dimension-dependent constant) is a partial result and is labelled as one.
 - **The legacy attempt** (`../almost-idempotent-positive-maps-legacy`). A quarry for ideas, not
   a source of truth: nothing in it is trusted until re-proved here. Its list of retracted claims
   (`docs/LEARNINGS.md`) is worth reading before repeating them.
+
+## Encore: Lean formalisation (added 2026-12-01)
+
+Formalise the results in Lean 4 on top of Mathlib, in `lean/`. Done means: the Lean statements of
+N1, N2, N3 (linear rate, with the lower bound) and the side result are faithful to the statements
+above, and each is proved with no `sorry` and no axioms beyond Lean's standard three. Along the
+way every intermediate state must say exactly what it rests on: a theorem proved "modulo" named
+unproved inputs is reported as such, with the list.

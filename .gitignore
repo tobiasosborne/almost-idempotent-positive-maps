@@ -18,3 +18,7 @@ refs/*
 # council working files (briefs, seat results, ledger)
 /council/
 __pycache__/
+
+# prover scratch and Lean build products
+/scratch/
+.lake/

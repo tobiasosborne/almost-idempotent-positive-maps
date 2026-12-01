@@ -19,6 +19,7 @@ proved unless its node is `accepted`. Say "open", "sketch" or "failed" when that
 | `reviews/<id>.md` | The review verdicts for that node. |
 | `summary/summary.tex` | The human-readable summary, always current, compiled with `pdflatex`. |
 | `refs/` | Local copies of the literature (not tracked; see `refs/README.md`). |
+| `lean/` | The Lean 4 formalisation (see the section below). |
 
 ## Rules
 
@@ -61,6 +62,23 @@ needed source is not there, fetch it (arXiv) or say so. Do not quote theorems fr
   backup prover and reviewer; it is paused (2026-12-01, quota) until the user says otherwise.
 - **Council**: the argument plan goes through at most three council rounds before proving
   starts. Individual nodes do not go to council.
+
+## Lean formalisation (`lean/`)
+
+The informal proofs in `nodes/` are the blueprint; `lean/ARCHITECTURE.md` is the design and the
+module map. The Lean kernel replaces proof review, so the two-round review rule does not apply
+there. What still needs a second pair of eyes is whether a formal *statement* says what the
+informal one says: the advisor signs off the statements of the main theorems.
+
+- No `sorry`, no new `axiom`, no `native_decide`, no weakening of a statement to make it provable.
+  Unproved inputs live only in the places `lean/ARCHITECTURE.md` names, and are listed in
+  `lean/STATUS.md` with the output of `#print axioms` for each main theorem.
+- Mathlib conventions throughout: its naming and style, docstrings, no `autoImplicit`, small
+  files, reuse of existing Mathlib structures before defining new ones, and no instance diamonds.
+- If formalising a step shows the informal proof is wrong or incomplete, stop and tell the
+  advisor. That is a result, not an obstacle.
+- Workers: GPT-6.2 Astra and GPT-6.2 Sol write the Lean. The orchestrator scopes each task to
+  one module with fixed imports and fixed statements, and merges only what builds.
 
 ## Housekeeping
 
