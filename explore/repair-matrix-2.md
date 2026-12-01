@@ -16,7 +16,9 @@ legs with both signed-leg distances and all three dictionary errors at most
 $200000\sqrt{s}$. No bound on ranks, spin dimensions or the number of blocks
 is used. The result is conditional on the supplied global $v$. All norms of
 maps below are on self-adjoint inputs. The last section addresses sharpness
-for the rectangular construction.
+for the rectangular construction. Section ⟨1⟩9 gives a different encoder with
+linear cost for real matrix blocks, and hence a linear theorem for arbitrary
+sums of real matrix, spin and scalar blocks.
 
 ### Transfer of a sandwich
 
@@ -353,7 +355,10 @@ Some atom $p$ has $\omega(p)\le1/r$ and on its partner $v(p)$ takes
 value $-h$. Positivity forces $t\ge rh/(1+rh)=1/(r+1)$.
 On $x$ from ⟨2⟩1 the distance to $v$ is at least $t$, since $x$ has
 eigenvalues $\pm1$ and its distance from every scalar is at least one.
-The identity legs solve this instance exactly and are within $2h$ of
+Conversely the uniform trace at $t=rh/(1+rh)$ suffices, since
+$v(y)\ge-h\|y\|I$ and $r\tau(y)\ge\|y\|$ for $y\ge0$; its distance
+from $v$ is at most $(2+2h)t$. The identity legs solve this instance
+exactly and are within $2h$ of
 the corresponding signed legs (for $v^{-1}$ use its Schur multipliers
 or its geometric series in $C$). The example leaves open a uniform
 linear encoder estimate for other constructions.
@@ -434,3 +439,14 @@ at $x=I$. The complex and quaternionic estimates above are square-root
 bounds for both legs. A rank-uniform linear decoder over these fields,
 and a linear encoder outside the two recipes covered by ⟨1⟩8, remain
 open in this draft.
+
+
+[PROVED] **Limit of the complementary-corner decoder.** Even with
+$Phi=v=I$ on $H_r(mathbb C)$, on model inputs (3) gives exactly
+$p_e y p_e$ at each anchor. Averaging the anchors gives
+$(1-2/r)y+operatorname{diag}(y)/r$, whose value on $I$ is
+$(1-1/r)I$. For $rge2$ its unital normalization shrinks an
+off-diagonal matrix unit pair by $(r-2)/(r-1)$, an error of $1/(r-1)$.
+Thus the $1/r$ term in ⟨1⟩4, ⟨2⟩3 is intrinsic to that formula even
+with exact sandwich transfer. This identifies the obstruction when
+seeking a linear-rate decoder by that route.
