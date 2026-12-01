@@ -56,8 +56,9 @@ needed source is not there, fetch it (arXiv) or say so. Do not quote theorems fr
   nodes and on changes of plan.
 - **Orchestrator** (Claude Opus 5.5): runs the day-to-day work — dispatches provers and
   reviewers, keeps `dag.md`, the dictionary and the summary current, commits and pushes.
-- **Prover** (GPT-6.2 Astra, effort `xhigh`): the canonical prover. Gemini 4 Neon is the backup
-  prover and the default reviewer of Astra's proofs.
+- **Prover** (GPT-6.2 Astra, effort `xhigh`): the canonical prover.
+- **Reviewer** (Claude Opus 5.5, effort `xhigh`): reviews Astra's proofs. Gemini 4 Neon was the
+  backup prover and reviewer; it is paused (2026-12-01, quota) until the user says otherwise.
 - **Council**: the argument plan goes through at most three council rounds before proving
   starts. Individual nodes do not go to council.
 
