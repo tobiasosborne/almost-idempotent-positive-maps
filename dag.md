@@ -6,7 +6,7 @@ Nothing is proved unless its row says `accepted`.
 | id | statement (one line) | depends on | status | prover |
 |---|---|---|---|---|
 | **N1** | | | | |
-| n1-spectral | [⟨1⟩2⟨2⟩1] P²=P, P1=1, ‖P−Φ‖_sa ≤ (3/2)((1−4η)^{-1/2}−1); (R,•) satisfies the product-bound, square-norm, square-positivity axioms at O(η) | Kitaev Prop. 3.1 (input) | draft (review r1) | Astra |
+| n1-spectral | [⟨1⟩2⟨2⟩1] P²=P, P1=1, ‖P−Φ‖_sa ≤ (3/2)((1−4η)^{-1/2}−1); (R,•) satisfies the product-bound, square-norm, square-positivity axioms at O(η) | Kitaev Prop. 3.1 (input) | accepted (reviewer Opus) | Astra |
 | n1-weighted-kadison | [⟨1⟩2⟨2⟩2] for states ω=ρΦ, range contraction b, hermitian z: \|ω(b∘z)\| ≲ ‖Pz‖ + √η ω(z²)^{1/2} + η‖z‖ | n1-spectral | draft (review r1) | Astra |
 | n1-holes | [⟨1⟩2⟨2⟩3] holes h=r∘s−P(r∘s) are doubly small: ‖P(b∘h)‖, ‖P(u∘(b∘h))‖ = O(η) (disputed: three drafts vs one √η draft) | n1-weighted-kadison | draft (review r1) | Astra |
 | n1-jordan | [⟨1⟩2⟨2⟩4] Jordan-identity defect of (R,•) is O(η); with n1-spectral: N1 with ε ≤ Cη | n1-spectral, n1-holes | accepted (reviewer Opus; uses n1-spectral, n1-holes as stated) | Astra |
