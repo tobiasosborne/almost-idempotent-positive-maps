@@ -35,9 +35,10 @@ This file contains the statements of the main results and nothing else; see
 * `AlmostIdempotent.side_spin`, `AlmostIdempotent.side_simplex`: no exact positive unital
   idempotent nearby (side result; nodes `s-spin`, `s-simplex`).
 
-## Interface status
-All proofs here are `sorry` until the layers below are complete; `lean/STATUS.md` lists what
-each theorem rests on.
+## Status
+Each theorem here is a one-line appeal to the layer that proves it. Which of them are fully
+proved, and what the others still rest on, is recorded in `lean/STATUS.md` together with the
+output of `#print axioms`.
 -/
 
 @[expose] public section
