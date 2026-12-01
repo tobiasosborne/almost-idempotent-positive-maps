@@ -1,4 +1,3 @@
-AlmostIdempotent/Approx/FirstIdempotent.lean
 AlmostIdempotent/Factorization/AlbertExclusion.lean
 AlmostIdempotent/Factorization/AlbertTransfer.lean
 AlmostIdempotent/Factorization/Commutative.lean
