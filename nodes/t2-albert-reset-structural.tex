@@ -1,0 +1,224 @@
+\nodehead{t2-albert-reset-structural}{A structural B-reset estimate for Albert blocks}{accepted}
+  {\texttt{t2-reset-bijective}, steps 1, 2, 4--7. Dictionary entries on
+   finite-dimensional JB-algebras and Peirce spaces. HOS 3.2.4.}
+\begin{statement}
+Let $J$ be a finite direct sum of scalar, spin, classical matrix and
+Albert blocks, with unit $e$. Let $B:J\times J\to J$ be symmetric
+bilinear with $B(e,\cdot)=0$, and put $b=\|B\|$. As in
+\texttt{t2-reset-bijective}, step 1, put $P_t(x,y)=x\circ y+tB(x,y)$
+over $t^2=0$, write $L_x^ty=P_t(x,y)$, and define
+\[
+ F_B(x)y=[t]\,[L_x^t,L^t_{P_t(x,x)}]y,\qquad
+ D=\sup_{\|x\|,\|y\|\le1}\|F_B(x)y\|.
+\]
+There is a real linear $T:J\to J$ such that
+\[
+ Te=0,\qquad \|T\|\le Kb,\qquad \|B+dT\|\le KD,\qquad
+ dT(x,y)=T(x\circ y)-(Tx)\circ y-x\circ(Ty).
+\]
+One may take $K=10^3$ for $J=H_3(\Oc)$ and $K=10^7$ for all such sums,
+independently of the dimensions and number of summands.
+\end{statement}
+\begin{proof}
+\step{1}{1} On $J=H_3(\Oc)$ the real Jordan automorphism group
+$G$ (the compact group $F_4$) acts isometrically and preserves
+$\tr x=\sum_i x_{ii}$.
+\pf For $g\in G$, successive squares give
+$\|gx\|^{2^n}=\|g(x^{2^n})\|\le\|g\|\|x\|^{2^n}$. Taking roots and
+applying the result also to $g^{-1}$ gives isometry. Product preservation
+is closed in the compact group of linear norm isometries, so $G$ is compact.
+Let $p_i$ denote the diagonal matrix units. For $i<j$, let $u_{ij}(c)$
+have entries $c,\bar c$ at $ij,ji$ and zero elsewhere. Call
+$u_{ij}(\Oc)$ edge $ij$. With $L_xy=x\circ y$,
+$\operatorname{Tr}_{\R}L_x=9\tr x$. Indeed $L_{p_i}$ is one on its
+diagonal line, one half on the two incident eight-dimensional edges,
+and zero elsewhere. Each edge multiplier has zero diagonal blocks on
+these six spaces by the symmetrized matrix product. The trace identity
+and $L_{gx}=gL_xg^{-1}$ imply the assertion.
+By the constant term in \texttt{t2-reset-bijective}, step 2,
+$[L_a,L_v]$ is a derivation. Thus $\exp(s[L_a,L_v])\in G$,
+and we count its cost as $|s|\|a\|\|v\|$.
+
+\step{1}{2} Left composition by rotations of total cost at most $3\pi$
+turns any $g\in G$ into an automorphism fixing the three $p_i$.
+\pf For a pair $i<j$, set $h=h_{ij}=p_i-p_j$, $w=u_{ij}(c)$ with
+$|c|=1$, and $E=[L_h,L_w]$. Since $h^2=w^2=p_i+p_j$ and
+$h\circ w=0$, both $h,w$ have norm one and
+\[
+ Eh=-w,\qquad Ew=h,\qquad E(p_i+p_j)=Ep_k=0\quad(k\ne i,j).
+\]
+The rotation $\exp(sE)$ preserves the Peirce spaces of $p_i+p_j$
+because it fixes this idempotent. It therefore commutes with compression
+to the $ij$ principal block, the Peirce-one projection.
+
+\step{2}{1} For a trace-one idempotent $p$, one such rotation of cost
+at most $\pi$ clears row and column $j$.
+\pf Put $d_i=p_{ii}$. The diagonal of the Jordan square equals that
+of the matrix square. Thus for distinct $i,j,k$,
+\[
+ |p_{ij}|^2+|p_{ik}|^2=d_i(1-d_i),\qquad |p_{ij}|^2=d_id_j .
+\]
+The first gives $0\le d_i\le1$. For the second, add the first identities
+for $i,j$, subtract the one for $k$ and use $d_k=1-d_i-d_j$.
+Choose $c$ in the direction of $p_{ij}$, arbitrarily if this is zero.
+In the compression the coefficient of $p_i+p_j$ is $(d_i+d_j)/2$,
+and the coefficients of $(h,w)$ are $((d_i-d_j)/2,|p_{ij}|)$.
+Their Euclidean length is $(d_i+d_j)/2$. Rotating this vector to the
+nonnegative $h$ axis makes the new $j$ diagonal zero, so its row identity
+forces the entire row and column to vanish.
+
+\step{2}{2} Apply substep 1 to $g(p_1)$, which has trace one by step 1,
+using $(1,3)$ and then $(1,2)$. The second rotation preserves the
+$12$ block, so the resulting image is $p_1$. The image of $p_2$ still
+has trace one. Its product with $p_1$ is zero by orthogonality, placing
+it in the Peirce-zero space of $p_1$, the $23$ block
+(the Peirce projections are polynomials in $L_{p_1}$).
+A $(2,3)$ rotation sends it to $p_2$ and fixes $p_1$. Every
+automorphism fixes $e$, so it also fixes the remaining frame member
+once it fixes $p_1,p_2$.
+
+\step{1}{3} A frame-fixing automorphism can be reduced to the identity
+at additional cost at most $4\pi+2\pi$.
+\pf The automorphism preserves the joint Peirce spaces. Its actions
+$A_1,A_2,A_3$ on edges $12,23,13$ are orthogonal since
+$u_{ij}(x)^2=|x|^2(p_i+p_j)$. The identity
+$2u_{12}(x)\circ u_{23}(y)=u_{13}(xy)$ gives
+\[
+ A_3(xy)=A_1(x)A_2(y)\qquad(x,y\in\Oc).
+\]
+
+\step{2}{1} Every element of $SO(8)$ on edge $12$ can be implemented
+at cost at most $4\pi$ while fixing the frame.
+\pf For orthonormal octonions $u,v$, the commutator
+$[L_{u_{12}(u)},L_{u_{12}(v)}]$ fixes the frame infinitesimally
+and acts on edge $12$ by $x\mapsto\langle v,x\rangle u-
+\langle u,x\rangle v$. This follows from
+$u_{12}(u)\circ u_{12}(x)=\langle u,x\rangle(p_1+p_2)$.
+The real orthogonal normal form, pairing minus-one lines, gives at most
+four rotations in orthogonal planes with $|\theta_j|\le\pi$.
+Apply their lifted exponentials successively. On edge $12$ their
+restrictions give the prescribed rotation and their costs sum to
+$\sum_j|\theta_j|\le4\pi$.
+
+\step{2}{2} Every real endomorphism $S$ commuting with all octonion
+left multiplications $M_x:y\mapsto xy$ is a real scalar.
+\pf Evaluating on $1$ gives $S(y)=yc$ with $c=S(1)$, so
+$x(yc)=(xy)c$. Write $c=u+v\ell$ in $\Hq+\Hq\ell$ with convention
+\[
+ (a+b\ell)(r+s\ell)=(ar-\bar s b)+(sa+b\bar r)\ell .
+\]
+Thus $x(v\ell)=(vx)\ell$ and $(v\ell)x=(v\bar x)\ell$ for
+$x,v\in\Hq$. Taking $x=i,y=j$ in the identity for $c$ gives
+$(vj)i=v(ij)$, whereas $(vj)i=-vk$ and $v(ij)=vk$ for $k=ij$.
+Hence $v=0$. Now $x=\ell$ and $y=i,j$ give
+$\bar u\bar y=\bar y\bar u$ in both cases, so $u\in\R$.
+
+\step{2}{3} Suppose for contradiction that $\det A_1=-1$. Octonion
+conjugation $Q$ also has determinant $-1$, so substep 1 implements
+$QA_1^{-1}$. After composing on the left we have $A_1=Q$.
+\pf The product identity in step 3 at $x=1$ gives $A_2=A_3$, hence
+$A_2 M_x A_2^{-1}=M_{\bar x}$. For an orthonormal imaginary basis
+$e_1,\ldots,e_7$, the $M_{e_i}$ square to $-I$ and anticommute,
+by alternativity $M_x^2=M_{x^2}$ and polarization.
+Their ordered product $\Pi=M_{e_1}\cdots M_{e_7}$ is invertible
+and commutes with each factor, since each crosses six others. Therefore
+it commutes with every $M_x$ and is a nonzero real scalar by substep 2.
+But $A_2\Pi A_2^{-1}=(-1)^7\Pi=-\Pi$, a contradiction.
+
+\step{2}{4} Since $\det A_1=1$, substep 1 implements $A_1^{-1}$.
+After this correction $A_1=I$ and the product identity gives
+$A_2=A_3$ commuting with every $M_x$. By orthogonality and substep 2,
+$A_2=A_3=\pm I$.
+\pf For the minus sign take $E=[L_{h_{12}},L_{u_{12}(1)}]$. It acts as
+in step 2 on $h_{12},u_{12}(1)$ and kills the orthogonal complement of
+$u_{12}(1)$ within edge $12$ by the same-edge product. The matrix
+product gives $E u_{23}(x)=u_{13}(x)/2$ and
+$E u_{13}(x)=-u_{23}(x)/2$. Thus $\exp(2\pi E)$ fixes the diagonal and
+edge $12$ and negates edges $23,13$, removing the minus sign.
+Steps 2 and 3 have produced $\rho$ with $\rho g=\id$. Reversing the
+order and negating the generators expresses $g=\rho^{-1}$ at the
+same total cost, at most $9\pi$.
+
+\step{1}{4} Every $G$-orbit in $J$ meets the diagonal algebra $D_3$.
+The group induces every permutation on $D_3$, and the common fixed space
+of its diagonal sign changes is $D_3$.
+\pf On the compact orbit of $x$ maximize $\sum_i\lambda_i x_{ii}$ for
+distinct real $\lambda_i$. If $x_{ij}\ne0$ at the maximum, align $w$
+with that entry as in step 2. Under the rotation the $h_{ij}$ coefficient
+has derivative $|x_{ij}|$ at zero, while $x_{ii}+x_{jj}$ and the
+remaining diagonal coordinate are fixed. The objective has derivative
+$(\lambda_i-\lambda_j)|x_{ij}|\ne0$, contradicting maximality.
+The angle-$\pi$ rotation with $w=u_{ij}(1)$ interchanges $p_i,p_j$.
+The angle-$2\pi$ rotations of step 3, substep 4, for each pair fix the
+diagonal and their own edge, and negate both other edges. This gives
+the stated common fixed space.
+
+\step{1}{5} On the Albert block there is a correction with $Te=0$,
+$\|T\|\le122b$ and $\|B+dT\|\le818D$.
+\pf Use the action $(gB)(x,y)=gB(g^{-1}x,g^{-1}y)$ on bilinear maps
+and conjugation on linear maps.
+
+\step{2}{1} For the Haar average $C=\int_G gB\,dg$ (probability Haar
+measure), there is a $T_0$ with $T_0e=0$ satisfying
+\[
+ \|T_0\|\le120b,\qquad \|B+dT_0-C\|\le810D,\qquad
+ \|C\|\le b,\quad D(C)\le D,\quad C(e,\cdot)=0 .
+\]
+\pf For one exponential of cost $c$, the integrated derivation estimate
+of \texttt{t2-reset-bijective}, steps 2 and 4, writes $gB-B=dS+R$
+with $Se=0$, $\|S\|\le4cb$ and $\|R\|\le27cD$. For a product of
+exponentials telescope $gB-B$ by successive prefixes, translating each
+single-exponential difference by its preceding prefix. These translations
+are isometries, preserve the unit condition and commute with $d$.
+By step 3 the costs sum to at most $9\pi<30$. Thus every $gB$ lies in
+the compact convex set
+\[
+ B+\{dS:Se=0,\ \|S\|\le120b\}+\{R:\|R\|\le810D\}.
+\]
+Its average belongs to the same set. Haar invariance gives $G$-invariance
+of $C$, and equivariance and linearity of $F$ give $D(C)\le D$.
+Isometry and $ge=e$ give the remaining bounds and normalization.
+
+\step{2}{2} There is a $G$-equivariant $\widetilde U:J\to J$ with
+$\widetilde Ue=0$, $\|\widetilde U\|\le2b$ and
+$\|C-d\widetilde U\|\le8D$.
+\pf By step 4, $C(D_3,D_3)\subset D_3$ and the restriction commutes
+with permutations. For $z=\sum_i z_i p_i$ the $p_i$ are orthogonal
+idempotents, so HOS 3.2.4 gives $\|z\|=\max_i|z_i|$. Each coordinate
+$C_i$ of the restriction thus has norm at most $b$.
+Apply \texttt{t2-reset-bijective}, step 5.1, to this diagonal algebra.
+With $q_i=e-p_i$, its formula $(Uz)_i=C_i(q_i,z-z_i e)$ gives a
+permutation-equivariant $U:D_3\to D_3$ satisfying $Ue=0$,
+$\|U\|\le2b$ and $\|C-dU\|_{D_3\times D_3}\le4D$.
+
+The matrix of $U$ has constant diagonal and constant off-diagonal entries.
+As in \texttt{t2-reset-bijective}, step 5.2, extend it by
+$\widetilde Ux=\alpha x+\beta(\tr x)e/3$ with the same coefficients as
+on $D_3$. Every $g\in G$ fixes $e$ and preserves trace by step 1, so it
+commutes with $\widetilde U$. Consequently $C-d\widetilde U$ is
+$G$-invariant. On $D_3\times D_3$ we have $d\widetilde U=dU$, since
+$D_3$ is a subalgebra and the maps agree there. Diagonalizing each $x$
+by step 4 and using isometry now gives $\|\widetilde U\|=\|U\|$ and
+$\|(C-d\widetilde U)(x,x)\|\le4D$ on contractions. Real polarization
+at $x+y,x-y$, both of norm at most two for contractions $x,y$, gives
+the claimed bilinear bound.
+
+\step{2}{3} Take $T=T_0-\widetilde U$. It kills $e$, and the two
+preceding substeps give $\|T\|\le(120+2)b$ and
+$\|B+dT\|\le(810+8)D$. Both constants are less than $10^3$.
+
+\qedstep{1} \pf Step 5 gives the single Albert estimate.
+Steps 5 and 6 of \texttt{t2-reset-bijective} give $10^4$ on a classical
+matrix block, $5$ on a spin block and zero error on a scalar block.
+Thus $k=10^4$ works on each summand. Step 7 of that node combines the
+corrections in the direct-sum max norm, giving
+$\max\{4+52k,45+271k\}=2\,710\,045<10^7$, independently of the
+number of blocks.
+\end{proof}
+\begin{remark}
+Substituting the single Albert estimate into the Albert step of
+\texttt{t2-reset-bijective} gives $K_{\max}=10^7$ for arbitrary finite
+sums. Its steps 9--10 then give the common radius
+$10^{-4}/K_{\max}^2=10^{-18}$ and the reset coefficient
+$R_B=4096\cdot10^7$.
+\end{remark}
