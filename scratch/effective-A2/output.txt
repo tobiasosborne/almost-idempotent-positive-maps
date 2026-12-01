@@ -1,0 +1,26 @@
+n=3 dimK=1 rows=19 pairs=55 max_cost=84855649550115102035128123392
+n=3 dimK=2 rows=69 pairs=136 max_cost=44488851808709310387475109042077696
+n=3 dimK=4 rows=250 pairs=406 max_cost=44499666465214834958528692850966528
+n=4 dimK=1 rows=42 pairs=120 max_cost=43530989833900664606944073646080
+n=4 dimK=2 rows=153 pairs=325 max_cost=44488851808709310387475109042077696
+n=4 dimK=4 rows=567 pairs=1035 max_cost=44499666465214834958528692850966528
+n=5 dimK=1 rows=78 pairs=231 max_cost=43530989833900664606944073646080
+n=5 dimK=2 rows=287 pairs=666 max_cost=44488851808709310387475109042077696
+n=5 dimK=4 rows=1080 pairs=2211 max_cost=44499666465214834958528692850966528
+n=6 dimK=1 checked_pairs=406 by_subframes
+n=6 dimK=2 checked_pairs=1225 by_subframes
+n=6 dimK=4 checked_pairs=4186 by_subframes
+n=7 dimK=1 checked_pairs=666 by_subframes
+n=7 dimK=2 checked_pairs=2080 by_subframes
+n=7 dimK=4 checked_pairs=7260 by_subframes
+n=8 dimK=1 checked_pairs=1035 by_subframes
+n=8 dimK=2 checked_pairs=3321 by_subframes
+n=8 dimK=4 checked_pairs=11781 by_subframes
+n=9 dimK=1 checked_pairs=1540 by_subframes
+n=9 dimK=2 checked_pairs=5050 by_subframes
+n=9 dimK=4 checked_pairs=18145 by_subframes
+n=10 dimK=1 checked_pairs=2211 by_subframes
+n=10 dimK=2 checked_pairs=7381 by_subframes
+n=10 dimK=4 checked_pairs=26796 by_subframes
+M = 44499666465214834958528692850966528000
+M < 10^38
