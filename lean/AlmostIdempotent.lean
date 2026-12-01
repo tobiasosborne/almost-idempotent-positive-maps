@@ -75,6 +75,13 @@ public import AlmostIdempotent.Structure.GridRule
 public import AlmostIdempotent.Structure.InitialBlocks
 public import AlmostIdempotent.Structure.JordanRequirements
 public import AlmostIdempotent.Structure.Links
+public import AlmostIdempotent.Structure.Links.EdgeSquare
+public import AlmostIdempotent.Structure.Links.Grid
+public import AlmostIdempotent.Structure.Links.Localization
+public import AlmostIdempotent.Structure.Links.Path
+public import AlmostIdempotent.Structure.Links.Polarization
+public import AlmostIdempotent.Structure.Links.Quartet
+public import AlmostIdempotent.Structure.Links.Transport
 public import AlmostIdempotent.Structure.LocalTable
 public import AlmostIdempotent.Structure.Maximal
 public import AlmostIdempotent.Structure.MixedProjection

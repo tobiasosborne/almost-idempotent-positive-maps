@@ -70,7 +70,6 @@ AlmostIdempotent/Structure/Grid.lean
 AlmostIdempotent/Structure/GridRule.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
-AlmostIdempotent/Structure/Links.lean
 AlmostIdempotent/Structure/LocalTable.lean
 AlmostIdempotent/Structure/Maximal.lean
 AlmostIdempotent/Structure/Threshold.lean
