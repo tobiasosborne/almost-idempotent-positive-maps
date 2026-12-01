@@ -1,0 +1,24 @@
+# Local reference sources
+
+The files themselves are not tracked (copyright, size). They were restored from the laptop backup
+image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
+`Projects/almost-idempotent-positive-maps/refs/` and
+`Projects/almost-idempotent-stochastic-maps/refs/`.
+
+| Folder | Source | Form |
+|---|---|---|
+| `kitaev-2405.02434/` | A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434v2 | LaTeX source, PDF |
+| `aism-paper/` | The stochastic theorem (commutative case), from `../almost-idempotent-stochastic-maps/paper/` | LaTeX source |
+| `vlw-2604.08380/` | van Luijk, Wilming, positive trace-preserving maps and Jordan algebras, arXiv:2604.08380v2 | LaTeX source, PDF |
+| `hos/` | Hanche-Olsen, Størmer, *Jordan Operator Algebras* | PDF, Markdown extraction |
+| `effros-stormer-1979/` | Effros, Størmer, *Positive projections and Jordan structure in operator algebras* | PDF, OCR text |
+| `idel-2013/` | Idel, *On the structure of positive maps* (thesis) | Markdown extraction |
+| `salzmann-bergh-datta-2405.01532/` | Salzmann, Bergh, Datta, robustness of fixed points of quantum channels, arXiv:2405.01532 | LaTeX source |
+| `hognas-mukherjea-2011/` | Högnäs, Mukherjea, *Probability Measures on Semigroups*, 2nd ed. | PDF, text |
+| `baake-sumner-2007.11433/` | Baake, Sumner, *On equal-input and monotone Markov matrices*, arXiv:2007.11433 | LaTeX source |
+| `blecher-neal-1508.01530/`, `blecher-neal-1905.05836/`, `blecher-read-2019/` | Blecher–Neal and Blecher–Read on contractive projections and Jordan operator algebras | text / LaTeX |
+| `itoh-1991/` | Itoh, positive projections | text |
+| `baak-moslehian/` | Baak, Moslehian, stability of J\*-homomorphisms | PDF |
+| `chu-russo-1512.03347/`, `kaup-1984/` | Chu–Russo; Kaup (contractive projections on Jordan C\*-algebras) | PDF only; the legacy repo flagged both copies as suspect, re-check before relying on them |
+
+Text extractions of the books are machine-made: check a quoted statement against the PDF.
