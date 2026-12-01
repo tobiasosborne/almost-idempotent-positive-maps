@@ -13,8 +13,8 @@
 \newcommand{\risk}[1]{\emph{Risk: #1.}}
 \newcommand{\fb}[1]{\emph{Fallback:} #1}
 
-\title{Argument plan, version 2: almost-idempotent positive maps}
-\author{}\date{2026-12-01 \quad (revised after council round 2)}
+\title{Argument plan: almost-idempotent positive maps}
+\author{}\date{2026-12-01 \quad (version 3, final after three council rounds)}
 \begin{document}\maketitle\vspace{-3em}
 
 \paragraph{Status words.} \stt{accepted} = the node has passed review (\texttt{dag.md}); \stt{drafted} = a
@@ -34,7 +34,7 @@ inclusions of defect $O(1/m)$ can be at distance $\ge2-2/m$ from every exact uni
 \stt{drafted}. The literal Jordan analogue of Kitaev's diagonal decays on spin factors and on
 $H_n(\R)$. In all these examples the algebra is a small subalgebra of a large simple one.
 \item \textbf{Correcting a bijective map looks fine.} For a $\delta$-isomorphism from any finite-dimensional
-JB-algebra onto $A$ there is a $C\varepsilon$-isomorphism from the same algebra, with explicit universal
+JB-algebra onto $A$ with $\delta\le\delta_0$ ($\delta_0$ universal) there is a $C\varepsilon$-isomorphism from the same algebra, with explicit universal
 constants and no restriction on ranks, spin dimensions or number of blocks \stt{explored}.
 \end{enumerate}
 
@@ -88,8 +88,9 @@ dimension count; spin and simplex families. \stt{accepted}
 \noindent\textbf{Rule R.} (1) Every corner is taken in $A$ itself, relative to the image of the current
 corrected inclusion; no corners of corners (errors would compound as $C^k\varepsilon$). (2) A correction
 (``reset'') is applied only to an inclusion of a commutative algebra $\ell_\infty^n$ or to a bijective map
-onto a corner. The examples in 0(iii) show that corrections of non-full inclusions of non-commutative
-algebras fail; nothing is known against the two permitted kinds. (3) No reset is required to stay close to
+onto a corner. The examples in 0(iii) show that a correction which stays close to a given non-full
+inclusion of a non-commutative algebra can fail; the construction needs no correction of that kind, and
+nothing is known against the two kinds it does use. (3) No reset is required to stay close to
 the map it replaces: the construction keeps its coordinates in the exact domain $J$ and gives each bijective
 reset the corner itself as codomain, so closeness is never used.
 
@@ -107,17 +108,21 @@ Peirce projections can fail \stt{explored}).
 \sst{4} \emph{Rank-two recognition} (two one-dimensional corners $\Rightarrow$ spin factor at $O(\varepsilon)$,
 uniformly in dimension) and \emph{bounded dimension} ($\dim A\le d$ $\Rightarrow$ modulus $\omega_d$).
 \stt{accepted}
-\sst{5} \emph{Resets} (existence form). Two lemmas, each its own node:
+\sst{5} \emph{Resets} (existence form; unital in, unital out: the unit goes to $e$, or to the unit of the
+designated corner). Two lemmas, each its own node, with constants $R_C$ and $R_B$; write
+$R=\max(R_C,R_B)$:
 \begin{itemize}[leftmargin=4em]
-\item[C-reset] a $\tau$-inclusion $\ell_\infty^n\to A$, any $n$, $\tau$ a fixed small constant, can be replaced
+\item[C-reset] a $\tau$-inclusion $\ell_\infty^n\to A$, any $n$, $\tau\le\delta_0$ a fixed small constant (the
+same $\tau$ throughout Stages 1--4), can be replaced
 by an $R\varepsilon$-inclusion of $\ell_\infty^n$. \stt{open} \risk{high}. Evidence: true for bijective
-inclusions \stt{explored}; true into an exact $B(K)_{sa}$ with constant $1100$ \stt{explored}; for an exact
-JC target it follows from stability of commuting sign symmetries (council, by hand). The whole difficulty
+inclusions \stt{explored}; true into the full exact target $B(K)_{sa}$ with constant $1100$ \stt{explored} (stability of commuting
+sign symmetries). The whole difficulty
 is the non-associative approximate target: Kitaev's Lemma~8.2 uses $\varepsilon$-associativity three
 times. Tool to try: approximate associativity for operator-commuting elements (analogue of HOS 2.5.5).
-\item[B-reset] a $\delta$-isomorphism $J\to A$, $J$ any finite-dimensional JB-algebra (scalar, spin, matrix
+\item[B-reset] a $\delta$-isomorphism $J\to A$ with $\delta\le\delta_0$, $\delta_0$ universal, $J$ any
+finite-dimensional JB-algebra (scalar, spin, matrix
 and exceptional blocks, any number and size), can be replaced by a $C\varepsilon$-isomorphism from the same
-$J$. \stt{explored, explicit constants} \risk{medium until reviewed; it is the step where a dimension-free
+$J$. \stt{drafted, explicit constants} \risk{medium until reviewed; it is the step where a dimension-free
 right inverse is needed and where earlier attempts failed}
 \end{itemize}
 \sst{6} \emph{Uniformity principle.} A fixed-accuracy statement (``this explicit map is a $\tau$-inclusion'')
@@ -133,8 +138,9 @@ Maximality forces every singleton $B_i$ to be one-dimensional (otherwise split i
 \sst{8} \emph{Stage 2, links and components.} For disjoint $S,T$ the mixed space $E_{S,T}$ is the range of the
 rounded operator $4L_{p_S}L_{p_T}$. Dimensions are exactly additive:
 $\dim B_{S\cup T}=\dim B_S+\dim B_T+\dim E_{S,T}$, $\dim E_{S\cup T,W}=\dim E_{S,W}+\dim E_{T,W}$. Linking
-($E_{i,j}\ne0$) is an equivalence relation; in a component all link dimensions agree,
-$k\in\{1,2,4,8\}$, and $k=8$ only for size three (HOS 2.7.8, 2.8.9, 2.8.20 in the exact limit).
+($E_{i,j}\ne0$) is an equivalence relation. In a component of size two the link has any dimension (a spin
+factor). In a component of size at least three all link dimensions agree, $k\in\{1,2,4,8\}$, and $k=8$ only
+for size exactly three (HOS 2.7.8, 2.8.9, 2.8.20 in the exact limit).
 \sst{9} \emph{Stage 3, blocks.} Size one: $\R$. Size two: spin factor by $\langle2\rangle4$. Size three: a
 $\tau$-isomorphism $H_3(\mathbb K)\to B_S$ by $\langle2\rangle6$ (dimension $\le27$). Larger: \emph{whole-column
 extension}: from an isomorphism $H_m(\mathbb K)\to B_S$ and one more index $j$, an explicit formula in two
@@ -144,7 +150,7 @@ B-reset in $B_{S\cup\{j\}}$.
 $B_{S\cup T}$, is a $\tau$-isomorphism; B-reset in $B_{S\cup T}$. Each reset returns to the same error
 $RD\varepsilon$, so the depth of the binary tree does not matter; the last reset, in $A$, gives $R\varepsilon$.
 \par\noindent\hspace*{1.5em}Stages 1--4 exist as one conditional argument, T2 given the two resets
-\stt{explored}. \risk{medium--high: long, and every ultraproduct transfer must be checked}
+\stt{drafted}. \risk{medium--high: long, and every ultraproduct transfer must be checked}
 \sst{11} \emph{Adversary.} Search for norm-only $\varepsilon$-JB-algebras of growing dimension far from every
 JB-algebra. \stt{explored: no counterexample; a small associator forces a coordinate algebra at
 $2500\varepsilon$}
@@ -164,7 +170,11 @@ $\Delta L\approx\Phi$ (council round 2). With it,
 $\Upsilon-U_0=L(\Phi-P)+(Lv-I)U_0$, so both composition errors follow from $\norm{Lv-I}$ small. Spin
 ranges: linear errors $79(\eta+\delta)$, $102(\eta+\delta)$, uniform in dimension \stt{drafted}. Matrix
 blocks of unbounded rank: \stt{open}; the estimate is needed in operator norm (a Gram bound in normalised
-trace loses the rank). Sums of blocks: \stt{open}. \risk{high for matrix blocks}
+trace loses the rank). A second route, positive maps built block by block and assembled by averaging
+over independent signs, gives all three errors of order $\sqrt{\eta+\delta}$ for arbitrary sums of scalar,
+spin and matrix blocks over $\R,\mathbb C,\mathbb H$, with no bound on ranks or number of blocks
+\stt{explored}; it is the current candidate for the universal modulus. \risk{medium for the modulus; high
+for the linear rate}
 \sst{5} \emph{Adversary.} \stt{explored: no counterexample; no repair can depend on the norm of the signed
 decoder alone, so $\Phi$ must be used}
 
@@ -210,14 +220,12 @@ independent provers; then the matrix decoder. (3) A non-effective threshold, a n
 rank- or dimension-dependent constant, or a restriction to special algebras is labelled as such wherever
 the result is stated.
 
-\section*{6. Changes since version 1 (council round 2; IDs from the ledger)}
-A8: first idempotent needs an exact unit; unit exactification is load-bearing ($\langle1\rangle4\langle2\rangle1$--2).
-A1, C6, M10: the reset inside the Peirce representation is removed; whole-column extension followed by a
-bijective reset; Rule R reworded and justified by the drafted examples. M3: no simultaneous Peirce
-decomposition; Stages 1--4 rewritten in the partial-sum language of the drafted argument (corners $B_S$,
-rounded mixed operators, integer dimension counts, binary merges). A9, C5: the decoder is $L\circ\Phi$;
-spin decoder recorded as drafted; operator-norm estimate for matrix blocks. M6, C3: single-failure reading,
-thresholds, a two-failure row, the C-reset row made honest, a row for column extension. M2, A6: the
-displacement clause is dropped altogether (Rule R(3)); the drafted construction uses none. New since
-version 1: the bijective reset (0(iv)) and the conditional Stage 1--4 argument exist as explorations.
+\section*{6. Council record}
+Three rounds, seats Astra, Claude and Muse (the Gemini seat was empty throughout). Scores
+$6,6,6\to7,7,7\to8,8,8$. All findings were accepted. Round 3 raised two blockers of wording, both fixed here
+as the seats proposed and not reviewed again: the link-dimension claim holds for components of size at
+least three only (A10), and B-reset needs $\delta\le\delta_0$ (M11). Also from round 3: resets are unital
+in, unital out (A1, C9); the justification of Rule R claims no more than the examples show (C6). The
+ruling that resets need not stay close to the map they replace (Rule R(3)) was checked against the drafted
+argument by all three seats and upheld.
 \end{document}
