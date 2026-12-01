@@ -193,6 +193,7 @@ public import AlmostIdempotent.Factorization.Defs
 public import AlmostIdempotent.Factorization.JordanRequirements
 public import AlmostIdempotent.Factorization.LinearGeneral
 public import AlmostIdempotent.Factorization.LowerBound
+public import AlmostIdempotent.Factorization.LowerBoundAbstract
 public import AlmostIdempotent.Factorization.MonomialTransfer.Estimates
 public import AlmostIdempotent.Factorization.MonomialTransfer
 public import AlmostIdempotent.Factorization.ProductRecovery.ModelNorm
