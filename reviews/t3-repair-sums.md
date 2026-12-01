@@ -259,3 +259,6 @@ which is temporary. They contain the formulas below, so they can be rerun.
 
   All are flat in r, and both legs were positive on sampled effects. The √ rate is real for
   these recipes on this family, consistent with ⟨1⟩8.
+
+## Note (orchestrator, after promotion)
+This review was written against the explore/ draft. The promoted node file (nodes/t3-repair-sums.tex) was read in full by the end-to-end audit (audit/fable.md, verdict SOUND); no second review round is needed.

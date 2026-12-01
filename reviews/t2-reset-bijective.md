@@ -158,3 +158,6 @@ growth in m or in the number of blocks.
 
 **Not tested numerically:** the matrix-block Haar averaging (§2) end to end. It was checked by hand
 only, step by step as above. The Albert block (§5) was checked by hand plus the arithmetic above.
+
+## Note (orchestrator, after promotion)
+This review was written against the explore/ draft. The promoted node file (nodes/t2-reset-bijective.tex) was read in full by the end-to-end audit (audit/fable.md, verdict SOUND); no second review round is needed.
