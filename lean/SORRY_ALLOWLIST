@@ -1,10 +1,6 @@
 AlmostIdempotent/Jordan/Basic.lean
 AlmostIdempotent/Jordan/Models/Albert.lean
-AlmostIdempotent/Jordan/Models/Classical.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
-AlmostIdempotent/Jordan/Models/OctonionNorm.lean
-AlmostIdempotent/Jordan/Models/SpinGeometry.lean
 AlmostIdempotent/Jordan/Peirce.lean
-AlmostIdempotent/Jordan/Special.lean
 AlmostIdempotent/Main.lean

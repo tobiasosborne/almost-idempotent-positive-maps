@@ -83,11 +83,15 @@ instance : SMulCommClass ℝ (HermMat 𝕜 n) (HermMat 𝕜 n) where
     apply HermMat.ext
     simp [Matrix.smul_mul, Matrix.mul_smul, smul_add, smul_comm t (2⁻¹ : ℝ)]
 
+/-- The remaining identity for a fixed commutative bilinear Hermitian product. -/
+class SatisfiesJordanIdentity (𝕜 : Type u) [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ 𝕜]
+    [StarModule ℝ 𝕜] (n : ℕ) : Prop where
+  /-- The commutative Jordan identity on the fixed matrix operations. -/
+  jordan (x y : HermMat 𝕜 n) : (x * y) * (x * x) = x * (y * (x * x))
+
 /-- Equip the fixed matrix product with its algebraic laws given the Jordan identity. -/
-noncomputable abbrev ofJordanIdentity
-    (h : ∀ x y : HermMat 𝕜 n, (x * y) * (x * x) = x * (y * (x * x))) :
-    RealJordanAlgebra (HermMat 𝕜 n) where
-  lmul_comm_rmul_rmul := h
+noncomputable instance [h : SatisfiesJordanIdentity 𝕜 n] : RealJordanAlgebra (HermMat 𝕜 n) where
+  lmul_comm_rmul_rmul := h.jordan
 
 omit [IsScalarTower ℝ 𝕜 𝕜] [SMulCommClass ℝ 𝕜 𝕜] in
 /-- Positive definiteness of the coefficient norm makes real trace strictly positive on
@@ -120,9 +124,9 @@ theorem formallyReal_of_re (re : 𝕜 →+ ℝ)
 
 end MatrixLaws
 
-/-- Real Jordan structure on the associative matrix models. -/
-noncomputable instance [Ring 𝕜] [StarRing 𝕜] [Algebra ℝ 𝕜] [StarModule ℝ 𝕜] :
-    RealJordanAlgebra (HermMat 𝕜 n) := ofJordanIdentity classical_jordan
+/-- The associative coefficient models satisfy the Hermitian Jordan identity. -/
+instance [Ring 𝕜] [StarRing 𝕜] [Algebra ℝ 𝕜] [StarModule ℝ 𝕜] :
+    SatisfiesJordanIdentity 𝕜 n := ⟨classical_jordan⟩
 
 /-- The matrix inclusion realizes every associative Hermitian model as special. -/
 theorem isSpecial [Ring 𝕜] [StarRing 𝕜] [Algebra ℝ 𝕜] [StarModule ℝ 𝕜] :
