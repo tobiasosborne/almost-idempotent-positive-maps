@@ -71,7 +71,7 @@ theorem projectLink (S : Finset (Fin r)) {i j : Fin r} (hi : i ∈ S) (hj : j �
     generalize h₁ : a 1 = v at ha ⊢
     generalize h₂ : a 2 = w at ha ⊢
     fin_cases u <;> fin_cases v <;> fin_cases w <;>
-      norm_num [terms, M, GridLetter.symbol, h₀, h₁, h₂] at * <;> omega
+      norm_num [terms, M, GridLetter.symbol, h₀, h₁, h₂] at *
   have hh := gridRule d B hb terms (by simp [terms]) (by norm_num [terms]) hs x
   have hdis : Disjoint ({i} : Finset (Fin r)) {j} := by simpa
   have hf := cornerFixed _ (mixedProjection d {i} {j} hdis).1 x

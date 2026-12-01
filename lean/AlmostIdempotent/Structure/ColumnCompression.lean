@@ -222,7 +222,7 @@ omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] [Nontr
 private theorem sum_val {ι : Type*} [Fintype ι] {n : ℕ} (f : ι → HermMat K n) :
     (∑ i, f i).val = ∑ i, (f i).val := map_sum (HermMat.valAddHom K n) _ _
 
-omit [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
+omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
 /-- The three disjoint parts sum to the original input. -/
 private theorem sum_part {n : ℕ} (X : HermMat K (n + 1)) : ∑ k, part X k = X := by
   apply HermMat.ext
@@ -230,6 +230,7 @@ private theorem sum_part {n : ℕ} (X : HermMat K (n + 1)) : ∑ k, part X k = X
   rw [sum_val, Matrix.sum_apply]
   simp [part]
 
+omit [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
 /-- The sum of the nine products of parts is the full Jordan product. -/
 private theorem sum_part_mul {n : ℕ} (X Y : HermMat K (n + 1)) :
     ∑ i, ∑ j, part X i * part Y j = X * Y := by
