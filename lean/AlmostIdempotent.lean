@@ -32,10 +32,14 @@ public import AlmostIdempotent.Jordan.Peirce
 public import AlmostIdempotent.Jordan.Models.Instances
 public import AlmostIdempotent.Approx.ClassUnit
 public import AlmostIdempotent.Approx.Compression
+public import AlmostIdempotent.Approx.Compression.Iteration
+public import AlmostIdempotent.Approx.Compression.Perturbation
 public import AlmostIdempotent.Approx.EffectiveConstants
 public import AlmostIdempotent.Approx.EstimateConstants
 public import AlmostIdempotent.Approx.FirstIdempotent
 public import AlmostIdempotent.Approx.Peirce
+public import AlmostIdempotent.Approx.Peirce.Localization
+public import AlmostIdempotent.Approx.Peirce.Rounding
 public import AlmostIdempotent.Approx.Products
 public import AlmostIdempotent.Approx.RankTwo
 public import AlmostIdempotent.Approx.RankTwo.Coordinates
