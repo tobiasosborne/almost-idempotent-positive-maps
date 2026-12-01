@@ -63,6 +63,9 @@ public import AlmostIdempotent.Structure.InitialBlocks
 public import AlmostIdempotent.Structure.JordanRequirements
 public import AlmostIdempotent.Structure.Links
 public import AlmostIdempotent.Structure.LocalTable
+public import AlmostIdempotent.Structure.LocalTable.Coefficients
+public import AlmostIdempotent.Structure.LocalTable.Commutators
+public import AlmostIdempotent.Structure.LocalTable.DiagonalEntries
 public import AlmostIdempotent.Structure.Maximal
 public import AlmostIdempotent.Structure.MixedProjection
 public import AlmostIdempotent.Structure.NormTest
