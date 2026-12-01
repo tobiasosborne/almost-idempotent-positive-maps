@@ -80,7 +80,7 @@ unital map, is \emph{false}. We record the counterexamples and do not pursue thi
 written by one model and reviewed by another; the chains for N2 and N3 were audited end to end once by
 two further independent models, whose gaps were repaired and the repairs checked; the smallness
 thresholds in N2 and N3 are universal but have no explicit value (explicit values are being checked);
-N3 is proved at the linear rate $\eta$, which is optimal (the linear-rate proof was reviewed once and is not part of the end-to-end audit); and the constants are astronomically large.
+N3 is proved at the linear rate $\eta$, which is optimal (the linear-rate proof was reviewed once and is not part of the end-to-end audit); and the constants are very large (about $4\cdot10^{10}$ in N2 and about $6\cdot10^{82}$ in the linear N3).
 
 The project uses three words. \emph{Proved}: an argument written by one agent has passed an independent
 review by a different model. \emph{Drafted}: a complete argument has been written and awaits, or is in,
@@ -105,7 +105,7 @@ threshold $\varepsilon_*>0$ such that every such algebra with $\varepsilon\le\va
 linear bijection from a genuine finite-dimensional JB-algebra $J$ (a direct sum of scalars, spin
 factors, hermitian matrices over the reals, complexes or quaternions, and the 27-dimensional exceptional
 algebra) that maps unit to unit, distorts norms by a factor within $1\pm C\varepsilon$, and turns products
-into products up to $C\varepsilon$. The constant $C=4096\cdot10^{300003}$ is explicit but astronomically large; the
+into products up to $C\varepsilon$. The constant $C=4096\cdot10^{7}$ is explicit; the
 threshold $\varepsilon_*$ is universal but \emph{not explicit}, because it comes from compactness (limit)
 arguments.
 
@@ -140,13 +140,9 @@ summand) and positive unital maps $\Delta:J\to B(H)_{sa}$ (``encoder'') and $\Up
 $\sup\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}$ all at most $C\sqrt\eta$, independently of $\dim H$. It combines N1, N2,
 the exclusion of the exceptional algebra, the fact that the product condition follows from the other two
 (error $3t$), and explicit positive encoders and decoders for each kind of block, built from $\Phi$ itself
-(averaging over random signs or phases, and a decoder of the form ``$L$ after $\Phi$''). \emph{Size of the constant.} As proved, $C$ is so large that the bound says something only for $\eta$
-below roughly $5\cdot10^{-300020}$. Almost all of this comes from one step: improving approximate
-isomorphisms whose model contains the 27-dimensional exceptional algebra (that step costs a factor
-$10^{300003}$; without exceptional blocks it costs $10^{7}$). Since the exceptional algebra cannot occur for map
-ranges, the last step of N3 can use the smaller constant, giving $C\approx9\cdot10^{11}$ once $\eta$ is below the
-threshold; and a structural argument (proved) reduces the exceptional step itself to $10^{3}$, which is
-being carried through all constants.
+(averaging over random signs or phases, and a decoder of the form ``$L$ after $\Phi$''). \emph{Size of the constant.} For this $\sqrt\eta$ version, $C\approx9\cdot10^{11}$; the step for the 27-dimensional
+exceptional algebra, which originally cost a factor $10^{300003}$, was reduced to $10^{3}$ by a structural
+argument (proved).
  (A linear rate for models with only scalar, spin and real-matrix blocks was proved first, by a simpler
 construction; the general linear theorem above supersedes it.) A decoder that ignores $\Phi$ cannot work at linear cost
 (proved example). Partial result also proved: in bounded dimension $d$ of $J$, errors of order
