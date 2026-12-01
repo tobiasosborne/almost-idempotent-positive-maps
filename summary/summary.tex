@@ -80,12 +80,16 @@ The project uses three words. \emph{Proved}: an argument written by one agent ha
 review by a different model. \emph{Drafted}: a complete argument has been written and awaits, or is in,
 that review. \emph{Open}: no complete argument exists.
 
-\paragraph{N1 (almost all proved).} Proved: the idempotent $P$ exists and is within $4\eta$ of $\Phi$ on
-hermitian inputs; all JB-algebra rules except the Jordan identity hold up to $12\eta$; the Jordan identity
-$(a^2b)a=a^2(ba)$ holds up to $485\eta$ \emph{provided} two auxiliary estimates hold; and the rate $\eta$
-cannot be improved (explicit examples on $4\times4$ matrices). The two auxiliary estimates (certain
-``error terms'' of the product are of order $\eta$, not merely $\sqrt\eta$) are drafted and in review. Once
-they pass, N1 is proved with error at most $485\eta$, independent of dimension.
+\paragraph{N1 (proved).} The almost-fixed observables of a positive unital map $\Phi$ with
+$\norm{\Phi^2-\Phi}\le\eta\le1/16$, with the product $a\bullet b=P(a\circ b)$, form an approximate JB-algebra in
+the sense of the project's definition with error at most $485\eta$, a constant independent of the
+dimension. Here $P$ is within $4\eta$ of $\Phi$ on hermitian inputs. The rate $\eta$ cannot be improved:
+explicit examples on $4\times4$ matrices have each JB-algebra rule violated by an amount proportional to
+$\eta$. The key step is that certain error terms of the product (differences between the symmetrised
+product of two almost-fixed observables and its projection) are small to order $\eta$ rather than merely
+$\sqrt\eta$; this uses only Kadison's inequality and a self-consistency (``self-bounding'') argument, so
+complete positivity is not needed. This settles a question left open in earlier work, where only
+$\sqrt\eta$ had been claimed for merely positive maps.
 
 \paragraph{N2 (open; a complete route is drafted).} N2 is now to be proved for a slightly weaker,
 order-free notion of approximate JB-algebra: a normed space with a product satisfying the JB-algebra norm
