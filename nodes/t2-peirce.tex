@@ -1,184 +1,186 @@
-\nodehead{t2-peirce}{A Peirce splitting and ordered corners}{draft}{dictionary (order-unit space, $\varepsilon$-JB-algebra, $L_x$); an exact idempotent as supplied by \texttt{t2-idempotent}}
+\nodehead{t2-peirce}{Peirce splitting at an approximate idempotent}{draft}{dictionary (norm-only $\varepsilon$-JB-algebra, $\delta$-idempotent, $L_x$). We assume the unit is exact as in \texttt{t2-class-unit}.}
 
 \begin{statement}
-Let $J$ be a dictionary $\varepsilon$-JB-algebra, $0\le\varepsilon\le10^{-14}$,
-and $p^2=p$. Put $T=L_p$ and $f(z)=2z^3-3z^2+z$.
-Then $\norm{f(T)}\le56\varepsilon$. The three Riesz projections
-$Q_i$ around $i=0,\tfrac12,1$ are real, commute with $T$, annihilate
+Let $A$ be a norm-only $\varepsilon$-JB-algebra with exact unit,
+$\norm{p^2-p}\le\delta$, $\norm p\le2$, and
+$s=\varepsilon+\delta\le10^{-14}$. Write $T=L_p$ and $f(z)=2z^3-3z^2+z$.
+Then $\norm{f(T)}\le56s$. The real spectral projections $Q_a$ for the
+discs of radius $1/8$ about $a=0,1/2,1$ commute with $T$, annihilate
 one another, sum to $I$, and satisfy
 \[
-  \norm{Q_i}\le200,\qquad \norm{(T-iI)Q_i}\le50000\varepsilon .
+  \norm{Q_a}\le320,\qquad \norm{(T-aI)Q_a}\le10^5s.
 \]
-For $B=Q_1J\ne0$ take unit $p$ and product
+Write $B=Q_1 A$, $b=Q_1p$, and $x*y=Q_1(xy)$ on $B$. Then
 \[
- x\cdot y=(T|_B)^{-1}Q_1(xy).
+  \norm{b-p}\le2000\delta,\qquad
+  \norm{x*y-xy}\le6\cdot10^9s\norm x\norm y .
 \]
-There is a closed proper cone on $B$ with Archimedean order unit $p$
-whose order-unit norm satisfies
-\[
- (1-\varepsilon)\norm x\le\norm x_B\le
- (1-100010\varepsilon)^{-1}\norm x .
-\]
-Here and below $\norm x_B$ denotes the corner norm.
-With this order and product $B$ satisfies the dictionary axioms with defect
-$10^{11}\varepsilon$, and
-$\norm{x\cdot y-xy}\le 2\cdot10^9\varepsilon\norm x\norm y$.
-The same assertions hold for the nonzero corner $Q_0J$ upon replacing
-$p,T,Q_1$ by $e-p,I-T,Q_0$. The cone inherited from $J$ can be trivial
-on a nonzero corner.
+If $B\ne0$, its inherited norm and compressed product give a norm-only
+$2\cdot10^{11}s$-JB-algebra with approximate unit $b$. There also exists
+$u\in B$ satisfying $u*u=u$ and $\norm{u-b}\le6\cdot10^6s$ that serves
+as approximate unit with the same defect. For an exact unit one may use
+the product $(L^*_u)^{-1}(x*y)$ with unit $u$, where $L^*_u x=u*x$.
+It has the same defect bound and differs from the ambient product by
+at most $7\cdot10^9s\norm x\norm y$. All estimates use only the defects
+of $A$ and $p$ in $A$, including when $p$ comes from a reset inclusion.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} Linearization gives the cubic bound.
-\pf The lower square-norm bound and $p=p^2$ give
-$\norm p\le (1-\varepsilon)^{-1}\le2$, so
-$\norm T\le(1+\varepsilon)/(1-\varepsilon)\le2$.
-Put $F(a)=[L_a,L_{a^2}]$, with $[S,U]=SU-US$.
-The Jordan defect gives $\norm{F(a)}\le\varepsilon\norm a^3$.
-For $\norm x=1$ the linear coefficient in $F(p+tx)$ equals
+\step{1}{1} Linearizing the Jordan identity bounds $f(T)$.
+\pf Put $r=p^2-p$ and $F(v)=[L_v,L_{v^2}]$, where $[S,U]=SU-US$.
+The dictionary gives $\norm{L_v}\le2\norm v$, $\norm{T}\le
+2(1+\varepsilon)\le3$, and $\norm{F(v)}\le\varepsilon\norm v^3$.
+For $\norm x=1$, the coefficient of $t$ in $F(p+tx)$ equals
 \[
- A_x=[L_x,T]+2[T,L_{Tx}]
-     =\tfrac12\big(F(p+x)-F(p-x)\big)-F(x).
+ [L_x,T+L_r]+2[T,L_{Tx}]
+ =\tfrac12\big(F(p+x)-F(p-x)\big)-F(x).
 \]
-Thus $\norm{A_x}\le28\varepsilon\norm x$ by homogeneity. Evaluating at $p$
-gives $A_xp=(T-T^2)x+2(T^3-T^2)x=f(T)x$, as required.
-
-\step{1}{2} The three spectral subspaces are uniformly complemented.
-\pf Complexify the real space with norm
-$\norm{u+\mathrm{i}v}=\sup_\theta\norm{u\cos\theta+v\sin\theta}$,
-so complexifying a real operator preserves its norm. Write
-$D=\{0,\tfrac12,1\}$, let $\Gamma_a$ be the positively oriented circle
-of radius $1/8$ about $a\in D$, and write $R(z)=(zI-T)^{-1}$.
-Outside the three open discs, $|f(z)|=2\prod_{a\in D}|z-a|\ge1/256$.
-Every eigenvalue $z$ of $T$ has $|f(z)|\le56\varepsilon$, hence lies in
-one of the discs.
-\step{2}{1} On the contours $\norm{R(z)}\le1500$.
-\pf If $z\in\Gamma_a$ then $|f(z)|\ge(1/4)(3/8)^2=9/256$.
-The factorization of $f(z)I-f(T)$ gives
+Its norm is at most $28\varepsilon$. Subtracting $[L_x,L_r]$ and
+using homogeneity gives
 \[
- R(z)=\big[2(z^2 I+zT+T^2)-3(zI+T)+I\big](f(z)I-f(T))^{-1}.
+ D_x=[L_x,T]+2[T,L_{Tx}],\qquad
+ \norm{D_x}\le(28\varepsilon+8\delta)\norm x .
 \]
-The first factor has norm at most $26$ since $|z|\le9/8$, $\norm T\le2$.
-The Neumann series bounds the second by $2/|f(z)|$.
-\step{2}{2} Set $Q_a=(2\pi\mathrm{i})^{-1}\int_{\Gamma_a}R(z)\,dz$.
-\pf On a complex Jordan block $T=\lambda I+N$, the resolvent is the finite
-sum $\sum_{k\ge0} N^k/(z-\lambda)^{k+1}$. Thus $Q_a$ is the identity
-on the blocks inside $\Gamma_a$ and zero on the others. Conjugation
-preserves each cluster, so these complementary projections restrict to
-real operators. They commute with $T$, and $\norm{Q_a}\le1500/8<200$.
-For $h_a(z)=(z-a)/f(z)$ (removable at $a$), the same block formula and
-Cauchy's derivative formula give
+Since $Tp=p+r$, evaluating at $p$ yields
+$D_xp=f(T)x+L_r x-2L_r Tx$. Thus
+$\norm{f(T)}\le56\varepsilon+16\delta+2\delta(1+2\norm T)\le56s$.
+
+\step{1}{2} Fixed contours give the projections and an inverse of $T-I$
+on the two lower spectral subspaces.
+\pf Complexify $A$ with norm $\sup_\theta\norm{x\cos\theta+y\sin\theta}$
+on $x+\mathrm{i}y$. Real operators preserve their operator norms under
+this extension. Write $D=\{0,1/2,1\}$, let $\Gamma_a$ be the positively
+oriented radius-$1/8$ circle about $a$, and put $R(z)=(zI-T)^{-1}$.
+
+\step{2}{1} The spectrum is inside the three open discs, and
+$\norm{R(z)}\le2500$ on their boundaries.
+\pf Outside the open discs $|f(z)|=2\prod_{a\in D}|z-a|\ge1/256$.
+Each eigenvalue $z$ of $T$ satisfies $|f(z)|\le56s<1/256$.
+On a contour $|f(z)|\ge(1/4)(3/8)^2=9/256$. Factoring the polynomial gives
 \[
- (T-aI)Q_a=f(T)\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_a}h_a(z)R(z)\,dz .
+ R(z)=\big[2(z^2I+zT+T^2)-3(zI+T)+I\big](f(z)I-f(T))^{-1}.
 \]
-Indeed the integral acts by the Taylor polynomial of $h_a$ at each enclosed
-eigenvalue, evaluated at its nilpotent part, and vanishes on the other
-blocks. The contour bound $|h_a(z)|\le(2(3/8)^2)^{-1}<4$ gives
-$\norm{(T-aI)Q_a}\le 56\cdot200\cdot4\varepsilon<50000\varepsilon$
-with the non-strict bound also valid at $\varepsilon=0$.
-\step{2}{3} There is an operator $V$ with $V(T-I)=I-Q_1$ and
-$\norm V\le1200$.
-\pf Integrate $(z-1)^{-1}R(z)/(2\pi\mathrm{i})$ over $\Gamma_0$ and
-$\Gamma_{1/2}$ and add. The block computation above gives the identity.
-On both circles $|z-1|^{-1}\le8/3<3$.
+The first factor has norm at most $42$ by $|z|\le9/8$ and $\norm T\le3$.
+The Neumann series bounds the second by $2/|f(z)|$, giving the claim.
 
-\step{1}{3} The corrected corner product has unit $p$ and differs from the
-ambient product by at most $h\norm x\norm y$, with $h=2\cdot10^9\varepsilon$.
-\pf Write $B=Q_1J$, $T_B=T|_B$, and assume $B\ne0$.
-Since $Tp=p$, one has $Q_1p=p$. By step $\langle1\rangle2$,
-$\norm{T_B-I_B}\le d=50000\varepsilon$ and
-$\norm{T_B^{-1}-I_B}\le 2d$. Thus $T_B^{-1}Q_1(xy)$ is a commutative
-bilinear product and $p\cdot x=T_B^{-1}T_Bx=x$ on $B$.
-
-\step{2}{1} For $x,y\in B$,
-$\norm{(T-I)(xy)}\le 10^6\varepsilon\norm x\norm y$.
-\pf Step $\langle1\rangle1$ gives $A_x=[T,L_x]+2[T,L_{Tx-x}]$.
-Since $\norm{L_z}\le2\norm z$ and $\norm T\le2$,
-$\norm{[T,L_x]}\le(28\varepsilon+16d)\norm x$.
-Use $(T-I)(xy)=[T,L_x]y+L_x(T-I)y$ and $28\varepsilon+18d\le10^6\varepsilon$.
-\step{2}{2} Apply $V$ from step $\langle2\rangle3$ of the spectral
-calculation to obtain $\norm{(I-Q_1)(xy)}\le1.2\cdot10^9\varepsilon\norm x\norm y$.
-The correction $(T_B^{-1}-I_B)Q_1(xy)$ has norm at most
-$2d\cdot200\cdot2\norm x\norm y$. Adding the two bounds gives the claim.
-
-\step{1}{4} Ambient states with large value at $p$ determine the corner order.
-\pf Let $S$ be the positive real functionals on $J$ taking value $1$ at $e$.
-They have norm one and $\norm x=\max_{\varphi\in S}|\varphi(x)|$.
-Indeed a closed cone is the intersection of its dual half-spaces, by
-finite-dimensional separation. Every nonzero positive functional is
-strictly positive at the order unit and can be normalized there.
-Testing $-te\le x\le te$ on $S$ now gives the formula, with the maximum
-attained by compactness.
-Put $b=100010\varepsilon$ and
-$S_p=\{\varphi\in S:\varphi(p)\ge1-b\}$.
-
-\step{2}{1} For every $x\in B$ of ambient norm one, each state attaining
-$|\varphi(x)|=1$ belongs to $S_p$.
-\pf Write $\sigma=\varphi(x)\in\{-1,1\}$. Since
-$\norm{px-x}\le d$, we have $\sigma\varphi(px)\ge1-d$.
-Also $\varphi(x^2)\le1+\varepsilon$. By square positivity in $J$,
+\step{2}{2} For $Q_a=(2\pi\mathrm{i})^{-1}\int_{\Gamma_a}R(z)\,dz$,
+the stated projection and localization estimates hold.
+\pf On a Jordan block $\lambda I+N$ the resolvent is the finite sum
+$\sum_{k\ge0}N^k/(z-\lambda)^{k+1}$. The contour integral gives
+the identity on the enclosed blocks and zero elsewhere. Each cluster
+is conjugation invariant, so the projections are real. This proves
+complementarity and commutation, with $\norm{Q_a}\le2500/8<320$.
+For a function $g$ holomorphic on a neighbourhood of a closed disc, the
+same block calculation and Cauchy's derivative formula show that the
+integral of $g(z)R(z)/(2\pi\mathrm{i})$ acts on an enclosed block by
+the Taylor polynomial of $g$ at $\lambda$ evaluated at $N$, truncated at
+the nilpotency index. It vanishes on the other blocks. Taylor polynomials
+multiply modulo the corresponding power of $N$. Taking $g(z)=(z-a)/f(z)$
+with its removable singularity filled in gives
 \[
- -9\varepsilon\le\varphi((p-\sigma x)^2)
-     =\varphi(p)-2\sigma\varphi(px)+\varphi(x^2).
+ (T-aI)Q_a=f(T)\frac{1}{2\pi\mathrm{i}}
+ \int_{\Gamma_a}\frac{z-a}{f(z)}R(z)\,dz.
 \]
-Rearrangement gives $\varphi(p)\ge1-2d-10\varepsilon$.
-\step{2}{2} Take $B_+=\{x\in B:\varphi(x)\ge0\text{ for all }\varphi\in S_p\}$.
-\pf This cone is closed and convex. It is proper because $S_p$ norms
-every vector in $B$ by the preceding step. The bound
-$\varphi(p)\ge1-b>0$ shows that
-$-tp\le x\le tp$ whenever $t\ge\norm x/(1-b)$.
-This gives an order unit, Archimedean by closedness. Its norm is
+Here $|g(z)|\le1/(2(3/8)^2)<4$ on the contour, hence
+$\norm{(T-aI)Q_a}\le56s\cdot320\cdot4\le d$, where $d=10^5s$.
+
+\step{2}{3} There is a real operator $V$ satisfying $V(T-I)=I-Q_1$,
+$\norm V\le2000$.
+\pf Sum the integrals of $(z-1)^{-1}R(z)/(2\pi\mathrm{i})$ on the
+two lower contours. The block formula gives the identity, and conjugation
+gives reality. On each contour $|z-1|^{-1}<3$, so $\norm V\le2\cdot320\cdot3$.
+In particular $p-b=Vr$, giving $\norm{p-b}\le2000\delta$.
+
+\step{1}{3} For $x,y\in B$, the component of $xy$ outside $B$ has
+norm at most $h\norm x\norm y$, where $h=6\cdot10^9s$.
+\pf For $x\in B$ write $D_x=[T,L_x]+2[T,L_{Tx-x}]$ and use
+$\norm{Tx-x}\le d\norm x$. Step $\langle1\rangle1$ gives
+$\norm{[T,L_x]}\le(28s+24d)\norm x$.
+The identity $(T-I)(xy)=[T,L_x]y+L_x(T-I)y$ now bounds its
+norm by $(28s+26d)\norm x\norm y$. Apply $V$ from step
+$\langle1\rangle2$ to obtain the claim since $2000(28s+26d)\le h$.
+In particular the bilinear norm of $*$ is at most $1+\varepsilon+h\le2$.
+
+\step{1}{4} The element $b$ acts almost as a unit, and the compressed
+product has an idempotent $u$ near $b$.
+\pf Assume $B\ne0$ and use the inherited norm throughout.
+For $x\in B$, $Q_1(px)=Tx$. Hence
 \[
- \norm x_B=\sup_{\varphi\in S_p}\frac{|\varphi(x)|}{\varphi(p)} .
+ \norm{L^*_b-I_B}\le d+320\cdot2\norm{b-p}\le\alpha,
+ \qquad \alpha=1.4\cdot10^6s .
 \]
-The denominator is between $1-b$ and $\norm p\le(1-\varepsilon)^{-1}$.
-The norming property gives both inequalities in the statement.
+With $n=\norm p$, the lower square bound gives
+$n(n-1)\le\varepsilon n^2+\delta\le4s$. Thus $n\le1+4s$
+(consider $n\ge1$), so $\norm b\le1+2004s\le2$.
 
-\step{1}{5} The dictionary defect on $B$ is at most $50h$.
-\pf Steps $\langle1\rangle3$--$\langle1\rangle4$ give
-$(1-h)\norm x\le\norm x_B\le(1+h)\norm x$ since $b/(1-b)\le h$.
-Here $h\le 2\cdot10^{-5}$.
-\step{2}{1} The product and lower square-norm inequalities hold.
-\pf In ambient norm the product bound is $1+\varepsilon+h$ and
-the lower square bound is $1-\varepsilon-h$, by bilinear closeness.
-In corner norm the respective factors are bounded above by
-$(1+h)(1+2h)/(1-h)^2\le1+8h$ and below by
-$(1-h)(1-2h)/(1+h)^2\ge1-6h$.
-\step{2}{2} Every $x\in B$ satisfies $x\cdot x\ge-3h\norm x_B^2p$ in $B$.
-\pf For $\varphi\in S_p$, ambient square positivity and bilinear closeness
-give $\varphi(x\cdot x)\ge-(\varepsilon+h)\norm x^2$.
-Divide by $\varphi(p)\ge1-b$ and use
-$(\varepsilon+h)/((1-b)(1-h)^2)\le3h$.
-\step{2}{3} The Jordan defect in corner norm is at most $50h$.
-\pf In ambient norm both products have bilinear bound at most $2$
-on their respective domains. In either degree-four word of the Jordan
-identity replace the three corner products by ambient products, starting
-at the root and proceeding towards the leaves. At each replacement both
-arguments there are still corner vectors. The replacement costs at most
-$h\norm x^3\norm y$ times $2^2$ from the other two multiplications.
-Thus the difference between the two corner words has ambient norm at most
-$(\varepsilon+24h)\norm x^3\norm y$. The norm conversion multiplies the
-coefficient by at most $(1+h)/(1-h)^4\le2$, giving the claim.
+\step{2}{1} The map $G(x)=2x-x*x$ on $B$ fixes a point $u$ in the
+closed ball about $b$ of radius $\rho=6\cdot10^6s$.
+\pf Its displacement at $b$ is at most $\alpha\norm b\le\rho/2$.
+For $x,y$ in the ball,
+$G(x)-G(y)=(2I_B-L^*_{x+y})(x-y)$, so its Lipschitz constant is at most
+$2\alpha+4\rho\le1/2$ by step $\langle1\rangle3$. Thus the ball maps
+into itself and contraction gives a fixed point. Its equation is $u*u=u$.
 
-\qedstep{1} The preceding steps give every assertion about $Q_1J$.
-Since $(e-p)^2=e-p$ and $L_{e-p}=I-T$, the cluster at $0$ for $T$ is the
-cluster at $1$ for $L_{e-p}$, with the same projection. Applying the
-same proof gives the claimed order and product on $Q_0J$.
+\step{2}{2} The bilinear commutative product
+$x\diamond y=(L_u^*)^{-1}(x*y)$ has exact unit $u$ and differs from
+the ambient product by at most $k\norm x\norm y$, where $k=7\cdot10^9s$.
+\pf By the preceding bounds,
+$\norm{L^*_u-I_B}\le\alpha+2\rho\le\beta=1.4\cdot10^7s<1/2$.
+The inverse exists by the Neumann series and is within $2\beta$ of $I_B$.
+Hence $u\diamond x=x$ and the bilinear distance to the ambient product
+is at most $h+4\beta\le k$.
+
+\step{1}{5} Each corner product has dictionary defect at most $2\cdot10^{11}s$.
+\pf Denote either product by $m$. Its bilinear distance to ambient
+multiplication on $B\times B$ is at most $k$, by steps
+$\langle1\rangle3$ and $\langle1\rangle4$.
+
+\step{2}{1} The product and lower square bounds have defect
+$\varepsilon+k$, and the square-sum inequality has defect $\varepsilon+2k$.
+\pf The first two bounds follow from the triangle inequality. For the third,
+\begin{align*}
+ \norm{m(x,x)}
+ &\le\norm{x^2+y^2}+\varepsilon(\norm x^2+\norm y^2)+k\norm x^2\\
+ &\le\norm{m(x,x)+m(y,y)}+
+       (\varepsilon+2k)(\norm x^2+\norm y^2).
+\end{align*}
+
+\step{2}{2} The Jordan identity has defect at most $\varepsilon+24k$.
+\pf In each of its two degree-four words, replace the three multiplications
+$m$ by ambient multiplications, starting at the root and placing each
+parent before its children. The inputs at the replaced multiplication
+are still in $B$. Each replacement costs at most $4k\norm x^3\norm y$
+by bilinearity and the bound $2$ for the norms of the other two
+multiplications ($1+\varepsilon+k\le2$). Add the ambient Jordan defect.
+
+\step{2}{3} The unit action and unit norm have the required defect.
+\pf For $*$, either $v=b$ or $v=u$ acts within $\beta$ of $I_B$.
+For $\diamond$, $v=u$ acts exactly as $I_B$. In each case
+$\norm v\le1+2004s+\rho$. Since $B\ne0$, its identity operator has norm
+one, and $(1+\varepsilon+k)\norm v\ge1-\beta$. Thus
+$1-\norm v\le\beta+\varepsilon+k$.
+
+\qedstep{1} \pf All defects in step $\langle1\rangle5$ are at most
+$2\cdot10^{11}s$. The construction uses the single ambient multiplication
+and the given $p$, so its constants apply separately to every corner
+formed in $A$ relative to a freshly reset inclusion.
 \end{proof}
 
 \begin{remark}
-To see the obstruction to using the inherited cone, give $\R^2$ its
-coordinate order, unit $(1,1)$ and supremum norm. For $t>0$ transport
-coordinatewise multiplication through the unital linear isomorphism
-$S(a,b)=(a,(1+t)b-ta)$, so that $Su\,Sv=S(uv)$ in the transported
-product. Explicitly it sends $((a,b),(c,d))$ to
+The compressed product can lack an exact unit. Give $\R^3$ the supremum
+norm and perturb coordinatewise multiplication to
 \[
- \left(ac,\ bd-\frac{t}{1+t}(a-b)(c-d)\right).
+ xy=(x_1y_1,x_2y_2,x_3y_3)
+       +t(x_1-x_3)(y_1-y_3)(0,1,0),\qquad 0<t\le10^{-17}.
 \]
-It is associative and differs from coordinatewise multiplication by at
-most $4t$ in bilinear norm. Comparing with the coordinatewise square
-therefore gives both dictionary square bounds with defect $4t$, and
-the product bound is $1+4t$. For $p=S(1,0)=(1,-t)$ the $1$-corner is
-$\R p$ by conjugacy. Its intersection with the coordinate cone is
-$\{0\}$ for every $t>0$.
+The unit is $(1,1,1)$ and the perturbation has bilinear norm at most $4t$.
+Step $\langle1\rangle5$'s square and word comparisons, applied with
+coordinatewise multiplication as the exact reference product, give
+the norm-only axioms with $\varepsilon=96t$. For $p=(1,1,0)$ the
+idempotence defect is $\delta=t$. The plane $x_3=0$ is invariant under
+$L_p$, whose restriction there is $(a,b)\mapsto(a,b+ta)$, and the
+induced map on the quotient is zero. Hence the plane is $Q_1A$.
+It is closed under the ambient product, so its compressed product is
+$(a,b)*(c,d)=(ac,bd+tac)$. A unit $(a,b)$ would have to satisfy
+$(a,ta)=(1,0)$ upon multiplication by $(1,0)$, which is impossible.
 \end{remark}
