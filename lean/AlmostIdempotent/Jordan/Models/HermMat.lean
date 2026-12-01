@@ -19,7 +19,7 @@ public import Mathlib.Analysis.Complex.Basic
 `HermMat 𝕜 n` is the space of hermitian `n × n` matrices over a star ring `𝕜` with the Jordan
 product `x ∘ y = (x y + y x) / 2` and unit the identity matrix. For `𝕜 = ℝ, ℂ, ℍ[ℝ]` (any `n`)
 and `𝕜 = 𝕆` with `n = 3` (the Albert algebra) this is a JB-algebra with the order-unit norm
-`jordanNorm`; this is recorded by the `Prop`-class `HermMat.IsJBCase`, which gates the norm
+`jordanNorm`; this is recorded by the closed inductive class `HermMat.StandardCase`, which gates the norm
 instances.
 
 `HermMat` is its own structure, not `selfAdjoint (Matrix _ _ 𝕜)`: Mathlib's matrix norms and
@@ -117,31 +117,42 @@ noncomputable instance : Norm (HermMat 𝕜 n) := ⟨jordanNorm⟩
 
 theorem norm_def (x : HermMat 𝕜 n) : ‖x‖ = jordanNorm x := rfl
 
-/-- The cases in which `HermMat 𝕜 n` is a JB-algebra: `𝕜 = ℝ, ℂ, ℍ[ℝ]` with any `n`, and
-`𝕜 = 𝕆` with `n ≤ 3`. -/
-class IsJBCase (𝕜 : Type*) [NonAssocRing 𝕜] [StarRing 𝕜] (n : ℕ) : Prop where
-  out : True
+/-- The four standard hermitian models: `𝕜 = ℝ, ℂ, ℍ[ℝ]` with any `n`, and `𝕜 = 𝕆` with
+`n = 3`. A closed inductive proposition, indexing the scalar type together with all its
+operations, so that proofs can eliminate it by cases (a `Prop` class with a trivial field would
+also admit degenerate coefficient structures, e.g. dual numbers, where `jordanNorm` is not a
+norm). -/
+class inductive StandardCase : (𝕜 : Type) → [NonAssocRing 𝕜] → [StarRing 𝕜] → [Module ℝ 𝕜] →
+    [StarModule ℝ 𝕜] → ℕ → Prop where
+  /-- Real symmetric matrices of every size. -/
+  | real (n : ℕ) : StandardCase ℝ n
+  /-- Complex hermitian matrices of every size. -/
+  | complex (n : ℕ) : StandardCase ℂ n
+  /-- Quaternionic hermitian matrices of every size. -/
+  | quaternion (n : ℕ) : StandardCase ℍ[ℝ] n
+  /-- The Albert algebra. -/
+  | albert : StandardCase Octonion 3
 
-instance (n : ℕ) : IsJBCase ℝ n := ⟨trivial⟩
-instance (n : ℕ) : IsJBCase ℂ n := ⟨trivial⟩
-instance (n : ℕ) : IsJBCase ℍ[ℝ] n := ⟨trivial⟩
-instance : IsJBCase Octonion 3 := ⟨trivial⟩
+attribute [instance] StandardCase.real StandardCase.complex StandardCase.quaternion
+  StandardCase.albert
 
-variable [IsJBCase 𝕜 n]
+
 
 /-- `jordanNorm` as an additive group norm, in the JB cases. -/
-noncomputable def addGroupNorm (𝕜 : Type*) [NonAssocRing 𝕜] [StarRing 𝕜]
-    [Module ℝ 𝕜] [StarModule ℝ 𝕜] (n : ℕ) [IsJBCase 𝕜 n] : AddGroupNorm (HermMat 𝕜 n) where
+noncomputable def addGroupNorm (𝕜 : Type) [NonAssocRing 𝕜] [StarRing 𝕜]
+    [Module ℝ 𝕜] [StarModule ℝ 𝕜] (n : ℕ) [StandardCase 𝕜 n] : AddGroupNorm (HermMat 𝕜 n) where
   toFun x := ‖x‖
   map_zero' := sorry
   add_le' := sorry
   neg' := sorry
   eq_zero_of_map_eq_zero' := sorry
 
-noncomputable instance : NormedAddCommGroup (HermMat 𝕜 n) :=
+noncomputable instance {𝕜 : Type} [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ 𝕜] [StarModule ℝ 𝕜]
+    [StandardCase 𝕜 n] : NormedAddCommGroup (HermMat 𝕜 n) :=
   (addGroupNorm 𝕜 n).toNormedAddCommGroup
 
-noncomputable instance : NormedSpace ℝ (HermMat 𝕜 n) where
+noncomputable instance {𝕜 : Type} [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ 𝕜] [StarModule ℝ 𝕜]
+    [StandardCase 𝕜 n] : NormedSpace ℝ (HermMat 𝕜 n) where
   norm_smul_le := sorry
 
 end Product

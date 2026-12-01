@@ -23,3 +23,5 @@ public import AlmostIdempotent.N1.HoleMultipliers
 public import AlmostIdempotent.N1.Holes
 public import AlmostIdempotent.N1.JordanDefect
 public import AlmostIdempotent.N1.Theorem
+public import AlmostIdempotent.Jordan.Peirce
+public import AlmostIdempotent.Jordan.Models.Instances
