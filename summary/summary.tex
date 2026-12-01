@@ -80,8 +80,7 @@ unital map, is \emph{false}. We record the counterexamples and do not pursue thi
 written by one model and reviewed by another; the chains for N2 and N3 were audited end to end once by
 two further independent models, whose gaps were repaired and the repairs checked; the smallness
 thresholds in N2 and N3 are universal but have no explicit value (explicit values are being checked);
-N3 is proved at the rate $\sqrt\eta$ (a proof of the optimal linear rate $\eta$ has been reviewed and is
-awaiting one citation check); and the constants are astronomically large.
+N3 is proved at the linear rate $\eta$, which is optimal (the linear-rate proof was reviewed once and is not part of the end-to-end audit); and the constants are astronomically large.
 
 The project uses three words. \emph{Proved}: an argument written by one agent has passed an independent
 review by a different model. \emph{Drafted}: a complete argument has been written and awaits, or is in,
@@ -124,7 +123,16 @@ correcting an approximate embedding of a spin factor by a \emph{small} change is
 embedding with error $\delta$ can sit about $\sqrt\delta$ away from every exact one), which is why the resets are
 existence statements.
 
-\paragraph{N3 (proved at the rate $\sqrt\eta$; audited end to end).} \emph{Theorem:} there are a universal threshold
+\paragraph{N3 (proved, at the optimal linear rate).} \emph{Main theorem (linear rate).} There are a universal
+threshold $\eta_*>0$ and a universal constant $C$ such that for every positive unital $\Phi$ on $B(H)$ with
+$\norm{\Phi^2-\Phi}\le\eta\le\eta_*$ there are a genuine finite-dimensional JB-algebra $J$ and positive unital maps
+$\Delta$, $\Upsilon$ as below with all three errors at most $C\eta$, independently of $\dim H$. \emph{Optimality:}
+for every positive unital $\Phi$, every $J$ and every positive unital $\Delta,\Upsilon$, the larger of
+$\norm{\Delta\Upsilon-\Phi}$ and $\norm{\Upsilon\Delta-I}$ is at least $\norm{\Phi^2-\Phi}/8$. The decoder has the form
+``$L$ after $\Phi$'' and the encoder averages over a three-step cycle through orthogonal subspaces; the
+key algebraic input is Cohn's theorem (1954) that reversal-symmetric polynomials in three generators are
+Jordan polynomials. This proof was reviewed once (not part of the end-to-end audit). \emph{Earlier,
+independent proof at the cruder rate $\sqrt\eta$ (audited end to end):} there are a universal threshold
 $\eta_*>0$ (not explicit) and a universal constant $C$ such that for every positive unital $\Phi$ on $B(H)$ with
 $\norm{\Phi^2-\Phi}\le\eta\le\eta_*$ there are a genuine finite-dimensional JB-algebra $J$ (without exceptional
 summand) and positive unital maps $\Delta:J\to B(H)_{sa}$ (``encoder'') and $\Upsilon:B(H)_{sa}\to J$
@@ -139,10 +147,8 @@ $10^{300003}$; without exceptional blocks it costs $10^{7}$). Since the exceptio
 ranges, the last step of N3 can use the smaller constant, giving $C\approx9\cdot10^{11}$ once $\eta$ is below the
 threshold; and a structural argument (proved) reduces the exceptional step itself to $10^{3}$, which is
 being carried through all constants.
-\emph{Open:} whether
-the rate can be made linear, $C\eta$. N3 holds with a linear rate $C\eta$ whenever the genuine JB-algebra $J$ supplied by N2 has only
-scalar, spin and real-matrix blocks (in particular when it is commutative); this is a partial result,
-since N2 does not control which blocks occur (every lemma written and independently reviewed). A decoder that ignores $\Phi$ cannot work at linear cost
+ (A linear rate for models with only scalar, spin and real-matrix blocks was proved first, by a simpler
+construction; the general linear theorem above supersedes it.) A decoder that ignores $\Phi$ cannot work at linear cost
 (proved example). Partial result also proved: in bounded dimension $d$ of $J$, errors of order
 $(\eta+\delta)^{1/d}$.
 

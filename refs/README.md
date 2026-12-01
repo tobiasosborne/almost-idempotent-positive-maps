@@ -7,6 +7,7 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 
 | Folder | Source | Form |
 |---|---|---|
+| `cohn-1954/` | P. M. Cohn, [*On homomorphic images of special Jordan algebras*](https://doi.org/10.4153/CJM-1954-026-9), Canad. J. Math. 6 (1954), 253–264. Theorem 4.2 (p. 259) puts every reversal-invariant element on at most three free generators in their Jordan subalgebra. Scholium 4.3 (pp. 259–260) gives the four-generator tetrad obstruction. | Publisher PDF |
 | `kitaev-2405.02434/` | A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434v2 | LaTeX source, PDF |
 | `aism-paper/` | The stochastic theorem (commutative case), from `../almost-idempotent-stochastic-maps/paper/` | LaTeX source |
 | `vlw-2604.08380/` | van Luijk, Wilming, *Sufficiency and Petz recovery for positive maps*, arXiv:2604.08380v2 | LaTeX source, PDF |

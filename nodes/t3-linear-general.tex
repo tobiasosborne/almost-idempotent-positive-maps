@@ -1,9 +1,9 @@
 \nodehead{t3-linear-general}{Linear factorization through the N2 model and an optimality bound}{accepted}
 {\texttt{n1-spectral}, \texttt{n1-weighted-kadison}, \texttt{n1-jordan},
-\texttt{t2-class-unit}, \texttt{t2-assembly} (N2), \texttt{t3-no-albert},
+\texttt{t2-class-unit},\newline \texttt{t2-assembly} (N2), \texttt{t3-no-albert},
 \texttt{t3-signed-legs}, \texttt{t3-repair-matrix}, \texttt{t3-repair-sums},
-\texttt{t3-product-free}, \texttt{t3-theorem}, \texttt{t3-theorem-linear};
-dictionary entries on map norms, the range product and $\delta$-isomorphisms;
+\texttt{t3-product-free}, \texttt{t3-theorem}, \texttt{t3-theorem-linear},
+dictionary entries on map norms, the range product and $\delta$-isomorphisms,
 Cohn (1954), Theorem~4.2 and Scholium~4.3}
 
 \begin{statement}
@@ -69,8 +69,8 @@ estimate in \textup{(a)} gives the stated N2 estimate.
 \pf With $\varepsilon_*,R_B$ from \texttt{t2-assembly} and
 $\eta_1,\delta_1$ from \texttt{t3-no-albert}, the same threshold is
 \[
- \eta_*=\min\{1/16,\ \varepsilon_*/485,\ \eta_1,\ 
- \delta_1/(485R_B),\ 10^{-12}/(5+485R_B)\}.
+ \eta_*=\min\{1/16,\,\varepsilon_*/485,\,\eta_1,\,
+ \delta_1/(485R_B),\,10^{-12}/(5+485R_B)\}.
 \]
 By \texttt{n1-spectral}, $P1=1$ and $\rho\le4\eta$. By
 \texttt{n1-jordan} and \texttt{t2-class-unit} the exact-unit range
@@ -81,8 +81,8 @@ with $\delta=485R_B\eta$. The bounds $\eta\le\eta_1$, $\delta\le\delta_1$
 exclude Albert summands by \texttt{t3-no-albert}. Thus this $J$ has the
 required special blocks, and $s\le(5+485R_B)\eta$.
 
-
-\step{1}{3} Let $J$ be the supplied special model, $P$ the spectral
+\step{1}{3} Each Jordan monomial obeys the transfer estimate (1).
+\pf Let $J$ be the supplied special model, $P$ the spectral
 projection, $v:J\to R$ its unital $\delta$-isomorphism, $T=v^{-1}P$,
 and $\rho$ the spectral bound on $\|P-\Phi\|_{sa}$. Assume
 $0<s\le10^{-12}$. The case $s=0$ has exact positive legs $v,T$
@@ -161,7 +161,7 @@ monomials with coefficient absolute sum at most $4000^k$.
 
 \pf P.~M.~Cohn, \emph{On homomorphic images of special Jordan algebras},
 Canad. J. Math. \textbf{6} (1954), 253--264, Theorem~4.2 (p.~259),
-states: \textquotedblleft If the number of free generators is less than four then every
+states that \textquotedblleft If the number of free generators is less than four then every
 reversible element is in $J_0$.\textquotedblright{}
 Here the field has characteristic different from two, reversibility
 means invariance under word reversal in the free associative algebra,
