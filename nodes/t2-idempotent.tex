@@ -1,6 +1,10 @@
-\nodehead{t2-idempotent}{A first exact idempotent in the norm-only class}{draft}
+\nodehead{t2-idempotent}{A first idempotent after making the unit exact}{draft}
 {dictionary entry on norm-only $\varepsilon$-JB-algebras,
 \texttt{t2-class-unit} for reduction to an exact unit}
+\begin{remark}[Proposed dictionary entry]
+The distinguished element $e$ is an \emph{exact unit} if $ex=x$ for every
+$x\in A$. An element is \emph{nonscalar} if it lies outside $\R e$.
+\end{remark}
 \begin{statement}
 Let $A$ be a norm-only $\varepsilon$-JB-algebra of dimension greater than
 one with exact unit $e$ and $0\le\varepsilon\le\varepsilon_0=1/4$.
@@ -12,7 +16,21 @@ They satisfy
  \norm{e-2p}\le\sqrt{\frac{1+\varepsilon}{1-\varepsilon}}
  \le 1+\tfrac43\varepsilon .
 \]
-Here $\varepsilon$ is the defect for the product with exact unit.
+
+\emph{Approximate-unit corollary.}
+Let $A$ be any norm-only $\varepsilon$-JB-algebra of dimension greater than
+one with $0\le\varepsilon\le1/80$. Write $L_e x=ex$, $h=\norm e$, and
+$x\star y=L_e^{-1}(xy)$. There are nonscalar $p,q$ with $p+q=e$,
+$p\star p=p$, $q\star q=q$, and $p\star q=0$. In the original product
+$pq=0$ and, for $r=p,q$,
+\[
+ r^2=er,\qquad \norm{r^2-r}\le\varepsilon\norm r .
+\]
+In the original norm,
+\[
+ \frac{h}{1+20\varepsilon}\le\norm r\le\frac{h}{\sqrt{1-20\varepsilon}},
+ \qquad \norm{e-2p}\le\frac{h}{\sqrt{1-20\varepsilon}} .
+\]
 \end{statement}
 \begin{proof}
 \step{1}{1} There is a nonscalar $v$ with $v^2\in\R e+\R v$.
@@ -27,16 +45,21 @@ On its unit sphere $S$ set
 The two sign changes in the last term cancel. That term subtracts the
 component parallel to $v$, so $F(v)\perp v$.
 \step{2}{2} $F$ vanishes somewhere.
-\pf If $\dim V=1$, then $v^\perp=\{0\}$ in $V$. Otherwise $S$ is a sphere
+\pf If $\dim V=1$, then $F(v)\in V\cap v^\perp=\{0\}$ for every $v\in S$.
+Otherwise $S$ is a sphere
 of dimension $n=\dim V-1\ge1$. If $F$ never vanished, its normalization
 in the auxiliary norm would give an even map $f:S\to S$ with $f(v)\perp v$.
 The maps $v\mapsto\cos(t)v+\sin(t)f(v)$, $0\le t\le\pi/2$, would be a
 homotopy in $S$ from the identity to $f$, so $f$ would have mod-two degree
 one. But evenness gives $f=\bar f\circ c$ for the antipodal quotient
 $c:S\to\mathbb RP^n$. The image under $c$ of the mod-two fundamental
-class is zero. Indeed, lift a triangulation of $\mathbb RP^n$ to the double
-cover. The sum of all top simplices upstairs maps to twice the sum
-downstairs. Hence $f$ induces zero on top mod-two homology, a contradiction.
+class is zero. Indeed, radially project the boundary of the
+$(n+1)$-dimensional cross-polytope onto $S$ and order its vertices by
+coordinate index on each facet. Its facets, parametrized with this ordering,
+sum to a mod-two fundamental cycle. Opposite facets have the same ordering
+of coordinate indices, so their singular simplices become identical under
+$c$ and cancel in pairs. Hence $f$ induces zero on top mod-two homology,
+a contradiction.
 \qedstep{2} \pf At a zero, $\pi(v^2)$ is a multiple of $v$, hence
 $v^2=\alpha e+\beta v$ with real $\alpha,\beta$. Since $v\in S\subset V$,
 $v$ is nonscalar.
@@ -44,7 +67,7 @@ $v$ is nonscalar.
 \pf For $v$ from step $\langle1\rangle1$, set $y=v-\beta e/2$.
 Bilinearity and the exact unit give $y^2=\kappa e$ with
 $\kappa=\alpha+\beta^2/4$. Since $y$ is nonscalar, the lower square-norm
-bound gives $\norm{y^2}\ge(1-\varepsilon)\norm y^2>0$.
+bound gives $\norm{y^2}\ge(1-\varepsilon)\norm y^2>0$, excluding $\kappa=0$.
 If $\kappa<0$, put $z=\sqrt{-\kappa}\,e$. Then $z^2=-y^2$ since
 $e^2=e$. Applying the norm-only inequality for the sum of these two
 squares and then the lower square-norm bound to both $y$ and $z$ gives
@@ -56,7 +79,7 @@ The coefficient is at most $2/3$, a contradiction. Thus $\kappa>0$,
 and $s=y/\sqrt\kappa$ has the asserted properties.
 \step{1}{3} $p=(e+s)/2$ and $q=(e-s)/2$ have the asserted products and norms.
 \pf Expanding their products using $es=s$ and $s^2=e$ gives $p^2=p$,
-$q^2=q$ and $pq=0$. Nonscalarity of $s$ gives $p,q\ne0$.
+$q^2=q$ and $pq=0$. Nonscalarity of $s$ gives $p,q\notin\R e$.
 For either $r=p,q$, the product bound gives
 $\norm r=\norm{r^2}\le(1+\varepsilon)\norm r^2$.
 The lower square-norm bound on $s$ and the dictionary bound on $\norm e$ give
@@ -67,7 +90,22 @@ The lower square-norm bound on $s$ and the dictionary bound on $\norm e$ give
  \le 1+\tfrac43\varepsilon .
 \]
 Since $\norm e\le1+\varepsilon$, the triangle inequality gives
-$\norm r\le(\norm e+\norm s)/2\le 1+\tfrac43\varepsilon$.
-\qedstep{1} \pf The pair in step $\langle1\rangle3$ sums to $e$ and
-$e-2p=-s$, giving the symmetry estimate with the same universal constant.
+$\norm r\le(\norm e+\norm s)/2\le 1+\tfrac76\varepsilon$.
+Also $p+q=e$ and $e-2p=-s$, giving the stated symmetry bound.
+
+\step{1}{4} The approximate-unit corollary holds in the original product and norm.
+\pf Since $\varepsilon\le1/80\le1/8$, \texttt{t2-class-unit} gives an exact
+unit $e$ for $\star$ with $\norm e'=1$ in the norm $\norm x'=\norm x/h$.
+The new defect is at most $\eta=20\varepsilon\le1/4$. Steps
+$\langle1\rangle1$--$\langle1\rangle3$ for this product give the asserted
+nonscalar pair. For $r=p,q$, step $\langle1\rangle3$ gives
+$\norm r'\ge(1+\eta)^{-1}$. Its square estimate for $s=2p-e$ gives
+$\norm s'\le(1-\eta)^{-1/2}$ since $\norm e'=1$. Thus
+$\norm r'\le(1+\norm s')/2\le(1-\eta)^{-1/2}$.
+Multiplication by $h$ yields the bounds in the original norm.
+The identity $xy=L_e(x\star y)$ gives $pq=0$ and $r^2=L_e r=er$.
+The original approximate-unit axiom now gives $\norm{r^2-r}\le\varepsilon\norm r$.
+\qedstep{1} \pf Step $\langle1\rangle3$ gives the exact-unit statement and
+step $\langle1\rangle4$ gives its corollary, with universal constants
+since $1-\varepsilon\le h\le1+\varepsilon$.
 \end{proof}
