@@ -1,0 +1,65 @@
+\nodehead{t3-product-free}{Jordan product recovery from positive unital maps}{draft}
+  {Hanche-Olsen--St{\o}rmer (HOS), 3.2.4, 3.3.6, 3.3.10}
+
+\begin{statement}
+Let $J$ be a unital JB-algebra, let $\Delta:J\to\BHsa$ and
+$\Upsilon:\BHsa\to J$ be positive unital maps, and suppose
+$\norm{\Upsilon\Delta-I_J}\le t$. For all $x,y\in J$,
+\[
+ \norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}
+ \le 3t\norm x\norm y .
+\]
+In particular the proposed $4t$ estimate holds, including for exceptional
+JB-algebras.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Every positive unital map $S:A\to B$ between unital JB-algebras
+satisfies $(Sa)^2\le S(a^2)$.
+\step{2}{1} If $F_i\ge0$ in $B$, $\sum_iF_i=1$ (a finite sum), and
+$b=\sum_i\lambda_i F_i$ with real $\lambda_i$, then
+\[
+ \sum_i\lambda_i^2F_i-b^2=\sum_i U_{b-\lambda_i1}F_i\ge0.
+\]
+\pf The dictionary formula for $U$ gives
+$U_{b-\lambda 1}=U_b-2\lambda L_b+\lambda^2 I$.
+Summing at $F_i$ yields the equality because $U_b1=b^2$ and $L_bb=b^2$.
+Each summand on the right is positive by HOS Prop.~3.3.6.
+
+\step{2}{2} Apply step $\langle2\rangle1$ to the functional calculus of $a$.
+\pf For $a\ne0$, subdivide $[-\norm a,\norm a]$ with mesh $h$ and nodes
+$\lambda_i$. Let $f_i$ be the continuous functions linear on each
+subinterval with $f_i(\lambda_j)=\delta_{ij}$. They are nonnegative,
+sum to one, and satisfy $\sum_i\lambda_i f_i(s)=s$.
+By HOS Thm.~3.2.4 the $f_i(a)$ exist in $A$ and are positive
+(their continuous square roots also belong to the calculus).
+Take $F_i=S(f_i(a))$ so that $\sum_i F_i=1$ and $b=Sa$.
+The function $\sum_i\lambda_i^2 f_i(s)$ linearly interpolates $s^2$,
+hence converges to $s^2$ uniformly as $h\to0$. By the isometric
+functional calculus and contractivity of $S$, the left side in step
+$\langle2\rangle1$ converges in norm to $S(a^2)-(Sa)^2$.
+Here contractivity follows since $S$ preserves order intervals about zero
+with scalar unit endpoints, and the JB norm is the order-unit norm
+(HOS Prop.~3.3.10). The cone is closed, so the limit is positive.
+For $a=0$ the inequality is equality.
+
+\step{1}{2} For $T=\Upsilon\Delta$, one has
+$(Tz)^2\le\Upsilon((\Delta z)^2)\le T(z^2)$.
+\pf Apply step $\langle1\rangle1$ to $\Upsilon$ at $\Delta z$, then apply
+positivity of $\Upsilon$ to the same inequality for $\Delta$ at $z$.
+
+\step{1}{3} For $Q(z)=\Upsilon((\Delta z)^2)-z^2$ one has
+$-2t\norm z^2e\le Q(z)\le t\norm z^2e$.
+\pf The upper endpoint follows from $\norm{T(z^2)-z^2}\le t\norm z^2$.
+The lower endpoint follows from
+$\norm{(Tz)^2-z^2}=\norm{(Tz-z)\circ(Tz+z)}\le2t\norm z^2$,
+since the positive unital map $T$ is contractive in the order-unit norm.
+Use step $\langle1\rangle2$ and the order-unit norm of $J$.
+
+\qedstep{1} \pf For unit $x,y$, both $x+y$ and $x-y$ have norm at most $2$.
+By step $\langle1\rangle3$, both $Q(x+y)$ and $Q(x-y)$ lie between
+$-8te$ and $4te$. Their difference therefore lies between $-12te$ and $12te$.
+By real polarization it equals $4(\Upsilon(\Delta x\circ\Delta y)-x\circ y)$.
+The order-unit norm gives $3t$ for unit inputs. Bilinearity gives the
+stated bound for all inputs, with a universal constant.
+\end{proof}
