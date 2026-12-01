@@ -25,3 +25,8 @@ public import AlmostIdempotent.N1.JordanDefect
 public import AlmostIdempotent.N1.Theorem
 public import AlmostIdempotent.Jordan.Peirce
 public import AlmostIdempotent.Jordan.Models.Instances
+public import AlmostIdempotent.Jordan.Special
+public import AlmostIdempotent.Jordan.Models.OctonionNorm
+public import AlmostIdempotent.Jordan.Models.Classical
+public import AlmostIdempotent.Jordan.Models.Albert
+public import AlmostIdempotent.Jordan.Models.SpinGeometry
