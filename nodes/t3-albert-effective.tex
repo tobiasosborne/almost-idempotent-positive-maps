@@ -1,0 +1,191 @@
+\nodehead{t3-albert-effective}{Effective Albert exclusion and the N3 interval}{accepted}
+{\texttt{n1-spectral}, \texttt{n1-holes}, \texttt{t2-effective},
+\texttt{t3-theorem}, \texttt{t3-linear-general}; Kadison's inequality;
+K.~McCrimmon, \emph{A Taste of Jordan Algebras}, Universitext, Springer (2004),
+Def.~B.5.2 (p.~469), Thm.~B.5.3 (p.~470), \S B.5.2 (pp.~471--473),
+\texttt{refs/mccrimmon-taste/book.pdf}}
+
+\begin{statement}
+For a positive unital map $\Phi:B(H)\to B(H)$ on a finite-dimensional
+complex Hilbert space, let $\|\Phi^2-\Phi\|\le\eta$ in the full induced norm.
+For $\eta<1/4$ write $P$ for the dictionary spectral idempotent and $R=P(B(H)_{sa})$
+with its range product. The conclusions of \texttt{t3-no-albert} hold with
+$\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$. For $\eta\le\eta_1$ there is
+no $\delta_1$-inclusion of $F=H_3(\Oc)$ into $R$, including inclusions
+with a different unit. Any JB-algebra $\delta$-isomorphic to $R$ for
+$0\le\delta\le\delta_1$ has no Albert summand.
+
+With $R_B=4096\cdot10^7$, one may take $\boxed{\eta_*=10^{-1108}}$
+in \texttt{t3-theorem} and \texttt{t3-linear-general}(a). On this interval
+the latter supplies positive unital legs on the special N2 model, with the
+maximum of the three factorization errors at most $3\cdot10^{69}(5+485R_B)\eta$.
+\end{statement}
+
+\begin{proof}
+
+\step{1}{1} At $\eta\le10^{-70}$ a linear embedding with the following bounds is impossible.
+\[
+ \tfrac12\|x\|\le\|u(x)\|\le2\|x\|,\qquad
+ \|u(x\circ y)-P(u(x)\circ u(y))\|\le \gamma\|x\|\|y\|,
+ \qquad \gamma=10^{-35}.
+ \tag{A1}
+\]
+The product on the right inside \(P\) is the ambient operator Jordan product. The proof does not
+require the image of the unit to be the ambient identity.
+\pf Suppose such a real linear $u:F\to R$ exists.
+\step{2}{1} Control multiplication by range contractions in the weighted seminorm.
+\pf For states $\rho$ of $B(H)$ put
+\[
+ |z|_\Phi=\|\Phi(z^*z)\|^{1/2}
+          =\sup_\rho (\rho\Phi(z^*z))^{1/2}.
+\]
+It is a seminorm by scalar state Cauchy--Schwarz. Left multiplication by a contraction is
+contractive in it by order. For a hermitian range contraction \(b\) and any hermitian \(h'\) one
+also has
+\[
+ |b\circ h'|_\Phi\le 2|h'|_\Phi+10\sqrt\eta\,\|h'\|.
+ \tag{A2}
+\]
+Here is a proof of the right multiplication bound needed for (A2), following the normalization in
+the remark of \texttt{n1-holes}. First suppose \(\|h'\|\le1/2\), let \(Y=(I-h'^2)^{-1}\), and
+use positivity to get
+\(I\le\Phi Y\le(1+\tfrac43\|\Phi(h'^2)\|)I\).
+Apply ordinary Kadison to the positive unital map
+\[
+ X\longmapsto(\Phi Y)^{-1/2}\Phi(Y^{1/2}XY^{1/2})(\Phi Y)^{-1/2}
+\]
+at \(Y^{-1/2}bY^{-1/2}\). Congruence by \((\Phi Y)^{1/2}\) gives
+\(\Phi(bY^{-1}b)\ge \Phi(b)(\Phi Y)^{-1}\Phi(b)\). Rearranging yields
+\[
+ 0\le\Phi(bh'^2 b)\le Z_b+\tfrac43\|\Phi(h'^2)\|I,\quad
+ Z_b=\Phi(b^2)-(\Phi b)^2 .
+\]
+Indeed \(1-(1+t)^{-1}\le t\) and \(\|\Phi b\|\le1\).
+By \texttt{n1-holes} Step 1, \(\|\Phi Z_b\|\le9\eta\). Apply \(\Phi\) to the last order bound
+and replace \(\Phi^2\) by \(\Phi\) at cost at most $\eta/4$, since $\|bh'^2 b\|\le1/4$. Rescale
+an arbitrary nonzero \(h'\) by \(2\|h'\|\) to obtain
+\[
+ |h'b|_\Phi^2\le40\eta\|h'\|^2+\tfrac43|h'|_\Phi^2 .
+\]
+Combine with \(|bh'|_\Phi\le|h'|_\Phi\) to get (A2). We also use
+\[
+ |b\circ c-P(b\circ c)|_\Phi\le12\sqrt\eta
+ \tag{A3}
+\]
+for range contractions. This is the polarized square estimate of \texttt{n1-holes}, Step 1 and
+QED, applied to all \(\rho\Phi\). These estimates are independent of the smallest eigenvalue of
+any invariant density matrix.
+
+\step{2}{2} A homogeneous special identity gives a quantitative bound in the range.
+\pf On fixed unit-ball inputs of \(F\), for each bracketed Jordan monomial \(w\) of degree
+\(k\), let \(A_w\) be its unprojected ambient evaluation at the inputs \(u(x)/2\), and
+\(B_w=2^{-k}u(w(x,\ldots))\). Both have operator norm at most one by contractivity of the exact
+products and (A1). Write \(e_w=|A_w-B_w|_\Phi\), zero for leaves. For \(w=vw'\), put
+\(E=A_v-B_v,\ E'=A_{w'}-B_{w'}\), both hermitian of norm at most 2. Expand the difference into
+\(B_v\circ E'\), \(B_{w'}\circ E\), \(E\circ E'\) and \(B_v\circ B_{w'}-B_w\). For the first two
+use (A2). For the third, left multiplication in each of the two associative words costs at most
+2, yielding \(|E\circ E'|_\Phi\le e_v+e_{w'}\). For the last term use (A3) and (A1), after scaling
+its two inputs by the appropriate powers of two. This proves
+\[
+ e_w\le 3(e_v+e_{w'})+52\sqrt\eta+\gamma
+       \le 100^k(\sqrt\eta+\gamma).
+ \tag{A4}
+\]
+The second inequality follows by induction since both child degrees are at most \(k-1\), and
+\(k\ge2\) for the induction step. Thus a homogeneous polynomial of degree \(k\) and absolute
+coefficient sum \(L\) that vanishes in the ambient special algebra satisfies
+\[
+ |u(G(x,\ldots))|_\Phi\le L\,2^k100^k(\sqrt\eta+\gamma).
+ \tag{A5}
+\]
+This handles terms with a hole in both factors and uses the range condition only for the \(B\)'s.
+
+\step{2}{3} Glennie's degree-eight identity has an Albert witness of norm $1/27$.
+\pf In ordinary Jordan product notation set
+\[
+ U_x y=2x(xy)-x^2y,\quad [x,y]_+=2xy,\quad
+ \{a,b,c\}=2(a(bc)+c(ab)-b(ac)).
+\]
+Use \(G=H(x,y,z)-H(y,x,z)\), where
+\[
+ H(x,y,z)=\{U_xU_y z,z,[x,y]_+\}-U_xU_yU_z([x,y]_+).
+\]
+This is Glennie's \(G_8\) in McCrimmon, Def.~B.5.2 (p.~469) and Thm.~B.5.3 (p.~470). The
+coefficient sum in bracketed ordinary monomials is at most \(2(6\cdot3^2\cdot2+3^3\cdot2)=324\).
+In an associative envelope \(U_xy=xyx\) and the triple is \(abc+cba\); expanding leaves the word
+\(xyzyxzxy\) plus its reverse in \(H\), invariant under exchanging \(x,y\). This verifies the
+required special identity directly.
+
+Use \emph{one-based} Albert indices here. Write \(d[ij]\) for the Hermitian pair with
+coefficient \(d\) at \(ij\). Take
+\[
+ x=e_1-e_3,\quad y=(i[12]+j[13]+\ell[23])/3,\quad
+ z=(1[12]+1[23])/2 .
+\]
+These are contractions since each unit edge has norm one by squaring. For the Cayley--Dickson
+convention \((a,b)(c,d)=(ac-\bar d b,da+b\bar c)\), McCrimmon, \S B.5.2, pp.~471--473,
+substitution $(1')$ and the final formula of that subsection give an unscaled 13-entry
+\(2((ij)\ell-i(j\ell))=4k\ell\). The rescaling divides by \(3^3 2^2=108\). The separate rational
+calculation in \texttt{scratch/effective-A2/albert.py} computes the entire value
+\(G=(k\ell)[13]/27\); its square is $(e_1+e_3)/729$, so its exact norm is $1/27$.
+\step{2}{4} The upper and lower bounds on the witness contradict one another.
+\pf For a hermitian range element $r$, Kadison gives $|r|_\Phi\ge\|\Phi r\|$.
+Since $Pr=r$, the bound $\|P-\Phi\|_{sa}\le
+\frac32((1-4\eta)^{-1/2}-1)\le4\eta$ for $\eta\le1/16$ from
+\texttt{n1-spectral} and the preamble of \texttt{n1-holes} gives
+$\|\Phi r\|\ge(1-4\eta)\|r\|$. Taking $r=u(G)$ and using (A1) gives
+$|u(G)|_\Phi\ge(1-4\eta)/54>1/100$.
+By (A5) the same quantity is at most
+$324\cdot2^8 100^8\cdot 2\cdot10^{-35}<10^{-12}$.
+This proves step $\langle1\rangle1$.
+
+\step{1}{2} Take $\delta_1=\gamma/8=10^{-35}/8$ with the thresholds
+from $\langle1\rangle1$. A dictionary $\delta_1$-inclusion would satisfy
+both bounds in that step, which gives the first assertion.
+\pf Indeed, $1-\delta_1\ge1/2$, $1+\delta_1\le2$, and $\delta_1\le\gamma$.
+
+\step{1}{3} Suppose $J=F\oplus J'$ as a JB direct sum. The map
+$i:F\to J$, $i(x)=(x,0)$, is an isometric Jordan embedding by the maximum
+norm and coordinatewise product. A dictionary $\delta$-isomorphism
+$v:J\to R$ would give $u=vi$ satisfying $\langle1\rangle1$, even when
+$i(1_F)\ne1_J$.
+\pf Restriction along $i$ preserves the two norm bounds and the product
+error. If the isomorphism is given in the reverse direction $w:R\to J$,
+use $v=w^{-1}$. Its lower and upper norm bounds are $(1+\delta)^{-1}$
+and $(1-\delta)^{-1}$, respectively. For $a,b\in J$, apply $v$ to the
+product error for $w$ at $v(a),v(b)$ to obtain
+\[
+ \norm{v(a)\bullet v(b)-v(a\circ b)}
+ \le \delta(1-\delta)^{-3}\norm{a}\norm{b}.
+\]
+For $\delta\le\delta_1$ these norm bounds lie in $[1/2,2]$ and the
+error constant is at most $8\delta_1\le\gamma$. In either direction
+$\langle1\rangle1$ gives the contradiction, independently of $H$, $\Phi$ and $J'$.
+
+\qedstep{1} \pf Put $K=5+485R_B=19865600000005$. The small-defect
+interval of \texttt{t3-theorem}, step $\langle1\rangle1$, and
+\texttt{t3-linear-general}, step $\langle1\rangle2$, has upper endpoint
+\[
+ \min\left\{1/16,\ 10^{-1105}/485,\ 10^{-70},\
+        \frac{10^{-35}}{8\cdot485R_B},\ \frac{10^{-12}}{K}\right\}
+ =10^{-1105}/485>10^{-1108}.
+\]
+Indeed the fourth term exceeds $6\cdot10^{-50}$, the fifth exceeds
+$5\cdot10^{-26}$, and the second lies between $2\cdot10^{-1108}$
+and $3\cdot10^{-1108}$. Exact comparisons are recorded in
+\texttt{scratch/t2-effective/thresholds.py}. On the rounded interval,
+$485\eta\le\varepsilon_*$, $\delta=485R_B\eta\le\delta_1$ and
+$\eta\le\eta_1$. Thus N2 and steps $\langle1\rangle1$--$3$ supply the
+special model. With $\rho=\frac32((1-4\eta)^{-1/2}-1)\le4\eta$,
+the repair parameter satisfies
+\[
+ s=\eta+\rho+\delta\le K\eta\le K10^{-1108}
+ < (2000\cdot10^{65})^{-1}<10^{-12}.
+\]
+This verifies even the normalization bound in \texttt{t3-linear-general},
+step $\langle1\rangle9$ (the zero case there is exact).
+Its estimate $30000\cdot10^{65}s$ gives the stated linear coefficient.
+For the modulus in \texttt{t3-theorem} one also has
+$200000^2 K\eta_*<4$, so its local square-root slope is at most
+$2/\sqrt{\eta_*}$. Its large-defect bound is $2$.
+\end{proof}
