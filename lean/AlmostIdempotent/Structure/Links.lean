@@ -63,7 +63,7 @@ def Clique (S : Finset (Fin r)) : Prop := ∀ i ∈ S, ∀ j ∈ S, d.Linked i j
 theorem triangleDimensions (hm : d.Maximal) (S : Finset (Fin r)) (hc : Clique d S)
     (hs : 3 ≤ S.card) {i j : Fin r} (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j) :
     d.mixedDim {i} {j} ∈ [1, 2, 4, 8] := by
-  sorry
+  exact ApproxHurwitz.cliqueDimensions d (edgeForm d hm) (triangleClosure d hm) S hc hs hi hj hne
 
 /-- Four vertices force a small associator; the octonion witness excludes eight
 (t2-effective 3.2). -/

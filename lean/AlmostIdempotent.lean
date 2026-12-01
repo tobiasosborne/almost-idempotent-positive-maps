@@ -57,6 +57,7 @@ public import AlmostIdempotent.Resets.Newton
 public import AlmostIdempotent.Resets.Spin
 public import AlmostIdempotent.Resets.Spin.Trace
 public import AlmostIdempotent.Structure.Anchor
+public import AlmostIdempotent.Structure.ApproxHurwitz
 public import AlmostIdempotent.Structure.Assembly
 public import AlmostIdempotent.Structure.BlockTypes
 public import AlmostIdempotent.Structure.Certificates
