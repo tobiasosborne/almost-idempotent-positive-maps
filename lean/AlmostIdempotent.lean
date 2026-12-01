@@ -11,6 +11,7 @@ public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
+public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Bilinear
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -33,6 +34,11 @@ public import AlmostIdempotent.Approx.FirstIdempotent
 public import AlmostIdempotent.Approx.Peirce
 public import AlmostIdempotent.Approx.Products
 public import AlmostIdempotent.Approx.RankTwo
+public import AlmostIdempotent.Approx.RankTwo.Coordinates
+public import AlmostIdempotent.Approx.RankTwo.Form
+public import AlmostIdempotent.Approx.RankTwo.MiddleSquare
+public import AlmostIdempotent.Approx.RankTwo.Polarization
+public import AlmostIdempotent.Approx.RankTwo.Recognition
 public import AlmostIdempotent.Approx.Spectral
 public import AlmostIdempotent.Resets.Albert
 public import AlmostIdempotent.Resets.AlbertRotations
