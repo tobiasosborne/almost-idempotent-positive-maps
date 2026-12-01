@@ -1,0 +1,231 @@
+\nodehead{t2-blocks}{Block recognition and extension by a whole column}{draft}
+{\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-idempotent} (draft),
+\texttt{t2-peirce}, \texttt{t2-rank2}, \texttt{t2-bounded-dim} (accepted),
+B-reset input \texttt{t2-reset-bijective} (draft in
+\texttt{explore/reset-bijective.md}), HOS 2.6.3--5, 2.8.9--19}
+
+\begin{statement}
+Use $h,D$ and the maximal reset diagonal of \texttt{t2-uniformity}.
+Take $R\ge1$ bounding the output coefficients of both resets, with
+$D$ calculated using this $R$, and a fixed $0<\tau\le1/4$ within
+both input radii. Uniformly for sufficiently small $h$, a component
+$S$ has a unital $\tau$-isomorphism onto $B_S$ from $\R$ in size
+one, the spin factor $S_{1+\dim E_{ij}}$ in size two, and
+$H_{|S|}(K)$ in size at least three, with $K$ determined by the
+common link dimension. B-reset gives error $RDh$ for each such map.
+The same conclusion holds on any subset of at least three vertices of a
+component. In particular any reset model of an old matrix corner can
+be used in the extension step.
+\end{statement}
+\begin{proof}
+\step{1}{1} Construct the three initial models.
+\pf For one vertex the map $a\mapsto ap_i$ is multiplicative and onto,
+with norm distortion at most $Dh$ by the corner's unit-norm axiom.
+
+\step{2}{1} For two vertices $i,j$, any vanishing-defect limit of
+$B_{\{i,j\}}$ is the direct vector-space sum $\R p+\R q+V$ for the
+two scalar diagonal corners and their mixed space, by HOS 2.6.5.
+For $x\in V$, \texttt{t2-links} gives $x^2=\norm x^2(p+q)$.
+Thus polarization gives a real inner product on $V$ inducing its norm.
+The vector $p-q$ squares to the corner unit and annihilates $V$.
+Consequently $\R(p-q)+V$ is the vector part of a spin algebra with
+unit $p+q$ (declare $p-q$ a unit vector orthogonal to $V$).
+This is an algebraic description even for unbounded link dimension.
+In spin coordinates every nontrivial idempotent is $(1,w)/2$ for a
+unit vector $w$. The one-eigenspace of multiplication by this element
+is its line: solving $L_{(1,w)/2}(a,v)=(a,v)$ gives $v=aw$. The
+zero-eigenspace is the one-eigenspace for its complement, also a line.
+
+\step{2}{2} In each finite two-vertex corner choose a nontrivial
+idempotent $u$ by \texttt{t2-idempotent}, using its exact unit and
+dimension $2+\dim E_{ij}$. Both $u$ and $p_{\{i,j\}}-u$ have norm at
+least $(1+Dh)^{-1}$ and at most $(1-Dh)^{-1}$. In the spin limit $[u]$
+is therefore nontrivial. The single-operator spectral projections at
+$0,1$ of $L_u$ for the product of this corner induce the corresponding
+exact projections in the limit: apply the localization bounds of
+\texttt{t2-peirce} with error $Dh$, as in \texttt{t2-uniformity},
+using the polynomials $2z^2-3z+1$ and $2z^2-z$. Both ranges thus
+have dimension one at sufficiently small universal defect, by the
+fixed-dimension test in \texttt{t2-links}. This calculation only
+tests the hypotheses of rank-two recognition; the model target is the
+original $B_{\{i,j\}}$ throughout. For $Dh\le10^{-14}$ the accepted
+\texttt{t2-rank2} gives a $130000Dh$-isomorphism, with spin parameter
+$1+\dim E_{ij}$ by dimension. Choose $130000Dh<\tau$.
+No map from an unbounded spin domain was lifted from the limit.
+
+\step{2}{3} For three vertices the dimension count is $3+3k\le27$.
+In a putative failure sequence fix $k$ on a subsequence. Apply the
+compactness construction of \texttt{t2-bounded-dim},
+steps $\langle1\rangle1$--$3$, with $d=27$. It gives common real
+coordinates, a limiting JB-algebra $J$, and unital bijections
+$J\to B_S$ of error tending to zero. Their induced map identifies
+$J$ with the whole corner ultraproduct since the domain is fixed and
+the inverses are bounded. The three-point identification of
+\texttt{t2-links} gives this particular $J\cong H_3(K)$, with
+$\dim_\R K=k$. A Jordan isomorphism between finite-dimensional
+JB-algebras is isometric: apply its bound and the inverse bound to
+successive squares and take roots. Composition supplies the required
+$\tau$-isomorphisms. The unmarked compactness statement alone would
+not determine $K$.
+
+\step{1}{2} Set up the uniform extension. If it failed at arbitrarily
+small $h$, choose failures with $h_n\to0$. Fix $K\in\{\R,\C,\Hq\}$
+on a subsequence. Write $m_n=|S_n|\ge3$, $j_n$ for the new vertex,
+$P=[p_{S_n}]$, $q=[p_{j_n}]$, and $B=U_{P+q}A_{\mathcal U}$.
+The source is $M=(H_{m_n+1}(K))_{\mathcal U}$; denote its old unit
+by $P'$, its last diagonal by $q'$ and its old corner by $M_0$.
+The given $RDh_n$-isomorphisms $\alpha_n:H_{m_n}(K)\to B_{S_n}$
+induce an onto isometric Jordan isomorphism
+$\alpha:M_0\to U_P B$. This follows from the uniform corner
+identification and the bound $(1-RDh_n)^{-1}$ on inverse norms.
+
+\step{2}{1} Choose $i_n\in S_n$, $p=[p_{i_n}]$. It has scalar corner
+and is linked to $q$. Choose unit vectors $t_n\in E_{i_nj_n}$ and
+put $t=[t_n]$. Then $t^2=p+q$ by \texttt{t2-links}. Pull $p$ back to
+$p'=\alpha^{-1}p$, represented, for example, by
+$\alpha_n^{-1}Q_{S_n}p_{i_n}$. These Hermitians are bounded and
+asymptotically idempotent along $\mathcal U$. In an orthonormal
+eigenbasis cut their real eigenvalues at $1/2$: a bounded real
+number whose idempotence defect tends to zero approaches $\{0,1\}$,
+uniformly on the spectrum. This gives representative projections.
+Their ranks equal one along $\mathcal U$: rank zero would give $p'=0$,
+and rank at least two allows a splitting into orthogonal nonzero
+projections by taking a line and its complement in the range, contrary
+to the scalarity of $U_{p'}M_0$. Modify data off this member of
+$\mathcal U$ as needed. In each old space choose an orthonormal basis
+with this line first and a second line $h'_n$ next. Let $t'_n$ be the
+symmetric matrix unit between the first and last line, and $s'_n$
+that between the first and second. Both use real entries $1$.
+Write $s=\alpha([s'_n])$, $s'=[s'_n]$, $t'=[t'_n]$, $h'=[h'_n]$.
+
+\step{1}{3} A finite-corner extension can be made to agree with the
+entire old map on that corner. Suppose $g'=[g'_n]\le P'$ is represented
+by old projections of a fixed rank $l\ge3$ containing the two old
+anchors. Put $g=\alpha(g')$. There is an isometric Jordan isomorphism
+\[
+ \gamma_g: U_{g'+q'}M\longrightarrow U_{g+q}B
+\]
+agreeing with $\alpha$ on $U_{g'}M_0$, taking $q'$ to $q$ and $t'$ to $t$.
+\pf Choose bases in $g'_n$ extending the two old vectors. Then the
+source is $H_{l+1}(K)$ by compactness of the fixed matrix unit ball.
+Use as target frame the images of its $l$ old diagonal units and $q$.
+Their sum is $g+q$. From the first old atom prescribe links to every
+other one by taking the images under $\alpha$ of the real symmetric
+matrix units, and prescribe $t$ to the last. Their squares have the
+required values in the target. Thus these are precisely the choices
+permitted in HOS 2.8.10 in the proof of 2.8.9.
+
+\step{2}{1} Verify compatibility of the coefficient algebra. For old
+indices the symmetrized units constructed in HOS 2.8.10--11 agree with
+the old ones, since those off the chosen star are twice a product of
+star links. For an old transposition its symmetry in the larger corner
+is the old symmetry plus $q$. Its quadratic operator restricted to the
+old corner is the old quadratic operator, by orthogonality and the
+formula for $U$. Thus the equivariant families of HOS (2.87) restrict
+to equivariant old families. Evaluation on edge $(1,2)$ is a linear
+bijection onto the same mixed space for both families by 2.8.14--15:
+that space lies in $U_gB$ by (2.70). Restriction is consequently a
+bijection. It respects reversal of an edge, the involution (2.88),
+and multiplication (2.89), since for each ordered old edge there is
+a third old index to use in that equation. It preserves the unit
+family by 2.8.16. Diagonal reconstruction agrees too: 2.8.18 recovers
+the coefficient of an old diagonal entry $a$ by $2a\circ t_{ij}$
+on an old edge.
+
+\step{2}{2} In the old source a coefficient $c\in K$ has family
+$c e_{ij}+c^*e_{ji}$ on ordered edges in the chosen bases.
+Transporting those families by $\alpha$ gives the coefficient
+identification with the old target, since $\alpha$ preserves the
+specified units, their symmetries and products. Compose with inverse
+restriction from the preceding step to identify $K$ with the full
+target coefficient algebra. The assembly of entries in HOS 2.8.19
+now gives $\gamma_g$, including its old restriction on all coefficients.
+The coefficient $1$ on the first-to-last edge gives $t$, and the
+last diagonal unit gives $q$. Both spaces are finite-dimensional by
+this algebraic identification, so the successive-squares argument of
+Step~1 gives isometry. These isomorphisms are used only inside the
+exact limit.
+
+\step{1}{4} Give a representative formula on the growing domain.
+Decompose a source input $X$ into its old compression $x$, last
+diagonal $\lambda q'$, and self-adjoint last column $Z_b+Z_p$.
+Here $Z_p$ uses just the first old row and $Z_b$ uses the other old
+rows, together with the corresponding adjoint entries in the last row.
+In the following computation $a\diamond b=2(a\circ b)$. Form the old
+matrices $z=Z_b\diamond t'$ and $a=(Z_p\diamond s')\diamond t'$.
+Define
+\[
+ F(X)=\alpha(x)+\lambda q+\alpha(z)\diamond t+
+                  s\diamond(\alpha(a)\diamond t).
+\]
+\pf In the source the real unit $t'$ moves the last-column entries
+of $Z_b$ onto the first old column and back by two successive doubled
+products. For $Z_p$ the moves with $s',t',t',s'$ send its ordered
+edge $(1,{\rm last})$ through $(2,{\rm last}),(2,1),
+(2,{\rm last}),(1,{\rm last})$. In a doubled product with the
+symmetric unit one matrix product moves the indicated entry and the
+reverse matrix product moves its adjoint. The coefficients return
+unchanged, including quaternionic ones. Thus on $U_{g'+q'}M$ the
+formula equals $\gamma_g$ for every $g'$ in Step~3.
+
+\step{2}{1} At stage $n$ use these exact matrix compressions, row
+projections and source products, $\alpha_n$, $p_{j_n}$, $t_n$ and
+$\alpha_n(s'_n)$. Use twice the working ambient product in the target
+and apply $Q_{S_n\cup\{j_n\}}$ to the whole sum. These are linear
+maps $F_n$ inducing precisely $F$, since the exact target projection
+acts identically on the terms (Peirce closure in $U_{P+q}B$).
+The old compression and both column extractions have norm at most one:
+the self-adjoint column has norm the length of its vector and this
+is at most $\norm X$. When $RDh_n\le1/4$ the norm of $\alpha_n$ is
+at most two, and all indicated target multiplications have bilinear
+norm at most four after doubling. Each source doubled product with
+an anchor has norm at most two. These bounds and $\norm Q\le320$
+give $\norm{F_n}\le320(2+2+16+256)<10^5$, independently of $m_n$. Unitality is exact since
+$Q_{S_n\cup\{j_n\}}(p_{S_n}+p_{j_n})=p_{S_n\cup\{j_n\}}$.
+This supplies representatives before any assertion about the
+multiplicative error on an entire matrix ball.
+
+\step{1}{5} Check multiplicativity of $F$ for unrestricted inputs.
+\pf Products of two old inputs are respected by $\alpha$. The last
+diagonal annihilates the old corner in source and target. Any two
+column vectors together with the two anchors and a third old basis
+vector span a right $K$-space of dimension between three and five at
+each index. Its orthogonal projections have constant rank on a member
+of $\mathcal U$. Thus products among the corresponding columns and
+the last diagonal are covered by a single $\gamma_g$ of Step~3.
+
+\step{2}{1} For an old $x=[x_n]$ and a column $Z$, first choose such
+a $g'$ supporting the column vector and containing the anchors. Let
+$f'_n$ project onto the sum of the range of $g'_n$ and its image under
+$x_n$. The rank is at most $2l$ and constant along $\mathcal U$ after
+restriction. Put $x_f=[f'_nx_nf'_n]$. Then $(x_n-f'_nx_nf'_n)g'_n=0$
+by construction, and the adjoint equality also holds. Hence $x-x_f$
+belongs to the old corner of $P'-g'$, and its product with $Z$ is zero.
+Its image under $\alpha$ belongs to the corner of $P-g$ and annihilates
+$F(Z)\in U_{g+q}B$ by HOS 2.6.3. On $x_f,Z$ the result holds by
+Step~4 applied with $f'=[f'_n]$. This proves the mixed identity for
+the original $x$. Bilinearity exhausts all products.
+
+\step{1}{6} $F$ is isometric. For a pure column, Step~3 gives its
+norm exactly and places its image in the $P,q$ mixed space (within the
+finite corner it is mixed for $g,q$, and $P-g$ annihilates it).
+The old part and the scalar part are separately isometric. Recover the
+three images in $B$ using $U_P,U_q,I-U_P-U_q$, of norms at most
+$3,3,7$. Thus $\norm X\le13\norm{F(X)}$ by the triangle inequality.
+The forward bound is supplied by the formula. Apply both bounds to
+successive squares of $X$ and use Step~5 and the exact JB square norm
+to obtain equality after taking roots.
+\pf By the representative test, the $F_n$ are $\tau$-inclusions on a
+member of $\mathcal U$. The integer dimension formula
+$m_n+1+\binom{m_n+1}{2}\dim_\R K$ for the target equals the
+dimension of the source. Thus these maps are onto, contradicting
+failure. This supplies one universal extension threshold for all $m$.
+
+\qedstep{1} \pf B-reset the initial bijection in its own corner.
+For larger blocks start at three chosen vertices and extend by one
+at a time, applying B-reset to the enlarged bijection each time.
+All target corners came from the single diagonal in the whole algebra
+and all have defect at most $Dh$. Every old map entering Step~2 thus
+has the same error bound $RDh$, regardless of the number of earlier
+extensions. Step~2 chooses its anchors anew for that old map.
+\end{proof}

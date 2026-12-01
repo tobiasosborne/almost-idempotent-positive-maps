@@ -106,3 +106,106 @@ what the dag row and plan claim, and the declared dependency is never used.
     lie within the stated bounds.
 - **Identity xy = L_e(x⋆y)**, used in Gap 1's fix: immediate from the definition of ⋆ in t2-class-unit. So
   p⋆q = 0 implies pq = 0, and p⋆p = p implies p² = ep.
+
+---
+
+# Review of t2-idempotent — round 2
+Verdict: ACCEPT
+
+Reviewer: Claude Opus 5.5 (xhigh). Read: the revised `nodes/t2-idempotent.tex` (commit 701503c, diffed line by line
+against the round-1 version), the round-1 review above, plan v2 ⟨1⟩4⟨2⟩2, the accepted `nodes/t2-class-unit.tex`,
+dictionary version 1, the current dag row, and council/r2-astra.md A8 (the approximate-unit obstruction the plan
+cites).
+
+**Gap 1 is fixed.** The node now states its exact-unit result together with an approximate-unit corollary
+(ε ≤ 1/80), proved in a new step ⟨1⟩4 that actually uses t2-class-unit. The corollary claims exactly what follows:
+exact idempotents for ⋆, and in the original product an exact orthogonality pq = 0 together with an ε‖r‖-idempotent,
+**not** an exact idempotent. This matches plan v2 ⟨1⟩4⟨2⟩2 ("the idempotent is carried back as an
+O(ε)-idempotent of the original product") and the restated dag row (exact unit ⇒ exact idempotent; false with an
+approximate unit, A8). No overclaim remains. Every round-1 nit is addressed or harmless. The parts unchanged since
+round 1 have not regressed.
+
+## Gaps
+None.
+
+## Nits
+1. **Dictionary (Rule 1).** "Exact unit" and "nonscalar" are now defined in a "Proposed dictionary entry" remark
+   inside the node. The orchestrator should move both into `dictionary.tex`, which t2-class-unit also needs for
+   "exact unit", and then delete the remark, so that nothing is defined in a node.
+2. **Citing t2-class-unit.** The accepted *statement* of t2-class-unit only says "a norm-only 20ε-JB-algebra
+   structure … same e, exact unit of norm one". The specific structure (⋆ = L_e⁻¹(xy), ‖·‖' = ‖·‖/‖e‖) is given in
+   its proof step ⟨1⟩2 and in its dag row. Step ⟨1⟩4 relies on that specific structure, so it should cite
+   "t2-class-unit, step ⟨1⟩2", or t2-class-unit's statement should name the structure. This is wording only; the
+   mathematics is right.
+3. **Absolute defect for downstream use.** The dictionary's δ-idempotent is absolute: ‖p² − p‖ ≤ δ. Combining the
+   corollary's ‖r² − r‖ ≤ ε‖r‖ with ‖r‖ ≤ h(1 − 20ε)^{−1/2} and h ≤ 1 + ε gives δ ≤ (81/80)(4/3)^{1/2} ε < 1.17ε
+   for ε ≤ 1/80. One clause stating "r is a 2ε-idempotent in the dictionary sense" would let t2-peirce be applied
+   without re-deriving it.
+4. **Dag row.** The row describes only the exact-unit statement. Append the corollary (approximate unit, ε ≤ 1/80:
+   nonscalar p + q = e, pq = 0 exactly, ‖r² − r‖ ≤ ε‖r‖), so that downstream nodes can cite it by row.
+5. **Simpler exact-unit upper bound (optional).** For any nonzero exact idempotent r, the lower square bound alone
+   gives ‖r‖ = ‖r²‖ ≥ (1 − ε)‖r‖², so ‖r‖ ≤ (1 − ε)^{−1}. The downstream drafts (t2-uniformity ⟨1⟩3, t2-blocks
+   ⟨2⟩2) quote this form. Note that the *stated* bound 1 + 4ε/3 does **not** imply (1 − ε)^{−1} for small ε. For
+   example, at ε = 0.01, 1.0133 > 1.0101. The downstream drafts derive it themselves, so nothing breaks, but
+   adding the one-line bound to the statement would make the citation direct.
+
+## Checked
+- **Round-1 nits.**
+  - κ = 0 is now excluded explicitly.
+  - The case dim V = 1 is now spelled out: F(v) ∈ V ∩ v^⊥ = {0}.
+  - The constant 1 + 7ε/6 is now in the proof: (1 + ε + 1 + 4ε/3)/2 = 1 + 7ε/6. The statement keeps the weaker,
+    still true 1 + 4ε/3.
+  - p, q ∉ ℝe now follows from s ∉ ℝe.
+  - The unused-dependency problem is gone: t2-class-unit is used in ⟨1⟩4.
+- **⟨2⟩2: the new mod-two argument.** It is correct. Vertices ±e_i (i = 1…n+1). Facets: F_σ = conv{σ_i e_i},
+  σ ∈ {±1}^{n+1}, each parametrized on Δⁿ with its vertices in coordinate-index order and radially projected.
+  - **Cycle.** The j-th face of F_σ equals the j-th face of F_{σ'}, where σ' flips coordinate j. This works because
+    the ordering is by index, so the face maps agree. Hence ∂ cancels in pairs mod 2.
+  - **Fundamental class.** The sum of the facets of a triangulation represents the mod-two fundamental class.
+  - **Image under c is zero.** F_{−σ} is the antipodal image of F_σ with the same vertex ordering, so c∘F_σ =
+    c∘F_{−σ} as singular simplices. Then c_# of the cycle is zero already at chain level.
+  - **Conclusion.** f_* = f̄_* c_* = 0, which contradicts f ≃ id.
+  - This makes "lift a triangulation" concrete, as round 1 asked.
+- **Corollary hypotheses.** ε ≤ 1/80 ≤ 1/8 meets t2-class-unit's threshold. It gives (A, ⋆, ‖·‖/h, e) with exact
+  unit, ‖e‖' = 1 and defect η = 20ε ≤ 1/4, which is the threshold of the exact-unit statement. Step ⟨1⟩2 then has
+  coefficient 2η/(1 − η) ≤ 2/3. The space is unchanged, so dim A > 1 and V ∩ ℝe = {0} carry over. L_e is invertible
+  because ‖L_e − id‖ ≤ ε < 1.
+- **pq = 0 exactly, in the original product.** By the definition x⋆y = L_e⁻¹(xy), every xy = L_e(x⋆y). Hence
+  pq = L_e(p⋆q) = L_e(0) = 0. This uses no estimate; it is a linear identity.
+- **r² = er and the defect bound.** r² = L_e(r⋆r) = L_e r = er. Then ‖r² − r‖ = ‖er − r‖ ≤ ε‖r‖ by the original
+  approximate-unit axiom, with the original ε rather than 20ε. ✓.
+- **Lower norm bound.** ‖r‖' = ‖r⋆r‖' ≤ (1 + η)(‖r‖')² with r ≠ 0 gives ‖r‖' ≥ (1 + η)^{−1}, so
+  ‖r‖ ≥ h/(1 + 20ε). ✓
+- **Upper norm bound.** s = 2p − e and s⋆s = e give 1 = ‖e‖' ≥ (1 − η)(‖s‖')², so ‖s‖' ≤ (1 − η)^{−1/2}. Then
+  ‖r‖' ≤ (‖e‖' + ‖s‖')/2 ≤ (1 − η)^{−1/2}, because (1 − η)^{−1/2} ≥ 1. The same holds for q = (e − s)/2.
+  ‖e − 2p‖ = ‖s‖ ≤ h(1 − 20ε)^{−1/2}. ✓ The relations p + q = e and e − 2p = −s are linear, so they do not depend
+  on the product.
+- **Nonscalar.** ℝe is the same line for both products, so p, q ∉ ℝe transfers verbatim. ✓
+- **Consistency with A8.** A8 says a small perturbation of a spin product (the vector part twisted by I + tR) can
+  keep the approximate unit and destroy every nontrivial idempotent of the original product. The corollary claims
+  only ε‖r‖-idempotence in the original product, so it is consistent with A8.
+- **Numerics.** Script in the session scratchpad, not committed.
+  - **Setup.** 100 random algebras on S₃ (dim 4, norm |a| + |v|): the Jordan product plus a random symmetric
+    perturbation with entries up to 0.01, with e = (1, 0) only an approximate unit. Built L_e and ⋆. Located a zero
+    of F by least squares with restarts (all residuals < 1e-12), then built y, κ, s, p and q exactly as in the
+    proof.
+  - **Results.**
+    - max ‖p⋆p − p‖, ‖q⋆q − q‖, ‖p⋆q‖, ‖pq‖ (original product) and ‖p² − ep‖ were all ≈ 1.8e-13.
+    - κ ∈ [0.991, 1.012].
+    - ‖r² − r‖/(ε_u‖r‖) ≤ 0.93, where ε_u = ‖L_e − id‖ is computed over the extreme points of the unit ball. The
+      ratio is not near 0, so the original product is genuinely only approximately idempotent, as stated.
+    - ‖r‖/[h/(1 + 20ε̂)] ≥ 1.019, ‖r‖/[h/√(1 − 20ε̂)] ≤ 0.990 and ‖e − 2p‖/[h/√(1 − 20ε̂)] ≤ 0.991, where ε̂ is a
+      lower estimate of the true defect, which makes these checks stricter than the statement.
+- **Regression check.** The diff against the round-1 version changes only:
+  - the title;
+  - the added remark;
+  - the corollary in the statement;
+  - ⟨2⟩2 (dim V = 1 clause and the cross-polytope argument);
+  - ⟨1⟩2 (κ = 0 clause);
+  - ⟨1⟩3 (nonscalar, 7/6, the symmetry sentence moved);
+  - the new ⟨1⟩4 and the QED.
+
+  The exact-unit statement and steps ⟨1⟩1–⟨1⟩3 are mathematically unchanged from the version verified in round 1.
+- **Downstream.** The drafts t2-uniformity ⟨1⟩3 and t2-blocks ⟨2⟩2 apply the *exact-unit* statement to corners
+  whose unit has already been made exact. That is a correct use of what is proved here. See nit 5 for their norm
+  bound.

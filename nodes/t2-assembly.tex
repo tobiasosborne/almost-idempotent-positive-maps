@@ -1,0 +1,101 @@
+\nodehead{t2-assembly}{Binary assembly and the conditional structure theorem}{draft}
+{\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks},
+\texttt{t2-class-unit}, \texttt{t2-idempotent}; C-reset
+\texttt{t2-reset-linf} and B-reset \texttt{t2-reset-bijective}
+(\texttt{explore/reset-bijective.md}) as inputs}
+
+\begin{statement}
+Assume the class and exact-unit first-idempotent lemmas and the two
+existence-form resets of plan version 2, step $\langle1\rangle4$.
+Let $R_C,R_B$ and $t_C,t_B>0$ denote the output coefficients and
+fixed input radii of the resets, respectively. B-reset is for a
+unital bijection from the same exact JB-algebra onto a norm-only target,
+including a finite supremum direct sum as source. Then there exists a
+universal $\varepsilon_*>0$ such that every finite-dimensional norm-only
+$\varepsilon$-JB-algebra with $0\le\varepsilon\le\varepsilon_*$
+admits a dictionary $R_B\varepsilon$-isomorphism from a finite
+supremum direct sum of scalars, spin factors, classical Hermitian
+matrix algebras and $H_3(\Oc)$. The threshold obtained here is
+non-effective. With the coefficients in the cited B-reset draft,
+$R_B=4096\cdot10^{300003}$ suffices conditionally, including for
+sums containing exceptional blocks.
+\end{statement}
+\begin{proof}
+\step{1}{1} Fix all tolerances before assembling. Put
+$R=\max(1,R_C,R_B)$, $\tau=\min(1/4,t_C/2,t_B/2)$,
+$b=1+192R$, $D=2\cdot10^{11}b$. Let $A_0$ denote the original
+target and $A$ its exactly unital, unit-norm-one normalization by
+\texttt{t2-class-unit}; write $h=20\varepsilon$ for the working defect.
+Form all $B_S$ in $A$ using \texttt{t2-uniformity}, including
+$B_{[r]}=A$. By \texttt{t2-blocks}, each component $I$ has a
+unital bijection from its exact model $J_I$ onto $B_I$ with error
+at most $RDh$ after B-reset.
+
+\step{1}{2} There is a uniform positive threshold in $h$ for merging
+any two disjoint nonempty unions of components $S,T$ once their
+models have error at most $RDh$. Let $u:J_S\to B_S$ and
+$v:J_T\to B_T$ be those bijections, where $J_S,J_T$ carry their
+exact JB norms. On the maximum direct sum use the linear formula
+\[
+ w(x,y)=Q_{S\cup T}\big(u(x)+v(y)\big).
+\]
+\pf Its norm is at most $640(1+RDh)$ and its unit is
+$Q_{S\cup T}(p_S+p_T)=p_{S\cup T}$.
+In any failure sequence $h_n\to0$, $[u_n]$ and $[v_n]$ are onto
+isometric homomorphisms to the one-corners of the orthogonal limit
+projections $[p_S],[p_T]$. Each product and norm is identified by
+\texttt{t2-uniformity}. The two corners annihilate each other and
+the sum has maximum norm by the successive-squares calculation there.
+Both lie in the one-corner of the sum projection, on which the induced
+$[Q_{S\cup T}]$ acts identically. Thus the explicit $w_n$ induce
+an isometric homomorphism. The representative test gives a
+$\tau$-inclusion on a member of the ultrafilter. Each $E_{S,T}=0$
+by the integer sum over absent cross edges in \texttt{t2-links}.
+Consequently $\dim B_{S\cup T}=\dim J_S+\dim J_T$ at the finite
+stages. This proves bijectivity and contradicts failure. Neither
+model in this argument requires a fixed dimension or a basis lift.
+
+\step{2}{1} In a binary tree with the components as leaves, apply Step~2
+at each internal vertex, then B-reset in $B_{S\cup T}$ with its own
+product and unit. The input radius is respected by $\tau<t_B$ and
+the output bound is $R_BDh\le RDh$ at every vertex because the
+corner was constructed directly in $A$. The merge threshold tests all
+admissible pairs at once. Induction uses it at the same $h$ at all
+vertices, so the tree height does not enter either bound. With one
+component there is already a bijection from Step~1. In either case
+the reset at the working root has error at most $R_B h$ since that
+root is $A$ itself of defect $h$.
+
+\step{1}{3} Recover the original output coefficient for an approximate
+ambient unit. Write $a=\norm e_{A_0}$, $\norm z'=\norm z/a$ and
+$x\star y=L_e^{-1}(xy)$ for the normalized norm and product.
+Let $f:J\to A$ be the reset map at the working root and
+$\rho=R_B h$. The same linear bijection to $A_0$ fixes the designated
+unit and its norm distortion is at most $\varepsilon+(1+\varepsilon)\rho$.
+For contractions $x,y\in J$, use $xy$ here for their source product.
+The original target product of $f(x),f(y)$ minus $f(xy)$ equals
+\[
+ L_e\big(f(x)\star f(y)-f(xy)\big)+(L_e-I)f(xy).
+\]
+\pf Its original norm is bounded by
+$a((1+\varepsilon)\rho+\varepsilon(1+\rho))$ because
+$\norm{L_e-I}\le\varepsilon$ and $\norm{xy}\le1$.
+For $\varepsilon\le1/8$ both errors are at most
+$2(\rho+\varepsilon)$. Once this is below $t_B$, B-reset this
+bijection onto the entire original $A_0$ (the full corner).
+It gives $R_B\varepsilon$ in the original product and norm.
+
+\qedstep{1} \pf Choose $\varepsilon_*$ small enough that
+$\varepsilon\le1/8$, $Rh\le1/4$, $h+8Rh\le1$,
+$bh\le10^{-14}$, $Dh\le10^{-14}$, $130000Dh<\tau$,
+$RDh<\tau$, and $2(R_Bh+\varepsilon)<t_B$ throughout the closed
+interval. Impose also the single uniform smallness thresholds of
+\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks}
+and Step~2 (and any small target-defect thresholds in the reset
+inputs, at defect $Dh$). Half the minimum of the resulting positive
+bounds works, with the factor 20 converting working bounds to
+original defects. The only non-bijective reset used in the four nodes
+is C-reset on the maximal coordinate diagonal. No displacement
+estimate is needed. The non-effective bounds enter through the
+fixed-tolerance contradiction arguments, before any iteration.
+\end{proof}

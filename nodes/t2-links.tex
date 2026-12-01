@@ -1,0 +1,126 @@
+\nodehead{t2-links}{Mixed Peirce dimensions and connected components}{draft}
+{\texttt{t2-uniformity}, HOS 2.6.2--5, 2.7.8, 2.8.1, 2.8.9--20}
+
+\begin{remark}[Proposed dictionary entry]
+For disjoint subsets of the reset diagonal, $E_{S,T}$ denotes the range
+of the rounded mixed projection in Step~1. Write $E_{ij}$ for singleton
+arguments. Linking means $i=j$ or $E_{ij}\ne0$.
+\end{remark}
+\begin{statement}
+At sufficiently small universal defect in the setting of
+\texttt{t2-uniformity}, for pairwise disjoint $S,T,W$ one has
+\[
+ \dim B_{S\cup T}=\dim B_S+\dim B_T+\dim E_{S,T},\qquad
+ \dim E_{S\cup T,W}=\dim E_{S,W}+\dim E_{T,W}.
+\]
+Linking is an equivalence relation. In a component of size at least
+three the dimensions of all distinct links have a common value
+$k\in\{1,2,4,8\}$. Among these components, $k=8$ requires size three.
+A two-vertex component allows every positive integer link dimension.
+\end{statement}
+\begin{proof}
+\step{1}{1} Round $F=4L_{p_S}L_{p_T}$ using the single working
+ambient product. In any vanishing-defect limit the orthogonal
+projections $p=[p_S],q=[p_T]$ give a decomposition for $p,q,1-p-q$.
+HOS 2.6.5, (2.70), makes $4L_pL_q$ the identity on the mixed
+$p,q$ space and zero on all other components. Omit zero frame members,
+with zero mixed range when either argument vanishes. Thus
+$\norm{F^2-F}=o(1)$ uniformly, by testing operators on near-norming
+vectors as in \texttt{t2-uniformity}. For sufficiently small defect set
+\[
+ H_{S,T}=\tfrac12\{I+(2F-I)(I+4(F^2-F))^{-1/2}\},\qquad
+ E_{S,T}=H_{S,T}A .
+\]
+\pf The norm-convergent binomial series is valid for
+$4\norm{F^2-F}<1/2$. All factors commute and $(2F-I)^2=I+4(F^2-F)$,
+so the signed term squares to $I$. Hence $H_{S,T}$ is a real projection.
+The series differs from $I$ by $o(1)$ and $F$ is uniformly bounded,
+so $H_{S,T}-F=o(1)$ in norm. Its range ultraproduct is the exact mixed
+space. This single formula also gives zero for empty arguments.
+
+\step{1}{2} The dimension identities hold as finite-stage integer equalities.
+\pf For the first identity let the list of source projections be
+$(Q_S,Q_T,H_{S,T})$ and the target projection $Q_{S\cup T}$. For the
+second take $(H_{S,W},H_{T,W})$ and $H_{S\cup T,W}$. In either case
+map the maximum direct sum of the source ranges into the target by
+projecting the sum. In the reverse direction apply the list of source
+projections to the target vector. Both maps have bounded norm since
+the list has length at most three. In the limit each composition is the
+identity: apply (2.70) on the decomposition for $p_S,p_T,p_W$ and their
+complement, with symbols here denoting limit projections. In particular
+$4L_{p_S+p_T}L_{p_W}$ selects precisely the two indicated components.
+Thus both finite-stage compositions differ from their identity by
+less than $1/2$ on a member of the ultrafilter. Neumann inversion gives
+both surjectivity and injectivity there. A sequence violating either
+equality gives a contradiction. Using just $H_{S,T}$ as source and
+$H_{T,S}$ as target proves $\dim E_{S,T}=\dim E_{T,S}$, since their
+limits coincide. These arguments use formulas for both directions even
+when the dimensions grow.
+
+\step{2}{1} Repeated integer addition, now in a single finite algebra,
+gives $\dim E_{S,T}=\sum_{i\in S,j\in T}\dim E_{ij}$ and
+\[
+ \dim B_S=|S|+\sum_{i<j,\ i,j\in S}\dim E_{ij}
+\]
+by scalarity of singletons. Thus absence of cross links implies a zero
+mixed space for the whole pair. No approximate operator identity has
+been iterated.
+
+\step{1}{3} Test transitivity on three indices.
+\pf In any failing sequence choose a triple of distinct indices with
+two links present and the third absent. The limit singletons are scalar
+corners. A mixed range is nonzero in the limit precisely when it is
+nonzero on a member of the ultrafilter, by choosing unit representatives
+in those ranges. For distinct scalar-corner projections $p,q$ and
+nonzero mixed $x$, (2.68) gives $x^2=a p+b q$. The identity
+$[L_x,L_{x^2}]p=0$ gives $(a-b)x/4=0$. Thus $a=b$ and
+$|a|=\norm x^2$, since $p+q$ is a nonzero projection of norm one.
+If $a<0$, the square of $\sqrt{-a}(p+q)$ cancels $x^2$, contradicting
+the JB square-sum inequality. A unit $x$ therefore has $x^2=p+q$,
+which is strong connection in HOS 2.8.1. HOS 2.8.20 inside the triple
+corner supplies the missing connection, a contradiction. Together with
+Step~2 and the diagonal clause this gives the equivalence relation.
+
+\step{1}{4} Identify each exact three- or four-point clique corner.
+\pf For a sequence of such cliques fix the number $l=3$ or $4$.
+Their limit projections sum to the unit of the corner and are
+orthogonal and strongly connected by Step~3. HOS 2.8.9 gives a
+Jordan matrix algebra $H_l(K)$ carrying the specified projections
+to its diagonal units (construction 2.8.10--19). The diagonal corners
+are scalar, so $K_{sa}=\R1$ by 2.8.18. For $c\ne0$ the self-adjoint
+matrix with entries $c,c^*$ at $12,21$ represents a nonzero link.
+Its square has second entry $c^*c$ and Step~3 makes this a strictly
+positive scalar. The hypotheses of HOS 2.7.8 now give
+$K=\R,\C,\Hq,\Oc$ up to $*$-isomorphism, omitting $\Oc$ for $l=4$.
+Evaluation on an ordered edge in 2.8.15 identifies every mixed space
+linearly with $K$. Finiteness of these spaces is a conclusion.
+
+\step{2}{1} If the ultraproduct of finite-dimensional spaces has
+dimension $k<\infty$, their dimensions are $k$ on a member of the
+ultrafilter. Indeed, dimensions at least $k+1$ allow $k+1$ unit
+vectors successively at distance at least $1/2$ from the earlier span.
+Their classes are independent by testing the last nonzero coefficient.
+If dimensions are below $k$, representatives of a limit basis have
+a finite-stage relation with maximum coefficient one. Compactness
+of the coefficient sphere gives a nonzero limiting relation.
+This proves the assertion, including $k=0$ by the unit-vector test.
+
+\qedstep{1} \pf A sequence of offending triples or quadruples
+contradicts Step~4 and the dimension test. In a finite clique all
+incident edges belong to a triangle when its size is at least three,
+and equality of integer dimensions propagates from edge to edge.
+Every edge in a clique of size at least four lies in a quadruple.
+There are only finitely many local failure tests, independent of the
+total rank.
+\end{proof}
+\begin{remark}
+The unqualified dimension restriction in plan step $\langle2\rangle8$
+fails in size two. In the exact spin factor $S_{k+1}$ take a unit vector
+$w$ and the diagonal pair $(1,\pm w)/2$. The mixed vectors are
+$(0,v)$ with $v\perp w$, of dimension $k$. The idempotent equation
+shows that every proper nonzero idempotent is $(1,u)/2$ for a unit $u$,
+whose only nonzero orthogonal idempotent is its complement. Thus the
+rank is two. At zero defect C-reset would turn any larger eligible
+diagonal into an exact one. In particular both $k=3$ and $k=8$ occur
+in two-vertex components.
+\end{remark}

@@ -1,0 +1,139 @@
+\nodehead{t2-uniformity}{Uniform corners and a maximal diagonal}{draft}
+{Dictionary (norm-only class and inclusions), \texttt{t2-class-unit} and
+\texttt{t2-idempotent} (drafts), \texttt{t2-peirce} (accepted),
+\texttt{t2-reset-linf} (C-reset input), HOS 2.6.2--5, 3.1.4}
+
+\begin{remark}[Proposed dictionary entry]
+For a single reset unital diagonal $v:D_r=\ell_\infty^r(\R)\to A$ put
+$p_S=v(1_S)$. Below $Q_S$ is the projection onto the corner $B_S$
+formed directly in $A$ at $p_S$, with the subset-dependent product
+specified in the proof. Put $Q_\varnothing=0$, $Q_{[r]}=I$.
+The empty range is used only as a vector space.
+\end{remark}
+\begin{statement}
+Work with an exactly unital norm-only algebra $A$ of defect $h$ and
+unit norm one. For an original defect $\varepsilon\le1/8$,
+\texttt{t2-class-unit} gives this setting with $h=20\varepsilon$.
+Fix $0<\tau\le1/4$ within the C-reset input radius and let $R\ge1$
+bound its output coefficient. Set
+\[
+ b=1+192R,\qquad D=2\cdot10^{11}b.
+\]
+Given a unital $Rh$-diagonal, every nonempty $B_S$ has the inherited
+norm, exact unit $p_S$, defect at most $Dh$, and product within $Dh$
+of ambient multiplication on its unit ball. The projections have norms
+at most 320. In any vanishing-defect limit the corner is exactly
+$U_{[p_S]}A_{\mathcal U}$, including for varying $r,S$.
+For sufficiently small universal $h$, if $r$ is maximal among unital
+$\tau$-inclusions, each singleton corner of a reset diagonal is scalar.
+The last threshold can depend on the fixed reset parameters.
+\end{statement}
+\begin{proof}
+\step{1}{1} A fixed tolerance can be tested on representatives.
+\pf For $h_n\to0$ and a free ultrafilter $\mathcal U$ on the integers,
+write $[x_n]$ for a bounded sequence modulo sequences of norm tending
+to zero along $\mathcal U$. The norm is $\lim_{\mathcal U}\norm{x_n}$.
+The quotient is Banach (equivalently the quotient of the bounded
+sequences by the closed null ideal). Uniform boundedness makes the
+products descend. The six norm-only inequalities give a unit of norm
+one, contractivity, the square norm equality, the Jordan identity and
+$\norm{x^2}\le\norm{x^2+y^2}$ in the limit. These are the JB axioms
+(HOS 3.1.4), including for approximate units at the finite stages.
+
+\step{2}{1} For given uniformly bounded linear maps $T_n$ the induced
+operator norm equals $\lim_{\mathcal U}\norm{T_n}$, by taking unit
+vectors within $1/n$ of the supremum. The same proof with pairs tests
+bilinear norms, and near minimizers test lower bounds on spheres of
+nonzero spaces. Thus an explicit sequence of unital linear maps inducing
+an isometric homomorphism has all dictionary errors below $\tau$
+on a member of $\mathcal U$. Surjectivity can then follow from a
+finite-stage dimension equality. Conversely a sequence of bijections
+with bounded inverses induces a surjection, by taking preimages.
+A map on a fixed finite-dimensional domain can be represented by
+lifting the images of one basis, including the unit when necessary:
+bounded coordinate functionals give uniform boundedness, and every
+bounded input sequence has an ultralimit in this domain. These two
+tests suffice below. A sequence of counterexamples at $h_n\to0$
+cannot pass either test if success holds on a member of $\mathcal U$.
+
+\step{1}{2} Make the individual partial sum idempotent while keeping
+the ambient unit. Assume $d=Rh\le1/4$, $h+8d\le1$, $bh\le10^{-14}$.
+\pf For $\varnothing\ne S\ne[r]$, the norm lower bound for $v$ gives
+$\operatorname{dist}(p_S,\R e)\ge (1-d)/2$ by testing
+$1_S-a1$ for every real $a$. Also $\norm{p_S^2-p_S}\le d$.
+Hahn--Banach on $A/\R e$ gives $l(p_S)=1$, $l(e)=0$,
+$\norm l\le2/(1-d)$. In $A$ set
+\[
+ m(x,y)=xy-l(x)l(y)(p_S^2-p_S).
+\]
+This is commutative, has unit $e$, and $m(p_S,p_S)=p_S$.
+Its bilinear distance to the original product is $c\le8d$.
+Both product bounds are at most two. The square lower bound costs
+at most $c$ extra and the square-sum inequality costs at most $2c$
+extra (replace the left square and the two right squares).
+Each Jordan word changes by at most $12c$ on contractions by telescoping
+the three product nodes, the other two having norm at most two.
+The defect of $m$ is thus at most $h+24c\le bh$.
+
+\step{2}{1} Apply \texttt{t2-peirce} to $m$ at $p=p_S$ with
+idempotence error zero and $\norm p\le1+d$. Let $Q_S$ be its
+one-projection. Since $L_p^m p=p$, $Q_S p=p$. The compressed product
+$x*y=Q_Sm(x,y)$ has $p*p=p$. In the exact-unit construction of
+\texttt{t2-peirce}, the contraction starting at $Q_Sp=p$ is already
+fixed. Hence its correcting element is precisely $p$. Use
+$(L_p^*)^{-1}(x*y)$ on $B_S=Q_SA$. The cited bounds are $2\cdot10^{11}bh$
+for defect and $7\cdot10^9bh+8d\le Dh$ for distance to the original
+product. Nonemptiness follows from $\norm p\ge1-d$.
+For the full set take the working algebra $A$ itself. Relative to the
+original input this gives defect $20D\varepsilon$ for every corner;
+the one-time change of ambient norm is the scalar rescaling in
+\texttt{t2-class-unit}.
+
+\step{2}{2} These corners have the stated limits. The reset maps induce
+an isometric Jordan embedding, so disjoint subset indicators give
+orthogonal projections in the limit. For varying partial sums $p_n$
+write $p=[p_n]$. On each of the three spectral ranges the modified
+multiplication operator differs from its cluster value by at most
+$10^5bh_n$ times the input norm. The difference between ambient and
+modified $L_{p_n}$ tends to zero. Since all three projections are
+bounded and sum to $I$, the polynomial $2L_p^2-L_p$ induces the
+one-projection in the sense that $[Q_{S_n}]=2L_p^2-L_p=U_p$.
+Its range consists precisely of classes of sequences in the finite
+ranges (apply the projection to representatives). The inherited norms
+and Step~2's product comparison give the isometric algebra identification.
+For whole or empty sets the formula follows directly; one of the
+three cases holds on a member of $\mathcal U$.
+
+\step{1}{3} A nonscalar singleton would enlarge the diagonal.
+\pf The scalar map $a\mapsto ae$ is exact, and $r\le\dim A$ by
+injectivity. Choose the largest eligible $r$ and apply only C-reset,
+retaining unitality. In a sequence of failures select one bad singleton
+$i_n$ each time and impose $Dh_n\le1/4$. The draft
+\texttt{t2-idempotent} applies to the exact-unit product on $B_{i_n}$
+and splits $p_{i_n}=u_n+w_n$ there into nonzero orthogonal idempotents.
+Their norms are between $(1+Dh_n)^{-1}$ and $(1-Dh_n)^{-1}$ by the
+product and lower square bounds. They give nonzero orthogonal
+projections in the limiting one-corner.
+
+\step{2}{1} Represent the enlarged map on $D_{r_n+1}$ explicitly by
+\[
+ (z,a,c)\longmapsto v_n(\widetilde z)+a u_n+c w_n ,
+\]
+where $\widetilde z$ has the other $r_n-1$ coordinates of $z$ and zero
+in position $i_n$. The formula is unital and uniformly bounded, also
+when the complement is empty. In the limit its three terms belong to
+the mutually orthogonal corners supported by $1-[p_{i_n}],[u_n],[w_n]$.
+Their internal maps are isometries. In general the sum of elements of
+a fixed finite list of orthogonal one-corners has norm the maximum:
+the sum map is multiplicative by HOS 2.6.3--5, bounded by the length
+of the list, and bounded below since each component is recovered by
+$U_p$ of norm at most three. Apply these two bounds to successive squares
+and take $2^a$-th roots, using the exact square norm. This also applies
+to a subspace of each corner which is an exact subalgebra.
+
+\qedstep{1} \pf The representative test gives a $\tau$-inclusion on a
+member of $\mathcal U$, contradicting the choice of $r_n$. Thus a
+uniform positive threshold exists. Exact-unit normalization precedes
+every use of the first-idempotent input, as required by the
+approximate-unit counterexample in council round 2, A8.
+\end{proof}
