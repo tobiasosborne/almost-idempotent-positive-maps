@@ -7,6 +7,7 @@ module
 
 public import AlmostIdempotent.Constants
 public import AlmostIdempotent.N1.Defs
+public import AlmostIdempotent.N1.Theorem
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
@@ -57,8 +58,8 @@ theorem n1 (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) (hpos : IsPositive
     (∀ X, IsSelfAdjoint X → ‖spectralIdempotent Φ X - Φ X‖ ≤ 4 * η * ‖X‖) ∧
     (∀ X, IsSelfAdjoint X → spectralIdempotentSA Φ X = spectralIdempotent Φ X) ∧
     (rangeOne Φ : E →L[ℂ] E) = 1 ∧
-    IsOrderedApproxJB (n1Const * η) (rangeMul Φ) (rangeOne Φ) := by
-  sorry
+    IsOrderedApproxJB (n1Const * η) (rangeMul Φ) (rangeOne Φ) :=
+  n1_main Φ hpos hunit hη hdef
 
 /-- **N3 (factorization at the linear rate).** If `Φ` is positive unital on `B(H)` with
 `‖Φ² - Φ‖ ≤ η ≤ η_* = 10⁻¹¹⁰⁸`, there are a model JB-algebra `J` without Albert summand and

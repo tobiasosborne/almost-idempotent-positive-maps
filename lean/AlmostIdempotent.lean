@@ -12,3 +12,14 @@ public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
 public import AlmostIdempotent.Ambient.Kadison
+public import AlmostIdempotent.N1.BinomialSeries
+public import AlmostIdempotent.N1.Contractivity
+public import AlmostIdempotent.N1.SpectralIdempotent
+public import AlmostIdempotent.N1.RangeAlgebra
+public import AlmostIdempotent.N1.States
+public import AlmostIdempotent.N1.WeightedKadison
+public import AlmostIdempotent.N1.HoleSquares
+public import AlmostIdempotent.N1.HoleMultipliers
+public import AlmostIdempotent.N1.Holes
+public import AlmostIdempotent.N1.JordanDefect
+public import AlmostIdempotent.N1.Theorem
