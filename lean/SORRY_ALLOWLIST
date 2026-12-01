@@ -5,7 +5,6 @@ AlmostIdempotent/Approx/Peirce.lean
 AlmostIdempotent/Approx/RankTwo.lean
 AlmostIdempotent/Factorization/AlbertExclusion.lean
 AlmostIdempotent/Factorization/AlbertTransfer.lean
-AlmostIdempotent/Factorization/Commutative.lean
 AlmostIdempotent/Factorization/CycleDecoder.lean
 AlmostIdempotent/Factorization/CycleEncoder.lean
 AlmostIdempotent/Factorization/CycleMoments.lean
@@ -18,7 +17,6 @@ AlmostIdempotent/Factorization/ProductRecovery.lean
 AlmostIdempotent/Factorization/QuadraticTransfer.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/RectangularLift.lean
-AlmostIdempotent/Factorization/RepairSums.lean
 AlmostIdempotent/Factorization/Requirements.lean
 AlmostIdempotent/Factorization/Reversal.lean
 AlmostIdempotent/Factorization/Sandwich.lean

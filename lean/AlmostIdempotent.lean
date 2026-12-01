@@ -11,6 +11,7 @@ public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
+public import AlmostIdempotent.ForMathlib.Analysis.SignAverage
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -78,6 +79,9 @@ public import AlmostIdempotent.Inputs.HancheOlsenStormer
 public import AlmostIdempotent.Inputs.McCrimmon
 public import AlmostIdempotent.Factorization.AlbertExclusion
 public import AlmostIdempotent.Factorization.AlbertTransfer
+public import AlmostIdempotent.Factorization.Commutative.Normalize
+public import AlmostIdempotent.Factorization.Commutative.Signed
+public import AlmostIdempotent.Factorization.Commutative.Errors
 public import AlmostIdempotent.Factorization.Commutative
 public import AlmostIdempotent.Factorization.Constants
 public import AlmostIdempotent.Factorization.Coordinates
@@ -94,6 +98,10 @@ public import AlmostIdempotent.Factorization.ProductRecovery
 public import AlmostIdempotent.Factorization.QuadraticTransfer
 public import AlmostIdempotent.Factorization.RealRepair
 public import AlmostIdempotent.Factorization.RectangularLift
+public import AlmostIdempotent.Factorization.RepairSums.Blocks
+public import AlmostIdempotent.Factorization.RepairSums.Transfer
+public import AlmostIdempotent.Factorization.RepairSums.Square
+public import AlmostIdempotent.Factorization.RepairSums.Encoder
 public import AlmostIdempotent.Factorization.RepairSums
 public import AlmostIdempotent.Factorization.Requirements
 public import AlmostIdempotent.Factorization.Reversal
