@@ -6,10 +6,6 @@ AlmostIdempotent/Approx/RankTwo.lean
 AlmostIdempotent/Factorization/AlbertExclusion.lean
 AlmostIdempotent/Factorization/AlbertTransfer.lean
 AlmostIdempotent/Factorization/Commutative.lean
-AlmostIdempotent/Factorization/CycleDecoder.lean
-AlmostIdempotent/Factorization/CycleEncoder.lean
-AlmostIdempotent/Factorization/CycleMoments.lean
-AlmostIdempotent/Factorization/CycleReadout.lean
 AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/LinearGeneral.lean
 AlmostIdempotent/Factorization/LowerBound.lean
