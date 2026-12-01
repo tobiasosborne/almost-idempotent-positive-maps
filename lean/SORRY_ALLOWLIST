@@ -1,7 +1,3 @@
-AlmostIdempotent/Factorization/CycleDecoder.lean
-AlmostIdempotent/Factorization/CycleEncoder.lean
-AlmostIdempotent/Factorization/CycleMoments.lean
-AlmostIdempotent/Factorization/CycleReadout.lean
 AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
