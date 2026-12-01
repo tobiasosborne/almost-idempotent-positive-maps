@@ -25,6 +25,7 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 | `wiegmann-1955/` | N. A. Wiegmann, *Some theorems on matrices with real quaternion elements*, Canad. J. Math. 7 (1955) 191–201 (§5: normal quaternion matrices unitarily diagonalisable) | PDF, text |
 | `philippe-quaternionic/` | Z. Philippe, *Maximal radius of quaternionic hyperbolic manifolds*, arXiv:1509.02875 — has NO Theorem 2.2; the spectral fact is an unnumbered remark in §2.1; do not cite | PDF, text |
 | `mccrimmon-taste/` | K. McCrimmon, *A Taste of Jordan Algebras* (Springer 2004) — Glennie identity (check theorem/page in the PDF before citing) | PDF |
+| `garibaldi-petersson-racine/` | S. Garibaldi, H. P. Petersson, M. L. Racine, *Albert algebras over ℤ and other rings*, Forum Math. Sigma 11 (2023) e18, doi:10.1017/fms.2023.7, arXiv:2205.09896 (Cor. 8.5 simplicity; Prop. 7.3 journal = 7.2 arXiv; Def. 8.1 and obs. (2)) | PDF, text (journal and arXiv) |
 | `schafer-standard-algebras/` | R. D. Schafer, *Standard algebras*, Pacific J. Math. 29 (1969) 203–223, doi:10.2140/pjm.1969.29.203 (Thm. 4: Wedderburn principal theorem, printed p. 215) | PDF scan, text (OCR garbles Fraktur; check quotes against PDF) |
 | `chu-russo-1512.03347/`, `kaup-1984/` | Chu–Russo; Kaup (contractive projections on Jordan C\*-algebras) | PDF only; the legacy repo flagged both copies as suspect, re-check before relying on them |
 

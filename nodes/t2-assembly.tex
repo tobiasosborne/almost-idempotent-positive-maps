@@ -13,17 +13,20 @@ where $R_B=4096\cdot10^{300003}$.
 \end{statement}
 \begin{proof}
 \step{1}{1} Fix all tolerances before assembling.
-By \texttt{t2-reset-linf}, C-reset has output coefficient
-$R_C=10^{311}$ and input radius $t_C=10^{-320}$. By
-\texttt{t2-reset-bijective}, B-reset on an arbitrary finite sum has
-output coefficient $R_B$ as above and input radius $t_B=10^{-4}/(10^{300003})^2$.
-Put
-$R=\max(1,R_C,R_B)$, $\tau=\min(1/4,t_C/2,t_B/2)$,
+By \texttt{t2-reset-linf.tex}, C-reset has output coefficient
+$R_C=10^{311}$ and input radius $t_C=10^{-320}$. In
+\texttt{t2-reset-bijective.tex}, $K_{\max}=10^{300003}$ applies to every
+finite-dimensional exact source, so take $R_B=4096K_{\max}$ and
+$t_B=10^{-4}K_{\max}^{-2}=10^{-600010}$. For \texttt{t2-uniformity.tex} take
+$R=\max(R_C,R_B)$, $\tau=\min(1/4,t_C/2,t_B/2)$,
 $b=1+192R$, $D=2\cdot10^{11}b$. Let $A_0$ denote the original
 target and $A$ its exactly unital, unit-norm-one normalization by
 \texttt{t2-class-unit}; write $h=20\varepsilon$ for the working defect.
-Form all $B_S$ in $A$ using \texttt{t2-uniformity}, including
-$B_{[r]}=A$. By \texttt{t2-blocks}, each component $I$ has a
+For sufficiently small $h$, Stage~1 of \texttt{t2-uniformity.tex} gives
+an $Rh$-diagonal $D_r\to A$ of the largest size $r$ admitting a unital
+$\tau$-inclusion $D_r\to A$. Choose such a diagonal, form its corners
+$B_S$ in $A$ (with $B_{[r]}=A$), and take its link components as in
+\texttt{t2-links}. By \texttt{t2-blocks}, each component $I$ has a
 unital bijection from its exact model $J_I$ onto $B_I$ with error
 at most $RDh$ after B-reset.
 
@@ -57,10 +60,11 @@ product and unit. The input radius is respected by $\tau<t_B$ and
 the output bound is $R_BDh\le RDh$ at every vertex because the
 corner was constructed directly in $A$. The merge threshold tests all
 admissible pairs at once. Induction uses it at the same $h$ at all
-vertices, so the tree height does not enter either bound. With one
-component there is already a bijection from Step~1. In either case
-the reset at the working root has error at most $R_B h$ since that
-root is $A$ itself of defect $h$.
+vertices, so the tree height does not enter either bound. With two or more
+components the last merge is reset in $B_{[r]}=A$. With one component,
+the Step~1 bijection onto $A$ itself has error at most $RDh<\tau<t_B$,
+so apply B-reset once more to this bijection. In both cases the target of the
+root reset has defect $h$, giving error at most $R_Bh$.
 
 \step{1}{3} Recover the original output coefficient for an approximate
 ambient unit. Write $a=\norm e_{A_0}$, $\norm z'=\norm z/a$ and
