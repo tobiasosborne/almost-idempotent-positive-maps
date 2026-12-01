@@ -21,7 +21,7 @@ independently of the dimensions and number of summands.
 \end{statement}
 \begin{proof}
 \step{1}{1} On $J=H_3(\Oc)$ the real Jordan automorphism group
-$G$ (the compact group $F_4$) acts isometrically and preserves
+$G$ acts isometrically and preserves
 $\tr x=\sum_i x_{ii}$.
 \pf For $g\in G$, successive squares give
 $\|gx\|^{2^n}=\|g(x^{2^n})\|\le\|g\|\|x\|^{2^n}$. Taking roots and
@@ -186,7 +186,9 @@ $\|C-d\widetilde U\|\le8D$.
 with permutations. For $z=\sum_i z_i p_i$ the $p_i$ are orthogonal
 idempotents, so HOS 3.2.4 gives $\|z\|=\max_i|z_i|$. Each coordinate
 $C_i$ of the restriction thus has norm at most $b$.
-Apply \texttt{t2-reset-bijective}, step 5.1, to this diagonal algebra.
+The coordinate calculation of \texttt{t2-reset-bijective}, step 5.1, applies
+here because $C(D_3,D_3)\subset D_3$ keeps every term on diagonal inputs
+in $D_3$, the restriction commutes with permutations, and $D(C)\le D$ by substep 1.
 With $q_i=e-p_i$, its formula $(Uz)_i=C_i(q_i,z-z_i e)$ gives a
 permutation-equivariant $U:D_3\to D_3$ satisfying $Ue=0$,
 $\|U\|\le2b$ and $\|C-dU\|_{D_3\times D_3}\le4D$.

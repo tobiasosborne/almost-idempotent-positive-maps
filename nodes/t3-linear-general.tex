@@ -1,8 +1,8 @@
 \nodehead{t3-linear-general}{Linear factorization through the N2 model and an optimality bound}{accepted}
 {\texttt{n1-spectral}, \texttt{n1-weighted-kadison}, \texttt{n1-jordan},
 \texttt{t2-class-unit},\newline \texttt{t2-assembly} (N2), \texttt{t3-no-albert},
-\texttt{t3-signed-legs}, \texttt{t3-repair-matrix}, \texttt{t3-repair-sums},
-\texttt{t3-product-free}, \texttt{t3-theorem}, \texttt{t3-theorem-linear},
+\texttt{t3-signed-legs}, \texttt{t3-repair-sums},
+\texttt{t3-product-free}, \texttt{t3-theorem},
 dictionary entries on map norms, the range product and $\delta$-isomorphisms,
 Cohn (1954), Theorem~4.2 and Scholium~4.3}
 
@@ -18,6 +18,9 @@ For real linear maps $\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$, write
 
 \noindent\textup{(a)} Suppose $\|\Phi^2-\Phi\|\le\eta\le\eta_*$ in the
 full induced norm, with $\eta_*$ and $R_B$ as in \texttt{t3-theorem}.
+With $\varepsilon_*=10^{-1105}$ from \texttt{t2-effective} and the Albert thresholds
+$\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$, \texttt{t3-albert-effective} shows
+that one may take $\eta_*=10^{-1108}$.
 For the model $J$ supplied by N2 there are positive unital real linear
 maps $\Delta:J\to\BHsa$ and $L:\BHsa\to J$ such that
 $\Upsilon=L\circ\Phi|_{\BHsa}$ satisfies
@@ -35,7 +38,8 @@ a unital $\delta$-isomorphism, $0\le\delta<1$. Put
 \]
 For every such $s$ the same conclusion holds on the supplied $J$ with
 $\max\{e_H,e_J,e_{\circ}\}\le30000K s$. Both estimates are uniform in
-the ranks, the number of blocks and $\dim H$.
+the ranks, the number of blocks and $\dim H$. The repair uses
+$\eta\le s\le(2000K)^{-1}<1/16$, and for larger $s$ scalar-state legs suffice.
 
 \noindent\textup{(b)} For every positive unital $\Phi$, every
 finite-dimensional unital JB-algebra $J$ and every positive unital
@@ -67,7 +71,7 @@ $\Phi^2-\Phi=-a(1-a)(I-E)$.
 \step{1}{2} On the interval of \texttt{t3-theorem}, the supplied-model
 estimate in \textup{(a)} gives the stated N2 estimate.
 \pf With $\varepsilon_*,R_B$ from \texttt{t2-assembly} and
-$\eta_1,\delta_1$ from \texttt{t3-no-albert}, the same threshold is
+$\eta_1,\delta_1$ from \texttt{t3-no-albert}, one choice of threshold is
 \[
  \eta_*=\min\{1/16,\,\varepsilon_*/485,\,\eta_1,\,
  \delta_1/(485R_B),\,10^{-12}/(5+485R_B)\}.
@@ -189,13 +193,13 @@ $t=[u]$. Each move (also a reverse rotation) has an additive Jordan
 term with coefficient sum at most $6\max_{j<k}4000^j$ by induction.
 
 \step{2}{2} At least two letter positions agree. Interchange these by
-at most $2k-1$ adjacent transpositions, an odd number (move one letter
+at most $2k-3$ adjacent transpositions, an odd number (move one letter
 to the other position, then move the displaced one back). Each adjacent
 swap can be effected by at most $k$ rotations, an endpoint exchange
 and the inverse rotations. It therefore has sign minus. At the end
 the word is unchanged and the total sign is minus, so twice $[w]$ is
 the sum of the accumulated Jordan terms with signs. For $k\le11$ the
-number of moves is at most $(2k-1)(2k+1)\le483$, and the asserted
+number of moves is at most $(2k-3)(2k+1)\le483$, and the asserted
 bound follows since $(483/2)\,6\cdot4000^{k-1}<4000^k$. This real polynomial identity
 holds in both the ambient complex matrix algebra and associative
 quaternionic matrices with their adjoints.
@@ -333,7 +337,8 @@ of a contraction to get $\|D_i-v_i\|\le200Ks$.
 \step{1}{9} Apply $\langle1\rangle7$--$8$ in all
 complex and quaternionic blocks of rank at least three. In ranks at
 most two use the small-rank trace estimates of \texttt{t3-repair-sums},
-steps $\langle1\rangle3$ and $\langle1\rangle5$. On contractions the
+steps $\langle1\rangle3\langle2\rangle1$ and $\langle1\rangle5$, since
+$r\le2$ and $s\le10^{-12}$ give $r\sqrt{s}<1$. On contractions the
 encoder shift satisfies $\|(r\delta/2)\tau(x)I\|\le r\delta/2\le\delta$,
 where $\tau$ is the normalized real trace. The decoder costs at most
 $1000rs\le2000s$. Use step

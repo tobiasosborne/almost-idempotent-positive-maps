@@ -6,7 +6,7 @@
 \begin{statement}
 Let $H$ be a finite-dimensional complex Hilbert space and $\Phi:\BH\to\BH$
 a positive unital map with $\norm{\Phi^2-\Phi}\le\eta$ in the full induced norm.
-There is a universal non-effective threshold $\eta_*>0$ such that,
+There is a universal threshold $\eta_*>0$ such that,
 with $\omega(\eta)=\min\{2\sqrt{\eta/\eta_*},2\}$, there are a finite-dimensional special
 JB-algebra $J$ and positive unital real linear maps
 $\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$ satisfying
@@ -18,20 +18,23 @@ $\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$ satisfying
 For $\eta\le\eta_*$ the three errors are bounded by
 $C_{\rm loc}\sqrt\eta$, where $C_{\rm loc}=200000\sqrt{5+485R_B}$ and
 $R_B=4096\cdot10^7$ is the output coefficient in N2.
+With $\varepsilon_*=10^{-1105}$ from \texttt{t2-effective} and the Albert thresholds
+$\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$, \texttt{t3-albert-effective} shows
+that one may take $\eta_*=10^{-1108}$.
 \end{statement}
 \begin{proof}
 \step{1}{1} Choose the small-defect interval. Let $\varepsilon_*$ and $R_B>0$
 be the threshold and output coefficient of N2 in \texttt{t2-assembly}.
-Let $\eta_1,\delta_1$ be the two thresholds of \texttt{t3-no-albert}. Put
+Let $\eta_1,\delta_1$ be the two thresholds of \texttt{t3-no-albert}. One choice is
 \[
  K=5+485R_B,\qquad
  \eta_*=\min\left\{\frac1{16},\frac{\varepsilon_*}{485},\eta_1,
               \frac{\delta_1}{485R_B},\frac{10^{-12}}{K}\right\}.
 \]
-\pf All five numbers are positive and universal. N2 obtains
-$\varepsilon_*$ by fixed-tolerance compactness arguments, and the Albert
-exclusion supplies $\eta_1,\delta_1$ by contradiction. These inputs
-give no numerical value for $\eta_*$.
+\pf All five numbers are positive and universal. The compactness proofs in
+\texttt{t2-assembly} and \texttt{t3-no-albert} establish positivity.
+With the explicit inputs in the statement, the minimum is
+$10^{-1105}/485>10^{-1108}$ by \texttt{t3-albert-effective}.
 
 \step{1}{2} For $0\le\eta\le\eta_*$, N2 applies to the range with
 defect $\varepsilon=485\eta$.

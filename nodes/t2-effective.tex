@@ -93,7 +93,14 @@ since $(2F-I)^2=I+4(F^2-F)$. Summing the geometric majorant gives
 \]
 
 Here is a rule for checking all the comparisons below. On retained terms each letter $Q,H,T$
-acts within $10^{33}t$ of its indicated scalar times $V$. For words of length at most three in
+acts within $10^{33}t$ of its indicated scalar times $V$. For $Q,T$ the bounds above
+are at most $10^{16}t$. For $H$ with symbol $\sigma=4a_Xa_Y$, (3) and the
+telescoping bound for $F=4T_XT_Y$ give
+\[
+ \|HV-\sigma V\|\le\|H-F\|\,\|V\|+\|FV-\sigma V\|
+ \le 10^{25}t\cdot4\cdot10^7+4\cdot10^{15}t<10^{33}t .
+\]
+For words of length at most three in
 these letters, all retained scalars have modulus at most one. Replacing from right to left costs
 at most $(1+320+320^2)10^{33}t$. On discarded terms a word costs at most $320^3\cdot10^{17}t$.
 Hence any linear combination of such words (including $I$) with coefficient absolute sum at most
