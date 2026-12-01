@@ -1,0 +1,435 @@
+\nodehead{t2-reset-bijective}{Bijective error reset}{accepted}
+  {Plan $\langle1\rangle4\langle2\rangle5$ (B-reset).
+   Dictionary entries on finite-dimensional JB-algebras, spin factors,
+   approximate JB-algebras and $\delta$-isomorphisms.
+   HOS 2.9.6, 3.2.4, 3.3.3 and 3.3.10. Philippe, Theorem~2.2.
+   Schafer, \emph{Standard algebras}, Theorem~4, equation~(52)}
+\begin{statement}
+Let $J$ be a finite-dimensional exact JB-algebra and $A$ an ordered or
+norm-only $\varepsilon$-JB-algebra. Suppose $v:J\to A$ is a dictionary
+$\delta$-isomorphism onto the \emph{whole} algebra $A$, with
+$\delta\le 10^{-4}/K^2$. There is a $4096K\varepsilon$-isomorphism
+$W:J\to A$ with $\|W-v\|\le34K\delta$. One may take $K=10^4$ for a
+single classical matrix block, $K=10^7$ for any finite direct sum of
+classical matrix, scalar and spin blocks, and $K=10^{300003}$ for all
+finite-dimensional JB-algebras, including sums with Albert blocks.
+These bounds are independent of rank, spin dimension and number of summands.
+\end{statement}
+\begin{remark}
+In the plan's corner application the whole target is $B_S$ with its own
+product and designated unit. The corner construction supplies a norm-only
+algebra of defect at most $D\varepsilon$ for a universal $D$.
+A $\delta$-isomorphism onto $B_S$ in the stated radius therefore resets to
+a $4096KD\varepsilon$-isomorphism onto $B_S$.
+\end{remark}
+\begin{proof}
+\step{1}{1} Linearization of the Jordan identity.
+Let $e=1_J$, and write $xy$ for the exact Jordan product. For a symmetric
+bilinear map $B:J\times J\to J$, put $b=\|B\|$. Work over $t^2=0$ with
+$P_t(x,y)=xy+tB(x,y)$ and multiplication operators $L_x^t$. Write
+$F_B(x)y$ for the coefficient of $t$ in $[L_x^t,L^t_{P_t(x,x)}]y$ and
+$D(B)=\sup_{\|x\|,\|y\|\le1}\|F_B(x)y\|$. Put $D=D(B)$. For a real
+linear map $T$ put $dT(x,y)=T(xy)-(Tx)y-x(Ty)$. Then $D\le6b$ and
+$F_{B+dT}=F_B$. Steps 3--8 will prove that, when $B(e,\cdot)=0$,
+there exists $T$ satisfying
+\[
+ Te=0,\qquad \|T\|\le Kb,\qquad \|B+dT\|\le KD .
+\]
+\pf Each of the two Jordan words has three places to insert $B$, with the
+remaining products contractive by the JB axiom. Pushing $P_t$ forward by
+$I+tT$ changes its coefficient to $B+dT$, since $(I+tT)^{-1}=I-tT$.
+The push-forward of the exact product still satisfies the Jordan identity,
+so $F_{dT}=0$. The coefficient $F_B$ is linear in $B$.
+
+\step{1}{2} Let $E_t=[L_a^t,L_{b_1}^t]$. The coefficient of $t$ in
+\[
+ E_tP_t(c,z)-P_t(E_tc,z)-P_t(c,E_tz)
+\]
+has norm at most $27D\|a\|\|b_1\|\|c\|\|z\|$.
+\pf In this step write juxtaposition for $P_t$. Set
+$H_t(a,b_1,c;z)=\sum_{\rm cyc}(((ab_1)z)c-(ab_1)(zc))$, cycling $a,b_1,c$.
+It is symmetric in its first three variables and its diagonal is three times
+the Jordan commutator on $z$. Its constant term vanishes by polarization.
+For its linear coefficient the signed polarization formula on unit inputs
+sums eight terms with divisor $2^3 3!$, each bounded by $3\cdot 3^3D$
+by step 1. This gives $13.5D$. In
+$H_t(a,c,z;b_1)-H_t(b_1,c,z;a)$ the paired-product terms
+$(ac)(b_1z),(cz)(ab_1),(za)(b_1c)$ occur with both signs. The nested terms give
+\[
+\begin{aligned}
+ H_t(a,c,z;b_1)-H_t(b_1,c,z;a)
+ &= a(b_1(cz))-b_1(a(cz)) \\
+ &\quad +z(b_1(ac))-z(a(b_1c))+c(b_1(az))-c(a(b_1z))\\
+ &= E_t(cz)-(E_tc)z-c(E_tz).
+\end{aligned}
+\]
+Taking the difference of the two linear coefficients gives the bound.
+
+\step{1}{3} On a matrix block $H_r(\mathbb F)$ let $G$ be the group
+of conjugations by $SO(r),U(r),Sp(r)$ in the real, complex and
+quaternionic cases respectively. Each $g\in G$ is $\exp E$, where
+$E=\sum_j[L_{a_j},L_{b_j}]$ and $\sum_j\|a_j\|\|b_j\|\le200$.
+\pf For the symmetrized matrix product one has
+$[L_a,L_b]x=[[a,b],x]/4$, with ordinary matrix commutators on the right.
+It suffices to express a skew-adjoint logarithm of the conjugating matrix,
+up to a central scalar, as a sum of ordinary commutators of Hermitians with
+total cost at most 50. Scalars multiplying a commutator can be absorbed in
+a factor. Unitary changes of basis preserve all costs.
+
+\step{2}{1} The real case costs at most $\pi/2$.
+\pf Use the real orthogonal normal form with rotation angles
+$|\theta|\le\pi$. Pair the minus-one lines, whose number is even by the
+determinant, and take zero on fixed lines. Each plane logarithm is the
+commutator of $\operatorname{diag}(1,-1)$ with a symmetric off-diagonal
+matrix with entries $\pm\theta/2$. Taking block diagonals gives the
+bound by the matrix operator norm.
+
+\step{2}{2} The complex case costs at most $8\pi$.
+\pf By unitary diagonalization, subtract the mean of the principal angles
+without changing the conjugation. The resulting angles sum to zero and
+have modulus at most $M=2\pi$. Choosing the next angle of opposite sign
+to a nonzero running sum keeps all partial sums in $[-M,M]$. A cyclic
+shift starting at a minimum makes them $s_j\in[0,2M]$. The upper shift
+$V_{j,j+1}=\sqrt{s_j}$ satisfies
+$[V,V^*]=\operatorname{diag}(\theta_j)$ by successive differences.
+Writing $V=A+iC$ in Hermitian parts gives $i[V,V^*]=2[A,C]$, of cost
+at most $2\|V\|^2\le4M$.
+
+\step{2}{3} The quaternionic case costs at most $2\pi$.
+\pf Quaternionic unitary diagonalization gives a quaternionic orthonormal
+basis with right eigenvalues in a fixed complex slice
+(Z.~Philippe, \emph{Maximal radius of quaternionic hyperbolic manifolds},
+Theorem~2.2). Indeed restrict scalars on the right to $\C$, choose a
+complex eigenvector, remove its invariant quaternionic line by unitarity
+and iterate on the orthogonal complement. In that basis take the logarithm
+$\operatorname{diag}(i\theta_j)$ with $|\theta_j|\le\pi$. Put
+$H(q)=\bigl(\begin{smallmatrix}0&q\\\bar q&0\end{smallmatrix}\bigr)$.
+The diagonals of $[H(1),H(i)]$ and $[H(j),H(k)]$ are $(-2i,2i)$
+and $(-2i,-2i)$ respectively, with zero off-diagonals. Two prescribed
+angles therefore require coefficients of modulus at most $\pi/2$ each.
+On disjoint pairs use the two commutators simultaneously, with coefficients
+in their second factors. For odd $r\ge3$ use a second round pairing the
+leftover coordinate with a previous one, prescribing zero increment on the
+latter. The block-diagonal norm gives the claimed cost. Rank one is scalar.
+
+\step{1}{4} A normalized $B$ on a matrix block admits a $G$-invariant
+average $C$ and a map $T_0$ with
+\[
+ T_0e=0,\quad \|T_0\|\le800b,\quad \|B+dT_0-C\|\le5400D,
+ \qquad \|C\|\le b,\quad D(C)\le D,\quad C(e,\cdot)=0 .
+\]
+\pf Lift the generator of step 3 to
+$E_t=\sum_j[L^t_{a_j},L^t_{b_j}]=E+tV$.
+As $P_t$ is unital and commutative, $Ve=0$. Expanding the two
+compositions gives $\|V\|\le4\cdot200b$. Each $g_s=\exp(sE)$ is an
+isometric Jordan automorphism. It acts on bilinear maps by
+$(g_s B)(x,y)=g_s(B(g_s^{-1}x,g_s^{-1}y))$ and on linear maps by
+conjugation. Write $E\cdot B$ for the derivative at $s=0$.
+The linear coefficient in the derivation defect of $E_t$ is $E\cdot B+dV$.
+Steps 2 and 3 bound its norm by $27\cdot200D$.
+Integrating $g_s(E\cdot B)$ from zero to one gives $gB-B$, and
+$g_s(dV)=d(g_s V)$. Thus each $gB$ lies in the compact convex set
+\[
+ B+\{dT:Te=0,\ \|T\|\le800b\}+\{R:\|R\|\le5400D\}.
+\]
+The Haar average $C$ of the continuous orbit map belongs to this set,
+giving $T_0$. Equivariance and linearity of $F$ give $D(C)\le D$,
+and the isometric action preserves the norm bound and normalization.
+
+\step{1}{5} On a matrix block the linear estimate of step 1 holds with
+$K=10^4$. The scalar and $H_2(\R)$ cases are included in step 6.
+\pf For the remaining blocks, the invariant $C$ of step 4 takes real
+diagonal inputs to diagonal outputs. Diagonal signs fixing the inputs
+distinguish each pair of indices. In $SO(r)$ use a minus sign at one of
+the pair and at a third index, and in $U(r),Sp(r)$ all diagonal signs are
+available. Every coordinate permutation acts on the diagonal algebra
+$D_r$, correcting its determinant by a diagonal sign in the real case.
+Hence the restriction of $C$ is permutation equivariant.
+
+\step{2}{1} There is a permutation-equivariant $U:D_r\to D_r$ with
+$Ue=0$, $\|U\|\le2b$ and $\|C-dU\|_{D_r\times D_r}\le4D$.
+\pf For index $i$ with diagonal unit $f_i$, put $q_i=e-f_i$. Take $s$
+zero at $i$ and a sign everywhere else. In $F_C(s)y$ with $y_i=0$ only
+the two outer multiplications can contribute to coordinate $i$.
+Since $s^2=q_i$, steps 1 and 4 give
+$|C_i(s,y)-C_i(q_i,sy)|\le D$ for $\|y\|\le1$.
+By convexity this holds for every diagonal contraction $s$ vanishing at $i$.
+Set $(Uz)_i=C_i(q_i,z-z_i e)$. The formula commutes with permutations and
+gives the claimed unit and norm bounds. Apply the last estimate to the
+centered inputs $x-x_i e,y-y_i e$, each of norm at most two on
+contractions. Their product is $xy-x_i y-y_i x+x_i y_i e$.
+Using $C(e,\cdot)=0$ gives the bound on $C-dU$ coordinatewise.
+
+\step{2}{2} The extension $\widetilde U$ of $U$ to the block satisfies
+$\|C-d\widetilde U\|\le8D$.
+\pf By the permutation equivariance in substep 1, the matrix of $U$
+has constant diagonal and constant off-diagonal, so
+$Uz=\alpha z+\beta\tr(z)e/r$. Use this formula throughout the block,
+taking the real trace in the quaternionic case. This trace is invariant
+under conjugation and equals the sum of the diagonal entries on Hermitians.
+Every Hermitian matrix is diagonalized by the indicated group, with a sign
+adjustment on one column over $\R$. Over $\Hq$ use the diagonalization
+of normal matrices cited in step 3, substep 3, with real eigenvalues by
+self-adjointness. Thus $\|\widetilde U\|=\|U\|$ and $\widetilde Ue=0$.
+By invariance and substep 1 the quadratic form
+$x\mapsto(C-d\widetilde U)(x,x)$ is bounded by $4D$ on contractions.
+Real polarization and $\|x\pm y\|\le2$ give the bilinear bound $8D$.
+Taking $T=T_0-\widetilde U$ in step 4 gives $\|T\|\le802b$ and
+$\|B+dT\|\le5408D$.
+
+\step{1}{6} The spin block $S_m$ satisfies step 1 with $K=5$.
+\pf For pure vectors write $B(x,y)=(h(x,y),H(x,y))$. Using the
+dictionary spin product and Euclidean inner product, define
+\[
+ f(x)=\tr H(x,\cdot)/(m+1),\qquad
+ \langle Sx,y\rangle=h(x,y)/2,\qquad T(a,x)=(f(x),Sx).
+\]
+The Euclidean trace estimate gives $\|f\|\le b$, and $\|S\|\le b/2$.
+Thus $Te=0$ and $\|T\|\le 1.5b$ in the spin norm. On pure vectors
+$B+dT=(0,V)$, where $V(x,y)=H(x,y)-f(x)y-f(y)x$ has
+$\tr V(x,\cdot)=0$. Normalization determines the other inputs.
+By step 1, $F_{B+dT}=F_B$. For unit vectors $x,y$, set $w=V(x,x)$.
+Since $x^2=e$, the vector part of this coefficient on $y$ is
+$\langle w,y\rangle x-\langle x,y\rangle w$. Testing on $y\perp x$
+gives $\operatorname{dist}(w,\R x)\le D$.
+
+\step{2}{1} The trace condition gives $\|V\|\le5D$.
+\pf Put $c(x)=\langle V(x,x),x\rangle$ on the sphere. For orthonormal
+$x,y$, the preceding distance estimate bounds each pairing of
+$V(x\pm y,x\pm y)$ with $x\mp y$ by $2\sqrt2 D$. Adding the pairings,
+dividing by two and using $|\langle V(y,y),x\rangle|\le D$ gives
+\[
+ |2\langle V(x,y),y\rangle-c(x)|\le(2\sqrt2+1)D.
+\]
+Sum over an orthonormal basis of $x^\perp$. Trace zero gives
+$(m+1)|c(x)|\le4(m-1)D$, also true for $m=1$ by trace zero directly.
+The distance estimate now gives $|V(x,x)|\le5D$. Polarization with the
+Euclidean parallelogram identity gives the same bilinear bound.
+A scalar block has zero normalized perturbation. For $H_2(\R)$ the
+matrix with diagonal $a+u,a-u$ and off-diagonal $w$ has spin coordinates
+$(a,(u,w))$ isometrically, by squaring its traceless part.
+
+\step{1}{7} If each summand satisfies the linear estimate of step 1
+with $k\ge1$, their direct sum satisfies it with
+$K=\max\{4+52k,45+271k\}$.
+\pf In the finite direct sum of the dictionary classification
+(HOS 2.9.6), squares are coordinatewise. Positivity is therefore
+coordinatewise by HOS 3.3.3. By HOS 3.3.10 the JB norm is the
+order-unit norm, so $\|x\|=\max_i\|x_i\|$. In particular every projection
+onto a subcollection of coordinates is contractive.
+
+\step{2}{1} Each central coordinate unit $p$ lifts to an idempotent
+$p_t$ for $P_t$ whose multiplier is $A_t=P+tV$, $P=L_p$, $\|V\|\le2b$.
+\pf Put $Q=I-P$. The max norm makes the sign $2P-I$ an isometry.
+For $h=-(2P-I)B(p,p)$, $p_t=p+th$ satisfies $P_t(p_t,p_t)=p_t$ since
+$(2P-I)^2=I$. Its multiplier has $V=L_h+B(p,\cdot)$, giving the bound
+by contractivity of the exact product.
+
+\step{2}{2} The coefficient of $t$ in $[A_t,L_x^t]$ has norm at most
+$9D\|x\|$.
+\pf By idempotence in substep 1, the coefficient of the ordinary
+variable $u$ in the Jordan commutator at $p_t+uz$ is
+\[
+ [L^t_z,A_t]+2[A_t,L^t_{A_tz}]=[A_t,L^t_{(2A_t-I)z}].
+\]
+Its $t$-coefficient is the $u$-coefficient in $F_B(p+uz)$, since the
+exact Jordan identity and its derivative in the direction $h$ vanish.
+For $\|z\|\le1$, extract this coefficient by the half-difference at
+$u=\pm1$ less the cubic coefficient $F_B(z)$. Step 1 and
+$\|p\pm z\|\le2$ bound it by $(2^3+1)D$. For a contraction $x$ use
+$z=(2P-I)x$. The difference $(2A_t-I)z-x$ is a multiple of $t$,
+whose contribution vanishes since $[P,L_w]=0$ for every $w$.
+
+\step{2}{3} One map $T_1$ with $T_1e=0$ and $\|T_1\|\le4b$ makes
+$B'=B+dT_1$ differ from its diagonal block restrictions by at most $18D$.
+\pf With $P$ the projection for block $i$, set $U_i=PVQ$. Choose a
+norm-one functional $\ell_i$ on $PJ$ with $\ell_i(p)=1$, and put
+$(T_1x)_i=U_ix-\ell_i(Px)U_ie$. Substep 1 and the max norm give the
+two bounds on $T_1$, and $\|B'\|\le13b$ by the formula for $d$.
+For contractions $x\in J$, $y\in QJ$ we have $xy\in QJ$. The
+$P$-component of the commutator coefficient of substep 2 on $y$ equals
+\[
+ U_i(xy)+PB(x,y)-(Px)(U_i y)=PB'(x,y).
+\]
+Thus $\|PB'(x,y)\|\le9D$ when either input is supported off block $i$,
+using symmetry. Subtract $C_i(Px,Py)=PB'(Px,Py)$ from $PB'(x,y)$.
+The difference is $PB'(x,Qy)+PB'(Qx,Py)$, giving $18D$ on contractions.
+
+\step{2}{4} Normalizing the restrictions and correcting them simultaneously
+gives the claimed $K$.
+\pf For $z\in PJ$, normalization of $B'$ and substep 3 give
+$C_i(p,z)=-PB'(e-p,z)$ of norm at most $9D\|z\|$. Put
+$\beta_i(x,y)=C_i(x-\ell_i(x)p,y-\ell_i(y)p)$ on $PJ$. Expanding costs
+at most $3\cdot9D$, and $\|\beta_i\|\le4\cdot13b$. For the blockwise
+map $\beta$ with these components, substep 3 gives
+\[
+ \|B'-\beta\|\le45D,\qquad D(\beta_i)\le D(\beta)\le271D .
+\]
+Indeed step 1 gives $D(B')=D$ and $D(B'-\beta)\le6\|B'-\beta\|$.
+Apply the hypotheses to each normalized $\beta_i$. For the direct sum
+$T_2$ of the resulting maps, $T_1+T_2$ kills $e$, has norm at most
+$(4+52k)b$ and gives residual at most $(45+271k)D$, using the max norm.
+In particular steps 5 and 6 give $K=10^7$ for all sums without Albert
+factors.
+
+\step{1}{8} The fixed Albert block satisfies step 1 with $k=H^3$,
+$H=10^{100000}$.
+\pf We use the radical splitting theorem for a finite-dimensional real
+Jordan algebra with separable quotient by its radical. Commutative
+Jordan algebras are standard algebras by Schafer, \emph{Standard algebras},
+pp.~203--204, equations (1)--(4). Theorem~4, equation~(52), pp.~215--216,
+gives a vector-space direct complement to the radical which is a subalgebra
+mapping isomorphically to the quotient. The next four substeps apply this
+splitting and bound the two linear systems for the Albert multiplication
+table.
+
+\step{2}{1} For the Albert algebra $J$, every normalized $Z$ with $F_Z=0$
+equals $dT$ with $Te=0$.
+\pf On $J+tJ$ give $x+tu,y+tv$ the product $xy+t(Z(x,y)+xv+uy)$.
+This is a real Jordan algebra by step 1. The coefficient on base inputs
+is $F_Z$, and the terms with an ideal input are directional derivatives
+of the exact identity. The square-zero ideal $tJ$ is the radical since
+the quotient is simple. To verify separability, extend scalars arbitrarily
+from $\R$. The three diagonal units $p_i$ have multipliers with distinct
+joint eigenvalue lists on the six diagonal and off-diagonal Peirce spaces.
+Polynomial projections thus put some nonzero component of any nonzero
+ideal in the ideal. Pair a nonzero off-diagonal entry with an entry in
+the same space to obtain a nonzero multiple of $p_i+p_j$: the polar form
+of the octonion norm has identity Gram matrix over the extension.
+Multiplication by $p_i$ isolates $p_i$. A nonzero diagonal component
+already supplies some $p_i$. Its products generate both incident
+off-diagonal spaces, their squares give the other diagonal units, and
+these generate the remaining space. This proves simplicity over each
+extension. The splitting in step 8 now gives a section $x\mapsto x+tTx$.
+Its product law gives $Z=dT$, and $Z(e,e)=0$ gives $Te=0$.
+
+\step{2}{2} In Albert matrix coordinates, if $m$ bounds all coefficients
+of a bilinear tensor or a linear map, their norms are at most $27^3m$ and
+$27^2m$, respectively.
+\pf Use the three diagonal units and the eight standard octonions in each
+off-diagonal position, completed by conjugation. Each basis vector has
+JB norm one by squaring and the square norm axiom. Every coefficient of
+$x$ has modulus at most $\|x\|$. Indeed HOS 3.2.4 (spectral theorem)
+gives $\|x\|^2e-x^2\ge0$, and HOS 3.3.3 makes this element a square.
+The diagonal entries of a square are sums of squared row lengths, so
+$(x^2)_{ii}\le\|x\|^2$ for every row. The two tensor estimates follow
+by expansion in the basis. The signed-unit octonion table gives structure
+constants in $\tfrac12\mathbb Z$.
+
+\step{2}{3} The normalized kernel of the linearized identity is the
+kernel of an integer matrix $M$ with fewer than 11000 columns and entries
+of modulus at most 200. For normalized $B$, $\|MB\|_\infty\le54D$.
+\pf Index the coordinates of a symmetric bilinear map by an output and an
+unordered pair of inputs. Use rows giving four times the $t$-coefficients
+of $H_t$ in step 2 on basis inputs, and four times the unit equations
+$B(e,x)$ on basis inputs. The column count is $27^2\cdot28/2<11000$,
+and polarization identifies the kernel. Each word coefficient uses two
+exact products, giving integer entries after multiplication by four by
+substep 2. An elementary symmetric bilinear tensor has norm at most two
+by the coordinate bound. Six words with three possible insertions each
+give at most $4\cdot6\cdot3\cdot2\le200$ per entry, and the unit rows
+also satisfy this bound. Step 2 and substep 2 give $4\cdot13.5D=54D$ on
+the nonzero output rows for normalized $B$.
+
+\step{2}{4} The matrix bounds give $k=H^3$ on $J$ and $K=10^{300003}$
+on arbitrary sums.
+\pf For any integer matrix with the size and entry bounds of substep 3,
+a consistent system $Mx=y$ has a solution with maximum coefficient at
+most $H\|y\|_\infty$. Choose a maximal nonsingular minor of order $q$,
+set the other columns' coordinates to zero and solve its rows. These
+columns span the image and the chosen rows separate them. The determinant
+has modulus at least one, so the inverse row sums are at most
+$q!200^{q-1}<H$ by cofactors. Rank zero is immediate.
+Apply this to $y=MB$ and subtract the solution from $B$ to get
+$B_0\in\ker M$ with $\|B-B_0\|\le27^3\cdot54HD\le2\cdot10^6 HD$.
+Substep 1 gives a solution of $dT=-B_0$. The coordinate matrix of $2d$
+has $27^2$ columns and integer entries of modulus at most 200, by the
+three terms involving one exact product and the unit norm bound on
+elementary linear maps. The same minor estimate and substep 2 give
+$\|T\|\le2\cdot27^2H\|B_0\|$, with $Te=0$ since $B_0(e,e)=0$.
+Using $D\le6b$ from step 1 gives the asserted $k$ for both estimates.
+Step 7 with this $k$ gives the stated universal $K$.
+
+\step{1}{9} Let $W:J\to A$ be a bijection with $We=e_A$ and
+$\|W\|,\|W^{-1}\|\le2$. Transfer the whole target product by writing
+$xy+B(x,y)=W^{-1}((Wx)(Wy))$. If $b=\|B\|\le1/4$, then
+$D(B)\le32\varepsilon+8b^2$.
+\pf The dictionary Jordan defect bound for the transferred product on
+contractions is $\|W^{-1}\|\,\|W\|^4\varepsilon\le32\varepsilon$.
+In the two Jordan words the terms of degrees two and three in $B$ total
+at most $6b^2+2b^3\le8b^2$ since $b\le1$. The constant term vanishes
+and the linear term is $F_B$ by step 1.
+
+\step{2}{1} There is a $T$ with $Te=0$, $\|T\|\le4Kb$ and
+$\|B+dT\|\le116K\varepsilon+8Kb^2$.
+\pf For an exactly unital target $B(e,x)=0$. In the norm-only case
+the unit inequality and the bounds on $W,W^{-1}$ in step 9 give
+$\|B(e,x)\|\le4\varepsilon\|x\|$. Fix a norm-one functional
+$\ell(e)=1$ on $J$. Then $B_0(x,y)=B(x-\ell(x)e,y-\ell(y)e)$ is
+normalized and satisfies
+\[
+ \|B_0\|\le4b,\qquad \|B-B_0\|\le12\varepsilon,\qquad
+ D(B_0)\le104\varepsilon+8b^2 .
+\]
+The middle bound comes from the three unit terms, and the last uses
+steps 1 and 9. Apply the linear estimate proved in steps 5--8 to $B_0$
+and add back $B-B_0$, using $K\ge1$.
+
+\step{2}{2} For $4Kb\le1/2$, the new unital bijection
+$W'=W(I+T)^{-1}$ has transferred bilinear error
+$b'\le464K\varepsilon+112K^2b^2$.
+\pf By substep 1, $I+T$ fixes $e$ and has inverse of norm at most two.
+The new error at $((I+T)x,(I+T)y)$ is exactly
+\[
+ (I+T)(xy+B(x,y))-((I+T)x)((I+T)y)
+   =(B+dT)(x,y)+TB(x,y)-(Tx)(Ty).
+\]
+Substep 1, the exact product bound and the two inverse input substitutions
+bound $b'$ by $4(116K\varepsilon+8Kb^2+4Kb^2+16K^2b^2)$, as claimed.
+
+\step{1}{10} Iterating step 9 gives a unital bijection with transferred
+error at most $1024K\varepsilon$ and both operator norms at most $1.01$.
+\pf Start with $W_0=v$. The dictionary norm and product bounds give
+$b_0\le\delta/(1-\delta)\le2\delta$. Stop when $b_j\le1024K\varepsilon$.
+If a correction is needed and $b_j\le b_0$, then
+$K^2 b_j\le2\cdot10^{-4}$ by the hypothesis on $\delta$.
+Thus step 9, substep 2, gives
+\[
+ b_{j+1}\le(464/1024+112\cdot2\cdot10^{-4})b_j<b_j/2 .
+\]
+To check the hypotheses inductively, the errors at corrected steps sum
+to at most $2b_0$. The initial norms are at most $1+\delta$ and
+$(1-\delta)^{-1}$. Each correction multiplies these bounds respectively
+by at most $(1-4Kb_j)^{-1}\le\exp(8Kb_j)$ and
+$1+4Kb_j\le\exp(4Kb_j)$. Since $b_0\le2\delta$,
+$\delta\le10^{-4}/K^2$ and $K\ge1$, we have $16Kb_0\le0.0032$.
+These product bounds keep both norms below $1.01$, and $b_j\le1/4$,
+$4Kb_j\le1/2$ throughout. For $\varepsilon>0$ the iteration stops in
+finitely many steps. If $\varepsilon=0$ and it continues indefinitely,
+\[
+ \|W_{j+1}-W_j\|\le 1.01\cdot8Kb_j .
+\]
+This follows from the inverse bound on $I+T$ in step 9, substep 2.
+The increments are summable. The uniform inverse bound and equal
+dimensions make the limit a unital bijection, with zero product error.
+
+\step{2}{1} The final bijection $W$ satisfies the dictionary norm and
+multiplicativity inequalities with tolerance $4096K\varepsilon$.
+\pf By step 10 its target-norm multiplicativity error is at most
+$g=1.01\cdot1024K\varepsilon$. Put $m=\inf_{\|x\|=1}\|Wx\|$,
+$M=\|W\|$. Use the exact source square norm at vectors attaining the
+extrema. The target square lower bound at the maximum and the product
+upper bound at the minimum give, respectively,
+\[
+ (1-\varepsilon)M^2\le M+g,\qquad
+ m\le(1+\varepsilon)m^2+g .
+\]
+Divide by $M$ and $m$ and use $1/1.01\le m\le M\le1.01$ from step 10.
+Both $M-1$ and $1-m$ are at most $1.01(\varepsilon+g)$, which is at
+most $4096K\varepsilon$. The zero space, if allowed, is immediate.
+
+\qedstep{1} \pf Step 10 and its substep give a $4096K\varepsilon$-isomorphism
+from the same $J$ onto $A$. Summing the increments from step 10 gives
+$\|W-v\|\le1.01\cdot8K\cdot2b_0\le34K\delta$. Steps 5--8 supply the
+three choices of $K$, independent of all block sizes and multiplicities.
+\end{proof}

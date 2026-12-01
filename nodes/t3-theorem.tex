@@ -1,0 +1,100 @@
+\nodehead{t3-theorem}{N3: positive factorization through a finite-dimensional JB-algebra}{draft}
+{\texttt{n1-spectral}, \texttt{n1-jordan}, \texttt{t2-class-unit},
+N2 as stated in \texttt{t2-assembly} (conditional reduction),
+\texttt{t3-no-albert}, \texttt{t3-repair-sums}, \texttt{t3-product-free}}
+
+\begin{statement}
+Assume the inputs of the N2 structure theorem in \texttt{t2-assembly}.
+Let $H$ be a finite-dimensional complex Hilbert space and $\Phi:\BH\to\BH$
+a positive unital map with $\norm{\Phi^2-\Phi}\le\eta$ in the full induced norm.
+There is a universal modulus $\omega$, with $\omega(\eta)=C\sqrt\eta$ for
+$0\le\eta\le\eta_*$, such that there are a finite-dimensional special
+JB-algebra $J$ and positive unital real linear maps
+$\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$ satisfying
+\[
+ \max\left\{\norm{\Delta\Upsilon-\Phi}_{sa},\ \norm{\Upsilon\Delta-I_J},\
+ \sup_{\norm{x},\norm{y}\le1}
+ \norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}\right\}\le\omega(\eta).
+\]
+For $\eta\le\eta_*$ the three errors are bounded by
+$200000\sqrt{5+485R_B}\,\sqrt\eta$, where $R_B$ is the output
+coefficient in N2. The threshold $\eta_*>0$ is universal and non-effective.
+\end{statement}
+\begin{proof}
+\step{1}{1} Choose the small-defect interval. Let $\varepsilon_*$ and $R_B>0$
+be the threshold and output coefficient of N2 in \texttt{t2-assembly}.
+Let $\eta_1,\delta_1$ be the two thresholds of \texttt{t3-no-albert}. Put
+\[
+ K=5+485R_B,\qquad
+ \eta_*=\min\left\{\frac1{16},\frac{\varepsilon_*}{485},\eta_1,
+              \frac{\delta_1}{485R_B},\frac{10^{-12}}{K}\right\}.
+\]
+\pf All five numbers are positive and universal. N2 obtains
+$\varepsilon_*$ by fixed-tolerance compactness arguments, and the Albert
+exclusion supplies $\eta_1,\delta_1$ by contradiction. These inputs
+give no numerical value for $\eta_*$.
+
+\step{1}{2} For $0\le\eta\le\eta_*$, N2 applies to the range with
+defect $\varepsilon=485\eta$.
+\pf By \texttt{n1-spectral}, the spectral idempotent $P$ fixes $1$.
+Its hermitian range $R=P(\BHsa)$ has the inherited order-unit norm,
+and $a\bullet b=P(a\circ b)$ has exact unit $1$.
+By \texttt{n1-jordan}, this is an ordered $485\eta$-JB-algebra.
+Step $\langle1\rangle1$ of \texttt{t2-class-unit} gives the norm-only
+axioms with the same $\varepsilon$, by forgetting the cone.
+Here $\norm{1}=1$ and $L_1=I_R$, so its exact-unit normalization
+also gives the original norm and product. Step $\langle1\rangle1$
+above ensures $\varepsilon\le\varepsilon_*$.
+
+\step{1}{3} There is a special exact model for this range with
+isomorphism error $\delta=485R_B\eta$.
+\pf Apply the N2 conclusion of \texttt{t2-assembly} to $(R,\bullet)$.
+Its final reset takes the whole original target with its distinguished
+unit. Thus the dictionary isomorphism $v:J\to R$ is a real linear
+bijection with $v(1_J)=1$ and, for all $x,y\in J$,
+\[
+ (1-\delta)\norm{x}\le\norm{v(x)}\le(1+\delta)\norm{x},\qquad
+ \norm{P(v(x)\circ v(y))-v(x\circ y)}\le\delta\norm{x}\norm{y}.
+\]
+N2 lists scalar, spin, classical matrix and Albert summands.
+Since $\eta\le\eta_1$ and $\delta\le\delta_1$, the summand conclusion
+of \texttt{t3-no-albert} excludes the Albert algebra. It applies to the restriction of $v$ to an Albert summand even when
+the unit of that summand differs from $1_J$.
+The remaining finite supremum direct sum is special, hence can be
+realized as a finite-dimensional JC-algebra.
+
+\step{1}{4} Positive repair gives both composition bounds on this interval.
+\pf Write $\rho=\tfrac32((1-4\eta)^{-1/2}-1)\le4\eta$ by
+\texttt{n1-spectral}. Thus
+$s=\eta+\rho+\delta\le K\eta\le10^{-12}$. Apply
+\texttt{t3-repair-sums} to the single global $v$ of step $\langle1\rangle3$.
+Its positive unital maps satisfy
+\[
+ t:=\norm{\Upsilon\Delta-I_J}\le55000\sqrt{s},\qquad
+ \norm{\Delta\Upsilon-\Phi}_{sa}\le55000\sqrt{s}+\rho.
+\]
+The latter compares to $\Phi$ because the signed legs compose to $P$
+on the ambient space and $\norm{P-\Phi}_{sa}\le\rho$.
+
+\step{1}{5} All three errors are at most $200000\sqrt{K}\sqrt\eta$
+for $0\le\eta\le\eta_*$.
+\pf Apply \texttt{t3-product-free} to the positive unital maps of
+step $\langle1\rangle4$. The product error on the unit balls is at most
+$3t\le165000\sqrt{s}$. For the other two errors use
+$\rho\le s\le\sqrt{s}$ in step $\langle1\rangle4$. These bounds
+include $\eta=0$.
+
+\qedstep{1} \pf For larger defects take $J=\R$, $\Delta(a)=a1$ and
+$\Upsilon(X)=\lambda(X)$ for any ambient state $\lambda$. The inverse
+and product errors vanish, and the ambient error is at most $2$ by
+contractivity. For example, a continuous universal modulus is
+$\omega(\eta)=\min\{C\sqrt\eta,2\}$ with $C=2/\sqrt{\eta_*}$.
+Indeed $\eta_*\le10^{-12}/K$ ensures $C\ge200000\sqrt K$.
+Step $\langle1\rangle5$ gives the sharper coefficient on the small interval.
+\end{proof}
+
+\begin{remark}[Status of the structure input]
+\texttt{t2-assembly} is an accepted reduction. Some inputs to its
+structure theorem, including the block construction, are still in review.
+The N3 conclusion here is conditional on that N2 theorem.
+\end{remark}
