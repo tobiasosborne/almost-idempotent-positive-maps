@@ -2,4 +2,5 @@ AlmostIdempotent/Jordan/Basic.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Jordan/Peirce.lean
+AlmostIdempotent/Jordan/Polynomial/Cohn.lean
 AlmostIdempotent/Main.lean

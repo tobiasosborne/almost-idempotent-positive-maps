@@ -25,3 +25,6 @@ public import AlmostIdempotent.N1.JordanDefect
 public import AlmostIdempotent.N1.Theorem
 public import AlmostIdempotent.Jordan.Peirce
 public import AlmostIdempotent.Jordan.Models.Instances
+public import AlmostIdempotent.Jordan.Polynomial.Words
+public import AlmostIdempotent.Jordan.Polynomial.Cohn
+public import AlmostIdempotent.Jordan.Polynomial.Glennie
