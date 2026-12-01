@@ -62,7 +62,6 @@ AlmostIdempotent/Structure/Column.lean
 AlmostIdempotent/Structure/Components.lean
 AlmostIdempotent/Structure/Composition.lean
 AlmostIdempotent/Structure/CornerBounds.lean
-AlmostIdempotent/Structure/Corners.lean
 AlmostIdempotent/Structure/Grid.lean
 AlmostIdempotent/Structure/GridRule.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
@@ -71,5 +70,4 @@ AlmostIdempotent/Structure/Links.lean
 AlmostIdempotent/Structure/LocalTable.lean
 AlmostIdempotent/Structure/Maximal.lean
 AlmostIdempotent/Structure/MixedProjection.lean
-AlmostIdempotent/Structure/NormTest.lean
 AlmostIdempotent/Structure/Threshold.lean
