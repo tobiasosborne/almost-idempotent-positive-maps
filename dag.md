@@ -18,7 +18,7 @@ Nothing is proved unless its row says `accepted`.
 | **N2** | | | | |
 | t2-idempotent | [⟨1⟩4⟨2⟩1] every ε-JB-algebra of dim > 1, ε < 1/2, has an exact nontrivial idempotent | dictionary | draft (review r1) | Astra |
 | t2-peirce | [⟨1⟩4⟨2⟩2] exact idempotent p: ‖2L_p³−3L_p²+L_p‖ ≤ Cε; exact commuting Peirce projections; corners approximately JB | t2-idempotent | draft (review r1) | Astra |
-| t2-rank2 | [⟨1⟩4⟨2⟩3] dim Q₀J = dim Q₁J = 1 ⇒ J is O(ε)-isomorphic to a spin factor, uniformly in dim Q_{1/2}J | t2-peirce | open | Astra |
+| t2-rank2 | [⟨1⟩4⟨2⟩3] dim Q₀J = dim Q₁J = 1 ⇒ J is O(ε)-isomorphic to a spin factor, uniformly in dim Q_{1/2}J | t2-peirce | draft (review r1) | Astra |
 | t2-reset | [⟨1⟩4⟨2⟩4] error reset: δ-inclusion J→A (J exact JB, δ ≤ δ₀) improves to Cε-inclusion, C universal | — | open (high risk) | Astra ×3 explore |
 | t2-frame | [⟨1⟩4⟨2⟩5] frame extension and coordinatisation (rank ≥ 3), block assembly | t2-peirce, t2-rank2, t2-reset | open (high risk) | Astra ×2 explore |
 | t2-bounded-dim | [⟨1⟩4 F2a] for dim J ≤ d, a modulus ω_d(ε)→0 (compactness); partial result | dictionary | open | — |

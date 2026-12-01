@@ -1,0 +1,132 @@
+\nodehead{t2-rank2}{Recognition of a spin factor from one Peirce splitting}{draft}
+{\texttt{t2-peirce}, dictionary entries for an $\varepsilon$-JB-algebra, $S_m$, and a $\delta$-isomorphism}
+
+\begin{statement}
+Let $J$ be an $\varepsilon$-JB-algebra, $p^2=p$, and let $Q_i$ be the
+Peirce projections of \texttt{t2-peirce}. Suppose
+$\dim Q_1J=\dim Q_0J=1$, and put $W=Q_{1/2}J$, $m=1+\dim W$.
+For $0\le\varepsilon\le10^{-14}$ there is a unital
+$35000\varepsilon$-isomorphism $F:S_m\to J$.
+In particular $W=0$ gives the two-dimensional model $S_1$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Put $s=2p-e$, $S=L_s$, $q_0=e-p$, and $D=S|_W$.
+Then $J=\R e\oplus\R s\oplus W$. For $x=a e+b s+w$ in these
+coordinates,
+\[
+ |a|,|b|\le5\norm x,\qquad \norm w\le3\norm x,
+ \qquad \norm D\le10\varepsilon .
+\]
+\step{2}{1} The endpoints are $\R p$ and $\R q_0$, and $\norm D\le1/2$.
+\pf If $p=0$ or $p=e$, $L_p$ has only one spectral value,
+contrary to the two nonzero endpoint projections. Since $L_pp=p$ and
+$L_pq_0=0$, the Riesz projections of \texttt{t2-peirce} put these
+nonzero eigenvectors in the respective lines. That node gives
+$\norm{(L_p-I/2)Q_{1/2}}\le50000\varepsilon$, hence
+$\norm D\le100000\varepsilon\le1/2$ by $S=2L_p-I$.
+On the endpoints $S$ acts by $+1,-1$, respectively.
+\step{2}{2} The coordinate bounds follow from $I-S^2$.
+\pf The identity $s^2=e$ and the square-norm bound give
+$\norm s\le(1-\varepsilon)^{-1/2}<1.1$ and
+$\norm S\le(1+\varepsilon)(1-\varepsilon)^{-1/2}<1.1$.
+Since $(I-S^2)x=(I-D^2)w$, the Neumann series gives
+$\norm w\le(4/3)(1+1.1^2)\norm x\le3\norm x$.
+Writing $d=x-w$, the identities $dp=(a+b)p$ and $dq_0=(a-b)q_0$
+give $|a\pm b|\le(1+\varepsilon)\norm d\le5\norm x$.
+Their half-sum and half-difference give the asserted bounds.
+\step{2}{3} The Jordan identity defect improves the estimate on $D$.
+\pf Write $A(x)=[L_x,L_{x^2}]$, with $[B,C]=BC-CB$. The dictionary
+bound is $\norm{A(x)}\le\varepsilon\norm x^3$. For $\norm z=1$ the
+linear coefficient of $A(s+tz)$ is $2[S,L_{sz}]$ since $s^2=e$.
+It equals $(A(s+z)-A(s-z))/2-A(z)$, of norm at most
+$((1.1+1)^3+1)\varepsilon\le11\varepsilon$.
+Applied to $s$, the coefficient gives $2(S^3-S)z$, so
+$\norm{S^3-S}\le7\varepsilon$. Restrict to $W$ and apply the inverse
+of $I-D^2$ from $\langle2\rangle2$ to obtain $\norm D\le10\varepsilon$.
+
+\step{1}{2} Write $\lambda(x)=a$ for the scalar coordinate in
+$\langle1\rangle1$. Then $\norm{w^2-\lambda(w^2)e}\le460\varepsilon\norm w^2$
+for $w\in W$.
+\step{2}{1} For $\norm w=1$, the component $h=Q_{1/2}(w^2)$
+satisfies $\norm h\le90\varepsilon$.
+\pf The quadratic coefficient of $A(s+tw)$ equals
+$[S,L_{w^2}]+2[L_w,L_{sw}]$. Its norm is at most $10\varepsilon$,
+by taking the average at $t=\pm1$ and using $A(s)=0$.
+Applied to $s$, its first summand gives $(S^2-I)w^2$.
+By $\langle1\rangle1$, $\norm{sw}\le10\varepsilon$ and
+$\norm{L_y}\le1.1\norm y$ for all $y$. Thus
+\[
+ \norm{(I-S^2)w^2}\le (11+4(1.1)^3\cdot10)\varepsilon
+ \le65\varepsilon .
+\]
+Since $(I-S^2)w^2=(I-D^2)h$, the inverse bound $4/3$ proves the claim.
+\step{2}{2} Write $w^2=a e+b s+h$. Then $|b|\le330\varepsilon$
+for $\norm w=1$.
+\pf The commutator $A(w)$ on $s$ gives
+\[
+ A(w)s=b(w-S^2w)+[L_w,L_h]s .
+\]
+Here $\norm{w-S^2w}\ge3/4$ since $\norm D\le1/2$. Consequently
+$|b|\le(4/3)(1.1+2(1.1)^3\cdot90)\varepsilon\le330\varepsilon$.
+Together with $\langle2\rangle1$ this gives
+$\norm{w^2-a e}\le(1.1\cdot330+90)\varepsilon\le460\varepsilon$
+by the triangle inequality. Homogeneity gives the
+claim for every $w$, including $w=0$.
+
+\step{1}{3} The space $V=\R s\oplus W$ carries an explicit inner product
+whose squared norm approximates the ambient squared norm.
+\pf For $v=t s+w$ and $v'=t's+w'$ set
+\[
+ g(v,v')=tt'+\lambda(ww'),\qquad q(v)=g(v,v),\qquad
+ \gamma=5000\varepsilon .
+\]
+By the first two steps and $s^2=e$,
+\[
+ \norm{v^2-q(v)e}
+ \le 20\varepsilon |t|\norm w+460\varepsilon\norm w^2
+ \le 4500\varepsilon\norm v^2 .
+\]
+The two square-norm bounds imply
+$(1-\gamma)\norm v^2\le |q(v)|\le(1+\gamma)\norm v^2$.
+The order-unit norm and the square-positivity axiom also give
+$q(v)e\ge-(4500+1)\varepsilon\norm v^2e$.
+Since $\gamma<1/2$, these inequalities force $q(v)>0$ for $v\ne0$.
+The symmetric bilinear form $g$ is therefore positive definite.
+
+\step{1}{4} For $a\in\R$ and $v\in V$, putting $r=\sqrt{q(v)}$ gives
+\[
+ (1-7\gamma)(|a|+r)\le\norm{ae+v}\le(1+\gamma)(|a|+r).
+\]
+\pf For $r=0$ this is the unit norm identity. Otherwise write $v=ru$.
+By $\langle1\rangle3$, $\norm u\le(1-\gamma)^{-1/2}\le1+\gamma$
+and $\norm{u^2-e}\le\gamma(1+\gamma)^2\le1.1\gamma$,
+since $\gamma\le 1/100$. The triangle inequality gives the upper bound.
+Both $e+u$ and $e-u$ have scalar coordinate $1$, so by
+$\langle1\rangle1$ their norms are at least $1/5$.
+For $\sigma=\pm1$, bilinearity gives
+\[
+ (ae+ru)(e+\sigma u)=(a+\sigma r)(e+\sigma u)+\sigma r(u^2-e).
+\]
+Divide the product bound by $\norm{e+\sigma u}$ to obtain
+$(1+\varepsilon)\norm{ae+ru}\ge|a+\sigma r|-5.5\gamma r$.
+The larger of $|a+r|,|a-r|$ is $|a|+r$. Dividing by $1+\varepsilon$
+and using $\varepsilon\le\gamma$ proves the lower bound.
+
+\qedstep{1} Orthonormal coordinates for $g$ give the required isomorphism.
+\pf Use $s$ followed by Gram--Schmidt on any basis of $W$ for
+$g|_W$ to obtain $u_1,\ldots,u_m$ (here $g(s,s)=1$, $g(s,W)=0$).
+Define $F(a,\xi)=ae+\sum_j\xi_j u_j$.
+This unital bijection has the claimed norm bounds by $\langle1\rangle4$.
+For the product, the symmetric bilinear error $B(v,v')=vv'-g(v,v')e$
+on $V$ satisfies $\norm{B(v,v)}\le\gamma\norm v^2\le
+2\gamma q(v)$ by $\langle1\rangle3$. When $q(v)=q(v')=1$,
+polarization bounds $\norm{B(v,v')}$ by
+$(2\gamma/4)(q(v+v')+q(v-v'))=2\gamma$.
+Scaling the two arguments separately extends this estimate to
+$2\gamma\sqrt{q(v)q(v')}$ for all $v,v'$.
+The scalar and mixed products are exact by unitality. The dictionary
+product formula for $S_m$ now bounds the multiplicative defect of $F$
+by $2\gamma$ on its unit ball. Thus $7\gamma=35000\varepsilon$
+suffices for all dictionary inequalities, independently of $m$.
+\end{proof}
