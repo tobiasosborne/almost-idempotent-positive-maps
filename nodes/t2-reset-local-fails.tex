@@ -40,7 +40,183 @@ inclusion into $H_{4^k}(\C)$ with $k=\lfloor m/2\rfloor$.
 \end{statement}
 
 \begin{proof}
-% Occupation operators and the twisted family.
-% Inclusion estimates and the word obstruction.
-% Linearized word test and a right inverse by averaging.
+\step{1}{1} On $H=(\C^2)^{\otimes k}$ there are hermitian operators $G(x)$,
+linear in $x\in\R^k$, with $G(x)^2=|x|^2 I$.
+\pf In the standard bit basis let $N$ count the ones and $P=(-1)^N$.
+Let $c_j$ raise bit $j$ from zero to one with sign
+$(-1)^{\sum_{l<j}b_l}$, and kill vectors whose bit $j$ is already one.
+Put $c(x)=\sum_j x_jc_j$, $G(x)=c(x)+c(x)^*$ and $D(x)=c(x)-c(x)^*$.
+At different sites, reversing two allowed changes (raising or lowering) changes
+the sign, since only the change at the earlier site affects the other's sign.
+If a change is forbidden, both orders vanish. At a single site $c_j^2=0$ and
+$c_jc_j^*+c_j^*c_j=I$. Hence $c(x)^2=0$ and
+$c(x)c(x)^*+c(x)^*c(x)=|x|^2I$. Squaring gives $G(x)^2=(iD(x))^2=|x|^2I$,
+and positivity gives $\norm{c(x)}\le |x|$. Since each change shifts the
+count by one, $[N,G(x)]=D(x)$ and $PG(x)=-G(x)P$.
+
+\step{1}{2} There is a smooth family of unital $|t|$-inclusions $v_t$ for $|t|<1$.
+\step{2}{1} For $u=(x,y)\in\R^k\oplus\R^k$ put
+\[
+ A(x)=G(x)\otimes I,\quad B(y)=P\otimes G(y),\quad
+ U_t=e^{itN\otimes N},\quad B_t(y)=U_tB(y)U_t^*.
+\]
+Set $F_t(u)=A(x)+B_t(y)$ and $v_t(a,u)=aI+F_t(u)$ on $H\otimes H$.
+Within each family the spin products are exact, and $F_t(u)$ has symmetric spectrum.
+\pf Polarize the square in $\langle1\rangle1$ and apply unitary conjugation.
+The parity $P\otimes P$ commutes with $U_t$ and anticommutes with $A(x)$ and $B(y)$.
+At $t=0$ the two families also anticommute with one another.
+
+\step{2}{2} The mixed anticommutator has norm at most $2|t||x||y|$.
+\pf Raising or lowering the second count at first count $n$ inserts
+a phase $e^{\pm itn}$, so
+\[
+ B_t(y)=P e^{itN}\otimes c(y)+P e^{-itN}\otimes c(y)^*.
+\]
+Write $\{M,L\}=ML+LM$. In $\{A(x),B_t(y)\}$, moving $G(x)$ past $P$
+gives coefficients $P[e^{\pm itN},G(x)]$.
+Integrating the derivative of $e^{isN}G(x)e^{-isN}$ bounds both commutators
+by $|t|\norm{D(x)}=|t||x|$. Apply $\langle1\rangle1$ to the second factors.
+
+\step{2}{3} The dictionary's product and norm inequalities hold.
+\pf On $p=(a,u),q=(b,u')$, $u'=(x',y')$, the scalar terms cancel from
+the product defect. By the preceding two steps its norm is bounded by
+$|t|(|x||y'|+|x'||y|)\le |t||u||u'|$ by Cauchy--Schwarz.
+Taking equal vector inputs yields
+$\norm{F_t(u)^2-|u|^2I}\le |t||u|^2$.
+Thus $\norm{F_t(u)}$ lies between $\sqrt{1-|t|}\,|u|$ and
+$\sqrt{1+|t|}\,|u|$. By spectral symmetry $\norm{v_t(p)}=|a|+\norm{F_t(u)}$,
+which gives $(1-|t|)\norm p\le\norm{v_t(p)}\le(1+|t|)\norm p$.
+The construction is real linear and unital, and $v_0$ is an exact inclusion.
+
+\step{1}{3} Two words in the generators give the distance bounds.
+\step{2}{1} Write $A_*=A(e_1)\cdots A(e_k)$, $B_*=B(e_1)\cdots B(e_k)$,
+$B_{t,*}=U_tB_*U_t^*$ and $s=(-1)^{k^2}$. On the all-zero unit vector $\Omega$,
+\[
+ (A_*B_{t,*}-sB_{t,*}A_*)\Omega=(1-e^{itk^2})A_*B_*\Omega .
+\]
+\pf Each word $A_*$ or $B_*$ flips every bit in its respective factor up to sign.
+When $B_{t,*}$ acts first, the first count is zero throughout. When it acts
+after $A_*$ the counts move from $(k,0)$ to $(k,k)$, giving the phase
+$e^{itk^2}$. At $t=0$ the $k^2$ cross swaps contribute $s$ by $\langle1\rangle2$.
+
+\step{2}{2} Every exact unital inclusion $\rho$ satisfies
+$4k\norm{v_t-\rho}\ge |1-e^{itk^2}|$.
+\pf The spin basis vectors square to the unit and distinct ones have
+Jordan product zero. Hence their $\rho$-images are pairwise anticommuting
+hermitian unitaries, and the difference of the two $\rho$-words vanishes.
+The $v_t$-letters $A(e_i),B_t(e_j)$ are also hermitian unitaries by construction.
+Replacing one letter at a time costs at most $\norm{v_t-\rho}$ per letter,
+with $2k$ letters in each of two words. Apply the preceding identity and
+$\norm{A_*B_*\Omega}=1$.
+
+\step{2}{3} The distance to $v_0$ is at most $k|t|$.
+\pf The derivative of $B_t(y)$ is the conjugate by $U_t$ of
+$iPN\otimes D(y)$, of norm $k|y|$. Integrate and use $|y|\le\norm p$.
+Now take $t=\pi/k^2\le\pi/4<1$. The preceding lower bound gives
+$2/(4k)=1/(2k)$, and $v_0$ gives the upper bound $\pi/k$.
+Dividing the lower bound by $\delta_k$ gives $k/(2\pi)$.
+
+\step{1}{4} At $\gamma=v_0$ every right inverse has norm at least $k/2$.
+\step{2}{1} For $w=\partial_tv_t|_{t=0}$ one has $\norm{d_\gamma w}\le1/2$.
+\pf Differentiating the product defect gives $d_\gamma w$. Only the
+mixed anticommutators contribute. Differentiating the commutator formula in
+$\langle1\rangle2\langle2\rangle2$ combines its two terms into
+\[
+ \left.\partial_t\{A(x),B_t(y)\}\right|_{t=0}
+       =iP[N,G(x)]\otimes(c(y)-c(y)^*)=iPD(x)\otimes D(y).
+\]
+Its norm is $|x||y|$ by $\langle1\rangle1$. The Jordan product contributes
+a factor $1/2$, so the bound for $p,q$ is
+$(|x||y'|+|x'||y|)/2\le\norm p\norm q/2$.
+
+\step{2}{2} If $d_\gamma h=d_\gamma w$ then $\norm h\ge k/4$.
+\pf Let $L$ be the derivative at $\gamma$ of the word difference applied to
+$\Omega$ in $\langle1\rangle3\langle2\rangle1$, as a function of the map.
+Its product rule gives $\norm{Lh}\le4k\norm h$ since all other letters
+are unitaries. For $z\in\ker d_\gamma$, perturb every generator
+$\gamma(e)$ to $\gamma(e)+\lambda z(e)$ in matrices with a central formal
+parameter $\lambda^2=0$. Each mixed anticommutator still vanishes, since its
+linear coefficient is $2d_\gamma z(e,f)=0$ for distinct basis vectors $e,f$.
+The same $k^2$ swaps cancel the words, so their linear coefficient $Lz$ vanishes.
+The phase identity gives $\norm{Lw}=k^2$. Apply this to $z=w-h$.
+
+\step{2}{3} The same lower bound for $\norm R$ covers $m=2k+1$.
+\pf For $m=2k$, take $h=R(d_\gamma w)$ in the preceding two steps to get
+$k/4\le\norm R/2$. For $m=2k+1$ extend $\gamma$ by sending the extra
+basis vector to $P\otimes P$, and extend $w$ by zero there. This is an exact
+unital inclusion: the enlarged generators square to $I$ and anticommute,
+and for each nonzero vector input a perpendicular unit vector has a unitary
+image conjugating its image to its negative. Squaring and spectral symmetry
+therefore give the spin norm. The new mixed coboundaries vanish because
+$P\otimes P$ anticommutes with every $F_t(u)$ and hence with its derivative.
+The bound on $d_\gamma w$ persists by orthogonal projection onto the first
+$2k$ coordinates. Restricting a solution to those coordinates gives the
+same word test, hence $\norm R\ge k/2$ in $H_{4^k}(\C)$ again.
+
+\step{1}{5} Every exact unital $\gamma:S_m\to H_n(\C)$ admits a right inverse
+of norm at most $2m+\sqrt m/2$.
+\step{2}{1} Write $\Gamma(x)=\gamma(0,x)$ and $\Gamma_i=\Gamma(e_i)$.
+Let $r_ix=2x_i e_i-x$, fixing the scalar coordinate when extended to $S_m$.
+On one- and two-cochains let $T_i$ apply $r_i$ to each input and conjugate
+the output by $\Gamma_i$. The $P_i=(I+T_i)/2$ are commuting contractive
+projections and $d_\gamma P_i=P_i d_\gamma$.
+\pf The Clifford relations give $\Gamma_i\Gamma(x)\Gamma_i=\Gamma(r_ix)$.
+The $r_i$ are commuting orthogonal involutions and the output conjugations
+commute because reversing $\Gamma_i\Gamma_j$ changes only its sign.
+Thus the $T_i$ are commuting isometric involutions. The intertwining
+identity follows from the definition of $d_\gamma$, since $r_i$ and matrix
+conjugation preserve the respective Jordan products.
+
+\step{2}{2} Each discarded part $(I-P_i)z$ is determined modulo $\ker d_\gamma$
+by $g=d_\gamma z$. In the following formulas write vector inputs as $x=(0,x)$.
+\step{3}{1} With $U=\Gamma_i$, $Y=\Gamma(x)$, $H=z(e_i)$ and $K=z(x)$,
+\[
+ (I-T_i)z(x)=2Ug(e_i,x)-2x_i g(e_i,e_i)U-UHY+YUH .
+\]
+\pf Normalization gives $2g(e_i,x)=UK+KU+HY+YH$ and $g(e_i,e_i)=UH+HU$.
+Multiply the first equality on the left by $U$, use $UY=2x_i I-YU$,
+and substitute $T_i z(x)=U(2x_iH-K)U$.
+
+\step{3}{2} Taking hermitian parts gives
+\[
+ (I-T_i)z(x)=[(HU-UH)/2,Y]+E_i(g)(x),
+ \qquad
+ E_i(g)(x)=Ug(e_i,x)+g(e_i,x)U-2x_i U g(e_i,e_i).
+\]
+\pf $g(e_i,e_i)=UH+HU$ commutes with $U$. The hermitian part of
+$-UHY+YUH$ is $[(HU-UH)/2,Y]$. Extend $E_i(g)$ by zero on the scalar.
+Each $g$-evaluation has norm at most the product of its input norms times
+$\norm g$, so $\norm{E_i(g)}\le4\norm g$.
+
+\step{3}{3} $(I-P_i)z-E_i(g)/2\in\ker d_\gamma$.
+\pf For a fixed skew-hermitian $M$, $[M,\gamma(\cdot)]$ vanishes on the
+unit and differentiates the symmetrized matrix product by the product rule.
+Its coboundary is zero. Apply this with $M=(HU-UH)/2$ and divide by two.
+
+\step{2}{3} The averaged cochain is recovered from diagonal values.
+\pf Start with $z^{(0)}=z$, $g^{(0)}=g$, and apply $P_i$ successively to
+get $z^{(i)}=P_i z^{(i-1)}$ and $g^{(i)}=P_i g^{(i-1)}$.
+By $\langle2\rangle1$, $g^{(i)}=d_\gamma z^{(i)}$ and $T_i z^{(m)}=z^{(m)}$
+for each $i$. Since $r_ie_i=e_i$, $z^{(m)}(e_i)$ commutes with $\Gamma_i$.
+Thus $g^{(m)}(e_i,e_i)=2\Gamma_i z^{(m)}(e_i)$.
+
+\step{2}{4} A normalized right inverse is
+\[
+ (Rg)(a,x)=\tfrac12\sum_{i=1}^m x_i\Gamma_i g^{(m)}(e_i,e_i)
+       +\tfrac12\sum_{i=1}^m E_i(g^{(i-1)})(x).
+\]
+\pf For $g\in\operatorname{im}d_\gamma$ choose any normalized preimage $z$.
+By $\langle2\rangle3$ the first sum with its prefactor is $z^{(m)}(x)$.
+Each successive difference $z^{(i-1)}-z^{(i)}$ equals
+$E_i(g^{(i-1)})/2$ modulo the kernel by $\langle2\rangle2$.
+Telescoping gives $d_\gamma Rg=g$, and the displayed expression depends
+linearly on $g$ alone. The projections contract, so $\norm{g^{(i)}}\le\norm g$.
+The first sum costs at most $\sqrt m\,|x|\norm g/2$ by Cauchy--Schwarz,
+and the second at most $2m|x|\norm g$ by $\langle2\rangle2\langle3\rangle2$.
+Using $|x|\le\norm{(a,x)}$ gives the claimed operator norm.
+
+\qedstep{1} \pf Step $\langle1\rangle3$ puts $D_k$ between
+$\sqrt{\delta_k}/(2\sqrt\pi)$ and $\sqrt\pi\sqrt{\delta_k}$, while $v_0$
+witnesses existence of an exact inclusion. Steps $\langle1\rangle4$ and
+$\langle1\rangle5$ give the two bounds for $C_m$.
 \end{proof}
