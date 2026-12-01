@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.JordanRequirements
-public import AlmostIdempotent.Approx.EffectiveConstants
+public import AlmostIdempotent.Structure.ApproxHurwitz
 
 /-!
 # Correction of triangle tensors (t2-effective 2.2 and 3.1)
