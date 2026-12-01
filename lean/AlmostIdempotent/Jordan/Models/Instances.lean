@@ -8,6 +8,7 @@ module
 public import AlmostIdempotent.Jordan.JBAlgebra
 public import AlmostIdempotent.Jordan.Models.HermMat
 public import AlmostIdempotent.Jordan.Models.SpinFactor
+public import AlmostIdempotent.Jordan.Models.SpinJB
 
 /-!
 # Unital JB structures of the concrete models
@@ -25,8 +26,8 @@ open scoped Quaternion
 namespace AlmostIdempotent
 
 /-- The spin-factor product and spin norm satisfy the unital JB laws. -/
-theorem SpinFactor.unitalJBLaws (m : ℕ) : UnitalJBAlgebra.Laws (SpinFactor m) := by
-  sorry
+theorem SpinFactor.unitalJBLaws (m : ℕ) : UnitalJBAlgebra.Laws (SpinFactor m) :=
+  SpinFactor.unitalJBLaws_proof m
 
 noncomputable instance (m : ℕ) : UnitalJBAlgebra (SpinFactor m) :=
   .ofLaws (SpinFactor.unitalJBLaws m)
