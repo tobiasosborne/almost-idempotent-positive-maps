@@ -15,13 +15,11 @@ AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/HancheOlsenStormer.lean
 AlmostIdempotent/Inputs/McCrimmon.lean
-AlmostIdempotent/Jordan/Frame.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Closure.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Complexification.lean
 AlmostIdempotent/Jordan/FunctionalCalculus.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
-AlmostIdempotent/Jordan/OneGenerated.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
