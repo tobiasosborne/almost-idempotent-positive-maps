@@ -36,10 +36,6 @@ section Diagonals
 
 variable {A : Type*} [RealJordanAlgebra A] [One A] {n : ℕ} (P : OrthogonalSystem A n)
 
-/-- A constant diagonal is a multiple of the unit. -/
-private theorem diagonal_const (t : ℝ) : diagonal P (fun _ => t) = t • 1 := by
-  simp [diagonal, ← Finset.smul_sum, P.sum_eq_one]
-
 /-- Diagonal multiplication acts coordinatewise by orthogonality. -/
 private theorem diagonal_mul_diagonal (c d : Fin n → ℝ) :
     diagonal P c * diagonal P d = diagonal P (fun i => c i * d i) := by
