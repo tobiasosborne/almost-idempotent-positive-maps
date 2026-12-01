@@ -34,13 +34,10 @@ AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
 AlmostIdempotent/Resets/Bijective.lean
-AlmostIdempotent/Resets/CoordinateAverage.lean
-AlmostIdempotent/Resets/Coordinate.lean
 AlmostIdempotent/Resets/DirectSum.lean
 AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/Resets/Newton.lean
-AlmostIdempotent/Resets/PowerCalculus.lean
 AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SimplexConstruction.lean
 AlmostIdempotent/SideResult/SimplexObstruction.lean

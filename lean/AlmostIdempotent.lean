@@ -19,6 +19,7 @@ public import AlmostIdempotent.ForMathlib.Topology.EvenBoundary
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Compression
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.PositiveTrace
 public import AlmostIdempotent.ForMathlib.Algebra.Ring.IsFormallyReal
+public import AlmostIdempotent.ForMathlib.Analysis.Normed.Module.FiniteMean
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -56,7 +57,18 @@ public import AlmostIdempotent.Resets.AlbertRotations
 public import AlmostIdempotent.Resets.Averaging
 public import AlmostIdempotent.Resets.Bijective
 public import AlmostIdempotent.Resets.Coordinate
+public import AlmostIdempotent.Resets.Coordinate.Augment
+public import AlmostIdempotent.Resets.Coordinate.NormBounds
 public import AlmostIdempotent.Resets.CoordinateAverage
+public import AlmostIdempotent.Resets.CoordinateAverage.BasisBounds
+public import AlmostIdempotent.Resets.CoordinateAverage.CellEvaluation
+public import AlmostIdempotent.Resets.CoordinateAverage.CellMap
+public import AlmostIdempotent.Resets.CoordinateAverage.Coefficients
+public import AlmostIdempotent.Resets.CoordinateAverage.Interpolation
+public import AlmostIdempotent.Resets.CoordinateAverage.Mean
+public import AlmostIdempotent.Resets.CoordinateAverage.OrbitExpansion
+public import AlmostIdempotent.Resets.CoordinateAverage.OrbitLinearization
+public import AlmostIdempotent.Resets.CoordinateAverage.SignMoment
 public import AlmostIdempotent.Resets.DirectSum
 public import AlmostIdempotent.Resets.JordanRequirements
 public import AlmostIdempotent.Resets.Linearization
@@ -98,6 +110,8 @@ public import AlmostIdempotent.Structure.Threshold
 public import AlmostIdempotent.Structure.ModelSpecs
 public import AlmostIdempotent.Resets.Infinitesimal
 public import AlmostIdempotent.Resets.PowerCalculus
+public import AlmostIdempotent.Resets.PowerCalculus.Polarization
+public import AlmostIdempotent.Resets.PowerCalculus.Recurrence
 public import AlmostIdempotent.Inputs.Cohn
 public import AlmostIdempotent.Inputs.EffrosStormer
 public import AlmostIdempotent.Inputs.HancheOlsenStormer
