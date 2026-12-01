@@ -135,3 +135,111 @@ Numerically (python3/numpy/scipy, scripts in the session scratchpad), k = 2 and 
 - Right inverse R of ⟨1⟩7, k = 2, 3: ‖dR(g) − g‖ ≤ 4·10⁻¹⁵ for random g = dz;
   ‖Rg‖/‖g‖ ≈ 0.75–0.89 (bound 9 resp. 13.2); R(dw) has norm 1.0 (k=2) and 1.5 (k=3), consistent
   with the lower bound k/4 (0.5, 0.75).
+
+---
+
+# Review of t2-reset-local-fails — round 2
+Verdict: ACCEPT
+
+Reviewed: `nodes/t2-reset-local-fails.tex` (commit 19edbc6), the `dag.md` row, `dictionary.tex`
+(Jordan product, spin factor S_m, δ-inclusion), against the round-1 gaps above.
+
+Both round-1 gaps are fixed, and the one new claim (‖d_γ w‖ ≤ 1/2, giving the right-inverse lower
+bound k/2) is correct. Nothing regressed. Only nits remain.
+
+## Gaps
+
+None.
+
+- **Gap 1 (1/k → 1/(2k)) — fixed.** The statement now reads 1/(2k) ≤ D_k ≤ π/k and
+  D_k/δ_k ≥ k/(2π). ⟨1⟩3⟨2⟩3 derives 2/(4k) = 1/(2k) at t = π/k², and the QED gives the √δ form
+  √δ_k/(2√π) ≤ D_k ≤ √π·√δ_k, which I re-derived. The dag row now says "≥ 1/(2k)". The round-1
+  counterexample to 1/k (k = 2, distance ≈ 0.40 < 1/2) is consistent with the new bound 0.25.
+- **Gap 2 (target class) — fixed.** C_m is now defined as sup over n and over exact unital
+  γ: S_m → H_n(ℂ) of inf_R ‖R‖. The statement says "over finite-dimensional complex hermitian
+  matrix targets", and the dag row says "for spin sources into complex hermitian matrices". The
+  lower bound is located at one inclusion into H_{4^k}(ℂ) with k = ⌊m/2⌋.
+
+## Nits
+
+1. Rule 1: the normalized cochain, the coboundary d_γ, the linear and bilinear map norms and the
+   right inverse are stated exactly once, but in the node, as a "Proposed dictionary entry". They
+   are not yet in `dictionary.tex`, so the orchestrator should move them there. While doing so,
+   say in the statement that D_k is measured in that linear-map norm, and that ‖R‖ is the induced
+   operator norm from (im d_γ, bilinear norm) to (normalized cochains, linear-map norm). Both are
+   the evident readings and are used consistently.
+2. Lamport format, ⟨1⟩3⟨2⟩3: the header claims only ‖v_t − v_0‖ ≤ k|t|, but the body also draws
+   the conclusions 1/(2k) ≤ D_k ≤ π/k and k/(2π). Put those in a step of their own or in the QED.
+3. ⟨1⟩4⟨2⟩1: the bound is an equality, ‖d_γ w‖ = 1/2 exactly. It is attained at p = e_1 (first
+   family), q = f_1 (second family), where d_γ w(p,q) = ½ iPD(e_1) ⊗ D(e_1), which has norm 1/2.
+   "≤" is all that is used.
+4. ⟨1⟩5⟨2⟩2⟨3⟩2: in fact ‖E_i(g)(x)‖ ≤ (2|x| + 2|x_i|)‖g‖, so the same argument gives
+   ‖R‖ ≤ m + 3√m/2. The stated 2m + √m/2 is correct, just loose. Similarly, ⟨1⟩5 uses only the
+   Clifford relations, so it holds for every unital Jordan homomorphism, not only isometric ones.
+5. ⟨1⟩4⟨2⟩3 (odd m): the step "restricting a solution ... hence ‖R‖ ≥ k/2" also uses that
+   restriction to S_{2k} ⊂ S_{2k+1} does not increase the cochain norm. This holds because S_{2k}
+   sits isometrically in S_{2k+1}. It is implicit; one clause would make it explicit.
+6. Statement, last sentence: "The lower bound occurs as a bound for one inclusion" would read
+   better as "The lower bound is witnessed by one inclusion".
+
+Round-1 nits: 1 is partly done (definitions given in the node; dictionary transfer is Nit 1
+above). 2 is done (now k/2). 3 is done: the unproved remark is gone, and the extension is proved
+to be an exact inclusion. 4 is unchanged and harmless. 5 and 6 are done. 7 is done (⟨3⟩1–⟨3⟩3).
+
+## Checked
+
+By hand, every step of the new file:
+- ⟨1⟩1–⟨1⟩2 unchanged in substance from round 1, and re-checked. These cover the Jordan–Wigner
+  relations, G² = (iD)² = |x|²I, [N,G] = D, PG = −GP, B_t(y) = Pe^{itN}⊗c(y) + Pe^{−itN}⊗c(y)*,
+  ‖{A(x),B_t(y)}‖ ≤ 2|t||x||y|, the product defect A(x)∘B_t(y') + A(x')∘B_t(y) ≤ |t|‖p‖‖q‖,
+  spectral symmetry via P⊗P, and the norm bounds via √(1±|t|) ∈ [1−|t|, 1+|t|]. So v_t is a
+  unital |t|-inclusion into H_{4^k}(ℂ) in the dictionary's sense.
+- ⟨1⟩3⟨2⟩1: the word identity, including the phase e^{itk²} and s = (−1)^{k²}.
+- ⟨1⟩3⟨2⟩2: the telescoping bound 4k‖v_t − ρ‖ ≥ |1 − e^{itk²}| for every unital Jordan
+  homomorphism ρ. All letters on both sides are hermitian unitaries.
+- ⟨1⟩3⟨2⟩3: ∂_tB_t(y) = U_t·iPN⊗D(y)·U_t* has norm k|y|, so ‖v_t − v_0‖ ≤ k|t| = π/k, and
+  t = π/k² ≤ π/4 < 1. The conclusions are D_k ≥ 1/(2k), D_k ≤ π/k, D_k/δ_k ≥ k/(2π).
+- ⟨1⟩4⟨2⟩1 (new claim): ∂_t{A(x),B_t(y)}|₀ = iP[N,G(x)]⊗(c − c*)(y) = iPD(x)⊗D(y), of norm
+  |x||y|. The within-family products are t-independent. So
+  d_γ w(p,q) = ½ iP(D(x)⊗D(y') + D(x')⊗D(y)), and ‖d_γ w‖ ≤ ½(|x||y'| + |x'||y|)
+  ≤ ½|u||u'| ≤ ½‖p‖‖q‖. w is normalized and hermitian-valued (PN ⊗ iD(y)). **Correct.**
+- ⟨1⟩4⟨2⟩2: ‖Lh‖ ≤ 4k‖h‖. Over the dual numbers, z ∈ ker d_γ keeps distinct generators exactly
+  anticommuting (the linear coefficient is 2d_γz(e,f), since e∘f = 0), so Lz = 0. Lw is the
+  t-derivative of (1 − e^{itk²})A_*B_*Ω, so ‖Lw‖ = k². Hence ‖h‖ ≥ k/4 whenever d_γh = d_γw.
+- ⟨1⟩4⟨2⟩3: with h = R(d_γ w), k/4 ≤ ‖h‖ ≤ ‖R‖·½, so **‖R‖ ≥ k/2. Correct.** For the odd case,
+  the extension by P⊗P is a unital Jordan homomorphism. It is isometric, because a perpendicular
+  unit vector's image is a hermitian unitary anticommuting with F(u). I computed
+  d_{γ'}w'(p,q) = d_γ w(p₀,q₀) + α(P⊗P)∘w(q₀) + β w(p₀)∘(P⊗P), whose extra terms vanish. So
+  ‖d_{γ'}w'‖ ≤ 1/2, and restriction gives the same word test.
+- ⟨1⟩5: Γ_iΓ(x)Γ_i = Γ(r_ix). The T_i are commuting isometric involutions that preserve
+  normalization and intertwine d_γ. I re-derived identity ⟨3⟩1 by direct expansion and the
+  hermitian-part step ⟨3⟩2 (g(e_i,e_i) commutes with Γ_i). In ⟨3⟩3, M = (HU − UH)/2 is
+  skew-hermitian and [M, γ(·)] is a hermitian-valued normalized cocycle. In ⟨2⟩3,
+  z^{(m)}(e_i) = ½Γ_i g^{(m)}(e_i,e_i). The telescoping in ⟨2⟩4 gives d_γRg = g with Rg depending
+  only on g. The norm count gives √m/2 + 2m. **Upper bound correct** for every exact unital
+  γ: S_m → H_n(ℂ), any n.
+- Scope (unchanged from round 1): the node refutes the Jordan analogue of Kitaev Lemma 8.2's
+  displacement clause for spin domains. It does not touch existence-only resets. The opening
+  paragraph and the dag row ("off path, recorded example") say so.
+
+Numerically (python3/numpy/scipy; scripts in the session scratchpad `r2/`):
+- ∂_tB_t at 0 against a finite difference: error ≤ 5·10⁻¹² (k = 2, 3).
+- ‖d_γ w‖: sampled sup 0.49993 (k=2) and 0.49995 (k=3); the exact value 0.5 at (e_1, f_1).
+- ‖Lw‖ = 4.0 = k² (k=2) and 9.0 = k² (k=3). For random inner derivations z: ‖d_γz‖ ≤ 10⁻¹⁴ and
+  ‖Lz‖ ≤ 5·10⁻¹⁵.
+- The right-inverse formula of ⟨1⟩5 on generic reducible inclusions, each conjugated by a random
+  unitary:
+  - m = 3: n = 12, both inequivalent irreps;
+  - m = 4: n = 8;
+  - m = 5: n = 24, both irreps;
+  - m = 6: n = 16.
+
+  In all four cases the Clifford error is ≤ 5·10⁻¹⁵, identities ⟨3⟩1 and ⟨3⟩2 hold to ≤ 5·10⁻¹⁴,
+  ‖d_γRg − g‖ ≤ 2·10⁻¹⁴, Rg is hermitian to 10⁻¹⁴, and the sampled ‖Rg‖/‖g‖ ≤ 1.02, well below
+  2m + √m/2.
+- Odd extension, k = 2 and 3 (m = 5, 7): the P⊗P extension satisfies the Clifford relations
+  exactly. The new coboundaries d_{γ'}w'(·, e_{2k+1}) are exactly 0, and the old block has max
+  entry norm 0.5. R reproduces d_{γ'}w' exactly. max_i‖R(dw)(e_i)‖ = 1.0 (k=2) and 1.5 (k=3), the
+  same as for m = 2k and ≥ k/4.
+- `nodes/main.tex` compiles with pdflatex (output to the scratchpad), with no errors and no
+  undefined references.

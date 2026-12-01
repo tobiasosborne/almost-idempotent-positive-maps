@@ -133,4 +133,17 @@ $E_{ij}\ne0$. When linking is an equivalence relation, its classes
 are called components. The link dimension of a distinct linked pair
 is $\dim_{\R}E_{ij}$.
 
+\section{Jordan cochains}
+For an exact unital inclusion $\gamma:S_m\to H_n(\C)$, a normalized
+one-cochain is a real linear $z:S_m\to H_n(\C)$ with $z(1)=0$.
+Its Jordan coboundary is the symmetric real bilinear map
+\[
+ d_\gamma z(p,q)=\gamma(p)\circ z(q)+z(p)\circ\gamma(q)-z(p\circ q).
+\]
+Use $\norm{z}=\sup_{\norm p\le1}\norm{z(p)}$ for linear maps and
+$\norm{g}=\sup_{\norm p,\norm q\le1}\norm{g(p,q)}$ for bilinear maps,
+with the spin norm $\norm{(a,x)}=|a|+|x|$ and the matrix operator norm.
+A right inverse is a real linear map $R$ on $\operatorname{im}d_\gamma$
+into normalized one-cochains satisfying $d_\gamma Rg=g$.
+
 \end{document}
