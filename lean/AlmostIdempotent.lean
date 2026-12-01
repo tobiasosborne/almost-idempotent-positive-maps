@@ -10,4 +10,5 @@ public import AlmostIdempotent.N1.Defs
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
+public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
 public import AlmostIdempotent.Ambient.Kadison

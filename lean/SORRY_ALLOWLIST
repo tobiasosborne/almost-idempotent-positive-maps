@@ -1,5 +1,3 @@
-AlmostIdempotent/Ambient/Kadison.lean
-AlmostIdempotent/Ambient/PositiveMap.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Octonion.lean
 AlmostIdempotent/Jordan/Models/SpinFactor.lean
