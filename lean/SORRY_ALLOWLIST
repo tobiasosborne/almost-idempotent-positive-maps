@@ -36,17 +36,14 @@ AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
-AlmostIdempotent/Resets/Averaging.lean
 AlmostIdempotent/Resets/Bijective.lean
 AlmostIdempotent/Resets/CoordinateAverage.lean
 AlmostIdempotent/Resets/Coordinate.lean
 AlmostIdempotent/Resets/DirectSum.lean
-AlmostIdempotent/Resets/Infinitesimal.lean
 AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/Resets/Newton.lean
 AlmostIdempotent/Resets/PowerCalculus.lean
-AlmostIdempotent/Resets/Spin.lean
 AlmostIdempotent/SideResult/Corner.lean
 AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SimplexConstruction.lean
