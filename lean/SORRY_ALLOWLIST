@@ -53,9 +53,6 @@ AlmostIdempotent/Resets/Newton.lean
 AlmostIdempotent/Resets/PowerCalculus.lean
 AlmostIdempotent/SideResult/Corner.lean
 AlmostIdempotent/SideResult/Geometry.lean
-AlmostIdempotent/SideResult/SimplexConstruction.lean
-AlmostIdempotent/SideResult/SimplexObstruction.lean
-AlmostIdempotent/SideResult/SimplexTransport.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
 AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Anchor.lean

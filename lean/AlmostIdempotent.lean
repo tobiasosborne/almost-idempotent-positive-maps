@@ -124,9 +124,13 @@ public import AlmostIdempotent.SideResult.SimplexConstruction
 public import AlmostIdempotent.SideResult.SimplexConstruction.Amplification
 public import AlmostIdempotent.SideResult.SimplexConstruction.Defs
 public import AlmostIdempotent.SideResult.SimplexConstruction.Frame
+public import AlmostIdempotent.SideResult.SimplexConstruction.Real
 public import AlmostIdempotent.SideResult.SimplexObstruction
+public import AlmostIdempotent.SideResult.SimplexObstruction.Associator
+public import AlmostIdempotent.SideResult.SimplexObstruction.Rank
 public import AlmostIdempotent.SideResult.SimplexObstruction.Spectral
 public import AlmostIdempotent.SideResult.SimplexTransport
+public import AlmostIdempotent.SideResult.SimplexTransport.DiagonalPair
 public import AlmostIdempotent.SideResult.SimplexTransport.Product
 public import AlmostIdempotent.SideResult.SpinConstruction
 public import AlmostIdempotent.SideResult.SpinObstruction
