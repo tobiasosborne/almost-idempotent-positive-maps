@@ -1,0 +1,114 @@
+\nodehead{t2-class-unit}{Passing to norm axioms and making the unit exact}{draft}
+  {Dictionary entries for order-unit spaces, ordered and norm-only
+   $\varepsilon$-JB-algebras, and $\delta$-isomorphisms}
+
+\begin{statement}
+Every nonzero ordered $\varepsilon$-JB-algebra is a norm-only
+$\varepsilon$-JB-algebra on forgetting the order, hence also a norm-only
+$2\varepsilon$-JB-algebra.
+
+For $0\le\varepsilon\le1/8$, every norm-only $\varepsilon$-JB-algebra
+admits a norm-only $20\varepsilon$-JB-algebra structure on the same real
+vector space with the same distinguished element $e$, now an exact unit
+of norm one. The identity map is a $2\varepsilon$-isomorphism.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} In the ordered case, put $r=\norm{x^2+y^2}$ and
+$S=\norm{x}^2+\norm{y}^2$. Then
+\[
+ -(r+\varepsilon S)e\ \le\ x^2\ \le\ (r+\varepsilon S)e .
+\]
+\pf Square positivity gives $x^2\ge-\varepsilon\norm{x}^2e$.
+Closedness of the cone gives $x^2+y^2\le re$ by the order-unit norm.
+Subtracting $y^2\ge-\varepsilon\norm{y}^2e$ yields the upper bound.
+The displayed order interval gives $\norm{x^2}\le r+\varepsilon S$.
+Since $e$ is a nonzero positive order unit, properness of the cone gives
+$e\le\lambda e$ only for $\lambda\ge1$, so $\norm{e}=1$.
+Exact unitality and the remaining norm axioms are part of the ordered hypotheses.
+
+\step{1}{2} In the norm-only case, put $s=\norm{e}$ and set
+\[
+ \norm{x}'=s^{-1}\norm{x},\qquad x\star y=L_e^{-1}(xy).
+\]
+This gives a bilinear commutative product with exact unit $e$ of norm one.
+\pf The approximate unit axioms give $1-\varepsilon\le s\le1+\varepsilon$
+and $\norm{L_e-\id}\le\varepsilon<1$.
+The Neumann series gives $\norm{L_e^{-1}}\le(1-\varepsilon)^{-1}$ and
+$\norm{L_e^{-1}-\id}\le\varepsilon/(1-\varepsilon)$.
+The definition preserves bilinearity and commutativity, and
+$e\star x=L_e^{-1}(L_e x)=x$.
+
+\step{1}{3} In the primed norm both products have bilinear norm at most
+$M=s(1+\varepsilon)/(1-\varepsilon)$, and their difference has
+bilinear norm at most $d=\varepsilon M$.
+\pf A scalar rescaling of the norm by $1/s$ multiplies bilinear operator
+norms by $s$ and preserves linear operator norms. Apply step~2 to the
+original product, whose bilinear norm was at most $1+\varepsilon$.
+In particular
+\[
+ M\le\frac{81}{56}<\frac32,\qquad
+ M-1\le\frac{(1+\varepsilon)^2}{1-\varepsilon}-1
+       =\varepsilon\frac{3+\varepsilon}{1-\varepsilon}\le4\varepsilon .
+\]
+
+\step{1}{4} The new product and both square axioms hold with defect
+$5\varepsilon$.
+\pf Step~3 gives the product bound. Under scalar rescaling the old
+square lower bound becomes $\norm{x^2}'\ge s(1-\varepsilon)(\norm{x}')^2$.
+Thus
+\[
+ \norm{x\star x}'\ge [s(1-\varepsilon)-d](\norm{x}')^2
+ \ge(1-4\varepsilon)(\norm{x}')^2,
+\]
+since $s(1-\varepsilon)\ge(1-\varepsilon)^2$ and $d\le3\varepsilon/2$.
+Writing $S'=(\norm{x}')^2+(\norm{y}')^2$, the old sum-of-squares
+inequality rescales to $\norm{x^2}'\le\norm{x^2+y^2}'+s\varepsilon S'$.
+Applying step~3 once on the left and to both squares on the right gives
+\[
+ \norm{x\star x}'\le\norm{x\star x+y\star y}'+(s\varepsilon+2d)S'
+ \le\norm{x\star x+y\star y}'+5\varepsilon S' .
+\]
+
+\step{1}{5} The new Jordan defect is at most $20\varepsilon$.
+\pf Each of the two monomials in the Jordan identity contains three
+bilinear products. Replace these by $\star$ one at a time in each monomial.
+By bilinearity each successive difference contains one copy of the
+difference of products and two products of norm at most $M$. Its primed
+norm is therefore at most $dM^2(\norm{x}')^3\norm{y}'$.
+The old Jordan defect in the primed norm has coefficient at most
+$s^3\varepsilon$ by homogeneity in its four inputs. The triangle inequality
+for all six replacements gives the new coefficient at most
+\[
+ s^3\varepsilon+6dM^2
+ \le\left[(9/8)^3+6(81/56)^3\right]\varepsilon<20\varepsilon
+ \quad(\varepsilon>0).
+\]
+The same bound with a weak inequality includes $\varepsilon=0$.
+
+\qedstep{1} Steps~2--5 give all norm-only axioms with the stated universal
+constant. The identity is a $2\varepsilon$-isomorphism from old to new.
+\pf It is bijective and fixes $e$. Its norm ratio $1/s$ differs from one
+by at most $\varepsilon/(1-\varepsilon)\le2\varepsilon$. For its
+multiplication error the old input norms and new output norm give
+\[
+ \norm{x\star y-xy}'\le
+ \frac{\varepsilon(1+\varepsilon)}{s(1-\varepsilon)}\norm{x}\norm{y}
+ \le \frac{72}{49}\varepsilon\norm{x}\norm{y}.
+\]
+\end{proof}
+
+\begin{remark}
+Kitaev's Proposition~4.1 (source label \texttt{prop\_unit}) treats the
+approximate and exact unit conditions in (2.6)--(2.7) for approximate
+Banach algebras. Here commutativity allows a single inverse applied
+to the output of the product. A small-defect hypothesis is necessary
+for a universal bound on the unital isomorphism to a norm-one unit.
+Indeed, $\R$ with its usual product and norm and designated element
+$e=1-\varepsilon$ satisfies the norm-only axioms for $0<\varepsilon<1$.
+Any such unital map has operator norm at least $1/(1-\varepsilon)$.
+
+If the zero space is admitted as an ordered algebra, its order unit has
+norm zero and the norm-only unit-norm axiom with defect $2\varepsilon$
+fails for $\varepsilon<1/2$. This accounts for the nonzero qualification.
+\end{remark}

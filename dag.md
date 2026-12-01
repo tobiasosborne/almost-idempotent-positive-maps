@@ -16,28 +16,28 @@ Nothing is proved unless its row says `accepted`.
 | s-spin | [⟨1⟩3⟨2⟩2–3] spin-factor family: positive unital Φ, ‖Φ²−Φ‖→0, distance ≥ 1/3 to every positive unital idempotent | s-corner, HOS 2.9.6/2.9.8 | accepted (reviewer Opus) | Astra |
 | s-simplex | [⟨1⟩3⟨2⟩2–3] simplex family: UCP entanglement-breaking Φ, small cb defect, distance ≥ 1/64 to every positive unital idempotent | s-corner | draft (review r1) | Astra |
 | **N2** (norm-only class, dictionary v1) | | | | |
-| t2-class-unit | ordered ε-JB ⊂ norm-only 2ε-JB; the unit of a norm-only ε-algebra can be made exact at cost O(ε) | dictionary | open | Astra |
+| t2-class-unit | [⟨1⟩4] ordered ε-JB ⊂ norm-only ε-JB (same ε); unit made exact via x⋆y = L_e⁻¹(xy), defect ≤ 20ε, identity a 2ε-isomorphism (ε ≤ 1/8) | dictionary | draft (review r1) | Astra |
 | t2-idempotent | [⟨1⟩4⟨2⟩1] every norm-only ε-JB-algebra of dim > 1 (ε ≤ ε₀) has an exact nontrivial idempotent. Earlier draft (ordered class) superseded; being restated | t2-class-unit | draft (review r1) | Astra |
 | t2-peirce | [⟨1⟩4⟨2⟩2] for a δ-idempotent p in a norm-only ε-algebra: ‖2L_p³−3L_p²+L_p‖ ≤ C(ε+δ); exact Peirce projections with errors C(ε+δ). Earlier draft (exact p, ordered) superseded; being restated | t2-class-unit | open (restating) | Astra |
 | t2-rank2 | [⟨1⟩4⟨2⟩3] rank-two recognition, norm-only class, uniform in dim Q_{1/2}. Being restated | t2-peirce | open (restating) | Astra |
 | t2-bounded-dim | [F2a] dim ≤ d ⇒ ω_d(ε)-isomorphic to a JB-algebra (compactness), norm-only class; partial result. Being restated | t2-class-unit | open (restating) | Astra |
 | t2-reset-local-fails | [⟨1⟩4⟨2⟩4] obstruction: δ_k-inclusions S_{2k} → H_{4^k}(ℂ), δ_k = π/k², at distance ≥ 1/k from every exact inclusion; no reset with displacement O(δ) for spin domains; linearised right inverse Θ(m) | — | draft (review r1); explore/reset-linearise.md | Astra |
-| t2-reset-linf | [⟨1⟩4⟨2⟩4] reset for ℓ_∞^n domains, uniform in n, non-unital, one-step: displacement O(δ), residual O(δ²+ε) | t2-peirce | open | Astra |
-| t2-reset-spin | reset for spin domains S_m, any m, non-unital; existence form (displacement O(√δ) or none). Bijective case drafted (explore/reset-averaging.md §3) | — | open (high risk) | Astra |
-| t2-reset-matrix | reset for H_r(ℝ/ℂ/ℍ) domains uniformly in r. Bijective case being explored (explore/reset-bijective.md) | — | open (high risk) | Astra |
-| t2-reset-albert | reset for H₃(𝕆) domains | — | open | — |
-| t2-reset-sums | reset for direct sums, any number of blocks | reset-* | open (high risk) | — |
-| t2-reset-BK | sub-problem: reset for maps into an exact B(K)_sa (Peirce specialisation) | — | open | Astra |
+| t2-reset-linf | [plan v1 ⟨1⟩4⟨2⟩3, C-reset — FIRST PRIORITY] reset for ℓ_∞^n domains, any (non-unital) inclusion, uniform in n; one-step form (displacement O(δ), residual O(δ²+ε)) targeted; bijective case explored (explore/reset-adversary.md, 1000ε) | t2-peirce | open (high risk) | Astra |
+| t2-reset-spin | [⟨1⟩4⟨2⟩3, B-reset, spin] S_m bijective onto a corner, any m; existence form, ‖v′−v‖ ≤ κ(δ). Bijective-onto-A case explored (explore/reset-averaging.md §3, 41000ε); local form false (t2-reset-local-fails) | t2-peirce | open (high risk) | Astra |
+| t2-reset-matrix | [⟨1⟩4⟨2⟩3, B-reset, matrices] H_r(ℝ/ℂ/ℍ) bijective onto a corner, uniformly in r; existence form. Being explored (explore/reset-bijective.md) | t2-peirce | open (high risk) | Astra |
+| t2-reset-albert | [⟨1⟩4⟨2⟩3, B-reset, Albert] H₃(𝕆) bijective onto a corner (fixed dimension; rigidity) | t2-peirce | open | — |
+| t2-reset-sums | [⟨1⟩4⟨2⟩3, S-reset] frame-full inclusions of direct sums, any number of blocks | B-reset nodes | open (high risk) | — |
+| t2-reset-BK | [⟨1⟩4⟨2⟩6(iii)] sub-problem: reset for maps into an exact B(K)_sa (Peirce specialisation) | — | open | Astra |
 | t2-from-reset | N2 conditional: norm-only ε-algebra is Rε-isomorphic to a JB-algebra GIVEN the existence-form reset lemma (no displacement clause), first idempotent, Peirce splitting, rank-two recognition; column extension uniform in rank; binary assembly with corners taken in A (no depth dependence); threshold universal but non-effective | t2-reset-*, t2-peirce, t2-rank2, t2-idempotent | draft (review r1); explore/frame-coordinatise.md | Astra |
-| t2-frame-merge | merging a new split into the frame | t2-peirce, t2-reset-* | open (high risk) | Astra |
-| t2-link-dichotomy | a Peirce link space is either negligible or contains a near-symmetry, uniformly | t2-peirce | open (high risk) | Astra |
-| t2-coord-rigidity | rank-three block: bound dims of off-diagonal spaces (nonsingular multiplication, 1,2,4,8), then near-composition algebras are near ℝ, ℂ, ℍ, 𝕆 | t2-peirce, t2-link-dichotomy | open (high risk) | Astra |
-| t2-block-merge | cross-block products vanish uniformly in number and size of blocks | t2-peirce | open (high risk) | Astra |
-| t2-adversary | adversary: norm-only ε-JB-algebras far from every JB-algebra in growing dimension? | — | open | Astra |
+| t2-frame-merge | [⟨1⟩4⟨2⟩4, Stage 1] maximal commutative frame: extend an ℓ_∞^n-inclusion by an exact idempotent of a corner A_ii, then C-reset; no dependence on number of rounds | t2-idempotent, t2-peirce, t2-reset-linf | open (high risk) | Astra |
+| t2-link-dichotomy | [⟨1⟩4⟨2⟩5, Stage 2] each A_ij is 0 or contains a near-symmetry exchanging p_i, p_j; linking transitive with uniform constants; components | t2-peirce | open (medium risk) | Astra |
+| t2-coord-rigidity | [⟨1⟩4⟨2⟩6, Stage 3] blocks: rank-three corners have dim A_ij ∈ {1,2,4,8} (nonsingular multiplication), identified via bounded-dim with H₃(𝕂); extend index by index via Peirce specialisation + B-reset | t2-link-dichotomy, t2-bounded-dim, t2-reset-BK, B-reset | open (high risk) | Astra |
+| t2-block-merge | [⟨1⟩4⟨2⟩7, Stage 4] ‖Σ x_I‖ = (1+O(ε)) max ‖x_I‖ uniformly in number of blocks (analogue of Kitaev Lemma 9.1, Cor. 9.2), then S-reset | t2-link-dichotomy, t2-reset-sums | open (high risk) | Astra |
+| t2-adversary | [⟨1⟩4⟨2⟩8] adversary: norm-only ε-JB-algebras far from every JB-algebra in growing dimension? | — | open | Astra |
 | **N3** | | | | |
 | t3-signed-legs | [⟨1⟩5⟨2⟩1] from a δ-isomorphism v:J→R: D₀=v, U₀=v⁻¹P give U₀D₀=I, D₀U₀=P, product error O(δ) | n1-jordan, N2 | draft (review r1) | Astra |
 | t3-product-free | [⟨1⟩5⟨2⟩3] J JC, Δ,Υ positive unital, ‖ΥΔ−I‖ ≤ t ⇒ ‖Υ(Δx∘Δy)−x∘y‖ ≤ 4t | — | draft (review r1) | Astra |
-| t3-no-albert | [⟨1⟩5⟨2⟩2] for small η, the range algebra has no almost-isometric almost-multiplicative copy of H₃(𝕆) (non-explicit threshold) | Effros–Størmer Thm 1.4, HOS 2.8.5 | draft (review r1) | Astra |
+| t3-no-albert | [⟨1⟩5⟨2⟩2] for small η, the range algebra has no almost-isometric almost-multiplicative copy of H₃(𝕆) (non-explicit threshold) | Effros–Størmer Thm 1.4, HOS 2.8.5 | accepted (reviewer Opus; non-explicit threshold) | Astra |
 | t3-repair-comm | [⟨1⟩5⟨2⟩4] positive repair of both legs for commutative J, linear cost | t3-signed-legs | draft (review r1) | Astra |
 | t3-repair-spin-enc | [⟨1⟩5⟨2⟩4] positive repair of the encoder for a spin-factor J | t3-signed-legs | draft (review r1) | Astra |
 | t3-repair-spin-dec | [⟨1⟩5⟨2⟩4] positive repair of the decoder for a spin-factor J | t3-signed-legs | draft (review r1); explore/repair-spin-decoder.md | Astra |
