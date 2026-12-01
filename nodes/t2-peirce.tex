@@ -1,0 +1,184 @@
+\nodehead{t2-peirce}{A Peirce splitting and ordered corners}{draft}{dictionary (order-unit space, $\varepsilon$-JB-algebra, $L_x$); an exact idempotent as supplied by \texttt{t2-idempotent}}
+
+\begin{statement}
+Let $J$ be a dictionary $\varepsilon$-JB-algebra, $0\le\varepsilon\le10^{-14}$,
+and $p^2=p$. Put $T=L_p$ and $f(z)=2z^3-3z^2+z$.
+Then $\norm{f(T)}\le56\varepsilon$. The three Riesz projections
+$Q_i$ around $i=0,\tfrac12,1$ are real, commute with $T$, annihilate
+one another, sum to $I$, and satisfy
+\[
+  \norm{Q_i}\le200,\qquad \norm{(T-iI)Q_i}\le50000\varepsilon .
+\]
+For $B=Q_1J\ne0$ take unit $p$ and product
+\[
+ x\cdot y=(T|_B)^{-1}Q_1(xy).
+\]
+There is a closed proper cone on $B$ with Archimedean order unit $p$
+whose order-unit norm satisfies
+\[
+ (1-\varepsilon)\norm x\le\norm x_B\le
+ (1-100010\varepsilon)^{-1}\norm x .
+\]
+Here and below $\norm x_B$ denotes the corner norm.
+With this order and product $B$ satisfies the dictionary axioms with defect
+$10^{11}\varepsilon$, and
+$\norm{x\cdot y-xy}\le 2\cdot10^9\varepsilon\norm x\norm y$.
+The same assertions hold for the nonzero corner $Q_0J$ upon replacing
+$p,T,Q_1$ by $e-p,I-T,Q_0$. The cone inherited from $J$ can be trivial
+on a nonzero corner.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Linearization gives the cubic bound.
+\pf The lower square-norm bound and $p=p^2$ give
+$\norm p\le (1-\varepsilon)^{-1}\le2$, so
+$\norm T\le(1+\varepsilon)/(1-\varepsilon)\le2$.
+Put $F(a)=[L_a,L_{a^2}]$, with $[S,U]=SU-US$.
+The Jordan defect gives $\norm{F(a)}\le\varepsilon\norm a^3$.
+For $\norm x=1$ the linear coefficient in $F(p+tx)$ equals
+\[
+ A_x=[L_x,T]+2[T,L_{Tx}]
+     =\tfrac12\big(F(p+x)-F(p-x)\big)-F(x).
+\]
+Thus $\norm{A_x}\le28\varepsilon\norm x$ by homogeneity. Evaluating at $p$
+gives $A_xp=(T-T^2)x+2(T^3-T^2)x=f(T)x$, as required.
+
+\step{1}{2} The three spectral subspaces are uniformly complemented.
+\pf Complexify the real space with norm
+$\norm{u+\mathrm{i}v}=\sup_\theta\norm{u\cos\theta+v\sin\theta}$,
+so complexifying a real operator preserves its norm. Write
+$D=\{0,\tfrac12,1\}$, let $\Gamma_a$ be the positively oriented circle
+of radius $1/8$ about $a\in D$, and write $R(z)=(zI-T)^{-1}$.
+Outside the three open discs, $|f(z)|=2\prod_{a\in D}|z-a|\ge1/256$.
+Every eigenvalue $z$ of $T$ has $|f(z)|\le56\varepsilon$, hence lies in
+one of the discs.
+\step{2}{1} On the contours $\norm{R(z)}\le1500$.
+\pf If $z\in\Gamma_a$ then $|f(z)|\ge(1/4)(3/8)^2=9/256$.
+The factorization of $f(z)I-f(T)$ gives
+\[
+ R(z)=\big[2(z^2 I+zT+T^2)-3(zI+T)+I\big](f(z)I-f(T))^{-1}.
+\]
+The first factor has norm at most $26$ since $|z|\le9/8$, $\norm T\le2$.
+The Neumann series bounds the second by $2/|f(z)|$.
+\step{2}{2} Set $Q_a=(2\pi\mathrm{i})^{-1}\int_{\Gamma_a}R(z)\,dz$.
+\pf On a complex Jordan block $T=\lambda I+N$, the resolvent is the finite
+sum $\sum_{k\ge0} N^k/(z-\lambda)^{k+1}$. Thus $Q_a$ is the identity
+on the blocks inside $\Gamma_a$ and zero on the others. Conjugation
+preserves each cluster, so these complementary projections restrict to
+real operators. They commute with $T$, and $\norm{Q_a}\le1500/8<200$.
+For $h_a(z)=(z-a)/f(z)$ (removable at $a$), the same block formula and
+Cauchy's derivative formula give
+\[
+ (T-aI)Q_a=f(T)\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_a}h_a(z)R(z)\,dz .
+\]
+Indeed the integral acts by the Taylor polynomial of $h_a$ at each enclosed
+eigenvalue, evaluated at its nilpotent part, and vanishes on the other
+blocks. The contour bound $|h_a(z)|\le(2(3/8)^2)^{-1}<4$ gives
+$\norm{(T-aI)Q_a}\le 56\cdot200\cdot4\varepsilon<50000\varepsilon$
+with the non-strict bound also valid at $\varepsilon=0$.
+\step{2}{3} There is an operator $V$ with $V(T-I)=I-Q_1$ and
+$\norm V\le1200$.
+\pf Integrate $(z-1)^{-1}R(z)/(2\pi\mathrm{i})$ over $\Gamma_0$ and
+$\Gamma_{1/2}$ and add. The block computation above gives the identity.
+On both circles $|z-1|^{-1}\le8/3<3$.
+
+\step{1}{3} The corrected corner product has unit $p$ and differs from the
+ambient product by at most $h\norm x\norm y$, with $h=2\cdot10^9\varepsilon$.
+\pf Write $B=Q_1J$, $T_B=T|_B$, and assume $B\ne0$.
+Since $Tp=p$, one has $Q_1p=p$. By step $\langle1\rangle2$,
+$\norm{T_B-I_B}\le d=50000\varepsilon$ and
+$\norm{T_B^{-1}-I_B}\le 2d$. Thus $T_B^{-1}Q_1(xy)$ is a commutative
+bilinear product and $p\cdot x=T_B^{-1}T_Bx=x$ on $B$.
+
+\step{2}{1} For $x,y\in B$,
+$\norm{(T-I)(xy)}\le 10^6\varepsilon\norm x\norm y$.
+\pf Step $\langle1\rangle1$ gives $A_x=[T,L_x]+2[T,L_{Tx-x}]$.
+Since $\norm{L_z}\le2\norm z$ and $\norm T\le2$,
+$\norm{[T,L_x]}\le(28\varepsilon+16d)\norm x$.
+Use $(T-I)(xy)=[T,L_x]y+L_x(T-I)y$ and $28\varepsilon+18d\le10^6\varepsilon$.
+\step{2}{2} Apply $V$ from step $\langle2\rangle3$ of the spectral
+calculation to obtain $\norm{(I-Q_1)(xy)}\le1.2\cdot10^9\varepsilon\norm x\norm y$.
+The correction $(T_B^{-1}-I_B)Q_1(xy)$ has norm at most
+$2d\cdot200\cdot2\norm x\norm y$. Adding the two bounds gives the claim.
+
+\step{1}{4} Ambient states with large value at $p$ determine the corner order.
+\pf Let $S$ be the positive real functionals on $J$ taking value $1$ at $e$.
+They have norm one and $\norm x=\max_{\varphi\in S}|\varphi(x)|$.
+Indeed a closed cone is the intersection of its dual half-spaces, by
+finite-dimensional separation. Every nonzero positive functional is
+strictly positive at the order unit and can be normalized there.
+Testing $-te\le x\le te$ on $S$ now gives the formula, with the maximum
+attained by compactness.
+Put $b=100010\varepsilon$ and
+$S_p=\{\varphi\in S:\varphi(p)\ge1-b\}$.
+
+\step{2}{1} For every $x\in B$ of ambient norm one, each state attaining
+$|\varphi(x)|=1$ belongs to $S_p$.
+\pf Write $\sigma=\varphi(x)\in\{-1,1\}$. Since
+$\norm{px-x}\le d$, we have $\sigma\varphi(px)\ge1-d$.
+Also $\varphi(x^2)\le1+\varepsilon$. By square positivity in $J$,
+\[
+ -9\varepsilon\le\varphi((p-\sigma x)^2)
+     =\varphi(p)-2\sigma\varphi(px)+\varphi(x^2).
+\]
+Rearrangement gives $\varphi(p)\ge1-2d-10\varepsilon$.
+\step{2}{2} Take $B_+=\{x\in B:\varphi(x)\ge0\text{ for all }\varphi\in S_p\}$.
+\pf This cone is closed and convex. It is proper because $S_p$ norms
+every vector in $B$ by the preceding step. The bound
+$\varphi(p)\ge1-b>0$ shows that
+$-tp\le x\le tp$ whenever $t\ge\norm x/(1-b)$.
+This gives an order unit, Archimedean by closedness. Its norm is
+\[
+ \norm x_B=\sup_{\varphi\in S_p}\frac{|\varphi(x)|}{\varphi(p)} .
+\]
+The denominator is between $1-b$ and $\norm p\le(1-\varepsilon)^{-1}$.
+The norming property gives both inequalities in the statement.
+
+\step{1}{5} The dictionary defect on $B$ is at most $50h$.
+\pf Steps $\langle1\rangle3$--$\langle1\rangle4$ give
+$(1-h)\norm x\le\norm x_B\le(1+h)\norm x$ since $b/(1-b)\le h$.
+Here $h\le 2\cdot10^{-5}$.
+\step{2}{1} The product and lower square-norm inequalities hold.
+\pf In ambient norm the product bound is $1+\varepsilon+h$ and
+the lower square bound is $1-\varepsilon-h$, by bilinear closeness.
+In corner norm the respective factors are bounded above by
+$(1+h)(1+2h)/(1-h)^2\le1+8h$ and below by
+$(1-h)(1-2h)/(1+h)^2\ge1-6h$.
+\step{2}{2} Every $x\in B$ satisfies $x\cdot x\ge-3h\norm x_B^2p$ in $B$.
+\pf For $\varphi\in S_p$, ambient square positivity and bilinear closeness
+give $\varphi(x\cdot x)\ge-(\varepsilon+h)\norm x^2$.
+Divide by $\varphi(p)\ge1-b$ and use
+$(\varepsilon+h)/((1-b)(1-h)^2)\le3h$.
+\step{2}{3} The Jordan defect in corner norm is at most $50h$.
+\pf In ambient norm both products have bilinear bound at most $2$
+on their respective domains. In either degree-four word of the Jordan
+identity replace the three corner products by ambient products, starting
+at the root and proceeding towards the leaves. At each replacement both
+arguments there are still corner vectors. The replacement costs at most
+$h\norm x^3\norm y$ times $2^2$ from the other two multiplications.
+Thus the difference between the two corner words has ambient norm at most
+$(\varepsilon+24h)\norm x^3\norm y$. The norm conversion multiplies the
+coefficient by at most $(1+h)/(1-h)^4\le2$, giving the claim.
+
+\qedstep{1} The preceding steps give every assertion about $Q_1J$.
+Since $(e-p)^2=e-p$ and $L_{e-p}=I-T$, the cluster at $0$ for $T$ is the
+cluster at $1$ for $L_{e-p}$, with the same projection. Applying the
+same proof gives the claimed order and product on $Q_0J$.
+\end{proof}
+
+\begin{remark}
+To see the obstruction to using the inherited cone, give $\R^2$ its
+coordinate order, unit $(1,1)$ and supremum norm. For $t>0$ transport
+coordinatewise multiplication through the unital linear isomorphism
+$S(a,b)=(a,(1+t)b-ta)$, so that $Su\,Sv=S(uv)$ in the transported
+product. Explicitly it sends $((a,b),(c,d))$ to
+\[
+ \left(ac,\ bd-\frac{t}{1+t}(a-b)(c-d)\right).
+\]
+It is associative and differs from coordinatewise multiplication by at
+most $4t$ in bilinear norm. Comparing with the coordinatewise square
+therefore gives both dictionary square bounds with defect $4t$, and
+the product bound is $1+4t$. For $p=S(1,0)=(1,-t)$ the $1$-corner is
+$\R p$ by conjugacy. Its intersection with the coordinate cone is
+$\{0\}$ for every $t>0$.
+\end{remark}
