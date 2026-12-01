@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\input{macros}
+\newcommand{\nodefile}[1]{\IfFileExists{#1.tex}{\input{#1}}{}}
+\title{Nodes: statements and proofs}\author{}\date{\today}
+\begin{document}\maketitle
+\noindent Status of each node is in \texttt{dag.md}; only nodes marked \emph{accepted} there are proved.
+\tableofcontents
+% --- N1 ---
+\nodefile{n1-spectral}
+\nodefile{n1-weighted-kadison}
+\nodefile{n1-holes}
+\nodefile{n1-jordan}
+\nodefile{n1-sharp}
+% --- side result S ---
+\nodefile{s-corner}
+\nodefile{s-spin}
+\nodefile{s-simplex}
+% --- N2 ---
+\nodefile{t2-idempotent}
+\nodefile{t2-peirce}
+\nodefile{t2-rank2}
+\nodefile{t2-reset}
+\nodefile{t2-frame}
+\nodefile{t2-bounded-dim}
+% --- N3 ---
+\nodefile{t3-signed-legs}
+\nodefile{t3-product-free}
+\nodefile{t3-no-albert}
+\nodefile{t3-repair-comm}
+\nodefile{t3-repair-spin-enc}
+\nodefile{t3-repair-spin-dec}
+\nodefile{t3-repair-matrix}
+\end{document}
