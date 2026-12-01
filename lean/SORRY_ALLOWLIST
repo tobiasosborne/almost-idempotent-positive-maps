@@ -6,7 +6,6 @@ AlmostIdempotent/N1/HoleMultipliers.lean
 AlmostIdempotent/N1/Holes.lean
 AlmostIdempotent/N1/HoleSquares.lean
 AlmostIdempotent/N1/JordanDefect.lean
-AlmostIdempotent/N1/RangeAlgebra.lean
 AlmostIdempotent/N1/SpectralIdempotent.lean
 AlmostIdempotent/N1/States.lean
 AlmostIdempotent/N1/WeightedKadison.lean
