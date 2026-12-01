@@ -27,6 +27,7 @@ open Polynomial
 
 variable {d k : ℕ} {s t : Fin k → Bool}
 
+/-- Extracting and then restoring the even coefficients recovers an even polynomial. -/
 private theorem expand_contract_two_of_even_coeffs (q : ℂ[X])
     (hq : ∀ j, q.coeff (2 * j + 1) = 0) : expand ℂ 2 (contract 2 q) = q := by
   ext n
@@ -66,6 +67,7 @@ theorem expand_invariantMatrix_apply (P : PolynomialLoop d k s t) (i j : Fin k) 
       rw [coeff_divX, show 2 * r + 1 + 1 = 2 * (r + 1) by omega, he])]
     simpa [show q.coeff 0 = 0 by simpa using he 0] using q.X_mul_divX_add
 
+/-- The order of a monomial is its full interior zero count. -/
 private theorem card_unitDiskRoots_X_pow (n : ℕ) :
     ((X : ℂ[X]) ^ n).unitDiskRoots.card = n := by
   classical
@@ -98,8 +100,9 @@ theorem card_unitDiskRoots_det_center (P : PolynomialLoop (d + 1) k s t) :
     unitDiskRoots_mul (C_ne_zero.mpr hA) (pow_ne_zero _ X_ne_zero), Multiset.card_add,
     card_unitDiskRoots_X_pow]
   simp [unitDiskRoots]
-  <;> ring
+  ring
 
+/-- The determinant of the diagonal grading change is a power counting the odd indices. -/
 private theorem prod_X_pow_bool (g : Fin k → Bool) :
     (∏ i, (X : ℂ[X]) ^ (g i).toNat) = X ^ (Finset.univ.filter (fun i => g i = true)).card := by
   rw [Finset.prod_pow_eq_pow_sum]

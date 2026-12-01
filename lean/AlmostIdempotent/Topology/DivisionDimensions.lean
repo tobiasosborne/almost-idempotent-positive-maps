@@ -27,7 +27,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 /-- A nonzero finite-dimensional real vector space with a nonsingular bilinear
 multiplication has dimension one, two, four or eight. -/
 theorem finrank_mem_of_nonsingular_bilinear [Nontrivial V] (B : V →ₗ[ℝ] V →ₗ[ℝ] V)
-    (hn : ∀ x y, x ≠ 0 → y ≠ 0 → B x y ≠ 0) : Module.finrank ℝ V ∈ [1, 2, 4, 8] := by
+    (hn : ∀ x y, x ≠ 0 → y ≠ 0 → B x y ≠ 0) :
+    Module.finrank ℝ V ∈ [1, 2, 4, 8] := by
   have hpos : 0 < Module.finrank ℝ V := Module.finrank_pos
   by_cases h : 1 < Module.finrank ℝ V
   · obtain ⟨m, hm⟩ := even_finrank_of_nonsingular_bilinear B hn h

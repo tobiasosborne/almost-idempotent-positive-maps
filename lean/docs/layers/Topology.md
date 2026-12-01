@@ -48,7 +48,8 @@ layer.
 | `Topology/MatrixPencil` | OddFamily | `leftPencil`, `det_leftPencil_ne_zero`, `even_finrank_of_nonsingular_bilinear` |
 | `ForMathlib/Analysis/Complex/Polynomial/UnitDiskFactor` | Mathlib | monic interior factor, divisibility, root multiset, degree, and multiplication of interior root multisets |
 | `ForMathlib/Analysis/Complex/Polynomial/UnitDiskRootsSq` | UnitDiskFactor | `card_unitDiskRoots_expand_two`, factoring over ℂ |
-| `ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity` | UnitDiskFactor | `continuousOn_unitDiskFactor_det` (open), interior multiplicities in a bounded-degree family |
+| `ForMathlib/RingTheory/Polynomial/CoprimeFactors` | Mathlib | injectivity of the factorization differential with a padded degree bound |
+| `ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity` | UnitDiskFactor, CoprimeFactors | `continuousOn_unitDiskFactor_det` (open), interior multiplicities in a bounded-degree family |
 | `EK/SignSymbol` | Mathlib | polydisk symbols, entrywise equivariance and integral weight |
 | `EK/PolynomialLoop` | SignSymbol, UnitDiskFactor | polynomial families, compression to invariant vectors, `SignSymbol.exists_polynomialLoop` (open) |
 | `EK/ProjectionClutch` | SignSymbol | graded frames and disk projections, `DiskProjection.exists_symbol` (open) |
@@ -84,13 +85,19 @@ the scalar- and diagonal-matrix cases before parallelizing the final assembly.
 2. **Scalar interior factor** (300–1,000 lines). Own `UnitDiskContinuity`. Under a uniform degree bound,
    coefficientwise continuity, and no zero on the unit circle, show that the
    interior-root count is locally constant and the monic interior factor is
-   coefficientwise continuous. One approach uses the circle integrals of
-   `z^j p'(z)/p(z)` and Newton identities. Another sends `z` to
-   `u=1/(z−1)`. The polynomial `u^b p(1+1/u)/p(1)` is monic of fixed degree
-   `b`, and the interior corresponds to `Re u < −1/2`. Extra zeros at `u=0`
-   account for degree loss. Continuity of unordered roots for monic polynomials
-   follows by a uniform root bound, subsequences, and uniqueness of factorization.
-   Individual continuous root labels can fail.
+   coefficientwise continuous. An inverse-function argument works in fixed coefficient coordinates. At a given
+   parameter factor the nonzero determinant as `fg`, where `f` is the monic interior
+   factor of degree `D` and `g` has no zeros on the closed disk. For degree bound `B`,
+   use lower coefficients of `f` and coefficients through degree `B−D` of `g`.
+   The derivative of multiplication is `(h,j) ↦ hg+fj`. Coprimality gives `f ∣ h`
+   on the kernel. Since `deg h < D`, both variations vanish. Source and target have
+   equal dimension `B+1`. The finite-dimensional inverse function theorem therefore
+   supplies continuous local factors, including where the degree of `g` drops.
+   On the closed disk, `g` and the reversal `z^D f(1/z)` have positive minimum
+   modulus. This persists in a coefficient neighborhood, keeping the roots of the
+   first factor inside and those of the second outside. Uniqueness identifies the
+   local factor with `unitDiskFactor`. This argument works with repeated interior roots.
+   The derivative is the Sylvester linear map in coefficient coordinates.
 3. **Central character count** (200–600 lines beyond packet 2). The calculation lives in
    `EK/CharacterCount.lean` as `EquivariantKTheory.PolynomialLoop.twice_invariantZeros_sub`. Write `s_j,t_i ∈ {0,1}` for
    negative-character indicators. At the center `P(-z)_{ij}=(-1)^(t_i+s_j)P(z)_{ij}`.
@@ -153,7 +160,9 @@ analysis trees and searched the full pin for theorem and construction names.
 | Bundles | `Topology/VectorBundle/{Basic,Constructions,FiniteDimensional,Hom}.lean` give `VectorBundle`, `VectorBundleCore`, `VectorBundle.pullback`, fiberwise products and Hom bundles; `Geometry/Manifold/IsManifold/Basic.lean` defines `TangentBundle`, with bundle instances in `Geometry/Manifold/VectorBundle/Tangent.lean` | Local trivializations are available. The symbol presentation avoids a general equivariant bundle category |
 | K-theory and index | `GroupTheory/MonoidLocalization/GrothendieckGroup.lean` gives `GrothendieckGroup.lift`; `Analysis/Normed/Operator/Fredholm/{Basic,Open}.lean` gives `ContinuousLinearMap.IsFredholm` and `ContinuousLinearMap.FredholmPackage` | No topological vector-bundle K-functor, equivariant Thom isomorphism, Bott periodicity or Atiyah–Bott–Shapiro isomorphism was found |
 | Clifford algebras | `LinearAlgebra/CliffordAlgebra/{Basic,Grading,Prod,EvenEquiv,SpinGroup}.lean`, including `CliffordAlgebra.ι_mul_ι_add_swap`, `CliffordAlgebra.prodEquiv`, `CliffordAlgebra.equivEven` | Useful for explicit examples. An arbitrary division multiplication supplies no anticommutation relations |
+| Coprime factorization in families | `RingTheory/Polynomial/Basic.lean` gives `Polynomial.degreeLTEquiv`, `RingTheory/Polynomial/Resultant/Basic.lean` gives `Polynomial.sylvesterMap`, and `Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean` gives `HasStrictFDerivAt.toOpenPartialHomeomorph` | Fixed-dimensional coordinates and the inverse function theorem for packet 2 |
 | Root perturbation and contour integration | `Analysis/Normed/Field/Approximation.lean` has `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` for nearby fixed-degree monic polynomials; `MeasureTheory/Integral/CircleIntegral.lean` has `circleIntegral.integral_sub_inv_of_mem_ball`; `Topology/ContinuousMap/StoneWeierstrass.lean` has `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` | Root proximity alone does not count matching multiplicities. The contour formula gives their sum and accommodates a vanishing leading coefficient |
+| Polynomial cokernels | `LinearAlgebra/FreeModule/Finite/Quotient.lean` gives `Submodule.quotientEquivPiSpan`; `RingTheory/AdjoinRoot.lean` gives `finrank_quotient_span_eq_natDegree`; `LinearAlgebra/FreeModule/Norm.lean` proves `finrank_quotient_span_eq_natDegree_norm` in the principal-ideal case | After reduction to Smith coefficients these compute the dimensions of the scalar cokernels |
 | Matrix and polynomial index tools | `Topology/Instances/Matrix.lean` (`Continuous.matrix_det`); `Analysis/Normed/Module/Connected.lean` (`isConnected_compl_singleton_of_one_lt_rank`); `Analysis/Fourier/AddCircle.lean` (`fourierSubalgebra_closure_eq_top`); `Algebra/Polynomial/Roots.lean` (`roots_mul`, `roots_multiset_prod_X_sub_C`); `LinearAlgebra/FreeModule/PID.lean` (`Submodule.smithNormalForm`); `Analysis/InnerProductSpace/Projection/Basic.lean` (`Submodule.starProjection`) | These are direct inputs to the determinant and one-line index packets |
 
 ## Acceptance

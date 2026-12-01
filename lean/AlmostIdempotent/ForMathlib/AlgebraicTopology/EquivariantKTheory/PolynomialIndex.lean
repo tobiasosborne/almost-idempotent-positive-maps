@@ -28,7 +28,7 @@ variable {d k : ℕ} {s t : Fin k → Bool} (P : PolynomialLoop (d + 1) k s t)
 graded space. Its boundary frame is balanced and its central invariant sector
 has dimension `invariantZeros`. -/
 theorem exists_cokernelProjection :
-    ∃ n l (a : Fin n → Bool) (Q : DiskProjection (d + 1) n a)
+    ∃ (n l : ℕ) (a : Fin n → Bool) (Q : DiskProjection (d + 1) n a)
       (center boundary : GradedFrame a l),
       Q.matrix 0 = center.projection ∧
       (∀ x, ‖x‖ = 1 → Q.matrix x = boundary.projection) ∧
@@ -38,7 +38,7 @@ theorem exists_cokernelProjection :
 /-- Radial transport of the interior polynomial cokernel gives a lower-dimensional
 symbol from the boundary fiber to the central fiber. -/
 theorem exists_indexSymbol :
-    ∃ l (T : SignSymbol (d + 1) l), T.weight = (P.invariantZeros : ℤ) - k * P.shift := by
+    ∃ (l : ℕ) (T : SignSymbol (d + 1) l), T.weight = (P.invariantZeros : ℤ) - k * P.shift := by
   obtain ⟨n, l, a, Q, C, F, hC, hF, h⟩ := P.exists_cokernelProjection
   obtain ⟨T, hs, ht⟩ := Q.exists_symbol C F hC hF
   exact ⟨l, T, by simpa [SignSymbol.weight, hs, ht] using h⟩

@@ -22,10 +22,10 @@ namespace EquivariantKTheory.SignSymbol
 
 /-- Remove one complex coordinate from a symbol and halve its multiplicity. -/
 theorem exists_half_weight {d k : ℕ} (S : SignSymbol (d + 2) k) :
-    ∃ l (T : SignSymbol (d + 1) l), S.weight = 2 * T.weight := by
+    ∃ (l : ℕ) (T : SignSymbol (d + 1) l), S.weight = 2 * T.weight := by
   obtain ⟨P⟩ := S.exists_polynomialLoop
   obtain ⟨l, T, hT⟩ := P.exists_indexSymbol
-  exact ⟨l, T, by rw [hT, P.twice_invariantZeros_sub]; rfl⟩
+  exact ⟨l, T, P.twice_invariantZeros_sub.symm.trans (congrArg (2 * ·) hT.symm)⟩
 
 /-- The order-two equivariant Euler class in `d + 1` complex coordinates
 forces divisibility by `2 ^ d`. -/

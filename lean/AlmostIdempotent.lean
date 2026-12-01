@@ -115,6 +115,7 @@ public import AlmostIdempotent.SideResult.Theorem
 public import AlmostIdempotent.Inputs.EvenTangentField
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
 public import AlmostIdempotent.ForMathlib.Topology.Matrix.OddFamily
+public import AlmostIdempotent.ForMathlib.RingTheory.Polynomial.CoprimeFactors
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskContinuity
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskRootsSq

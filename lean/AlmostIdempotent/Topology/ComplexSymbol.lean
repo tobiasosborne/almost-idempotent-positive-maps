@@ -40,7 +40,8 @@ theorem exists_symbol_of_nonsingular_bilinear {d : ℕ} (h : Module.finrank ℝ 
     { source := fun _ => true
       target := fun _ => false
       matrix := fun x => Complex.ofRealHom.mapMatrix (A x)
-      continuousOn := (A.continuous_of_finiteDimensional.matrix_map Complex.continuous_ofReal).continuousOn
+      continuousOn :=
+        (A.continuous_of_finiteDimensional.matrix_map Complex.continuous_ofReal).continuousOn
       equivariant := by
         intro x _ i j
         simp [map_neg]

@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
+public import AlmostIdempotent.ForMathlib.RingTheory.Polynomial.CoprimeFactors
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
