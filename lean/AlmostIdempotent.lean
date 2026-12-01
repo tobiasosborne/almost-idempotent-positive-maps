@@ -94,10 +94,13 @@ public import AlmostIdempotent.Factorization.ProductRecovery
 public import AlmostIdempotent.Factorization.QuadraticTransfer
 public import AlmostIdempotent.Factorization.RealRepair
 public import AlmostIdempotent.Factorization.RectangularLift
+public import AlmostIdempotent.Factorization.RectangularLift.Coordinates
+public import AlmostIdempotent.Factorization.RectangularLift.Norm
 public import AlmostIdempotent.Factorization.RepairSums
 public import AlmostIdempotent.Factorization.Requirements
 public import AlmostIdempotent.Factorization.Reversal
 public import AlmostIdempotent.Factorization.Sandwich
+public import AlmostIdempotent.Factorization.Sandwich.ReversibleWord
 public import AlmostIdempotent.Factorization.SignedLegs
 public import AlmostIdempotent.Factorization.SingletonInterpolation
 public import AlmostIdempotent.Factorization.StateRepair
