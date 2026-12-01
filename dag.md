@@ -12,7 +12,7 @@ Nothing is proved unless its row says `accepted`.
 | n1-jordan | [⟨1⟩2⟨2⟩4] Jordan-identity defect of (R,•) is O(η); with n1-spectral: N1 with ε ≤ Cη | n1-spectral, n1-holes | draft (review r1) | Astra |
 | n1-sharp | [⟨1⟩2⟨2⟩5] the linear rate is optimal (Jordan defect ≥ cη on an M₄ family; square-norm defect ≥ η/2 on spin family) | n1-spectral | draft (review r1) | Astra |
 | **Side result S** | | | | |
-| s-corner | [⟨1⟩3⟨2⟩1] positive unital idempotent E on B(H), e = support of invariant state: r↦ere is an isometric unital Jordan embedding of (E(B(H)_sa), E(·∘·)) into (eB(H)e)_sa | Effros–Størmer Lemma 1.2, Thm 1.4 (input) | draft (review r1) | Astra |
+| s-corner | [⟨1⟩3⟨2⟩1] positive unital idempotent E on B(H), e = support of invariant state: r↦ere is an isometric unital Jordan embedding of (E(B(H)_sa), E(·∘·)) into (eB(H)e)_sa | Effros–Størmer Lemma 1.2, Thm 1.4 (input) | accepted | Astra |
 | s-spin | [⟨1⟩3⟨2⟩2–3] spin-factor family: positive unital Φ, ‖Φ²−Φ‖→0, distance ≥ 1/3 to every positive unital idempotent | s-corner, HOS 2.9.6/2.9.8 | draft (review r1) | Astra |
 | s-simplex | [⟨1⟩3⟨2⟩2–3] simplex family: UCP entanglement-breaking Φ, small cb defect, distance ≥ 1/64 to every positive unital idempotent | s-corner | draft (review r1) | Astra |
 | **N2** | | | | |
