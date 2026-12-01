@@ -1,0 +1,41 @@
+\nodehead{n1-weighted-kadison}{A state-weighted Kadison estimate}{draft}
+{n1-spectral, dictionary entries on Kadison's inequality and map norms}
+\begin{statement}
+Let $0\le\eta\le1/16$, let $b\in R$ be a contraction, and let
+$z\in\BHsa$. For every state $\rho$ put $\omega=\rho\Phi$. Then
+\[
+ |\omega(b\circ z)|\le \norm{\Phi z}+3\sqrt{\eta}\,\omega(z^2)^{1/2}
+                  +4\eta\norm z
+ \le \norm{Pz}+3\sqrt{\eta}\,\omega(z^2)^{1/2}+8\eta\norm z .
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Write $\delta=\norm{P-\Phi}_{sa}$. Then $\delta\le4\eta$,
+$\norm{\Phi b-b}\le\delta$, and $\norm{\omega\Phi-\omega}_{sa}\le\eta$.
+\pf Rationalizing the bound from n1-spectral gives
+$\delta\le 6\eta/[\sqrt{1-4\eta}(1+\sqrt{1-4\eta})]\le4\eta$.
+Use $Pb=b$ and $\omega\Phi-\omega=\rho(\Phi^2-\Phi)$.
+
+\step{1}{2} On the real space $\BHsa$ consider the symmetric bilinear form
+$D(x,y)=\omega(\Phi(x\circ y)-\Phi x\circ\Phi y)$.
+Then
+\[
+ |D(b,z)|\le 3\sqrt\eta\,(\omega(z^2)+\eta\norm z^2)^{1/2}.
+\]
+\pf Kadison gives $D(x,x)\ge0$, hence the scalar Cauchy--Schwarz
+inequality for $D$. For $b$, insert and subtract $\omega(b^2)$
+on its diagonal. The first difference is at most $\eta$, by step 1,
+and the second at most $2\delta$, by
+$\norm{b^2-(\Phi b)^2}\le(\norm b+\norm{\Phi b})\norm{b-\Phi b}$.
+Thus $D(b,b)\le9\eta$. For $z$ discard the nonnegative
+$\omega((\Phi z)^2)$ to obtain $D(z,z)\le\omega\Phi(z^2)
+\le\omega(z^2)+\eta\norm z^2$.
+
+\qedstep{1} \pf Write $\omega(b\circ z)$ as the sum of
+$(\omega-\omega\Phi)(b\circ z)$, $D(b,z)$ and
+$\omega(\Phi b\circ\Phi z)$. The first and last terms have absolute
+values at most $\eta\norm z$ and $\norm{\Phi z}$, respectively.
+Apply step 2 and $\sqrt{a+c}\le\sqrt a+\sqrt c$, then use
+$\norm{\Phi z}\le\norm{Pz}+\delta\norm z$. All bounds are scalar
+and uniform in $H$ and $\Phi$.
+\end{proof}

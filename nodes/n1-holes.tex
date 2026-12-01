@@ -1,0 +1,134 @@
+\nodehead{n1-holes}{Projected products with range-product errors}{draft}
+{n1-weighted-kadison, n1-spectral, dictionary entry on Kadison's inequality}
+\begin{statement}
+\textbf{Interface for n1-jordan.}
+Let $0\le\eta\le1/16$ and let $r,s,b,u\in R$ be contractions.
+Put $h=r\circ s-P(r\circ s)$, and let $k$ be another such difference
+formed from any two range contractions. Then
+\[
+ \norm{P(b\circ h)}\le78\eta,\qquad
+ \norm{P(u\circ(b\circ h))}\le140\eta,\qquad
+ \norm{P(h\circ k)}\le165\eta .
+\]
+For arbitrary range factors multiply each bound by the product of the
+norms of its factors, counted with multiplicity.
+\end{statement}
+\begin{proof}
+Write $\delta=\norm{P-\Phi}_{sa}\le4\eta\le1/4$ as in
+n1-weighted-kadison. For each state $\omega=\rho\Phi$ use the
+seminorm $s_\omega(x)=\omega(x^*x)^{1/2}$, also for nonhermitian $x$.
+Its triangle inequality follows from Cauchy--Schwarz for the positive
+functional $\omega$. For hermitian $x,y$ this also gives
+$|\omega(x\circ y)|\le s_\omega(x)s_\omega(y)$.
+The norm of a hermitian $\Phi x$ equals $\sup_\rho |\omega(x)|$.
+
+\step{1}{1} For each range contraction $a$, set
+$q_a=P(a^2)-a^2$ and $Z_a=\Phi(a^2)-(\Phi a)^2$.
+Then $0\le Z_a\le1$, $\norm{\Phi Z_a}\le9\eta$,
+$\norm{q_a-Z_a}\le12\eta$, $s_\omega(q_a)\le6\sqrt\eta$,
+and $\norm{q_a}\le5/4$.
+
+\step{2}{1} Kadison gives $0\le Z_a\le\Phi(a^2)\le1$.
+\pf Since $\norm{\Phi a-a}\le\delta$, we have
+$\norm{(\Phi a)^2-a^2}\le2\delta$. Thus
+\[
+ \Phi Z_a=(\Phi^2-\Phi)(a^2)+\Phi(a^2-(\Phi a)^2),\qquad
+ q_a-Z_a=(P-\Phi)(a^2)+(\Phi a)^2-a^2 .
+\]
+The two norms are bounded by $\eta+2\delta$ and $3\delta$, respectively.
+
+\step{2}{2} Since $Z_a^2\le Z_a$,
+$s_\omega(q_a)\le3\sqrt\eta+12\eta\le6\sqrt\eta$.
+\pf Use the seminorm triangle inequality and $\sqrt\eta\le1/4$.
+For the operator norm, $q_a\ge-3\delta 1$ by step $\langle2\rangle1$,
+while $q_a\le P(a^2)\le(1+\delta)1$, giving the stated $5/4$.
+
+\step{1}{2} Let $0\le Z\le1$ satisfy $\norm{\Phi Z}\le9\eta$ and
+put $y=b\circ Z$. Then $\norm{\Phi y}\le22\eta$ and
+$|\omega(b^2\circ Z)|\le46\eta$.
+\pf We have $s_\omega(Z)\le3\sqrt\eta$ since $Z^2\le Z$.
+The $\Phi z$ version of n1-weighted-kadison at $z=Z$ gives
+$|\omega(b\circ Z)|\le(9+9+4)\eta$ uniformly in $\rho$.
+For the other assertion write $b^2=P(b^2)-q_b$.
+The first term against $Z$ is bounded by $(5/4)22\eta$,
+by the same estimate scaled to the range element $P(b^2)$
+of norm at most $1+\delta$. The second is bounded by
+$s_\omega(q_b)s_\omega(Z)\le18\eta$ by step 1.
+
+\step{1}{3} For every $Z$ from step 2 and every $\rho$, we have
+$T=\omega(bZb)\le223\eta$. Consequently
+$\norm{\Phi(u\circ y)}\le53\eta$.
+
+\step{2}{1} $s_\omega(y)\le(3\sqrt\eta+\sqrt T)/2$.
+\pf Apply the triangle inequality to $2y=bZ+Zb$.
+The order inequalities $Zb^2Z\le Z^2$ and $bZ^2b\le bZb$
+control the two squared seminorms, respectively.
+
+\step{2}{2} $T\le107\eta+3\sqrt{\eta T}$.
+\pf Expanding the matrix products gives $bZb=2b\circ y-b^2\circ Z$.
+The weighted estimate at $z=y$ gives
+$|\omega(b\circ y)|\le22\eta+4\eta+3\sqrt\eta\,s_\omega(y)$
+because $\norm y\le1$. Insert the bound of $\langle2\rangle1$,
+double the resulting estimate, and add $46\eta$ from step 2.
+
+\step{2}{3} Since $T\ge0$, the inequality
+$3\sqrt{\eta T}\le T/2+9\eta/2$ gives $T\le223\eta$,
+including at $\eta=0$.
+\pf Thus $s_\omega(y)\le9\sqrt\eta$ by $\langle2\rangle1$ and
+$\sqrt{223}<15$. Apply the weighted estimate with $u$ in place of
+$b$ and $z=y$, then take the supremum over $\rho$.
+The coefficient is $22+4+3\cdot9=53$.
+
+\step{1}{4} The one- and two-multiplier bounds for $q_a$ are
+$39\eta$ and $70\eta$, respectively.
+\pf Use steps 2 and 3 first at $Z=Z_a$. Replacing $Z_a$ by $q_a$
+under $\Phi$ costs at most $12\eta$ in either word, by step 1,
+contractivity of $\Phi$ and $\norm{x\circ w}\le\norm x\norm w$.
+Replacing the outer $\Phi$ by $P$ then costs at most
+$\delta\norm{q_a}\le5\eta$ in either word. Add these costs to
+$22\eta$ and $53\eta$.
+
+\qedstep{1} \pf Real polarization gives
+$h=q_{(r-s)/2}-q_{(r+s)/2}$ with both subscripts range contractions.
+Step 4 yields the first two constants, and step 1 gives
+$s_\omega(h),s_\omega(k)\le12\sqrt\eta$. Directly from their
+definition $\norm h,\norm k\le 1+\norm{P}_{sa}\le9/4$.
+Hence $\norm{\Phi(h\circ k)}\le144\eta$ by state Cauchy--Schwarz,
+and replacing $\Phi$ by $P$ costs at most $4(9/4)^2\eta$.
+This gives the third constant. Multilinearity gives the asserted
+scaling, and every numerical constant is independent of dimension.
+\end{proof}
+
+\begin{remark}[Comparison of the disputed estimates]
+The square-root bound in \texttt{astra-n3n4}, \S3, is valid. Its choice
+$x=u\pm\sqrt\eta\,n$ tests a general bounded kernel element $n$
+at a fixed scale. Later it pairs a hole with an arbitrary bounded $z$
+by $s_\omega(h)s_\omega(z)$. This uses only one small factor.
+For the actual nested word, step 3 gives a small seminorm for $b\circ Z$
+as well. It uses the range condition on $b$ to control $\Phi(b\circ Z)$
+and to replace $b^2$ by $P(b^2)$ at small cost against $Z$.
+
+In \texttt{astra-jordanise}, \S2, the positive shift of $q_a$ serves as
+$Z$. The inequality for $M=\norm{\Phi(bZb)}$ closes because its
+coefficient under the square root is $O(\eta)$. In
+\texttt{astra-adversary}, \emph{N1 upper bound by two uses of Kadison},
+the same inequality closes separately for each $\rho$ before the
+supremum is taken. In \texttt{astra-jordan-toolkit}, \emph{N1},
+optimization on lines $b+t n$ retains $s_\omega(n)$ in the mixed
+estimate. Its use of the triangle inequality on $bZ$ and $Zb$ is
+valid for $x\mapsto\omega(x^*x)^{1/2}$, as in step 3.
+
+The alternative in \texttt{astra-reduction}, \S1, also works.
+After scaling $\norm h\le1/2$, its positive unital normalization
+of $\Phi$ by $Y=(1-h^2)^{-1}$ gives
+$\Phi(bY^{-1}b)\ge\Phi(b)\Phi(Y)^{-1}\Phi(b)$ by ordinary
+Kadison on $Y^{-1/2}bY^{-1/2}$. Since
+$1\le\Phi(Y)\le(1+\tfrac43\norm{\Phi(h^2)})1$, rearrangement
+gives $\Phi(bh^2b)\le Z_b+\tfrac43\norm{\Phi(h^2)}1$ for a range
+contraction $b$. Applying $\Phi$ once more bounds the right-hand
+side by $(9\eta+\tfrac43\norm{\Phi(h^2)})1$ by step 1.
+Replacing $\Phi^2$ on the left by $\Phi$ costs at most
+$\eta\norm{bh^2b}$. Together with
+$(b\circ h)^2\le(bh^2b+hb^2h)/2$ and $hb^2h\le h^2$, this
+preserves the $O(\eta)$ bound on the image of the square.
+\end{remark}
