@@ -10,8 +10,6 @@ AlmostIdempotent/Factorization/CycleEncoder.lean
 AlmostIdempotent/Factorization/CycleMoments.lean
 AlmostIdempotent/Factorization/CycleReadout.lean
 AlmostIdempotent/Factorization/JordanRequirements.lean
-AlmostIdempotent/Factorization/LinearGeneral.lean
-AlmostIdempotent/Factorization/LowerBound.lean
 AlmostIdempotent/Factorization/MonomialTransfer.lean
 AlmostIdempotent/Factorization/ProductRecovery.lean
 AlmostIdempotent/Factorization/QuadraticTransfer.lean
