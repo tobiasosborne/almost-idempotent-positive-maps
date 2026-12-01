@@ -168,3 +168,6 @@ example `Φ=(1−a)I+aE` gives `Φ²−Φ=−a(1−a)(I−E)` (verified).
 - Numerics cover the `δ`-direction with nontrivial `v` and a non-idempotent, non-CP `Φ`
   (`η,ρ>0`). The `η`-direction transfer lemma (Section 2) is checked by hand only.
 - The scripts were in the session scratchpad and are not saved in the repo.
+
+## Note (orchestrator, after promotion)
+This review read a markdown draft in explore/. The promoted node file (nodes/t3-linear-general.tex) was read in full by the extended end-to-end audit (audit/fable2.md or audit/muse2.md, verdict SOUND); no second review round is needed.

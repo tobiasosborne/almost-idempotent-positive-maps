@@ -151,3 +151,6 @@ compare two lower bounds and prove nothing. The chain was checked step by step i
 
 Scripts (session scratchpad, not durable):
 `/tmp/claude-1000/-home-tobias-Projects-almost-idempotent-positive-maps/6b9ccba9-b403-4a4f-ac22-0468e28750fb/scratchpad/{albert.py,alb.py,decomp.py,decomp2.py,more.py}`.
+
+## Note (orchestrator, after promotion)
+This review read a markdown draft in explore/. The promoted node file (nodes/t2-albert-reset-structural.tex) was read in full by the extended end-to-end audit (audit/fable2.md or audit/muse2.md, verdict SOUND); no second review round is needed.

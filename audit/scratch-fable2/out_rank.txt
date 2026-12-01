@@ -1,0 +1,24 @@
+[('C', 3)] a= 0.001 h= 0.001 n= 6
+    eta=0.00167  delta=0.0104  s=0.0138  enc/s=[1.43]  dec/s=[0.307]  Wv-pi/s=[0.326]  D'-v /s=1.43  T'-T /s=0.304  e_J/s=1.92  e_H/s=1.81  e_prod/s=2.45  e_J/defect=15.9  e_H/defect=14.9  min_eig_Delta=0.000435  min_eig_Upsilon=0.00015
+[('C', 4)] a= 0.001 h= 0.001 n= 8
+    eta=0.00189  delta=0.00891  s=0.0127  enc/s=[1.38]  dec/s=[0.364]  Wv-pi/s=[0.378]  D'-v /s=1.38  T'-T /s=0.36  e_J/s=1.87  e_H/s=1.73  e_prod/s=2.07  e_J/defect=12.6  e_H/defect=11.6  min_eig_Delta=0.000276  min_eig_Upsilon=6.96e-05
+[('C', 5)] a= 0.001 h= 0.001 n= 10
+    eta=0.00195  delta=0.0104  s=0.0143  enc/s=[1.37]  dec/s=[0.317]  Wv-pi/s=[0.32]  D'-v /s=1.37  T'-T /s=0.32  e_J/s=1.87  e_H/s=1.75  e_prod/s=2.26  e_J/defect=13.7  e_H/defect=12.8  min_eig_Delta=0.000196  min_eig_Upsilon=5.08e-05
+[('C', 6)] a= 0.001 h= 0.001 n= 12
+    eta=0.00201  delta=0.00972  s=0.0137  enc/s=[1.21]  dec/s=[0.361]  Wv-pi/s=[0.348]  D'-v /s=1.21  T'-T /s=0.36  e_J/s=1.84  e_H/s=1.71  e_prod/s=2.12  e_J/defect=12.6  e_H/defect=11.7  min_eig_Delta=0.000159  min_eig_Upsilon=3.91e-05
+[('C', 7)] a= 0.001 h= 0.001 n= 14
+    eta=0.00213  delta=0.00949  s=0.0137  enc/s=[1.34]  dec/s=[0.369]  Wv-pi/s=[0.351]  D'-v /s=1.34  T'-T /s=0.371  e_J/s=1.83  e_H/s=1.69  e_prod/s=2.11  e_J/defect=11.7  e_H/defect=10.9  min_eig_Delta=0.000132  min_eig_Upsilon=3.23e-05
+[('C', 9)] a= 0.001 h= 0.001 n= 18
+    eta=0.00222  delta=0.00943  s=0.0137  enc/s=[1.23]  dec/s=[0.364]  Wv-pi/s=[0.327]  D'-v /s=1.23  T'-T /s=0.364  e_J/s=1.8  e_H/s=1.66  e_prod/s=2.09  e_J/defect=11.1  e_H/defect=10.3  min_eig_Delta=0.000101  min_eig_Upsilon=2.43e-05
+[('C', 12)] a= 0.001 h= 0.001 n= 24
+    eta=0.00229  delta=0.00845  s=0.013  enc/s=[1.21]  dec/s=[0.384]  Wv-pi/s=[0.343]  D'-v /s=1.21  T'-T /s=0.384  e_J/s=1.75  e_H/s=1.6  e_prod/s=2.03  e_J/defect=9.92  e_H/defect=9.1  min_eig_Delta=7.53e-05  min_eig_Upsilon=1.84e-05
+[('H', 3)] a= 0.001 h= 0.001 n= 6
+    eta=0.00169  delta=0.00844  s=0.0118  enc/s=[1.41]  dec/s=[0.359]  Wv-pi/s=[0.374]  D'-v /s=1.41  T'-T /s=0.36  e_J/s=1.94  e_H/s=1.8  e_prod/s=2.24  e_J/defect=13.6  e_H/defect=12.6  min_eig_Delta=0.000629  min_eig_Upsilon=0.00013
+[('H', 4)] a= 0.001 h= 0.001 n= 8
+    eta=0.00178  delta=0.00838  s=0.0119  enc/s=[1.39]  dec/s=[0.389]  Wv-pi/s=[0.404]  D'-v /s=1.39  T'-T /s=0.397  e_J/s=1.91  e_H/s=1.76  e_prod/s=2.12  e_J/defect=12.8  e_H/defect=11.8  min_eig_Delta=0.000257  min_eig_Upsilon=5.67e-05
+[('H', 5)] a= 0.001 h= 0.001 n= 10
+    eta=0.00181  delta=0.00974  s=0.0134  enc/s=[1.4]  dec/s=[0.343]  Wv-pi/s=[0.342]  D'-v /s=1.4  T'-T /s=0.343  e_J/s=1.9  e_H/s=1.76  e_prod/s=2.2  e_J/defect=14  e_H/defect=13  min_eig_Delta=0.000189  min_eig_Upsilon=4.15e-05
+[('H', 6)] a= 0.001 h= 0.001 n= 12
+    eta=0.00186  delta=0.0082  s=0.0119  enc/s=[1.37]  dec/s=[0.404]  Wv-pi/s=[0.387]  D'-v /s=1.37  T'-T /s=0.404  e_J/s=1.89  e_H/s=1.74  e_prod/s=2.15  e_J/defect=12.2  e_H/defect=11.2  min_eig_Delta=0.000145  min_eig_Upsilon=3.35e-05
+[('H', 8)] a= 0.001 h= 0.001 n= 16
+    eta=0.00189  delta=0.00778  s=0.0116  enc/s=[1.36]  dec/s=[0.397]  Wv-pi/s=[0.387]  D'-v /s=1.36  T'-T /s=0.397  e_J/s=1.88  e_H/s=1.72  e_prod/s=2.11  e_J/defect=11.5  e_H/defect=10.5  min_eig_Delta=0.000109  min_eig_Upsilon=2.51e-05

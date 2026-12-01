@@ -181,3 +181,7 @@ an explicit upper bound. All norms of maps are lower bounds from 100–300 sampl
   - The smallest eigenvalue of `Υ` on rank-one inputs is `≥ −3e-16` (round-off). `U₀` has `−h`.
   - So the single-vector decoder repairs, at linear cost uniform in `r`, exactly the instance on
     which the scalar-state recipe needs cost `~rh`.
+
+
+## Note (orchestrator, after promotion)
+This review read the markdown draft explore/repair-matrix.md. The promoted node file (nodes/t3-repair-matrix.tex) was read by the end-to-end audit of the N3 chain (audit/fable.md, verdict SOUND); no second review round is needed.

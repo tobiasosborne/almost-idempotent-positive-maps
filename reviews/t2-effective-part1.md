@@ -232,3 +232,6 @@ No compactness use is missing from the table; the only fault is the step label (
 - The §3 correction procedure on perturbed octonion left multipliers: actual cost/(100^j u) ≤ 0.006, final
   anticommutators ~1e-14.
 - ε_* = 10^-1200186.4 (old constants), 10^-1105.2 (current constants), with M = 10^38.
+
+## Note (orchestrator, after promotion)
+This review read markdown drafts in explore/. The promoted node files (nodes/t2-effective.tex, nodes/t3-albert-effective.tex) were read in full by the extended end-to-end audit (audit/muse2.md, verdict SOUND); no second review round is needed.

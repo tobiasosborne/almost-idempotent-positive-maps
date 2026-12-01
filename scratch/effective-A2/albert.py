@@ -52,3 +52,5 @@ g=linear((1,H(x,y,z)),(-1,H(y,x,z)))
 for pos,coef in sorted(g.items()):
     print(pos,coef)
 assert abs(g[0,2,7])==Q(1,27)
+assert len(g) == 2
+assert mul(g, g) == {(0, 0, 0): Q(1, 729), (2, 2, 0): Q(1, 729)}

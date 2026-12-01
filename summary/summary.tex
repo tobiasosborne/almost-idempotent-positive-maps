@@ -30,22 +30,23 @@ JB-algebra rules up to an error $485\eta$. The order $\eta$ cannot be improved.
 contains the algebras of N1) with defect $\varepsilon\le10^{-1105}$ is, up to a unit-preserving linear bijection
 that distorts norms and products by at most $C\varepsilon$ with $C=4096\cdot10^{7}$, a genuine JB-algebra.
 \item[N3 (factorization).] If $\eta\le10^{-1108}$, there are a genuine JB-algebra $J$ and positive unital maps
-$\Delta:J\to B(H)_{sa}$, $\Upsilon:B(H)_{sa}\to J$ such that $\norm{\Delta\Upsilon-\Phi}$, $\norm{\Upsilon\Delta-I}$ and
+$\Delta:J\to B(H)_{sa}$, $\Upsilon:B(H)_{sa}\to J$ (here $B(H)_{sa}$ denotes the hermitian matrices and all norms are taken on them), with $J$ having no exceptional summand, such that $\norm{\Delta\Upsilon-\Phi}$, $\norm{\Upsilon\Delta-I}$ and
 $\sup_{\norm x,\norm y\le1}\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}$ are all at most $C\eta$ with $C=3\cdot10^{69}(5+485\cdot4096\cdot10^7)\approx6\cdot10^{82}$.
-This is optimal: for \emph{every} positive unital $\Phi$, every $J$ and every positive unital $\Delta,\Upsilon$, the larger of
+The rate $\eta$ is optimal (the constants are not): for \emph{every} positive unital $\Phi$, every $J$ and every positive unital $\Delta,\Upsilon$, the larger of
 the first two errors is at least $\eta/8$.
 \item[Side result (no exact idempotent nearby).] There are positive unital maps, even quantum channels,
 with $\eta\to0$ whose distance to every exactly idempotent positive unital map stays at least $1/3$ (one
 family) or $1/64$ (another, built from completely positive maps).
 \end{description}
 
-\emph{How sure we are.} Every lemma was written by one AI model and checked by a different one (at most two
-rounds). The chains behind N2 and N3 in their first form (thresholds not explicit, N3 at the cruder rate
-$\sqrt\eta$) were additionally audited end to end by two further independent models; all gaps they found
-were repaired and the repairs checked. The explicit thresholds, the smaller constant $C$ in N2 and the
-linear rate in N3 were each reviewed once by a different model but are not part of that end-to-end audit;
-the linear rate has two independent reviewed proofs. The constants are far from optimal and the
-thresholds are absurdly small; they are honest bounds, not estimates of the truth.
+\emph{How sure we are.} Every lemma was written by one AI model and accepted by a different one, after at
+most two rounds of review; no lemma was rejected. Every chain of lemmas on the way to the results above,
+including the explicit thresholds, the smaller constants and the linear rate in N3, has in addition been
+read from beginning to end once by further, independent AI models (four audit reports). They found no
+wrong step; the gaps in exposition and the small errors they did find were repaired, and the repairs
+checked. The linear rate in N3 rests on a single construction, written up and reviewed twice. No proof
+assistant and no human mathematician has checked the proofs so far. The constants are honest bounds and
+far from optimal; the thresholds are absurdly small.
 
 \section{The question}
 Let $H$ be a finite-dimensional complex Hilbert space (think: the state space of a quantum system with
@@ -112,11 +113,9 @@ unital map, is \emph{false}. We record the counterexamples and do not pursue thi
 \end{description}
 
 \section{Current state}
-\textbf{In short: N1, N2, N3 and the side result are proved.} The qualifications: each lemma was
-written by one model and reviewed by another; the chains for N2 and N3 were audited end to end once by
-two further independent models, whose gaps were repaired and the repairs checked; the smallness
-thresholds in N2 and N3 are explicit ($10^{-1105}$ and $10^{-1108}$; reviewed once, not audited);
-N3 is proved at the linear rate $\eta$, which is optimal (the linear-rate proof was reviewed once and is not part of the end-to-end audit); and the constants are very large (about $4\cdot10^{10}$ in N2 and about $6\cdot10^{82}$ in the linear N3).
+\textbf{In short: N1, N2, N3 and the side result are proved}, in the sense explained under ``How sure we
+are'' at the top: every lemma independently reviewed, every chain audited end to end once by further
+models, no proof assistant and no human reader yet.
 
 The project uses three words. \emph{Proved}: an argument written by one agent has passed an independent
 review by a different model. \emph{Drafted}: a complete argument has been written and awaits, or is in,
@@ -144,7 +143,7 @@ algebra) that maps unit to unit, distorts norms by a factor within $1\pm C\varep
 into products up to $C\varepsilon$. The constant $C=4096\cdot10^{7}$ is explicit; the
 threshold can be taken $\varepsilon_*=10^{-1105}$. The first proof obtained a threshold from compactness (limit)
 arguments with no explicit value; every such argument was later replaced by an explicit estimate,
-which gives this number (reviewed once, not part of the end-to-end audit).
+which gives this number (reviewed and audited end to end).
 
 \emph{How.} (i) An exact nontrivial projection exists (with an exact unit; with only an approximate unit
 an exact one need not exist, but an approximate one does). (ii) An approximate projection splits the
@@ -168,7 +167,7 @@ for every positive unital $\Phi$, every $J$ and every positive unital $\Delta,\U
 $\norm{\Delta\Upsilon-\Phi}$ and $\norm{\Upsilon\Delta-I}$ is at least $\norm{\Phi^2-\Phi}/8$. The decoder has the form
 ``$L$ after $\Phi$'' and the encoder averages over a three-step cycle through orthogonal subspaces; the
 key algebraic input is Cohn's theorem (1954) that reversal-symmetric polynomials in three generators are
-Jordan polynomials. This proof was reviewed once (not part of the end-to-end audit). \emph{Earlier,
+Jordan polynomials. This construction was written up and reviewed twice and audited end to end. \emph{Earlier,
 independent proof at the cruder rate $\sqrt\eta$ (audited end to end):} there are a universal threshold
 $\eta_*>0$ (originally not explicit; now $\eta_*=10^{-1108}$ works) and a universal constant $C$ such that for every positive unital $\Phi$ on $B(H)$ with
 $\norm{\Phi^2-\Phi}\le\eta\le\eta_*$ there are a genuine finite-dimensional JB-algebra $J$ (without exceptional

@@ -159,3 +159,4 @@ since every right-hand side increases with `h`.
   `λ^{1−n}` (1.2076, 1.2149, 2.3911, 2.0282). The additive bound ⟨1⟩6 holds. The main decoder on
   these maps gives `L = ` the π-weighted block average, `LΔ = I` exactly, and
   `‖ΥΔ − I‖ = 1 − λ = p(1−p)`.
+

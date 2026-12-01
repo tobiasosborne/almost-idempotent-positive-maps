@@ -166,3 +166,6 @@ None found.
 (My check scripts were kept in the session scratchpad, not in the repo. The table check, the
 independent replay, the Fano-plane G₈ computation, the sympy reduction and the test of albert.py's
 octonion table are each 20–80 lines of Python, as described above.)
+
+## Note (orchestrator, after promotion)
+This review read markdown drafts in explore/. The promoted node files (nodes/t2-effective.tex, nodes/t3-albert-effective.tex) were read in full by the extended end-to-end audit (audit/muse2.md, verdict SOUND); no second review round is needed.

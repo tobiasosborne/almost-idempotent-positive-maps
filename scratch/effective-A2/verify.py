@@ -10,8 +10,6 @@ def build_table(n, k):
     B = [(i,i,0) for i in range(n+1)]
     B += [(i,j,f) for i in range(n+1) for j in range(i+1,n+1) for f in range(k)]
     ix = {b:i for i,b in enumerate(B)}
-    def key(i,j):
-        return min(i,j),max(i,j)
     def expanded(i):
         a,b,f = B[i]
         u = {(a,b):(f,1)}
@@ -37,9 +35,13 @@ def build_table(n, k):
                         terms[ix[a,c,p]] += h*l*sgn
         tab[i,j] = {u:h for u,h in terms.items() if h}
         new = [v for v in (i,j) if B[v][0]<n and B[v][1]==n]
+        # Seeds in t2-effective, step <1>7: (1) the old table and q;
+        # (2) T squared, incident diagonals, and edges at 0 by definition;
+        # (3) T with a disjoint old entry by the commutator estimate.
         if not new or (T in new and (len(new)==1 or i==j)):
             delta[i,j] = 10**14
         elif ix[0,1,0] in (i,j) and len(new)==1 and B[new[0]][:2]==(1,n) and B[new[0]][2]:
+            # Seed (2): this product defines the nonreal first-column unit.
             delta[i,j] = 0
 
     return B,tab,delta
