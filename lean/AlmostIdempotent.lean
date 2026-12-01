@@ -16,6 +16,8 @@ public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Bilinear
 public import AlmostIdempotent.ForMathlib.Topology.CubicalParity
 public import AlmostIdempotent.ForMathlib.Topology.CubicalDegree
 public import AlmostIdempotent.ForMathlib.Topology.EvenBoundary
+public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Compression
+public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.PositiveTrace
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -129,6 +131,8 @@ public import AlmostIdempotent.Factorization.StateRepair
 public import AlmostIdempotent.Factorization.TracePairing
 public import AlmostIdempotent.Factorization.TraceRepair
 public import AlmostIdempotent.Factorization.Theorem
+public import AlmostIdempotent.SideResult.Corner.Support
+public import AlmostIdempotent.SideResult.Corner.Kadison
 public import AlmostIdempotent.SideResult.Corner
 public import AlmostIdempotent.SideResult.Geometry
 public import AlmostIdempotent.SideResult.SimplexConstruction
