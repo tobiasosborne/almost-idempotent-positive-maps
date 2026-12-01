@@ -48,6 +48,8 @@ public import AlmostIdempotent.Resets.Newton
 public import AlmostIdempotent.Resets.Spin
 public import AlmostIdempotent.Structure.Anchor
 public import AlmostIdempotent.Structure.Assembly
+public import AlmostIdempotent.Structure.Assembly.MergeEstimates
+public import AlmostIdempotent.Structure.Assembly.ProjectedSum
 public import AlmostIdempotent.Structure.BlockTypes
 public import AlmostIdempotent.Structure.Certificates
 public import AlmostIdempotent.Structure.Column
@@ -64,6 +66,8 @@ public import AlmostIdempotent.Structure.JordanRequirements
 public import AlmostIdempotent.Structure.Links
 public import AlmostIdempotent.Structure.LocalTable
 public import AlmostIdempotent.Structure.Maximal
+public import AlmostIdempotent.Structure.Maximal.Budgets
+public import AlmostIdempotent.Structure.Maximal.Refinement
 public import AlmostIdempotent.Structure.MixedProjection
 public import AlmostIdempotent.Structure.NormTest
 public import AlmostIdempotent.Structure.Table

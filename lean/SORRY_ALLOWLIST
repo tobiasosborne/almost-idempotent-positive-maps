@@ -55,11 +55,9 @@ AlmostIdempotent/SideResult/SimplexTransport.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
 AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Anchor.lean
-AlmostIdempotent/Structure/Assembly.lean
 AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Column.lean
-AlmostIdempotent/Structure/Components.lean
 AlmostIdempotent/Structure/Composition.lean
 AlmostIdempotent/Structure/CornerBounds.lean
 AlmostIdempotent/Structure/Corners.lean
@@ -69,7 +67,6 @@ AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/Links.lean
 AlmostIdempotent/Structure/LocalTable.lean
-AlmostIdempotent/Structure/Maximal.lean
 AlmostIdempotent/Structure/MixedProjection.lean
 AlmostIdempotent/Structure/NormTest.lean
 AlmostIdempotent/Structure/Threshold.lean
