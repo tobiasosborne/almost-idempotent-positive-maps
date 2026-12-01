@@ -175,10 +175,13 @@ public import AlmostIdempotent.Factorization.RepairSums.Transfer
 public import AlmostIdempotent.Factorization.RepairSums.Square
 public import AlmostIdempotent.Factorization.RepairSums.Normalize
 public import AlmostIdempotent.Factorization.RepairSums.Encoder
+public import AlmostIdempotent.Factorization.RectangularLift.Coordinates
+public import AlmostIdempotent.Factorization.RectangularLift.Norm
 public import AlmostIdempotent.Factorization.RepairSums
 public import AlmostIdempotent.Factorization.Requirements
 public import AlmostIdempotent.Factorization.Reversal
 public import AlmostIdempotent.Factorization.Sandwich
+public import AlmostIdempotent.Factorization.Sandwich.ReversibleWord
 public import AlmostIdempotent.Factorization.SignedLegs
 public import AlmostIdempotent.Factorization.SingletonInterpolation
 public import AlmostIdempotent.Factorization.StateRepair

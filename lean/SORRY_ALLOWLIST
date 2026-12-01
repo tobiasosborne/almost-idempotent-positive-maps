@@ -6,10 +6,6 @@ AlmostIdempotent/Factorization/CycleMoments.lean
 AlmostIdempotent/Factorization/CycleReadout.lean
 AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
-AlmostIdempotent/Factorization/RectangularLift.lean
-AlmostIdempotent/Factorization/Sandwich.lean
-AlmostIdempotent/Factorization/SingletonInterpolation.lean
-AlmostIdempotent/Factorization/StateRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
 AlmostIdempotent/Factorization/TraceRepair.lean
 AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean
