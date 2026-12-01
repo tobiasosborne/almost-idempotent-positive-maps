@@ -24,7 +24,7 @@ variable {m : Product A} {e : A} {h : ℝ} {r : ℕ} (d : Diagonal m e h r)
 
 omit [FiniteDimensional ℝ A] in
 /-- An idempotent endomorphism fixes each vector in its range. -/
-theorem cornerFixed (P : Module.End ℝ A) (hp : P ^ 2 = P) (x : P.range) : P x = (x : A) := by
+theorem idempotentFixed (P : Module.End ℝ A) (hp : P ^ 2 = P) (x : P.range) : P x = (x : A) := by
   obtain ⟨y, hy⟩ := x.property
   rw [← hy]
   change (P ^ 2) y = P y
@@ -48,7 +48,7 @@ theorem projectOld (S : Finset (Fin r)) {j : Fin r} (hj : j ∉ S) (x : d.B S) :
     fin_cases i <;> fin_cases k <;>
       norm_num [terms, GridLetter.symbol, h₀, h₁] at * <;> omega
   have hh := gridRule d B hb terms (by simp [terms]) (by norm_num [terms]) hs x
-  have hf := cornerFixed _ (cornerProjection d S).1 x
+  have hf := idempotentFixed _ (cornerProjection d S).1 x
   simpa [terms, GridLetter.eval, B, Finset.biUnion_insert, hf, sub_eq_add_neg] using hh
 
 /-- The enlarged projection nearly fixes the range of the ordered link operator. -/
@@ -74,7 +74,7 @@ theorem projectLink (S : Finset (Fin r)) {i j : Fin r} (hi : i ∈ S) (hj : j �
       norm_num [terms, M, GridLetter.symbol, h₀, h₁, h₂] at *
   have hh := gridRule d B hb terms (by simp [terms]) (by norm_num [terms]) hs x
   have hdis : Disjoint ({i} : Finset (Fin r)) {j} := by simpa
-  have hf := cornerFixed _ (mixedProjection d {i} {j} hdis).1 x
+  have hf := idempotentFixed _ (mixedProjection d {i} {j} hdis).1 x
   simpa [terms, M, GridLetter.eval, B, Finset.biUnion_insert, hf,
     Finset.insert_eq_of_mem hi, sub_eq_add_neg] using hh
 

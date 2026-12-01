@@ -38,7 +38,7 @@ theorem Small.rho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
   exact mul_nonneg (by norm_num) (sub_nonneg.mpr ((one_le_inv₀ hpos).2 hle))
 
 /-- The nonnegative spectral error is part of the small repair budget. -/
-theorem Small.budget_bounds (h : Small v η δ) :
+theorem Small.repairBudget_bounds (h : Small v η δ) :
     0 ≤ budget η δ ∧ rho η ≤ budget η δ ∧ budget η δ ≤ 1 / 2 := by
   have hη := h.eta_nonneg
   have hδ := h.delta_nonneg
@@ -98,13 +98,13 @@ theorem realEncoder (h : Small v η δ) (p : Signed v)
   calc
     _ = 205200 * budget η δ * ‖x‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (by norm_num) h.budget_bounds.1) (norm_nonneg x)
+      (mul_le_mul_of_nonneg_right (by norm_num) h.repairBudget_bounds.1) (norm_nonneg x)
 
 /-- Real singleton interpolation and the anchored real decoder, t3-repair-sums ⟨1⟩9, real block. -/
 theorem realDecoder (h : Small v η δ) (p : Signed v)
     (i : Fin s.real.length) :
     LocalDecoder h.data p (realGet i) (realDecodeConst * budget η δ) := by
-  obtain ⟨hs, hr, ht⟩ := h.budget_bounds
+  obtain ⟨hs, hr, ht⟩ := h.repairBudget_bounds
   by_cases hi : s.real.get i = 0
   · have := realBlock_trivial i hi
     refine ⟨0, fun _ _ ↦ ⟨0, Subsingleton.elim _ _⟩, ?_⟩

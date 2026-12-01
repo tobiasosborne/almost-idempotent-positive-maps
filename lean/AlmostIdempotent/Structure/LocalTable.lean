@@ -33,6 +33,9 @@ structure TableInput {n k : ℕ} (m : Product A) (V : Entry n k → A) (s : ℝ)
     ((a.val.2.1.val < n ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = n) ∨
      (b.val.2.1.val < n ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = n) → False) →
     ‖pairError m V a b‖ ≤ 2 * relatorBound * s
+  /-- The nonreal first-column representatives are defined by their products with the anchor,
+  so these pair residuals vanish exactly (t2-effective 7.2, item 2). -/
+  exact_seed : ∀ a b, ExactSeed a b → pairError m V a b = 0
 
 /-- The extra seed pairs follow by commuting the two multipliers at the first-plus-last
 diagonal (t2-effective 7.2, item 3). -/

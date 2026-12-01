@@ -43,7 +43,7 @@ private theorem assembleDecoder (h : Small v η δ) (hs : s.albert = 0) (p : Sig
       Close (blockDecodeConst * budget η δ) (fun X ↦ W (onSA h.data.positive X)) p.T := by
   classical
   have : IsEmpty (Fin s.albert) := hs ▸ Fin.isEmpty'
-  have hb := h.budget_bounds.1
+  have hb := h.repairBudget_bounds.1
   have ht : traceDecodeConst * budget η δ ≤ blockDecodeConst * budget η δ :=
     mul_le_mul_of_nonneg_right (by norm_num [traceDecodeConst, blockDecodeConst, sandwichConst]) hb
   have hr : realDecodeConst * budget η δ ≤ blockDecodeConst * budget η δ :=
@@ -86,7 +86,7 @@ theorem assembleRaw (h : Small v η δ) (hs : s.albert = 0) (p : Signed v) :
       Close (sumEncodeConst * budget η δ) D p.D ∧
       Close (blockDecodeConst * budget η δ) (fun X ↦ W (onSA h.data.positive X)) p.T := by
   obtain ⟨D, hpD, hD⟩ := assembleEncoder h hs p
-    (fun x ↦ RepairSums.signedSandwichSum h hs p x h.budget_bounds.1)
+    (fun x ↦ RepairSums.signedSandwichSum h hs p x h.repairBudget_bounds.1)
   obtain ⟨W, hpW, hW⟩ := assembleDecoder h hs p
   exact ⟨D, W, hpD, hpW, hD, hW⟩
 
@@ -100,7 +100,7 @@ theorem normalizeLegs (h : Small v η δ) (hs : s.albert = 0) (p : Signed v)
       EncPos Δ ∧ Δ 1 = 1 ∧ DecPos L ∧ L 1 = 1 ∧
       Close (normalizedEncodeConst * budget η δ) Δ p.D ∧
       Close (normalizedDecodeConst * budget η δ) (fun X ↦ L (onSA h.data.positive X)) p.T := by
-  have hb := h.budget_bounds.1
+  have hb := h.repairBudget_bounds.1
   have he : 0 ≤ sumEncodeConst := by norm_num [sumEncodeConst, sandwichConst]
   have hu : 0 ≤ blockDecodeConst := by norm_num [blockDecodeConst, sandwichConst]
   have hδ : δ ≤ 4 * (sumEncodeConst * budget η δ) := by
