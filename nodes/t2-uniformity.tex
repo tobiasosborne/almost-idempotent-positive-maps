@@ -33,7 +33,8 @@ on nonzero domains, the infimum of $\norm{[T_n]x}$ on the unit sphere
 equals the ultralimit of the finite-stage infima. Thus uniformly bounded
 unital linear maps $w_n:J_n\to A_n$ (or into nonempty $B_{S_n}$ with their
 corner products) from exact JB-algebras that induce an isometric Jordan
-homomorphism are $\tau$-inclusions on a member of $\mathcal U$.
+homomorphism into the ultraproduct with the indicated products
+are $\tau$-inclusions on a member of $\mathcal U$.
 Uniformly bounded bijections with uniformly bounded inverses induce a
 bijection.
 \item With $P=[p_{S_n}]$, one has $[Q_{S_n}]=U_P$ and
@@ -56,10 +57,10 @@ $\norm{\sum_i x_i}=\max_i\norm{x_i}$ for $x_i\in U_{P_i}A$.
 \end{enumerate}
 
 \emph{Stage 1.} For all sufficiently small $h$ (a non-effective
-universal threshold depending only on $R,\tau$), every $Rh$-diagonal
-whose size $r$ is maximal among unital $\tau$-inclusions $D_r\to A$
-has scalar singleton corners. Existence of an $Rh$-diagonal at that
-maximal size is conditional on C-reset (\texttt{t2-reset-linf}).
+universal threshold depending only on $R,\tau$), there exists an
+$Rh$-diagonal $D_r\to A$ of the largest size $r$ admitting a unital
+$\tau$-inclusion $D_r\to A$. Every $Rh$-diagonal of this size has
+scalar singleton corners.
 \end{statement}
 \begin{proof}
 \step{1}{1} A fixed tolerance can be tested on representatives.
@@ -80,18 +81,15 @@ bilinear norms, and near minimizers test lower bounds on spheres of
 nonzero spaces. Thus an explicit sequence of unital linear maps inducing
 an isometric homomorphism has all dictionary errors below $\tau$
 on a member of $\mathcal U$ by applying the bilinear norm test to their
-multiplicative defects. A uniformly bounded sequence of bijections
+multiplicative defects. For corner targets take these defects with
+the finite-stage corner products: their ultraproduct is the defect
+of the induced map for the componentwise corner product, hence zero.
+A uniformly bounded sequence of bijections
 with uniformly bounded inverses induces a bijection by taking preimages.
 
 \step{2}{2} For uniformly bounded projections, applying $[Q_n]$ to
 $[x_n]$ gives $[Q_nx_n]$, and all classes in the range ultraproduct
-are fixed. To lift a map on a fixed finite-dimensional $J$, take a
-basis containing the unit and choose bounded representatives of its
-images. For a corner target, apply $Q_{S_n}$ to these representatives
-using the range identification in Step~4 below. Represent the unit
-by the designated units $e_n$ or $p_{S_n}$. Bounded coordinate
-functionals give uniformly bounded maps, and every bounded sequence
-in $J$ has an ultralimit in $J$.
+are fixed.
 
 \step{2}{3} For (U5) the different corners annihilate one another by
 HOS 2.6.3--5 (adjoin the complementary idempotent if needed). The sum
@@ -154,8 +152,14 @@ the three spectral ranges. Uniform boundedness of $T_n$ gives
 $[g(T_n)]=[\sum_a g(a)Q_{a,n}]$. Taking the three Lagrange polynomials
 on $\{0,1/2,1\}$ gives the exact spectral projections of the limit
 multiplication operator (HOS 2.6.2).
-For the modified product $s_n=bh_n$ and
-$\norm{T_{S_n}-L_{p_{S_n}}}\le\norm{l_{S_n}}Rh_n\to0$.
+For a nonempty proper $S_n$, put $p=p_{S_n}$ and $d_n=Rh_n$.
+The modified product has $s_n=bh_n$. Since $l_{S_n}(p)=1$,
+$(T_{S_n}-L_p)x=-l_{S_n}(x)(p^2-p)$. Step~2 gives
+\[
+ \norm{T_{S_n}-L_p}\le\norm{l_{S_n}}\norm{p^2-p}
+ \le\frac{2d_n}{1-d_n}\le3Rh_n\longrightarrow0
+ \qquad(d_n\le1/4).
+\]
 For $g(z)=2z^2-z$ the polynomial comparison is explicit:
 $\norm{g(T_{S_n})-Q_{S_n}}\le\sum_a\norm{(2T_{S_n}+(2a-1)I)
 (T_{S_n}-aI)Q_{a,n}}\le 3\cdot9\cdot10^5bh_n$, since
@@ -166,10 +170,24 @@ and Step~3's product comparison give the isometric algebra identification.
 For whole or empty sets the formula follows directly; one of the
 three cases holds on a member of $\mathcal U$.
 
-\step{1}{5} A nonscalar singleton would enlarge the diagonal.
-\pf The scalar map $a\mapsto ae$ is exact, and $r\le\dim A$ by
-injectivity. Thus a largest eligible $r$ exists. Assuming C-reset, resetting at this
-size gives an $Rh$-diagonal and preserves unitality. Now take any given
+\step{2}{1} For (U4), choose a basis of $J$ containing its unit.
+The range identification just proved gives bounded representatives
+of the basis images in the target spaces $A_n$ or $B_{S_n}$.
+Represent the unit by $e_n$ or $p_{S_n}$. The coordinate functionals
+are bounded, so the resulting unital lifts are uniformly bounded.
+Every bounded sequence in $J$ has an ultralimit in $J$.
+
+\step{1}{5} An $Rh$-diagonal exists at the largest eligible size.
+\pf Since $e$ is an exact unit of norm one, $a\mapsto ae$ is a unital
+isometric homomorphism, so size one is eligible. Every $\tau$-inclusion
+is injective since $\tau<1$, hence its size is at most $\dim A$.
+Choose a unital $\tau$-inclusion at the largest eligible size $r$.
+Since $\tau\le t_C/2$, the accepted C-reset (\texttt{t2-reset-linf})
+gives a unital $10^{311}h$-inclusion on the same $D_r$. Its error is
+at most $Rh$ by the choice of $R$.
+
+\step{1}{6} A nonscalar singleton would enlarge the diagonal.
+\pf Take any
 $Rh$-diagonal of maximal eligible size. In a sequence of failures select one bad singleton
 $i_n$ each time and impose $Dh_n\le1/4$. The node
 \texttt{t2-idempotent} applies to the exact-unit product on $B_{i_n}$
@@ -199,6 +217,6 @@ norm on $\prod_{\mathcal U}D_{r_n+1}$. By (U2) the enlarged map is a
 $\tau$-inclusion on a member of $\mathcal U$, contradicting maximality.
 
 \qedstep{1} \pf Steps~1 and~4 give (U), Steps~2--4 give the corner
-assertions, and Step~5 gives the universal Stage~1 threshold by
-contradiction.
+assertions, Step~5 gives existence, and Step~6 gives the universal
+Stage~1 threshold by contradiction.
 \end{proof}
