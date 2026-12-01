@@ -21,15 +21,11 @@ AlmostIdempotent/Jordan/Frame.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Closure.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Complexification.lean
 AlmostIdempotent/Jordan/FunctionalCalculus.lean
-AlmostIdempotent/Jordan/JBOrder/Cone.lean
-AlmostIdempotent/Jordan/JBOrder/Invertibility.lean
-AlmostIdempotent/Jordan/JBOrder.lean
 AlmostIdempotent/Jordan/Models/Albert.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Jordan/OneGenerated.lean
 AlmostIdempotent/Jordan/Polynomial/Cohn.lean
-AlmostIdempotent/Jordan/PositiveMap.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean

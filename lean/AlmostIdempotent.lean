@@ -173,7 +173,9 @@ public import AlmostIdempotent.Jordan.SquareCone
 public import AlmostIdempotent.Jordan.FiniteOrderNorm
 public import AlmostIdempotent.Jordan.Products
 public import AlmostIdempotent.Jordan.FunctionalCalculus
+public import AlmostIdempotent.Jordan.JBOrder.Calculus
 public import AlmostIdempotent.Jordan.JBOrder
+public import AlmostIdempotent.ForMathlib.Analysis.BernsteinPartition
 public import AlmostIdempotent.Jordan.PositiveMap
 public import AlmostIdempotent.Jordan.Special
 public import AlmostIdempotent.Jordan.Models.OctonionNorm
