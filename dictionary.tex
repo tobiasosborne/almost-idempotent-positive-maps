@@ -8,7 +8,7 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newtheorem*{defn}{Definition}
-\title{Dictionary, version 0}
+\title{Dictionary, version 1}
 \author{}\date{2026-12-01}
 \begin{document}\maketitle
 Every notation and definition used by the plan, the nodes and the summary is stated here once.
@@ -68,10 +68,29 @@ x^2\ge-\varepsilon\norm x^2e,\quad
 \]
 \end{defn}
 At $\varepsilon=0$ this is exactly a finite-dimensional JB-algebra with its canonical order.
+\begin{defn}[norm-only $\varepsilon$-JB-algebra]
+A finite-dimensional real Banach space $A$ with a bilinear commutative product and an element $e$ such that
+for all $x,y$:
+\[
+\begin{gathered}
+\norm{xy}\le(1+\varepsilon)\norm x\norm y,\qquad \norm{x^2}\ge(1-\varepsilon)\norm x^2,\qquad
+\norm{x^2}\le\norm{x^2+y^2}+\varepsilon(\norm x^2+\norm y^2),\\
+\norm{(x^2y)x-x^2(yx)}\le\varepsilon\norm x^3\norm y,\qquad \norm{ex-x}\le\varepsilon\norm x,\qquad
+\bigl|\norm e-1\bigr|\le\varepsilon .
+\end{gathered}
+\]
+\end{defn}
+At $\varepsilon=0$ this is a finite-dimensional JB-algebra (HOS Def.~3.1.4). The structure theorem N2 is
+stated for this class. The ordered class above (``$\varepsilon$-JB-algebra'') is the output of N1 and the
+setting of N3; that it lies in the norm-only class with $2\varepsilon$, and that the unit of a norm-only
+algebra can be made exact at cost $O(\varepsilon)$, are nodes, not definitions.
 \begin{description}[leftmargin=1.2em]
-\item[$\delta$-inclusion, $\delta$-isomorphism.] A real linear $v:J\to A$ between $\varepsilon$-JB-algebras with
-$v(e)=e$, $(1-\delta)\norm x\le\norm{v(x)}\le(1+\delta)\norm x$, $\norm{v(x)v(y)-v(xy)}\le\delta\norm x\norm y$;
+\item[$\delta$-idempotent.] An element $p$ of a norm-only $\varepsilon$-JB-algebra with $\norm{p^2-p}\le\delta$.
+\item[$\delta$-inclusion, $\delta$-isomorphism.] A real linear $v:J\to A$ between $\varepsilon$-JB-algebras
+(ordered or norm-only) with $v(e)=e$, $(1-\delta)\norm x\le\norm{v(x)}\le(1+\delta)\norm x$, $\norm{v(x)v(y)-v(xy)}\le\delta\norm x\norm y$;
 an isomorphism if bijective. Positivity of $v$ is \emph{not} part of the definition.
+\item[Non-unital $\delta$-inclusion.] The same without $v(e)=e$; then $v(1_J)$ is a $\delta$-idempotent
+(corner inclusions).
 \item[Factorization errors.] For positive unital $\Delta:J\to B(H)_{sa}$, $\Upsilon:B(H)_{sa}\to J$: the three
 numbers $\norm{\Delta\Upsilon-\Phi}_{sa}$, $\norm{\Upsilon\Delta-I}$, $\sup\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}$
 over unit $x,y$.

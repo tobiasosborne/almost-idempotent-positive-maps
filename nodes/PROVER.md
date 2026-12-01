@@ -41,3 +41,16 @@ in a remark at the top headed "Proposed dictionary entry" and the orchestrator w
 - Stopping point: the node file contains a complete proof of the (possibly corrected) statement, or a
   clear account of exactly where and why it fails. Then stop and reply with 5–10 lines: the final
   statement proved, constants, and any deviation from the plan.
+
+## Changes after council round 1 (apply them)
+- N2 is proved for the NORM-ONLY class (dictionary.tex, "norm-only ε-JB-algebra": approximate unit,
+  no order). The ordered class is the output of N1 and the setting of N3.
+- No recursion on corners of corners (errors compound like C^k ε). As in Kitaev's Stage 1, every corner
+  is taken in the WHOLE algebra relative to images of a freshly reset inclusion. Hence Peirce splitting
+  is needed for δ-idempotents (‖p²−p‖ ≤ δ), with bounds C(ε+δ).
+- Inclusions may be NON-UNITAL (v(1_J) a δ-idempotent): corner inclusions must be covered.
+- Error reset: a LOCAL reset (displacement O(δ)) is impossible for spin domains — drafted obstruction in
+  explore/reset-linearise.md (δ = π/k² inclusions of S_{2k} at distance ≥ 1/k from every exact one).
+  For ℓ_∞^n domains the local one-step form (displacement O(δ), residual O(δ²+ε)) is still the target.
+- Council files (read-only, useful hints): council/r1-*.md, council/LEDGER.md, council/scratch-*/.
+- Constants must be universal; a recursion depth or number of blocks must never enter a constant.
