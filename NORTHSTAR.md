@@ -34,9 +34,22 @@ dilation. A merely positive map has only **Kadison's inequality** `Φ(a)² ≤ �
 - **N3 — factorization.** `Φ` factors approximately through a genuine finite-dimensional
   JB-algebra `J` by positive unital maps `Δ : J → B(H)_sa`, `Υ : B(H)_sa → J`, with `ΔΥ ≈ Φ`,
   `ΥΔ ≈ 1` and `Υ(Δ(x)∘Δ(y)) ≈ x∘y`.
-- **N4 — nearby exact idempotent.** There is a positive unital map `E` with `E² = E` exactly and
-  `‖Φ − E‖` small. (Kitaev does not state this; the stochastic repo proved the commutative case,
-  with the sharp rate `√η`.)
+- **N4 — rounding to an exact idempotent: the obstruction and what survives.** (Revised
+  2026-12-01; see the note below.)
+  - **(a) Obstruction.** There is no universal bound: there are positive unital `Φ` on `B(H)`,
+    even completely positive ones, with `‖Φ² − Φ‖ → 0` whose distance to every positive unital
+    map `E` with `E² = E` on the same `B(H)` stays above a fixed constant.
+  - **(b) What survives.** The strongest true positive statements: the commutative (stochastic)
+    case with the sharp rate `√η`; a bound at fixed `dim H`; an exact idempotent on an enlarged
+    space; and, if one exists, an intrinsic condition on `Φ` that gives a dimension-free rate.
+
+**Note on N4.** The original N4 asked for a positive unital `E` with `E² = E` and `‖Φ − E‖` small,
+with a universal bound. Kitaev poses the completely positive version as an open problem (after
+his Example in the section on idempotent and almost-idempotent maps). The drafting round found
+counterexamples, checked once by an independent model; the completely positive case is also
+answered negatively in the literature (`refs/tian-zenodo-22906336/`). The mechanism: the range of
+an exact positive unital idempotent is a Jordan algebra that must be represented inside the same
+Hilbert space, and the Jordan algebra that `Φ` approximately carries can be too large to fit.
 
 The exact definition of "approximate JB-algebra" and the exact rates (`η` versus `√η`) are part
 of the work. Find the true rates; do not assume them.
