@@ -1,0 +1,76 @@
+\nodehead{t2-frame-merge}{Refinement of one coordinate of an approximate diagonal}{draft}
+{Dictionary (norm-only class and non-unital inclusions), \texttt{t2-peirce} and \texttt{t2-reset-linf} in the forms assumed below}
+
+\begin{statement}
+Write $D_n=\ell_\infty^n(\R)$. Let $v:D_n\to A$ be a $d$-inclusion,
+possibly non-unital, $p=v(e_i)$, and $q\in Q_1(p)A$, with
+$\norm{q^2-q}\le\delta$ in $A$ and $\min(\norm q,\norm{p-q})\ge1/2$.
+Use the norm-only Peirce estimate
+$\norm{(L_p-I)Q_1(p)}\le K(\varepsilon+d)$ with $K\ge1$. For $\varepsilon+d\le10^{-14}$ one can take $K=10^5$:
+steps 1--2 of \texttt{t2-peirce} evaluate the polarized identity at $p$
+and localize $L_p$ on fixed contours, independently of the unit.
+Set $t=\varepsilon+d+\delta$, $H=10^4(1+K)$.
+Assume $t\le1/10$, the Peirce input threshold, and $Ht\le1/4$.
+Replacing $p$ by $p-q,q$ gives an $Ht$-inclusion $w:D_{n+1}\to A$.
+It has the same value at the unit as $v$.
+If reset accepts $Ht$, has displacement at most $M Ht$, and returns
+error $R\varepsilon$, the resulting inclusion has error $R\varepsilon$
+and differs from this prescribed split by at most $M Ht$ in operator norm.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} If $T=L_p$, $\lambda=0$ or $1$, then
+\[
+ \norm{[T,L_z]}\le64(\varepsilon+d)\norm z+32\norm{pz-\lambda z}.
+\]
+\pf By homogeneity take $\norm z=1$. Put $D(a)=[L_{a^2},L_a]$.
+Its norm is at most $\varepsilon\norm a^3$ by the Jordan defect.
+The linear coefficient in $D(p+u z)$ is
+$[L_{p^2},L_z]+2[L_{pz},T]$.
+It equals $(D(p+z)-D(p-z))/2-D(z)$, of norm at most
+$28\varepsilon$ since $\norm p\le2$.
+Replacing $p^2$ by $p$ and $pz$ by $\lambda z$ costs at most
+$8d+32\norm{pz-\lambda z}$ by the product bound.
+The remaining coefficient is $(1-2\lambda)[T,L_z]$.
+
+\step{1}{2} For $\norm a_\infty\le1$ one has
+$\norm{v(a)q-a_i q}\le (700+200K)t$.
+\pf The lower square bound gives $(1-\varepsilon)\norm q^2\le\norm q+\delta$,
+hence $\norm q\le2$. Put $z=v(a-a_i e_i)$.
+Then $\norm z\le2$, $\norm{pz}\le d$ by the bilinear inclusion estimate,
+and $\norm{pq-q}\le2Kt$. Use step 1 with $z,\lambda=0$ and $q,\lambda=1$.
+In detail, subtract $T(zq)=z(pq)+[T,L_z]q$ and
+$T(qz)=q(pz)+[T,L_q]z$. This gives
+\[
+ \norm{zq}\le 4\norm{q-pq}+4d
+ +2(128t+32d)+2(128t+64Kt).
+\]
+Adding $\norm{a_i(pq-q)}$ proves the claim. This tests the full
+complementary vector without a sum of estimates over its coordinates.
+
+\step{1}{3} On an input $(a,b)\in D_n\oplus\R$ set
+$w(a,b)=v(a)+(b-a_i)q$. Its bilinear defect is at most
+$B=d+4(700+200K)t+4\delta$.
+\pf Write $h=b-a_i$, $k=b'-a'_i$ for two unit-ball inputs.
+Expand the defect as the old defect plus
+$h(qv(a')-a'_i q)+k(v(a)q-a_iq)+hk(q^2-q)$.
+Use step 2 and $|h|,|k|\le2$.
+
+\step{1}{4} The upper and lower norm errors are at most $Ht$.
+\pf Every sign vector $s$ satisfies $w(s^2)=v(1)$.
+Thus $(1-\varepsilon)\norm{w(s)}^2\le1+d+B$.
+The cube is the convex hull of its sign vectors, so this gives the
+upper bound $1+Ht$ (use $d+B+2\varepsilon\le Ht$).
+For a norm-one $x$, take a coordinate $j$ with $|x_j|=1$.
+Every new atom $u=w(e_j)$ has norm at least $1/2$. Since
+$\norm{w(x)u-x_ju}\le B$, one has
+$\norm{w(x)}\ge(1-2B)/(1+\varepsilon)\ge1-Ht$
+by the stated constants.
+
+\qedstep{1} \pf Step 3 gives $w(1)=v(1)$ and $w(a,a_i)=v(a)$.
+Apply the assumed reset in $A$. At the next refinement $d=R\varepsilon$
+again. In particular if each whole-algebra split has
+$\delta\le D\varepsilon$, every reset input is bounded by the same
+$H(1+R+D)\varepsilon$, independently of the number of refinements.
+This controls the defect and the displacement at each individual step.
+\end{proof}

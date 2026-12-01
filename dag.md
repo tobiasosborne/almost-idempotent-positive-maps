@@ -32,10 +32,10 @@ Nothing is proved unless its row says `accepted`.
 | t2-reset-sums | [⟨1⟩4⟨2⟩3, S-reset] frame-full inclusions of direct sums, any number of blocks | B-reset nodes | open (high risk) | — |
 | t2-reset-BK | [⟨1⟩4⟨2⟩6(iii)] sub-problem: reset for maps into an exact B(K)_sa (Peirce specialisation) | — | open | Astra |
 | t2-from-reset | N2 conditional: norm-only ε-algebra is Rε-isomorphic to a JB-algebra GIVEN the existence-form reset lemma (no displacement clause), first idempotent, Peirce splitting, rank-two recognition; column extension uniform in rank; binary assembly with corners taken in A (no depth dependence); threshold universal but non-effective | t2-reset-*, t2-peirce, t2-rank2, t2-idempotent | draft (review r1); explore/frame-coordinatise.md | Astra |
-| t2-frame-merge | [⟨1⟩4⟨2⟩4, Stage 1] maximal commutative frame: extend an ℓ_∞^n-inclusion by an exact idempotent of a corner A_ii, then C-reset; no dependence on number of rounds | t2-idempotent, t2-peirce, t2-reset-linf | open (high risk) | Astra |
+| t2-frame-merge | [⟨1⟩4⟨2⟩4, Stage 1] maximal commutative frame: extend an ℓ_∞^n-inclusion by an exact idempotent of a corner A_ii, then C-reset; no dependence on number of rounds | t2-idempotent, t2-peirce, t2-reset-linf | draft (review r1) | Astra |
 | t2-link-dichotomy | [⟨1⟩4⟨2⟩5, Stage 2] each A_ij is 0 or contains a near-symmetry exchanging p_i, p_j; linking transitive with uniform constants; components | t2-peirce | open (medium risk) | Astra |
 | t2-coord-rigidity | [⟨1⟩4⟨2⟩6, Stage 3] blocks: rank-three corners have dim A_ij ∈ {1,2,4,8} (nonsingular multiplication), identified via bounded-dim with H₃(𝕂); extend index by index via Peirce specialisation + B-reset | t2-link-dichotomy, t2-bounded-dim, t2-reset-BK, B-reset | open (high risk) | Astra |
-| t2-block-merge | [⟨1⟩4⟨2⟩7, Stage 4] ‖Σ x_I‖ = (1+O(ε)) max ‖x_I‖ uniformly in number of blocks (analogue of Kitaev Lemma 9.1, Cor. 9.2), then S-reset | t2-link-dichotomy, t2-reset-sums | open (high risk) | Astra |
+| t2-block-merge | [⟨1⟩4⟨2⟩7, Stage 4] ‖Σ x_I‖ = (1+O(ε)) max ‖x_I‖ uniformly in number of blocks (analogue of Kitaev Lemma 9.1, Cor. 9.2), then S-reset | t2-link-dichotomy, t2-reset-sums | draft (review r1) | Astra |
 | t2-adversary | [⟨1⟩4⟨2⟩8] adversary: norm-only ε-JB-algebras far from every JB-algebra in growing dimension? | — | open | Astra |
 | **N3** | | | | |
 | t3-signed-legs | [⟨1⟩5⟨2⟩1] from a δ-isomorphism v:J→R: D₀=v, U₀=v⁻¹P give U₀D₀=I, D₀U₀=P, product error O(δ) | n1-jordan, N2 | draft (review r1) | Astra |

@@ -1,0 +1,230 @@
+\nodehead{t2-block-merge}{Assembly of separated Peirce blocks in the maximum norm}{draft}
+{Dictionary (norm-only class), \texttt{t2-peirce} in its norm-only form, polarization estimate of \texttt{t2-frame-merge} step 1 (independent of reset)}
+
+\begin{statement}
+Let $v:D_n=\ell_\infty^n(\R)\to A$ be a unital $d$-inclusion,
+$p_S=v(1_S)$, $T_S=L_{p_S}$, $t=\varepsilon+d$. Use the three spectral
+projections of \texttt{t2-peirce} on the original $A$, writing
+$Q_j(S)$ for the projection at $j$, $H_S=Q_{1/2}(S)$.
+Take $K\ge1$ bounding all their norms, with
+$\norm{(T_S-jI)Q_j(S)}\le Kt$, within the Peirce input threshold. One may use $K=10^5$ for $t\le10^{-14}$:
+the polarization, evaluation at $p_S$, and fixed contours in steps 1--2
+of \texttt{t2-peirce} use no ambient unit identity.
+Let $u=10^{12}(1+K)^4 t\le10^{-8}$ and $a=2000(1+K)t$.
+
+Partition the indices into nonempty blocks $b$. Assume the following
+stable no-link condition on singletons in different blocks:
+$\norm{H_{\{i\}}H_{\{j\}}}\le1/4$ for each ordered pair.
+Equivalently for the argument one may assume the rounded mixed
+projection of $4T_{\{i\}}T_{\{j\}}$ is zero (step 2).
+Set $B_b=Q_1(b)A$ with its inherited norm, product $Q_1(b)(xy)$
+and distinguished element $Q_1(b)p_b$.
+The sum map $M:\bigoplus_b^\infty B_b\to A$ is bijective with
+$\norm M,\norm{M^{-1}}\le1+5000a$. For $x,y$ supported on
+disjoint unions of these spaces in $A$,
+$\norm{xy}\le10^4a\norm x\norm y$.
+There is a unital $10^6a$-isomorphism from $A$ onto this direct sum.
+In particular its coefficient is universal when $d\le R\varepsilon$
+with universal $R$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For disjoint $S,W$, put $T=T_S$, $U=T_W$ and $F=4TU$.
+Then $\norm{F-H_S H_W}\le10^8(1+K)^2t$ and
+$\norm{F^2-F}\le u$.
+\pf All subset multipliers, including $V=T+U$, have norm at most $2$.
+Since $\norm{p_Sp_W}\le d$, step 1 of \texttt{t2-frame-merge} gives
+$\norm{[T,U]}\le160t$. For $i=0,1/2,1$ let $l_i$ be respectively
+$2z^2-3z+1,4z-4z^2,2z^2-z$. Then
+$\norm{Q_i(S)-l_i(T)}\le 50Kt$: expand on the three projections
+and use $l_i(j)=\mathbf1_{i=j}$, factoring $l_i(T)-l_i(j)$.
+Consequently $\norm{[U,Q_i(S)]}\le3500(1+K)t$
+by expanding the polynomial commutator.
+
+\step{2}{1} Write $X_{ij}=Q_i(S)Q_j(W)$. We have
+$\norm{(T-i)X_{ij}}\le K^2t$ and
+$\norm{(U-j)X_{ij}}\le3500(1+K)Kt+K^2t$.
+For $i+j>1$, $\norm{X_{ij}}\le10^6(1+K)^2t$.
+\pf For the second estimate move $U$ past $Q_i(S)$. Thus
+$\norm{(V-i-j)X_{ij}}\le10^4(1+K)^2t$.
+For $f(z)=2z^3-3z^2+z$, expansion on the three projections gives
+$\norm{f(V)}\le100Kt$; the divided difference of $f$ at $V$ and
+$i+j$ has norm at most $40$ since both have norm at most $2$.
+At $3/2,2$ one has $|f(i+j)|\ge1$. Apply
+$f(i+j)X_{ij}=f(V)X_{ij}-(f(V)-f(i+j))X_{ij}$.
+Use $\norm{f(V)}\le100Kt<1/2$ to absorb $\norm{f(V)X_{ij}}$ on the left.
+
+\step{2}{2} Since $\sum_{ij}X_{ij}=I$, sum $4TU X_{ij}$.
+Replacing it by $4ij X_{ij}$ costs at most
+$4(2\norm{(U-j)X_{ij}}+j\norm{(T-i)X_{ij}})$ per term.
+Of the allowed terms $i+j\le1$, only $i=j=1/2$ contributes.
+Step $\langle2\rangle1$ controls the three forbidden terms.
+This proves the first inequality of step 1. Also
+$\norm{[Q_i(S),Q_j(W)]}\le10^6(1+K)^2t$ by replacing $Q_j(W)$
+by $l_j(U)$ and using the first commutator estimate. Hence
+$\norm{X_{ij}^2-X_{ij}}\le10^6K^2(1+K)^2t$ by idempotency.
+Using $\norm F\le16$, $\norm{X_{ij}}\le K^2$ gives the second inequality.
+
+\step{1}{2} Every union $S$ of blocks has $H_S=0$.
+\pf If $\norm F\le1/2$, then $\norm F\le 2u$ by step 1.
+For the cross-block singleton pairs the hypothesis yields
+$\norm F\le1/2$. Alternatively the rounding
+$P=[I+(2F-I)(I+4(F^2-F))^{-1/2}]/2$ satisfies
+$\norm{P-F}\le100u$ by the binomial series and $\norm F\le16$.
+It is idempotent by squaring $2P-I$, so $P=0$ also gives
+$\norm F\le1/2$ and conversely $\norm F\le2u$ gives $P=0$.
+The operator $F_{S,W}=4T_ST_W$ is additive over disjoint subdivisions
+in either variable. If two children have norm at most $2u$, their sum
+has norm at most $4u<1/2$, hence again at most $2u$. Induction, first
+in one variable and then the other, yields $\norm{4T_ST_{S^c}}\le2u$
+for block unions (empty sets give zero). Since $T_{S^c}=L_e-T_S$,
+$\norm{H_S}\le50Kt+2u+8\varepsilon<1$ using $l_{1/2}$.
+A projection of norm less than one vanishes.
+
+\step{1}{3} Let $G=\{-1,1\}^{\#\mathrm{blocks}}$, acting by
+coordinate signs on the diagonal, and write $T_g=L_{v(g)}$ (repeat
+each sign across its block). Then $\norm{T_g}\le1+3t$,
+\[
+ \norm{[T_g,L_z]}\le500(1+K)t\norm z,\qquad
+ \sup_{g,h}\norm{T_gT_h-T_{gh}}\le a.
+\]
+\pf For a union $S$ write $z=z_0+z_1$ using step 2. Each
+$\norm{z_j}\le K\norm z$ and
+$\norm{p_S z_j-jz_j}\le Kt\norm z$.
+Use step 1 of \texttt{t2-frame-merge} on each ($96Kt\norm z$ each).
+Now $T_g=2T_S-L_e$ for its positive support and
+$\norm{L_e-I}\le\varepsilon$. For the last estimate commute $T_g$
+past $L_z$ applied to $v(h)$, then use
+$\norm{v(g)v(h)-v(gh)}\le d$.
+
+\step{1}{4} There is a representation $g\mapsto R_g$ on $A$ with
+$\sup_g\norm{R_g-T_g}\le4a$. It splits as
+$R_g=\sum_b g_b E_b$ for mutually annihilating real projections
+$E_b$ with sum $I$, and $\norm{E_b-L_{p_b}}\le4a$.
+\pf Initially $\norm{T_g^2-I}\le a+\varepsilon$, so the inverses
+have norm at most $1.1$. For a family $V$ of invertibles of inverse
+norm at most 2 and multiplication defect $c$, set
+$V'_g=\mathbb E_h V_{gh}V_h^{-1}$ with uniform measure on $G$.
+Then $\norm{V'_g-V_g}\le2c$. The new defect is at most $16c^2$:
+subtract $V'_{gk}$ from $V'_g V'_k$ and average the products
+\[
+  (V'_g-V_{gkh}V_{kh}^{-1})(V_{kh}V_h^{-1}-V'_k)
+\]
+over $h$. The first factor has mean zero and both factors have
+norm at most $4c$. Since $16a<1/2$, the defects decrease at least
+geometrically. Total motion is at most $4a$, keeping inverse norms
+below 2 by the Neumann series about the initial family.
+The limit is invertible and multiplicative, with $R_1=I$.
+For each sign character $\chi$ the average $\mathbb E_g\chi(g)R_g$
+is a projection. Character orthogonality and multiplication give
+mutual annihilation and sum $I$ (sum all products of coordinate signs).
+For $T_g=\sum_b g_b L_{p_b}$ the corresponding averages are zero
+except for coordinate characters, where they equal $L_{p_b}$.
+Any extraneous projection has norm at most $4a<1$.
+
+\step{1}{5} On the same space define
+\[
+ x*y=\mathbb E_{g,h} R_{gh}\big((R_g x)(R_h y)\big).
+\]
+This is a commutative bilinear product differing from the original in
+bilinear norm by at most $200a$. It is exactly block diagonal on
+$C_b=E_b A$.
+\pf Step 3 and the $4a$ perturbation give
+$\norm{R_g(xy)-(R_gx)y}\le20a\norm x\norm y$ by commutativity.
+Use this twice inside the average, with $\norm{R_g}\le1+5a<2$,
+and use $R_{gh}^2=I$. Changing the summation index shows
+$(R_kx)*y=R_k(x*y)=x*(R_ky)$, hence the same identities hold
+with $E_b$ by taking signed averages. They imply the diagonal assertion.
+
+\step{2}{1} For $x=\sum x_b$, $x_b\in C_b$, let
+$m(x)=\max_b\norm{x_b}$ and $\eta=200a+t$. Then
+\[
+ m(x)\le(1+5a)\norm x,\qquad
+ \norm x\le\frac{1+\eta}{1-\eta}m(x).
+\]
+\pf The first bound follows from the average for $E_b$. For the second,
+repeatedly square using $*$, writing $x^{[k]}$ for $k$ doublings.
+Step 5 and the dictionary square and product inequalities give
+\[
+ (1-\eta)^{2^k-1}\norm x^{2^k}
+ \le \norm{x^{[k]}} \le \sum_b\norm{x_b^{[k]}}
+ \le (\#\mathrm{blocks})(1+\eta)^{2^k-1}m(x)^{2^k}.
+\]
+Take $2^k$-th roots and let $k\to\infty$ at fixed algebra.
+The exact diagonal identity holds at every squaring.
+
+\step{1}{6} The canonical corners can all be substituted for the $C_b$
+by one operator $S$ with $S|_{C_b}=Q_1(b)|_{C_b}$ and
+$\norm{S-I}\le800a$.
+\pf On the operator space $\mathcal L(A)$ form
+\[
+ \mathcal T X=\mathbb E_g T_g X R_g=\sum_b L_{p_b} X E_b,
+ \qquad \mathcal P X=\mathbb E_g R_g X R_g=\sum_b E_b X E_b .
+\]
+Here $\mathcal P$ is a projection of norm at most $2$, and
+$\norm{\mathcal T-\mathcal P}\le8a$.
+On $|z-1|=1/2$ the resolvent of $\mathcal P$ has norm at most
+$2\norm{\mathcal P}+2\norm{I-\mathcal P}\le10$, by its two
+projection formula. The Neumann series bounds that of $\mathcal T$
+by $20$. Complexification may use the norm
+$\sup_\theta\norm{\operatorname{Re}(e^{i\theta}w)}$ on each real
+space, preserving real operator norms. Integrating the resolvent
+identity around this circle gives a real projection
+$\widehat{\mathcal P}$ with
+$\norm{\widehat{\mathcal P}-\mathcal P}\le800a$.
+Set $S=\widehat{\mathcal P}(I)$ and use $\mathcal P(I)=I$.
+To identify it, solve $(z-\mathcal T)X=I$ on each column $C_b$:
+$X|_{C_b}=(z-L_{p_b})^{-1}|_{C_b}$. The contour encloses
+just the $1$-cluster since $H_b=0$ and the remaining clusters lie
+within $1/8$ of their centers (also from the bounds $Kt$ on the
+restricted operators). Integration gives the asserted restrictions.
+Finally $\norm{Q_1(b)-L_{p_b}}\le2Kt$ by step 2. In conjunction
+with step 4, $\norm{Q_1(b)-E_b}<1$ implies equal ranks:
+each projection is injective on the range of the other.
+Hence $S$ maps $C_b$ onto $B_b$.
+
+\step{1}{7} Write $F=M^{-1}$. Then $\norm M,\norm F\le1+5000a$.
+Transport $*$ by $S$ to the product
+$\nu(x,y)=S(S^{-1}x*S^{-1}y)$ on $A$. It is exactly diagonal
+on the raw corners and $\norm{\nu-\mathrm{product}}\le10^4a$.
+\pf Apply step $\langle2\rangle1$ of step 5 to the preimages
+under $S$ of the components, and to their sum, using
+$\norm S\le1+800a$, $\norm{S^{-1}}\le1+1600a$.
+In detail the two norm bounds for addition and extraction are at most
+$\norm S\norm{S^{-1}}$ times $(1+\eta)/(1-\eta)$ and $1+5a$
+respectively. Bijectivity follows from step 6.
+For the product difference, expand by replacing $S$ by $I$, the
+two occurrences of $S^{-1}$ by $I$, and $*$ by the original product.
+The cost is at most
+\[
+ 800a(1+\eta)(1+1600a)^2+
+ (1+\eta)1600a(2+1600a)+200a <10^4a
+\]
+when $a>0$, with equality of the products if $a=0$. This gives the
+cross-product assertion for any two disjoint supports.
+
+\step{1}{8} The coordinate map can be made unital.
+\pf For $Q=Q_1(b)$ we have $\norm Q\le 1+3t+2Kt<2$ if $t>0$
+(and $\norm Q\le1$ at $t=0$). On $B_b$ the compressed
+product differs from $\nu$ by at most $2\cdot10^4a$, since $Q\nu=\nu$
+there. As $F$ intertwines $\nu$ with the diagonal of its restrictions,
+the bilinear defect of $F$ for the prescribed products is at most
+$10^4a\norm F+2\cdot10^4a\norm F^2\le 4\cdot10^4a$.
+Put $b_0=(Q_1(b)p_b)_b$ in the maximum sum.
+The $b$ coordinate of $F(e)$ is $SE_bS^{-1}e$.
+It differs from $E_b e$ by at most $6000a$ using steps 4 and 6.
+Also $\norm{E_be-p_b}\le4a\norm e+\varepsilon\norm{p_b}$,
+and $\norm{Q_1(b)p_b-p_b}\le2Kt\norm{p_b}+d$.
+Thus $\norm{b_0-F(e)}_\infty\le 7000a$.
+Choose a real functional $l(e)=1$ of norm $1/\norm e\le2$
+and put $F'(x)=F(x)+l(x)(b_0-F(e))$.
+It is unital, within $14000a$ of $F$, and bijective by
+$14000a\norm M<1$. Its norm errors are at most $19000a$.
+Its additional bilinear defect is bounded by
+$14000a[(1+\varepsilon)+2(1+\varepsilon)(2\norm F+14000a)]$
+using the bound on $Q$. This gives the stated $10^6 a$.
+
+\qedstep{1} \pf All subset tests, averages, and perturbation estimates
+are uniform in the number of blocks and in their ranks. The argument
+uses no reset on a direct sum of noncommutative algebras.
+\end{proof}
