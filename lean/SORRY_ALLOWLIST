@@ -9,4 +9,3 @@ AlmostIdempotent/N1/JordanDefect.lean
 AlmostIdempotent/N1/RangeAlgebra.lean
 AlmostIdempotent/N1/SpectralIdempotent.lean
 AlmostIdempotent/N1/States.lean
-AlmostIdempotent/N1/WeightedKadison.lean
