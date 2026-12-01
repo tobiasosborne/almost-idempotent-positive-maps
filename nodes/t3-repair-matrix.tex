@@ -1,0 +1,298 @@
+\nodehead{t3-repair-matrix}{Positive factorization through real symmetric matrices of arbitrary rank}{accepted}
+{\texttt{n1-spectral}, \texttt{t3-signed-legs}, dictionary entries on map norms,
+the spectral idempotent, the range algebra, $\delta$-isomorphisms and Kadison's inequality}
+
+\begin{statement}
+Let $H$ be a finite-dimensional complex Hilbert space and
+$\Phi:\BH\to\BH$ a positive unital linear map with
+$\norm{\Phi^2-\Phi}\le\eta<1/4$ in the full induced map norm.
+Let $P$ be its spectral idempotent and $R=P(\BHsa)$ with
+$a\bullet b=P(a\circ b)$. For $r\ge1$, let
+$v:J=H_r(\R)\to(R,\bullet)$ be a unital $\delta$-isomorphism,
+$0\le\delta<1$. Set $D_0=v$, $U_0=v^{-1}P$ on $\BHsa$, and
+\[
+ \rho=\tfrac32\big((1-4\eta)^{-1/2}-1\big),\qquad s=\eta+\rho+\delta .
+\]
+If $s\le10^{-8}$, there are positive unital real linear maps
+$\Delta:J\to\BHsa$ and $\Upsilon:\BHsa\to J$ satisfying
+\begin{align*}
+ \norm{\Delta-D_0}&\le2800\sqrt{s}, &
+ \norm{\Upsilon-U_0}_{sa}&\le25200s,\\
+ \max\{\norm{\Upsilon\Delta-I_J},\norm{\Delta\Upsilon-\Phi}_{sa}\}
+ &\le54000\sqrt{s}.
+\end{align*}
+The constants are independent of $r$, $\dim H$ and $\Phi$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The signed legs are unital, $U_0v=I_J$, $vU_0=P$ on $\BHsa$,
+$\norm v\le1+\delta$ and $\norm{U_0}_{sa}\le1+2s$.
+\pf Since $\eta\le s\le10^{-8}$, \texttt{n1-spectral} applies and gives
+$P^2=P$, $P(1)=1$ and $\norm{P-\Phi}_{sa}\le\rho$.
+Thus $P$ fixes the range of $v$ and $\norm P_{sa}\le1+\rho$.
+By \texttt{t3-signed-legs} the norm inequalities for $v$ give
+$\norm v\le1+\delta$ and
+$\norm{U_0}_{sa}\le(1+\rho)/(1-\delta)\le1+2s$,
+since $\rho+\delta\le s$ and $\delta\le1/2$.
+All subsequent ambient map estimates use self-adjoint inputs.
+
+\step{1}{2} For contractions $a,b,c\in R$ put $h(a,b)=a\circ b-P(a\circ b)$.
+Then $\norm{P(c\circ h(a,b))}\le13s$.
+
+\step{2}{1} For $G(a)=\Phi(a^2)-\Phi(a)^2$ one has $0\le G(a)\le1$,
+$\norm{\Phi G(a)}\le2s$ and $\norm{h(a,a)+G(a)}\le3\rho$.
+\pf Kadison's inequality and $a^2\le1$ give the order bounds.
+Since $Pa=a$, step $\langle1\rangle1$ gives $\norm{a-\Phi(a)}\le\rho$,
+hence $\norm{a^2-\Phi(a)^2}\le2\rho$.
+Writing $\Phi G(a)=(\Phi^2-\Phi)(a^2)+\Phi(a^2-\Phi(a)^2)$
+gives $\norm{\Phi G(a)}\le\eta+2\rho\le2s$.
+Also $h(a,a)+G(a)=a^2-\Phi(a)^2-(P-\Phi)(a^2)$.
+
+\step{2}{2} The seminorm $N(z)=\norm{\Phi(z^2)}^{1/2}$ satisfies
+$N(h(a,b))\le2(\sqrt{2s}+3\rho)$.
+\pf On $\BHsa$, $N$ is the supremum over states $\lambda$ of the
+seminorms $((\lambda\Phi)(z^2))^{1/2}$ from the positive semidefinite
+real forms $(z,w)\mapsto(\lambda\Phi)(z\circ w)$. Also $N(z)\le\norm z$.
+Since $G(a)^2\le G(a)$, step $\langle2\rangle1$ bounds $N(G(a))$ by
+$\sqrt{2s}$ and $N(h(a,a))$ by $\sqrt{2s}+3\rho$.
+Polarize the symmetric bilinear $h$ at the range contractions $(a\pm b)/2$.
+
+\step{2}{3} For $h=h(a,b)$ and any state $\lambda$, the form
+\[
+ K(d,f)=\lambda\Phi\big(\Phi(d\circ f)-\Phi(d)\circ\Phi(f)\big)
+\]
+satisfies $|K(c,h)|\le\sqrt{2s}\,N(h)$.
+\pf The real symmetric form is positive semidefinite by Kadison's
+inequality on the diagonal. Step $\langle2\rangle1$ gives $K(c,c)\le2s$.
+Since $K(h,h)\le\norm{\Phi^2(h^2)}\le N(h)^2$, Cauchy--Schwarz gives the bound.
+
+\qedstep{2} \pf We have $Ph=0$ and $\norm h\le2+\rho\le3$, hence
+$\norm{\Phi h}\le3\rho$. Replacing $P$ by $\Phi^2$ on $c\circ h$
+costs at most $3(\rho+\eta)$. The contribution of
+$\lambda\Phi(\Phi(c)\circ\Phi(h))$ is at most $3\rho$.
+Steps $\langle2\rangle2$ and $\langle2\rangle3$ now give, on taking
+the supremum over states,
+\[
+ \norm{P(c\circ h)}
+ \le 3(\rho+\eta)+3\rho+2\sqrt{2s}(\sqrt{2s}+3\rho)\le13s,
+\]
+using $\sqrt{2s}\le1/2$.
+
+\step{1}{3} \textit{Sandwich transfer.} For all $a,b\in J$,
+\[
+ \norm{\Phi(v(a)v(b)v(a))-v(aba)}\le340s\,\norm a^2\norm b .
+\]
+\pf By homogeneity take $a,b$ to be contractions. Put $A=v(a)$ and $B=v(b)$.
+Expand $ABA=2A\circ(A\circ B)-B\circ A^2$, and use the same identity in $J$.
+Replacing $\Phi$ by $P$ on $ABA$ costs $8\rho$, since $\norm A,\norm B\le2$.
+Under the outer $P$, insert $P$ on each inner product. By
+step $\langle1\rangle2$ and scaling, the total cost is at most $3\cdot8\cdot13s$.
+For contractions $d,f,g\in J$, two uses of the product estimate for $v$ give
+\[
+ \norm{P(v(d)\circ P(v(f)\circ v(g)))-v(d\circ(f\circ g))}
+ \le(1+\rho)(1+\delta)\delta+\delta\le5\delta .
+\]
+The two nested terms recombine to $v(aba)$, and
+$8\rho+312s+15\delta\le327s\le340s$.
+
+\step{1}{4} For any fixed coordinate unit vector $e\in\R^r$, let
+$f(y)=e^{\mathsf T}ye$. There is an ambient state $\sigma_e$ satisfying
+$\norm{\sigma_e-fU_0}_{sa}\le2s$.
+\pf By step $\langle1\rangle1$, $fU_0$ is unital of norm at most $1+2s$.
+The real dual of $\BHsa$ is the space of hermitian trace-class operators
+with the trace norm, paired by $(Y,X)\mapsto\operatorname{Tr}(YX)$.
+The density $Y$ of $fU_0$ has trace one, so
+$\operatorname{Tr}Y_-=(\norm Y_1-1)/2\le s$.
+Take $\sigma_e$ with density $Y_+/\operatorname{Tr}Y_+$.
+The trace-norm distance to $Y$ is $2\operatorname{Tr}Y_-$.
+
+\step{1}{5} \textit{Real lift.} For any fixed coordinate unit vector $e$,
+the real linear map $u\mapsto a_u$ from $\R^r$ into $H_r(\R)$ given by
+\[
+ a_u=ue^{\mathsf T}+eu^{\mathsf T}-(e^{\mathsf T}u)ee^{\mathsf T}
+\]
+satisfies $a_ue=u$ and $\norm{a_u}\le3|u|$.
+\pf Each $a_u$ is symmetric and multiplication by $e$ gives $u$.
+The three rank-one terms have norms at most $|u|$ each.
+Indeed for $u=ce+w$ with $w\perp e$, the nonzero action for $w\ne0$
+lies on the plane with basis $e,w/|w|$, where its matrix is
+$\left(\begin{smallmatrix}c&|w|\\|w|&0\end{smallmatrix}\right)$.
+The eigenvalue formula gives $(|c|+\sqrt{c^2+4|w|^2})/2\le2|u|/\sqrt3$
+by Cauchy--Schwarz, and $w=0$ gives $\norm{a_u}=|c|$.
+We use $3|u|$ throughout.
+
+\step{1}{6} For any such $e$ there is a positive unital decoder
+$\Upsilon$ with $\norm{\Upsilon-U_0}_{sa}\le25200s$.
+
+\step{2}{1} There is a positive real linear map $W:\BHsa\to J$ with
+$\norm W_{sa}\le36$ and $\norm{Wv-I_J}\le3096s$.
+\pf Use steps $\langle1\rangle4$ and $\langle1\rangle5$ to prescribe
+\[
+ u^{\mathsf T}W(X)u=\sigma_e\Phi\big(v(a_u)Xv(a_u)\big).
+\]
+The right side is a real quadratic form in $u$ and linear in $X$.
+Polarization gives a real symmetric output, positive for $X\ge0$
+by positivity of the sandwich, $\Phi$ and $\sigma_e$.
+Since $\norm v\le2$, the form is bounded by $36|u|^2\norm X$ in absolute value.
+On $X=v(y)$, step $\langle1\rangle3$ costs at most $3060s|u|^2\norm y$.
+Replacing $\sigma_e$ by $fU_0$ on $v(a_uya_u)$ costs at most
+$36s|u|^2\norm y$. The resulting scalar is $u^{\mathsf T}yu$ by
+$U_0v=I_J$ and $a_ue=u$. Taking the supremum over unit $u$ proves the estimate.
+
+\step{2}{2} The positive map $T=W\Phi$ satisfies $\norm{T-U_0}_{sa}\le6300s$.
+\pf Replacing $\Phi$ by $P$ costs at most $36\rho$ by step $\langle2\rangle1$.
+Steps $\langle1\rangle1$ and $\langle2\rangle1$ give
+$WP-U_0=(Wv-I_J)U_0$, of norm at most $6192s$.
+
+\step{2}{3} \textit{Normalization.} Let $L$ be a positive real linear map
+from a unital order-unit space to real symmetric or complex hermitian matrices.
+If $g=L(1)$ and $b=\norm{g-1}\le1/2$, the map
+$L'(x)=g^{-1/2}L(x)g^{-1/2}$ is positive unital and $\norm{L-L'}\le3b$.
+\pf Since $g\ge(1-b)1$, the inverse square root exists. Conjugation
+preserves the cone and sends $g$ to $1$, so $L'$ is a contraction by order.
+Conjugating back gives
+\[
+ \norm{L-L'}\le(\norm{g^{1/2}}+1)\norm{g^{1/2}-1}\le3b
+\]
+by scalar spectral calculus. For real symmetric $g$ its inverse square
+root is real symmetric as well.
+
+\qedstep{2} \pf By unitality of $U_0$, step $\langle2\rangle2$ gives
+$\norm{T(1)-1}\le6300s\le1/2$. Apply step $\langle2\rangle3$ to $T$:
+the resulting $\Upsilon$ has distance at most $4\cdot6300s=25200s$ from $U_0$.
+
+\step{1}{7} If $s>0$ and $r\ge1/\sqrt{s}$, the following average on
+effects extends to a positive real linear map $L:J\to\BHsa$.
+Put $m=\lceil r\sqrt{s}\rceil$, $\alpha=m/r$. Choose a uniform diagonal
+coordinate projection $q$ of rank $m$ and put $p=1-q$.
+Independently choose a uniform signed permutation matrix $O$.
+For $0\le x\le1$, set
+\[
+ z=px^{1/2}Oq,\qquad a=z+z^{\mathsf T},\qquad
+ L(x)=\alpha^{-1}\mathbb E\,\Phi\big(v(a)(v(q)+\tfrac\delta2 1)v(a)\big).
+\]
+Here $m\le r\sqrt{s}+1\le2r\sqrt{s}<r$, so $p\ne0$ and
+$\sqrt{s}\le\alpha\le2\sqrt{s}$.
+
+\step{2}{1} Conditional on $q$,
+$\mathbb E_O[z_{ij}z_{kl}]=(pxp)_{ik}q_{jl}/r$.
+\pf Independent uniform signs in different columns and the uniform location
+of each column's nonzero entry give
+$\mathbb E_O[O_{ib}O_{kd}]=\delta_{ik}\delta_{bd}/r$.
+Expanding the entries of $px^{1/2}Oq$ gives the claim.
+
+\step{2}{2} The formula agrees on effects with a real linear map.
+\pf For fixed $q$ the real and imaginary parts of each entry before
+averaging are homogeneous quadratic polynomials in the real $z_{ij}$,
+by linearity of $v$ on symmetric matrices. Replacing each monomial by
+its conditional expectation in step $\langle2\rangle1$ yields a formula
+linear in $x$ on all of $J$. Taking the remaining average preserves linearity.
+
+\qedstep{2} \pf Applying $\norm v\le1+\delta$ to $2q-1$ gives
+$v(q)\ge-(\delta/2)1$. The sandwich in the average is therefore positive.
+Positivity of $\Phi$ gives positivity on effects, and the linear map of
+step $\langle2\rangle2$ is positive on the whole cone by scaling.
+
+\step{1}{8} In the regime of step $\langle1\rangle7$,
+$\norm{L-v}\le700\sqrt{s}$ and there is a positive unital encoder
+$\Delta$ with $\norm{\Delta-v}\le2800\sqrt{s}$.
+
+\step{2}{1} On effects, $\norm{L(x)-v(\mathbb E_q pxp)}\le342s/\alpha$.
+\pf Since $z=pzq$, the off-diagonal symmetric matrix $a$ satisfies
+$\norm a=\norm z\le1$ and $aqa=zz^{\mathsf T}$.
+By step $\langle1\rangle3$ and $\norm v\le2$, the integrand before
+division by $\alpha$ differs from $v(zz^{\mathsf T})$ by at most
+$340s+2\delta\le342s$. Summing the conditional covariance in
+step $\langle1\rangle7$, $\langle2\rangle1$ over the columns gives
+$\mathbb E_O zz^{\mathsf T}=\alpha pxp$. Averaging proves the bound.
+
+\step{2}{2} On contractions, $\norm{L-v}\le684s/\alpha+6\alpha\le696\sqrt{s}$.
+\pf Writing $x$ as the difference of its positive and negative parts
+doubles the preceding error to $684s/\alpha$. Since $\mathbb E_q q=\alpha1$,
+\[
+ \mathbb E_q pxp=x-2\alpha x+\mathbb E_q qxq,\qquad
+ \norm{\mathbb E_q qxq}\le\alpha
+\]
+by $-q\le qxq\le q$. Applying $v$ costs at most $6\alpha$ in the
+comparison with $v(x)$. Use $\sqrt{s}\le\alpha\le2\sqrt{s}$.
+
+\qedstep{2} \pf Since $v$ is unital, $\norm{L(1)-1}\le696\sqrt{s}\le1/2$.
+Normalization by step $\langle1\rangle6$, $\langle2\rangle3$ gives
+$\norm{\Delta-v}\le4\cdot696\sqrt{s}\le2800\sqrt{s}$.
+
+\step{1}{9} If $s>0$ and $r<1/\sqrt{s}$, there is a positive unital
+encoder with $\norm{\Delta-v}\le2\sqrt{s}$. If $s=0$, both signed legs
+are already positive unital.
+\pf Let $\tau$ be normalized trace on $J$. For nonzero $x\ge0$, applying $\norm v\le1+\delta$ to $2x/\norm x-1$ gives
+$v(x)\ge-(\delta/2)\norm x1$. Since $r\tau(x)\ge\norm x$ on positives,
+\[
+ \Delta(x)=\frac{v(x)+(r\delta/2)\tau(x)1}{1+r\delta/2}
+\]
+is positive unital. Its distance to $v$ is at most
+$(2+\delta)r\delta/2\le2\sqrt{s}$, using $r\delta\le rs<\sqrt{s}$.
+If $s=0$, step $\langle1\rangle1$ makes both unital maps contractions,
+so the same centered-contraction argument gives positivity for each.
+
+\step{1}{10} Both composition errors are at most $54000\sqrt{s}$.
+\pf Steps $\langle1\rangle6$, $\langle1\rangle8$ and $\langle1\rangle9$
+give positive unital legs in all cases. They are contractions by order.
+By step $\langle1\rangle1$,
+\begin{align*}
+ \Upsilon\Delta-I_J &= \Upsilon(\Delta-v)+(\Upsilon-U_0)v,\\
+ \Delta\Upsilon-\Phi &= (\Delta-v)\Upsilon+v(\Upsilon-U_0)+(P-\Phi).
+\end{align*}
+The first error is at most $2800\sqrt{s}+2\cdot25200s$ and the second
+has the additional term $\rho$. Since $\rho\le s\le\sqrt{s}$, both
+are at most $53201\sqrt{s}\le54000\sqrt{s}$.
+
+\qedstep{1} \pf The decoder bound is step $\langle1\rangle6$.
+Steps $\langle1\rangle8$ and $\langle1\rangle9$ cover every rank for
+the encoder, and step $\langle1\rangle10$ gives the two composition bounds.
+All three estimates use numerical constants independent of $r$, $H$ and $\Phi$.
+\end{proof}
+
+\begin{remark}[Dependence on the defect]
+For $\eta\le1/8$, rationalization gives
+$\rho=6\eta/[\sqrt{1-4\eta}(1+\sqrt{1-4\eta})]\le6\eta$.
+Thus the square-root rate is universal in $\eta+\delta$.
+Outside the small regime, scalar-state legs
+$\Delta(x)=\tau(x)1$, $\Upsilon(X)=\lambda(X)1_J$
+for states $\tau,\lambda$ give each composition error at most two
+by contractivity. Wherever $s$ is defined and $s>10^{-8}$,
+$54000\sqrt{s}>5.4>2$. This observation concerns the composition errors
+alone and uses no spectral idempotent.
+\end{remark}
+
+\begin{remark}[Repair by mixing with one state]
+On $J=H_r(\R)$, $r\ge2$, take $H=\C^r$ and the positive unital projection
+$\Phi=P$ given by $X\mapsto(X+X^{\mathsf T})/2$ (entrywise real part on
+hermitian inputs). Let $C$ be conjugation on $J$ by the cyclic shift,
+$U=(1+h)I_J-hC$ for $0<h<1/8$, and $v=U^{-1}$. On $J$ the signed
+decoder $U_0=UP$ agrees with $U$. The same example on $H_r(\C)$ uses
+$P=\Phi=I$.
+
+The geometric series $v=(1+h)^{-1}\sum_{k\ge0}(h/(1+h))^k C^k$
+makes $v$ positive unital and contractive. From $v-I_J=v(I_J-U)$ one
+gets $\norm{v-I_J}\le2h$, and $\norm U\le1+2h$ gives the lower norm
+bound $(1+2h)^{-1}\ge1-2h$. On contractions, replacing the two factors
+of $v(a)\circ v(b)$ by $a,b$ costs $4h$, and replacing $a\circ b$ by
+$v(a\circ b)$ costs $2h$. Thus $v$ is a $6h$-isomorphism.
+
+Write $p_i$ for the coordinate atoms. Since $U(p_i)$ takes value $-h$
+on the next coordinate, a state $\tau$ and $0\le t\le1$ can make
+$(1-t)U_0+t\tau(\cdot)1_J$ positive only if $t\ge rh/(1+rh)$:
+test an atom with $\tau(p_i)\le1/r$. Likewise
+$U_0(X)\ge-ch\tau(X)1_J$ on all positives requires $c\ge r$.
+For $X\ge0$, positivity and contractivity of $P$ give
+$U_0(X)\ge-h\norm X1_J$, so the absolute order error on effects is at most $h$.
+With normalized trace, $r\tau(X)\ge\norm X$ on positives and
+$t=rh/(1+rh)$ suffices. This threshold concerns mixing with a single
+state. The inclusion of $J$ and the projection $P$ already give exact legs.
+\end{remark}
+
+\begin{remark}[Scope of the real lift]
+Step $\langle1\rangle5$ reaches every $u\in\R^r$ linearly from one fixed
+$e$. For a complex unit vector $e$, a hermitian matrix $a$ has real
+$e^*ae$, so $ae=ie$ is impossible. The single-vector decoder here
+uses the real matrix model.
+\end{remark}
