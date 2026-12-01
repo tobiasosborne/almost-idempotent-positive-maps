@@ -20,6 +20,7 @@ public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Compression
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.PositiveTrace
 public import AlmostIdempotent.ForMathlib.Algebra.Ring.IsFormallyReal
 public import AlmostIdempotent.ForMathlib.Analysis.Normed.Module.FiniteMean
+public import AlmostIdempotent.ForMathlib.Analysis.CStarAlgebra.CompletelyContractive
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -180,8 +181,17 @@ public import AlmostIdempotent.SideResult.Corner.Kadison
 public import AlmostIdempotent.SideResult.Corner
 public import AlmostIdempotent.SideResult.Geometry
 public import AlmostIdempotent.SideResult.SimplexConstruction
+public import AlmostIdempotent.SideResult.SimplexConstruction.Amplification
+public import AlmostIdempotent.SideResult.SimplexConstruction.Defs
+public import AlmostIdempotent.SideResult.SimplexConstruction.Frame
+public import AlmostIdempotent.SideResult.SimplexConstruction.Real
 public import AlmostIdempotent.SideResult.SimplexObstruction
+public import AlmostIdempotent.SideResult.SimplexObstruction.Associator
+public import AlmostIdempotent.SideResult.SimplexObstruction.Rank
+public import AlmostIdempotent.SideResult.SimplexObstruction.Spectral
 public import AlmostIdempotent.SideResult.SimplexTransport
+public import AlmostIdempotent.SideResult.SimplexTransport.DiagonalPair
+public import AlmostIdempotent.SideResult.SimplexTransport.Product
 public import AlmostIdempotent.SideResult.SpinConstruction
 public import AlmostIdempotent.SideResult.SpinObstruction
 public import AlmostIdempotent.SideResult.Theorem

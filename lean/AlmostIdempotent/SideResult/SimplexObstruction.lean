@@ -5,7 +5,8 @@ Authors: Tobias Osborne
 -/
 module
 
-public import AlmostIdempotent.SideResult.SimplexTransport
+public import AlmostIdempotent.SideResult.SimplexObstruction.Associator
+public import AlmostIdempotent.SideResult.SimplexObstruction.Rank
 
 /-!
 # Associator obstruction for the simplex channel
@@ -19,36 +20,6 @@ Associators use the ordinary operator Jordan product only after faithful compres
 namespace AlmostIdempotent.SideResult
 
 open scoped CStarAlgebra
-
-/-- Rank stability under a perturbation of norm < 1, `s-simplex` ⟨1⟩3. -/
-theorem simplexRank {n : ℕ} (hn : 256 ≤ n) (p : SimplexLegs n) {P : Mat (n - 1) →ₗ[ℂ] Mat (n - 1)}
-    (h : Inputs.Projection P) {t : ℝ} (ht : t < simplexGap) (hc : Near t (fun X ↦ p.A (p.B X)) P) :
-    Module.finrank ℝ (fixed P) = n := by
-  sorry
-
-/-- The concrete Jordan associator of three hermitians, `s-simplex` ⟨1⟩4. -/
-noncomputable def assoc {d : ℕ} (x y z : Herm d) :=
-  jordanMul (jordanMul x y) z - jordanMul x (jordanMul y z)
-
-/-- The near-inverse positive legs yield the small associator estimate, ⟨1⟩4. -/
-theorem simplexAssoc {n d : ℕ} (hn : 256 ≤ n) (p : SimplexLegs n)
-    {P : Mat (n - 1) →ₗ[ℂ] Mat (n - 1)} (h : Inputs.Projection P) (C : Corner P d)
-    {t : ℝ} (ht : t < simplexGap) (hc : Near t (fun X ↦ p.A (p.B X)) P)
-    (x y z : C.image) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (hz : ‖z‖ ≤ 1) :
-    (1 - (t + 4 / n)) * ‖assoc x.val y.val z.val‖ ≤ 24 * (t + 4 / n) := by
-  sorry
-
-/-- A noncommuting pair yields a norm-one associator, `s-simplex` ⟨1⟩5. -/
-theorem assocWitness {d : ℕ} (C : Submodule ℝ (Herm d)) (h₁ : 1 ∈ C)
-    (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C)
-    (hn : ∃ a b : C, ¬ Commute (a.val : Mat d) (b.val : Mat d)) :
-    ∃ u z : C, ‖u‖ ≤ 1 ∧ ‖z‖ ≤ 1 ∧ ‖assoc u.val u.val z.val‖ = 1 := by
-  sorry
-
-/-- Joint diagonalization bounds the real dimension, `s-simplex` QED. -/
-theorem commutingDimension {d : ℕ} (C : Submodule ℝ (Herm d))
-    (h : ∀ a b : C, Commute (a.val : Mat d) (b.val : Mat d)) : Module.finrank ℝ C ≤ d := by
-  sorry
 
 /-- Compare n independent coordinates with a corner of dimension ≤ n−1, QED. -/
 theorem simplexSeparated {n : ℕ} (hn : 256 ≤ n) (p : SimplexLegs n)
