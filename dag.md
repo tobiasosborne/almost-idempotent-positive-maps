@@ -46,5 +46,5 @@ Nothing is proved unless its row says `accepted`.
 | t3-repair-spin-dec | [⟨1⟩5⟨2⟩4] positive repair of the decoder for a spin-factor J | t3-signed-legs | draft (review r1); explore/repair-spin-decoder.md | Astra |
 | t3-repair-matrix | [⟨1⟩5⟨2⟩4] positive repair of both legs for matrix-factor J. Drafted for H_r(ℝ) only, rate √(η+δ), uniform in r (explore/repair-matrix.md); ℂ, ℍ, linear rate, direct sums open | t3-signed-legs | draft (review r1, H_r(ℝ) part) | Astra |
 | t3-repair-petz | [⟨1⟩5⟨2⟩4] Petz-type decoder Υ(X) = U_{σ^{-1/2}} Δ*(W^{1/2}XW^{1/2}), W approximately invariant; open estimate: Gram bound G ≥ (1−Cη)I for spin ranges | t3-signed-legs | open | Astra |
-| t3-adversary | adversary: positive maps with no positive decoder at dimension-free cost? | — | open | Astra |
+| t3-adversary | adversary: positive maps with no positive decoder at dimension-free cost? | — | explored, no counterexample (explore/adversary-n3.md; positive results for identity/transpose block mixtures and classically factoring maps) | Astra |
 | t3-bounded-dim | [⟨1⟩5 F3a] fixed dim J: positive repair by state nets, modulus independent of dim H; partial result | t3-signed-legs | draft (review r1) | Astra |
