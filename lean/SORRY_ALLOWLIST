@@ -26,7 +26,6 @@ AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/EvenTangentField.lean
 AlmostIdempotent/Inputs/HancheOlsenStormer.lean
 AlmostIdempotent/Inputs/McCrimmon.lean
-AlmostIdempotent/Jordan/FiniteOrderNorm.lean
 AlmostIdempotent/Jordan/Frame.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Closure.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Complexification.lean
