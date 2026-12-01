@@ -21,6 +21,7 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 | `li-lin-ragone-2609.40214/` | H.-E. Li, L. Lin, M. Ragone, *Quantum Markov State Models for Metastable Dynamics*, arXiv:2609.40214 — exact rounding at fixed slow dimension, rate η^{1/3} | LaTeX source, PDF |
 | `itoh-1991/` | Itoh, positive projections | text |
 | `baak-moslehian/` | Baak, Moslehian, stability of J\*-homomorphisms | PDF |
+| `schafer-standard-algebras/` | R. D. Schafer, *Standard algebras*, Pacific J. Math. 29 (1969) 203–223, doi:10.2140/pjm.1969.29.203 (Thm. 4: Wedderburn principal theorem, printed p. 215) | PDF scan, text (OCR garbles Fraktur; check quotes against PDF) |
 | `chu-russo-1512.03347/`, `kaup-1984/` | Chu–Russo; Kaup (contractive projections on Jordan C\*-algebras) | PDF only; the legacy repo flagged both copies as suspect, re-check before relying on them |
 
 Text extractions of the books are machine-made: check a quoted statement against the PDF.
