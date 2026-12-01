@@ -67,7 +67,8 @@ private theorem weightedQuadratic (h : Small v η δ) (p : Signed v) (x : JBMode
     ‖Φ (A a * Z b * A a) - Z (a * a * b)‖ ≤ 340 * budget η δ * ‖x‖ := by
   have hh := quadraticTransfer h p (weights 1 a) (weights x b)
   simp only [quadratic_weights, p.forward] at hh
-  have h₁ := (weights_bound (1 : JBModel s) a).trans (mul_le_one₀ ha (norm_nonneg _) hu)
+  have h₁ := (weights_bound (1 : JBModel s) a).trans
+    ((mul_le_of_le_one_left (norm_nonneg _) ha).trans hu)
   have h₂ := (weights_bound x b).trans (mul_le_of_le_one_left (norm_nonneg x) hb)
   refine hh.trans ?_
   unfold quadraticConst
@@ -86,14 +87,17 @@ private theorem triple_bound (h : Small v η δ) (p : Signed v) (x : JBModel s)
   let l := (2⁻¹ : ℝ) • (a + d)
   let r := (2⁻¹ : ℝ) • (a - d)
   have hl : ‖l‖ ≤ 1 := by
-    rw [show ‖l‖ = (2⁻¹ : ℝ) * ‖a + d‖ by simp [l, norm_smul]]
+    change ‖(2⁻¹ : ℝ) • (a + d)‖ ≤ 1
+    rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2⁻¹)]
     linarith [norm_add_le a d]
   have hr : ‖r‖ ≤ 1 := by
-    rw [show ‖r‖ = (2⁻¹ : ℝ) * ‖a - d‖ by simp [r, norm_smul]]
+    change ‖(2⁻¹ : ℝ) • (a - d)‖ ≤ 1
+    rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2⁻¹)]
     linarith [norm_sub_le a d]
   have hm : l * l * b - r * r * b = a * b * d := by
     ext i
-    simp [l, r, Pi.smul_apply, smul_eq_mul]
+    change (2⁻¹ * (a i + d i)) * (2⁻¹ * (a i + d i)) * b i -
+      (2⁻¹ * (a i - d i)) * (2⁻¹ * (a i - d i)) * b i = a i * b i * d i
     ring
   have ho : A l * Z b * A l - A r * Z b * A r =
       (2⁻¹ : ℝ) • (A a * Z b * A d + A d * Z b * A a) := by

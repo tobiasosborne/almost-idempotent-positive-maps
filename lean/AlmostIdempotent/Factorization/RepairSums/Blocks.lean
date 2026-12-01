@@ -104,6 +104,6 @@ theorem weights_one (hs : s.albert = 0) (x : JBModel s) : weights x 1 = x := by
 theorem weights_one_mul (a b : Block s → ℝ) (x : JBModel s) :
     weights (1 : JBModel s) a * weights x b = weights x (a * b) := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))) <;> funext i <;>
-    simp [weights, smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm]
+    simp [weights, smul_mul_smul_comm]
 
 end AlmostIdempotent.Factorization.RepairSums

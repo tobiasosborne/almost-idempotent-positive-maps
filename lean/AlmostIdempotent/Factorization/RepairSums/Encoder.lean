@@ -87,14 +87,17 @@ private theorem complexBlockEncoder (h : Small v η δ) (hs : s.albert = 0) (p :
   have hsmall : 1 * budget η δ ≤ blockEncodeConst * budget η δ :=
     mul_le_mul_of_nonneg_right (by norm_num [blockEncodeConst, sandwichConst]) ht
   let G : JBModel s →ₗ[ℝ] HermMat ℂ (s.complex.get i) :=
-    (LinearMap.proj i).comp ((LinearMap.fst ℝ _ _).comp
-    ((LinearMap.snd ℝ _ _).comp (LinearMap.snd ℝ _ _)))
+    { toFun := complexGet i, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
   have hn (x : JBModel s) : ‖G x‖ ≤ ‖x‖ :=
     (norm_le_pi_norm x.2.2.1 i).trans ((norm_fst_le _).trans
       ((norm_snd_le _).trans (norm_snd_le x)))
+  change ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
+    Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (complexInsert i (G x)))
+  apply extendEncoder p G (complexInsert i) (fun _ ↦ rfl) hn ?_ le_rfl hb
   rcases le_or_gt (s.complex.get i) 2 with hi | hi
-  · exact extendEncoder p G _ (fun _ ↦ rfl) hn (complexTraceEncoder h p i hi) hsmall hb
-  · exact extendEncoder p G _ (fun _ ↦ rfl) hn (complexCycleEncoder h hs p i hi) le_rfl hb
+  · obtain ⟨D, hp, hd⟩ := complexTraceEncoder h p i hi
+    exact ⟨D, hp, fun x ↦ (hd x).trans (mul_le_mul_of_nonneg_right hsmall (norm_nonneg x))⟩
+  · exact complexCycleEncoder h hs p i hi
 
 /-- Extend the quaternion-block encoder to a map on the whole model. -/
 private theorem quaternionBlockEncoder (h : Small v η δ) (hs : s.albert = 0) (p : Signed v)
@@ -107,14 +110,17 @@ private theorem quaternionBlockEncoder (h : Small v η δ) (hs : s.albert = 0) (
   have hsmall : 1 * budget η δ ≤ blockEncodeConst * budget η δ :=
     mul_le_mul_of_nonneg_right (by norm_num [blockEncodeConst, sandwichConst]) ht
   let G : JBModel s →ₗ[ℝ] HermMat ℍ[ℝ] (s.quaternion.get i) :=
-    (LinearMap.proj i).comp ((LinearMap.fst ℝ _ _).comp ((LinearMap.snd ℝ _ _).comp
-    ((LinearMap.snd ℝ _ _).comp (LinearMap.snd ℝ _ _))))
+    { toFun := quaternionGet i, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
   have hn (x : JBModel s) : ‖G x‖ ≤ ‖x‖ :=
     (norm_le_pi_norm x.2.2.2.1 i).trans ((norm_fst_le _).trans
       ((norm_snd_le _).trans ((norm_snd_le _).trans (norm_snd_le x))))
+  change ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
+    Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (quaternionInsert i (G x)))
+  apply extendEncoder p G (quaternionInsert i) (fun _ ↦ rfl) hn ?_ le_rfl hb
   rcases le_or_gt (s.quaternion.get i) 2 with hi | hi
-  · exact extendEncoder p G _ (fun _ ↦ rfl) hn (quaternionTraceEncoder h p i hi) hsmall hb
-  · exact extendEncoder p G _ (fun _ ↦ rfl) hn (quaternionCycleEncoder h hs p i hi) le_rfl hb
+  · obtain ⟨D, hp, hd⟩ := quaternionTraceEncoder h p i hi
+    exact ⟨D, hp, fun x ↦ (hd x).trans (mul_le_mul_of_nonneg_right hsmall (norm_nonneg x))⟩
+  · exact quaternionCycleEncoder h hs p i hi
 
 /-- Select the field- and rank-appropriate encoder at each actual coordinate. -/
 private theorem blockEncoder (h : Small v η δ) (hs : s.albert = 0) (p : Signed v) (i : Block s) :

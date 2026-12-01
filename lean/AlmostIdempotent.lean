@@ -101,6 +101,7 @@ public import AlmostIdempotent.Factorization.RectangularLift
 public import AlmostIdempotent.Factorization.RepairSums.Blocks
 public import AlmostIdempotent.Factorization.RepairSums.Transfer
 public import AlmostIdempotent.Factorization.RepairSums.Square
+public import AlmostIdempotent.Factorization.RepairSums.Normalize
 public import AlmostIdempotent.Factorization.RepairSums.Encoder
 public import AlmostIdempotent.Factorization.RepairSums
 public import AlmostIdempotent.Factorization.Requirements
