@@ -1,6 +1,5 @@
 AlmostIdempotent/Factorization/AlbertExclusion.lean
 AlmostIdempotent/Factorization/AlbertTransfer.lean
-AlmostIdempotent/Factorization/Commutative.lean
 AlmostIdempotent/Factorization/CycleDecoder.lean
 AlmostIdempotent/Factorization/CycleEncoder.lean
 AlmostIdempotent/Factorization/CycleMoments.lean
@@ -8,7 +7,6 @@ AlmostIdempotent/Factorization/CycleReadout.lean
 AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/RectangularLift.lean
-AlmostIdempotent/Factorization/RepairSums.lean
 AlmostIdempotent/Factorization/Sandwich.lean
 AlmostIdempotent/Factorization/SingletonInterpolation.lean
 AlmostIdempotent/Factorization/StateRepair.lean
@@ -37,7 +35,6 @@ AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
 AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Anchor.lean
-AlmostIdempotent/Structure/ApproxHurwitz.lean
 AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Column.lean
