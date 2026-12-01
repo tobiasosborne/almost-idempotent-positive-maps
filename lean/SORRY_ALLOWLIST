@@ -29,11 +29,9 @@ AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
 AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Anchor.lean
-AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Column.lean
 AlmostIdempotent/Structure/Composition/Division.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/LocalTable.lean
-AlmostIdempotent/Structure/Threshold.lean
