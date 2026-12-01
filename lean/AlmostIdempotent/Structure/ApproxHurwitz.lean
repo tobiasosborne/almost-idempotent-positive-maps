@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.GridRule
+public import AlmostIdempotent.Structure.ApproxHurwitz.Estimates
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
@@ -58,7 +59,7 @@ def projectionFactor : ℝ := 5
 /-- Effective interval at the insertion point implies the polar error test (1). -/
 theorem tensorSmall {h : ℝ} (h₀ : 0 ≤ h) (hs : h ≤ workingDefect n2Threshold) :
     0 ≤ tensorError h ∧ tensorError h ≤ radius := by
-  sorry
+  exact tensorInterval h₀ hs
 
 section Edges
 
@@ -87,7 +88,14 @@ def Adapted {p : Fin r × Fin r} {n : ℕ} (f : Chart d p n) : Prop :=
 /-- Choose orthonormal coordinates for (4) without changing the ambient norm instance. -/
 theorem existsChart (p : Fin r × Fin r) {n : ℕ} (hd : d.mixedDim {p.1} {p.2} = n)
     (hf : HasEdgeForm d p) : ∃ f : Chart d p n, Adapted d f := by
-  sorry
+  change Module.finrank ℝ (Edge d p) = n at hd
+  subst n
+  obtain ⟨g, gs, hg⟩ := hf
+  obtain ⟨f, hform⟩ := g.exists_euclideanEquiv_of_posDef gs (fun x ↦ (hg x).1)
+  refine ⟨f, fun x ↦ ?_⟩
+  have H := (hg (f x)).2.1
+  rw [hform x x, real_inner_self_eq_norm_sq] at H
+  exact H
 
 /-- Doubled product projected onto the designated output edge, in the three given charts. -/
 noncomputable def tensor {p q s : Fin r × Fin r} {n : ℕ}
@@ -105,7 +113,14 @@ theorem orderedCancellation {i j k : Fin r} (hij : i ≠ j) (hjk : j ≠ k) (hik
     ‖z - (2 : ℝ) • m x y‖ ≤ mixedProductBound * grid h * ‖x‖ * ‖y‖ ∧
       ‖(2 : ℝ) • d.H {q.1} {q.2} (m x z) - ‖x‖ ^ 2 • (y : A)‖ ≤
         inverseEdgeBound * edgeError h * ‖x‖ ^ 2 * ‖y‖ := by
-  sorry
+  apply cancelOnEdges d hij hjk hik hp hq hs _ x y
+  obtain ⟨_, _, hform⟩ := hf
+  intro t ht
+  have H := (hform t).2.2
+  rw [ht, one_pow, one_smul, mul_one] at H
+  rcases hp with rfl | rfl
+  · exact H
+  · simpa only [add_comm (d.p {i}) (d.p {j})] using H
 
 /-- Convert the two ambient product estimates to Euclidean coordinates (1.1). -/
 theorem coordinateEstimates {i j k : Fin r} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
@@ -115,7 +130,55 @@ theorem coordinateEstimates {i j k : Fin r} (hij : i ≠ j) (hjk : j ≠ k) (hik
     let w := tensor d f g v x y
     ‖w‖ ≤ productBound * ‖x‖ * ‖y‖ ∧
       ‖tensor d f v g x w - ‖x‖ ^ 2 • y‖ ≤ inverseFactor * edgeError h * ‖x‖ ^ 2 * ‖y‖ := by
-  sorry
+  let w := tensor d f g v x y
+  let z : Edge d s := v w
+  have hv : (z : A) = (2 : ℝ) • d.H {s.1} {s.2} (m (f x) (g y)) := by
+    simp [z, w, tensor]
+  obtain ⟨c₁, c₂⟩ := orderedCancellation d hij hjk hik hp hq hs hf (f x) (g y)
+  rw [← hv] at c₁ c₂
+  obtain ⟨hl, hl', hc⟩ := edgeScales d.nonneg d.small
+  have cmp {a : Fin r × Fin r} {F : Chart d a n} (hF : Adapted d F) (t : V n) :=
+    normComparison (norm_nonneg t) (norm_nonneg (F t)) hl' (hF t)
+  have nx := (cmp af x).2
+  have ny := (cmp ag y).2
+  change ‖w‖ ≤ _ ∧ _
+  constructor
+  · have H := norm_add_le ((z : A) - (2 : ℝ) • m (f x) (g y)) ((2 : ℝ) • m (f x) (g y))
+    rw [sub_add_cancel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at H
+    have hz : ‖(z : A)‖ ≤ 3 * ‖f x‖ * ‖g y‖ := by
+      calc
+        _ ≤ (mixedProductBound * grid h + 2 * (1 + h)) * ‖f x‖ * ‖g y‖ := by
+          have hm : ‖m (f x) (g y)‖ ≤ (1 + h) * ‖f x‖ * ‖g y‖ := d.algebra.norm_mul_le ..
+          exact (H.trans (add_le_add c₁ (mul_le_mul_of_nonneg_left hm (by norm_num)))).trans_eq
+            (by ring)
+        _ ≤ _ := by gcongr
+    calc
+      _ ≤ 1.1 * ‖(z : A)‖ := (cmp av w).1
+      _ ≤ 1.1 * (3 * (1.1 * ‖x‖) * (1.1 * ‖y‖)) := by
+        exact mul_le_mul_of_nonneg_left (hz.trans (by gcongr)) (by norm_num)
+      _ ≤ _ := by unfold productBound; nlinarith [mul_nonneg (norm_nonneg x) (norm_nonneg y)]
+  · let t := tensor d f v g x w - ‖x‖ ^ 2 • y
+    have ht : (g t : A) = (2 : ℝ) • d.H {q.1} {q.2} (m (f x) z) - ‖x‖ ^ 2 • (g y : A) := by
+      simp [t, z, tensor]
+    have he := (af x)
+    have hcorr : ‖(‖f x‖ ^ 2 - ‖x‖ ^ 2) • (g y : A)‖ ≤ edgeError h * ‖f x‖ ^ 2 * ‖g y‖ := by
+      rw [norm_smul, Real.norm_eq_abs, abs_sub_comm]
+      exact mul_le_mul_of_nonneg_right he (norm_nonneg _)
+    rw [sub_smul] at hcorr
+    have H := norm_add_le ((2 : ℝ) • d.H {q.1} {q.2} (m (f x) z) - ‖f x‖ ^ 2 • (g y : A))
+      ((‖f x‖ ^ 2 - ‖x‖ ^ 2) • (g y : A))
+    rw [sub_smul, sub_add_sub_cancel, ← ht] at H
+    have hz : ‖g t‖ ≤ 201 * edgeError h * ‖f x‖ ^ 2 * ‖g y‖ := by
+      unfold inverseEdgeBound at c₂
+      change ‖(g t : A)‖ ≤ _
+      exact (H.trans (add_le_add c₂ hcorr)).trans_eq (by ring)
+    calc
+      ‖t‖ ≤ 1.1 * ‖g t‖ := (cmp ag t).1
+      _ ≤ 1.1 * (201 * edgeError h * (1.1 * ‖x‖) ^ 2 * (1.1 * ‖y‖)) := by
+        exact mul_le_mul_of_nonneg_left (hz.trans (by gcongr)) (by norm_num)
+      _ ≤ _ := by
+        unfold inverseFactor
+        nlinarith [mul_nonneg (mul_nonneg hl (sq_nonneg ‖x‖)) (norm_nonneg y)]
 
 /-- Compose the three inverse estimates around the triangle on Euclidean unit vectors (1.2). -/
 theorem unitComposition {i j k : Fin r} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
@@ -123,7 +186,45 @@ theorem unitComposition {i j k : Fin r} (hij : i ≠ j) (hjk : j ≠ k) (hik : i
     {f : Chart d (i, j) n} {g : Chart d (j, k) n} {v : Chart d (i, k) n}
     (af : Adapted d f) (ag : Adapted d g) (av : Adapted d v) (x y : V n)
     (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) : |‖tensor d f g v x y‖ ^ 2 - 1| ≤ tensorError h := by
-  sorry
+  let w := tensor d f g v x y
+  have comm {a b c : Fin r × Fin r} (F : Chart d a n) (G : Chart d b n) (K : Chart d c n)
+      (t z : V n) : tensor d F G K t z = tensor d G F K z t := by
+    simp [tensor, d.algebra.comm (F t) (G z)]
+  obtain ⟨hw, hwy⟩ := coordinateEstimates d hij hjk hik (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
+    (hf i j hij) af ag av x y
+  have hyx := (coordinateEstimates d hjk.symm hij.symm hik.symm (Or.inr rfl) (Or.inr rfl)
+    (Or.inr rfl) (hf j k hjk) ag af av y x).2
+  have hww := (coordinateEstimates d hik hjk.symm hij (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
+    (hf i k hik) av ag af w y).2
+  have hmul := (coordinateEstimates d hik.symm hij hjk.symm (Or.inr rfl) (Or.inl rfl)
+    (Or.inr rfl) (hf i k hik) av af ag w (tensor d v g f w y - x)).1
+  rw [comm g f v] at hyx
+  change ‖tensor d g v f y w - _‖ ≤ _ at hyx
+  rw [comm g v f, hy, hx] at hyx
+  rw [hx, hy] at hw hwy
+  rw [← comm v f g] at hwy
+  simp only [one_pow, one_smul, mul_one, hy, productBound, inverseFactor] at hw hwy hyx hww hmul
+  change ‖tensor d v f g w x - y‖ ≤ 1000 * edgeError h at hwy
+  have hl := (edgeScales d.nonneg d.small).1
+  have hw' : ‖w‖ ≤ 5 := hw
+  have h₁ : ‖tensor d v g f w y - x‖ ≤ 1000 * edgeError h := hyx
+  have h₂ : ‖tensor d v f g w (tensor d v g f w y - x)‖ ≤ 5 * 5 * (1000 * edgeError h) := by
+    exact hmul.trans (by gcongr)
+  have h₃ : ‖tensor d v f g w (tensor d v g f w y) - ‖w‖ ^ 2 • y‖ ≤
+      1000 * edgeError h * 5 ^ 2 := hww.trans (by gcongr)
+  rw [map_sub] at h₂
+  have H := norm_sub_le_norm_sub_add_norm_sub y (tensor d v f g w x) (‖w‖ ^ 2 • y)
+  have H' := norm_sub_le_norm_sub_add_norm_sub (tensor d v f g w x)
+    (tensor d v f g w (tensor d v g f w y)) (‖w‖ ^ 2 • y)
+  rw [norm_sub_rev y (tensor d v f g w x)] at H
+  rw [norm_sub_rev (tensor d v f g w x) (tensor d v f g w (tensor d v g f w y))] at H'
+  have he : |‖w‖ ^ 2 - 1| = ‖y - ‖w‖ ^ 2 • y‖ := by
+    conv_rhs => arg 1; lhs; rw [← one_smul ℝ y]
+    rw [← sub_smul, norm_smul, Real.norm_eq_abs, hy, mul_one, abs_sub_comm]
+  change |‖w‖ ^ 2 - 1| ≤ _
+  rw [he]
+  unfold tensorError tensorFactor
+  linarith
 
 end Edges
 
@@ -145,7 +246,17 @@ theorem polarCoordinates (hn : 0 < n) (hu : 0 ≤ u) (hs : u ≤ radius) (B : Pr
     (hb : ∀ x y, ‖x‖ = 1 → ‖y‖ = 1 → |‖B x y‖ ^ 2 - 1| ≤ u) :
     ∃ (O : V n ≃ₗᵢ[ℝ] V n) (L : V n →ₗ[ℝ] Op n),
       (∀ a v, L a v = O (B a v)) ∧ PolarBounds L u := by
-  sorry
+  let : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  let T (a : V n) := (B a).toContinuousLinearMap
+  have he : ‖axis n 0‖ = 1 := by simp [axis, hn]
+  obtain ⟨O, ho⟩ := polarBasis (T (axis n 0)) hu (hs.trans_lt (by norm_num [radius]))
+    (fun y hy ↦ hb _ y he hy)
+  let L : V n →ₗ[ℝ] Op n := LinearMap.toContinuousLinearMap.toLinearMap.comp
+    (B.compr₂ O.toLinearEquiv.toLinearMap)
+  refine ⟨O, L, fun _ _ ↦ rfl, ho, fun a ha ↦ gramOfSphere (L a) hu ?_⟩
+  intro v hv
+  change |‖O (B a v)‖ ^ 2 - 1| ≤ _
+  simpa using hb a v ha hv
 
 /-- Skewness and anticommutator estimates on the first axis's orthogonal complement. -/
 structure ImaginaryBounds (L : V n →ₗ[ℝ] Op n) (u : ℝ) : Prop where
@@ -158,7 +269,20 @@ structure ImaginaryBounds (L : V n →ₗ[ℝ] Op n) (u : ℝ) : Prop where
 /-- Polarize the Gram bound at the sum and difference of orthonormal vectors (2.2). -/
 theorem imaginaryBounds {L : V n →ₗ[ℝ] Op n} (hu : 0 ≤ u) (hs : u ≤ radius)
     (hp : PolarBounds L u) : ImaginaryBounds L u := by
-  sorry
+  by_cases hn : n = 0
+  · subst n
+    constructor
+    · intro a ha
+      simp [Subsingleton.elim a 0] at ha
+    · intro a b ha
+      simp [Subsingleton.elim a 0] at ha
+  have he : ‖axis n 0‖ = 1 := by simp [axis, Nat.pos_of_ne_zero hn]
+  have small : u ≤ 1 := hs.trans (by norm_num [radius])
+  have bound (a : V n) (ha : ‖a‖ = 1) := multiplierBound (hp.gram a ha) small
+  have skew (a : V n) (ha : ‖a‖ = 1) (h : inner ℝ a (axis n 0) = 0) :=
+    skewBound (bound a ha) hp.first (gramCross hp.gram ha he h)
+  exact ⟨skew, fun a b ha hb h₁ h₂ hab ↦ antiBound hu (bound a ha) (bound b hb)
+    (skew a ha h₁) (skew b hb h₂) (gramCross hp.gram ha hb hab)⟩
 
 /-- Exact skew orthogonal operator in the real Euclidean coordinates. -/
 def SkewOrthogonal (T : Op n) : Prop := T.adjoint = -T ∧ T.adjoint * T = 1
