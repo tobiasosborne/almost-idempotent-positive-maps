@@ -116,3 +116,6 @@ public import AlmostIdempotent.Inputs.EvenTangentField
 public import AlmostIdempotent.ForMathlib.LinearAlgebra.Matrix.QuaternionComplex
 public import AlmostIdempotent.ForMathlib.LinearAlgebra.Matrix.QuaternionEigenbasis
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
+public import AlmostIdempotent.Jordan.Polynomial.Words
+public import AlmostIdempotent.Jordan.Polynomial.Cohn
+public import AlmostIdempotent.Jordan.Polynomial.Glennie
