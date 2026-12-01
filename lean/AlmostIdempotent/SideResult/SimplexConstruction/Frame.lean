@@ -56,7 +56,8 @@ noncomputable def prepareProjections (q : Fin n → Mat d) (hq : ∀ i, IsSelfAd
     change w • ∑ t, (star N * N) i j t • q t = (w • ∑ t, star (V t) * V t) i j
     simp only [CStarMatrix.smul_apply, entry_sum, CStarMatrix.mul_apply, CStarMatrix.star_apply,
       Finset.sum_apply, Pi.mul_apply, Pi.star_apply, Finset.sum_smul, hv,
-      star_smul, (hq _).star_eq, Algebra.smul_mul_assoc, Algebra.mul_smul_comm, hid, smul_smul]
+      star_smul, (hq _).star_eq, Algebra.smul_mul_assoc, Algebra.mul_smul_comm, hid, smul_smul,
+      mul_comm (star _ : ℂ)]
 
 /-- Measurement against any family of vectors is completely positive. -/
 noncomputable def measureVectors (u : Fin n → Hilb d) : Mat d →CP (Fin n → ℂ) where
@@ -77,8 +78,8 @@ noncomputable def measureVectors (u : Fin n → Hilb d) : Mat d →CP (Fin n →
     change inner ℂ (u t) ((star N * N) i j (u t)) = (∑ l, star (V l) * V l) i j t
     simp only [entry_sum, CStarMatrix.mul_apply, CStarMatrix.star_apply, Finset.sum_apply,
       Pi.mul_apply, Pi.star_apply, hv, _root_.sum_apply,
-      mul_apply_eq_comp, Function.comp_apply, inner_sum, ContinuousLinearMap.star_eq_adjoint,
-      ContinuousLinearMap.adjoint_inner_right, inner_conj_symm]
+      mul_apply_eq_comp, inner_sum, ContinuousLinearMap.star_eq_adjoint,
+      ContinuousLinearMap.adjoint_inner_right]
     rw [Finset.sum_comm]
     simp [b.sum_inner_mul_inner]
 
@@ -89,13 +90,14 @@ theorem simplexLegsOfFrame (n : ℕ) (hn : 256 ≤ n) : Nonempty (SimplexLegs n)
   let q (i : Fin n) := InnerProductSpace.rankOne ℂ (u i) (u i)
   have hq (i) : IsSelfAdjoint (q i) := by
     simp [q, IsSelfAdjoint, ContinuousLinearMap.star_eq_adjoint]
+  have hunit (i) : inner ℂ (u i) (u i) = 1 := by rw [hgram]; simp
   have hid (i) : q i * q i = q i := by
     change q i ∘L q i = q i
-    simp [q, InnerProductSpace.rankOne_comp_rankOne, hgram]
-  let w := ((n : ℝ)-1) / n
+    simp only [q, InnerProductSpace.rankOne_comp_rankOne, hunit, one_smul]
+  let w := ((n : ℝ) - 1) / n
   have hn' : 256 ≤ (n : ℝ) := by exact_mod_cast hn
   have hn₀ : (n : ℂ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  have hm₀ : (n : ℂ)-1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast (show n ≠ 1 by omega))
+  have hm₀ : (n : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast (show n ≠ 1 by omega))
   have hw : 0 ≤ w := div_nonneg (by linarith) (Nat.cast_nonneg _)
   let A := prepareProjections q hq hid w hw
   let B := measureVectors u
@@ -108,20 +110,32 @@ theorem simplexLegsOfFrame (n : ℕ) (hn : 256 ≤ n) : Nonempty (SimplexLegs n)
     simpa [w, ← Complex.coe_smul, smul_smul, Nat.cast_sub (show 1 ≤ n by omega),
       div_eq_inv_mul, hn₀] using h
   · funext i
-    simpa [B, measureVectors] using hgram i i
+    exact hunit i
   · intro x i
     change inner ℂ (u i) ((w • ∑ j, x j • q j) (u i)) = _
-    simp only [smul_apply, _root_.sum_apply, q, InnerProductSpace.rankOne_apply,
-      ← Complex.coe_smul w, inner_smul_right, inner_sum, hgram]
+    let m := (n : ℂ) - 1
+    have coeff (j) : inner ℂ (u i) ((x j • q j) (u i)) =
+        if j = i then x j else x j * (m⁻¹ * m⁻¹) := by
+      by_cases hj : j = i
+      · subst j
+        simp only [smul_apply, q, InnerProductSpace.rankOne_apply, hunit, one_smul,
+          inner_smul_right, mul_one, ↓reduceIte]
+      · simp only [smul_apply, q, InnerProductSpace.rankOne_apply, inner_smul_right,
+          hgram, hj, Ne.symm hj, ↓reduceIte, m]
+        ring
+    change inner ℂ (u i) (w • (∑ j, x j • q j) (u i)) = _
+    rw [← Complex.coe_smul w, inner_smul_right, _root_.sum_apply, inner_sum]
+    simp_rw [coeff]
     have hi := Finset.mem_univ i
     rw [← Finset.sum_erase_add _ _ hi, ← Finset.sum_erase_add _ x hi]
-    simp only [if_pos rfl, mul_one]
-    have hoff (j) (hj : j ∈ Finset.univ.erase i) : j ≠ i := Finset.ne_of_mem_erase hj
-    simp only [Finset.sum_congr rfl fun j hj ↦ by
-      rw [if_neg (hoff j hj), if_neg (hoff j hj).symm]]
-    simp only [← mul_assoc, ← Finset.sum_mul, w, Complex.ofReal_div, Complex.ofReal_sub,
-      Complex.ofReal_natCast, Complex.ofReal_one]
+    have off : ∑ j ∈ Finset.univ.erase i, (if j = i then x j else x j * (m⁻¹ * m⁻¹)) =
+        (∑ j ∈ Finset.univ.erase i, x j) * (m⁻¹ * m⁻¹) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun j hj ↦ by simp [Finset.ne_of_mem_erase hj]
+    simp only [off, ↓reduceIte]
+    simp only [m, w, Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_natCast,
+      Complex.ofReal_one]
     field_simp
-    <;> ring
+    ring
 
 end AlmostIdempotent.SideResult
