@@ -128,7 +128,7 @@ theorem albertAut_frame_ext (f g : Albert ≃ₗ[ℝ] Albert)
     f (albertDiag v) = g (albertDiag v) := by
   have eq : v = v 2 • 1 + (v 0 - v 2) • Pi.single 0 1 + (v 1 - v 2) • Pi.single 1 1 := by
     funext j
-    fin_cases j <;> norm_num [Pi.single_apply] <;> ring
+    fin_cases j <;> norm_num [Pi.single_apply]
   rw [eq]
   unfold albertAtom at h₀ h₁
   simp only [map_add, map_smul, albertDiag_one, h₀, h₁, hu]
