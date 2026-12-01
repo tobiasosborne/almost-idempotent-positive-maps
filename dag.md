@@ -28,6 +28,7 @@ Nothing is proved unless its row says `accepted`.
 | t2-reset-albert | reset for H₃(𝕆) domains | — | open | — |
 | t2-reset-sums | reset for direct sums, any number of blocks | reset-* | open (high risk) | — |
 | t2-reset-BK | sub-problem: reset for maps into an exact B(K)_sa (Peirce specialisation) | — | open | Astra |
+| t2-from-reset | N2 conditional: norm-only ε-algebra is Rε-isomorphic to a JB-algebra GIVEN the existence-form reset lemma (no displacement clause), first idempotent, Peirce splitting, rank-two recognition; column extension uniform in rank; binary assembly with corners taken in A (no depth dependence); threshold universal but non-effective | t2-reset-*, t2-peirce, t2-rank2, t2-idempotent | draft (review r1); explore/frame-coordinatise.md | Astra |
 | t2-frame-merge | merging a new split into the frame | t2-peirce, t2-reset-* | open (high risk) | Astra |
 | t2-link-dichotomy | a Peirce link space is either negligible or contains a near-symmetry, uniformly | t2-peirce | open (high risk) | Astra |
 | t2-coord-rigidity | rank-three block: bound dims of off-diagonal spaces (nonsingular multiplication, 1,2,4,8), then near-composition algebras are near ℝ, ℂ, ℍ, 𝕆 | t2-peirce, t2-link-dichotomy | open (high risk) | Astra |
