@@ -56,6 +56,8 @@ public import AlmostIdempotent.Structure.ColumnFormula
 public import AlmostIdempotent.Structure.Components
 public import AlmostIdempotent.Structure.Composition
 public import AlmostIdempotent.Structure.CornerBounds
+public import AlmostIdempotent.Structure.CornerBounds.Perturbation
+public import AlmostIdempotent.Structure.CornerBounds.Rounding
 public import AlmostIdempotent.Structure.Corners
 public import AlmostIdempotent.Structure.Grid
 public import AlmostIdempotent.Structure.GridRule
@@ -65,6 +67,7 @@ public import AlmostIdempotent.Structure.Links
 public import AlmostIdempotent.Structure.LocalTable
 public import AlmostIdempotent.Structure.Maximal
 public import AlmostIdempotent.Structure.MixedProjection
+public import AlmostIdempotent.Structure.MixedProjection.Polynomial
 public import AlmostIdempotent.Structure.NormTest
 public import AlmostIdempotent.Structure.Table
 public import AlmostIdempotent.Structure.Theorem
