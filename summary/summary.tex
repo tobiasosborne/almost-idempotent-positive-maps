@@ -91,38 +91,53 @@ $\sqrt\eta$; this uses only Kadison's inequality and a self-consistency (``self-
 complete positivity is not needed. This settles a question left open in earlier work, where only
 $\sqrt\eta$ had been claimed for merely positive maps.
 
-\paragraph{N2 (open; a complete route is drafted).} N2 is now to be proved for a slightly weaker,
-order-free notion of approximate JB-algebra: a normed space with a product satisfying the JB-algebra norm
-rules up to $\varepsilon$ and with only an approximate unit. Proved: algebras of the order-preserving kind
-that N1 produces are of this kind with the same $\varepsilon$, and the unit can be made exact at a cost of
-order $\varepsilon$; an approximate projection ($\norm{p^2-p}\le\delta$) splits the algebra into three pieces in the
-standard way (``Peirce decomposition''), with errors of order $\varepsilon+\delta$ and constants independent of
-dimension; when the two outer pieces are one-dimensional the algebra is close to a spin factor, uniformly
-in the dimension of the middle piece; and in bounded dimension N2 holds with an unspecified rate (a
-partial result). Drafted, in review: every such algebra with exact unit contains an exact nontrivial
-projection (a fix is being made: the statement needs an exact unit, which is false otherwise); and two
-``error reset'' lemmas. The first says that an approximate copy of the commutative algebra $\R^n$ (with
-the maximum norm), of fixed small error, can be replaced by one with error a constant times
-$\varepsilon$, uniformly in $n$; this is the one step on which the whole route still depends and three
-independent attempts plus one search for counterexamples are running. The second says the same for
-approximate \emph{isomorphisms} from any finite-dimensional JB-algebra. Being written up for review: the
-assembly of the theorem from these lemmas (frames, links between frame elements, matrix blocks, merging).
-On this route the smallness threshold on $\varepsilon$ is universal but \emph{not explicit} (it comes from a
-compactness argument). Recorded negative findings: correcting an approximate embedding of a spin factor
-by a small change is impossible in general (an embedding with error $\delta$ can sit about $\sqrt\delta$ away
-from every exact one), which is why the resets are stated only in existence form; and a search for
-counterexamples to N2 itself found none.
+\paragraph{N2 (open; one input left in review besides the stage lemmas).} N2 is to be proved for a
+slightly weaker, order-free notion of approximate JB-algebra: a normed space with a product satisfying the
+JB-algebra norm rules up to $\varepsilon$ and with only an approximate unit. Algebras of the
+order-preserving kind that N1 produces are of this kind with the same $\varepsilon$, and the unit can be made
+exact at a cost of order $\varepsilon$ (proved).
 
-\paragraph{N3 (open; key cases drafted).} Proved: the exceptional 27-dimensional algebra cannot occur
-(with a threshold on $\eta$ that is not explicit); positive encoder and decoder with all errors at most
-$84(\eta+\delta)$ exist when the model algebra is commutative ($\R^n$ with the maximum norm, any $n$); a
-positive encoder exists when the model is a spin factor. Drafted, in review: the product condition
-follows from the other two; positive decoders for a spin factor with errors of order $\eta+\delta$
-uniformly in its dimension (two different constructions, one of ``Petz type'', i.e.\ built from an
-approximately invariant state); positive legs for real symmetric matrix algebras of any size at rate
-$\sqrt{\eta+\delta}$. Open: complex and quaternionic matrix algebras and direct sums of blocks. A search for
-counterexamples to N3 found none. One cannot simply correct non-positive maps afterwards at a cost
-proportional to $\eta$ (proved example); the construction must use $\Phi$ itself.
+\emph{Proved ingredients.} (i) An algebra with exact unit and dimension above one contains an exact
+nontrivial projection $p$ ($p^2=p$); with only an approximate unit one still gets $p,q$ with $pq=0$,
+$p+q=e$, $\norm{p^2-p}\le\varepsilon\norm p$ (with an approximate unit alone, an exact projection need not exist).
+(ii) An approximate projection splits the algebra into three pieces in the standard way (``Peirce
+decomposition''), with errors of order $\varepsilon$ and constants independent of dimension. (iii) When the two
+outer pieces are one-dimensional the algebra is close to a spin factor, uniformly in the dimension of the
+middle piece. (iv) In bounded dimension N2 holds with an unspecified rate (a partial result). (v) The
+first ``error reset'' lemma: an approximate copy of the commutative algebra $\R^n$ (maximum norm) of
+fixed small error can be replaced by one with error a constant times $\varepsilon$, uniformly in $n$; this
+was the step on which the whole route depended. (vi) The final assembly: N2 follows from the
+ingredients still listed below.
+
+\emph{Still in review.} The second reset lemma (the same improvement for approximate
+\emph{isomorphisms} from any finite-dimensional JB-algebra), and three intermediate stages (choosing a
+maximal family of orthogonal projections; showing how they are linked; recognising each linked block as
+a matrix algebra over the reals, complexes, quaternions or octonions). On this route the smallness
+threshold on $\varepsilon$ is universal but \emph{not explicit} (it comes from a compactness argument), and the
+constant in front of $\varepsilon$ is astronomically large.
+
+\emph{Recorded negative findings.} Correcting an approximate embedding of a spin factor by a small change
+is impossible in general (an embedding with error $\delta$ can sit about $\sqrt\delta$ away from every exact one),
+which is why the resets are stated only as existence statements. Searches for counterexamples to N2 and to
+the first reset lemma found none.
+
+\paragraph{N3 (open; all cases drafted at a square-root rate).} Proved: the exceptional
+27-dimensional algebra cannot occur (with a threshold on $\eta$ that is not explicit); if the encoder
+$\Delta$ and decoder $\Upsilon$ are positive and unital and $\norm{\Upsilon\Delta-I}\le t$, the product condition holds
+with error $3t$ (for any JB-algebra); the non-positive ``signed'' maps obtained from N1 and N2 have the
+right algebraic properties; positive encoder and decoder with all errors at most $84(\eta+\delta)$ exist when
+the model algebra is commutative ($\R^n$ with the maximum norm, any $n$); a positive encoder exists when
+the model is a single spin factor; and in bounded dimension $d$ of the model algebra a positive
+factorization exists with errors of order $(\eta+\delta)^{1/d}$, independent of $\dim H$ (a partial result).
+Here $\delta$ is the error of the isomorphism supplied by N2. Drafted, in review: positive decoders for a
+spin factor with errors of order $\eta+\delta$, uniformly in its dimension (two constructions, one of ``Petz
+type'', built from an approximately invariant state); positive encoder and decoder for matrix algebras
+over the reals, complexes and quaternions of any size, and for direct sums of any number of scalar,
+spin and matrix blocks, with all errors of order $\sqrt{\eta+\delta}$ (linear for sums of real matrix, spin
+and scalar blocks). If these pass, N3 holds with a universal modulus. Open: the linear rate for complex
+and quaternionic blocks. A search for counterexamples to N3 found none. One cannot simply correct
+non-positive maps afterwards at a cost proportional to $\eta$ (proved example); the construction must use
+$\Phi$ itself.
 
 \paragraph{Side result: no exact idempotent nearby.} \emph{Proved.} There are positive unital maps, even honest quantum
 channels, with $\norm{\Phi^2-\Phi}\to0$ whose distance to every exactly idempotent positive unital map
