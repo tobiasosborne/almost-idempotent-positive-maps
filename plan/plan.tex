@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\st}[1]{\par\smallskip\noindent$\langle1\rangle$#1\ }
+\newcommand{\sst}[1]{\par\noindent\hspace*{1.5em}$\langle2\rangle$#1\ }
+\newcommand{\stt}[1]{\textsc{[#1]}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\risk}[1]{\emph{Risk: #1.}}
+\newcommand{\fb}[1]{\emph{Fallback:} #1}
+
+\title{Argument plan, version 0: almost-idempotent positive maps}
+\author{}\date{2026-12-01 \quad (for council review)}
+\begin{document}\maketitle\vspace{-3em}
+
+\paragraph{Status words.} Nothing in this plan is \emph{accepted}. Tags: \stt{drafted} = a complete argument
+exists in a drafter's file and awaits node review; \stt{refereed} = drafted and independently checked once
+by a different model (still not a node acceptance); \stt{cited} = literature input, read locally;
+\stt{open} = no proof; \stt{guess} = expectation. Notation is in \texttt{dictionary.tex}. Sources:
+\texttt{plan/drafts/*.md} (five Astra drafts, one Neon draft, two Neon referee reports).
+
+\section*{0. Headline findings of the drafting round}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{N4 is false as stated.} \stt{refereed} Three independent constructions (spin-factor
+compression; averaged partial Clifford representation; simplex frame) give positive unital $\Phi$ with
+$\norm{\Phi^2-\Phi}\to0$ whose distance to \emph{every} positive unital idempotent stays $\ge c>0$
+($c=1/3$ spin, $c=1/64$ simplex). The simplex family is even UCP, entanglement breaking, with small
+\emph{cb} defect. Mechanism: the range of an exact positive unital idempotent is a JC-algebra represented
+faithfully on a corner of the \emph{same} Hilbert space (Effros--St{\o}rmer, Lemma~1.2, Thm.~1.4), and the
+nearby Jordan algebra (a large spin factor, or $\ell_\infty^n$) does not fit in that space. The UCP case
+was already published: Tian (Zenodo 10.5281/zenodo.22906336, Thm.~1.1) answers Kitaev's open question
+negatively for UCP competitors; Li--Lin--Ragone (arXiv:2609.40214, Thm.~3.3) give $C_r\eta^{1/3}$ at fixed
+slow dimension $r$. Our new content is the extension to \emph{positive} competitors.
+\item \textbf{N1 holds with linear rate $\Theta(\eta)$.} \stt{drafted, three independent proofs}; sharpness
+\stt{drafted}. This refutes the legacy claim that only $\sqrt\eta$ is available without complete positivity.
+\item \textbf{N2, N3 are open in unbounded dimension}; both hold with a non-explicit modulus in bounded
+dimension \stt{drafted}. Exceptional (Albert) summands cannot occur in models of map ranges \stt{drafted}.
+\end{enumerate}
+
+\section*{1. Targets (revised proposal; \texttt{NORTHSTAR.md} is changed only by the advisor)}
+Throughout $\Phi$ is positive unital on $B(H)$, $\dim H<\infty$, $\norm{\Phi^2-\Phi}\le\eta\le\eta_0$; $P$ is
+the spectral idempotent, $R=P(B(H)_{sa})$ with $a\bullet b=P(a\circ b)$. Constants are universal.
+\begin{description}[leftmargin=1.5em]
+\item[T1 (=N1)] $(R,\bullet)$ with inherited order, unit and norm is an $\varepsilon$-JB-algebra
+(dictionary, Def.~``approximate JB-algebra'') with $\varepsilon\le C\eta$; and $\Theta(\eta)$ is optimal.
+\item[T2 (=N2)] Every finite-dimensional $\varepsilon$-JB-algebra is $C\varepsilon$-isomorphic to a JB-algebra.
+\item[T3 (=N3)] Positive unital $\Delta:J\to B(H)_{sa}$, $\Upsilon:B(H)_{sa}\to J$, $J$ a finite-dimensional
+JC-algebra, with all three factorization errors $\le C\eta$ (or $\le\omega(\eta)$, universal $\omega\to0$).
+\item[T4 (replaces N4)] (a) \emph{Obstruction:} no universal $\omega$ with
+$\mathrm{dist}(\Phi,\{E\text{ pos.\ unital idempotent}\})\le\omega(\eta)$, even for UCP $\Phi$ with
+cb defect. (b) \emph{Positive results:} a modulus $\omega_n$ at fixed $\dim H=n$; $\Omega(\sqrt\eta)$ lower
+bound already at $n=4$; $O(\sqrt\eta)$ for the commutative (stochastic) case; rate
+$h+O(t^{1/3})$ when the effects $\Delta(e_i)$ of a commutative factorization commute.
+\end{description}
+
+\section*{2. The plan}
+\st{1}\textbf{Definitions are fixed (low risk).} An $\varepsilon$-JB-algebra is a finite-dimensional
+Archimedean order-unit space with order-unit norm, an \emph{exactly} unital commutative product, and four
+inequalities: product bound $1+\varepsilon$, square norm $\ge(1-\varepsilon)$, square positivity
+$x^2\ge-\varepsilon\norm{x}^2e$, Jordan identity defect $\le\varepsilon$. At $\varepsilon=0$ these are the
+JB axioms of Hanche-Olsen--St{\o}rmer (HOS) Def.~3.1.4 \stt{drafted}. All five drafts converged on this
+form independently; it deliberately keeps the order exact so that it is testable on $R$.
+
+\st{2}\textbf{T1: linear N1.} Depends on $\langle1\rangle1$, Kitaev Prop.~3.1 (binomial calculus, works in
+the ordinary norm).
+\sst{1} $P^2=P$, $P1=1$, $\norm{P-\Phi}_{sa}\le\tfrac32((1-4\eta)^{-1/2}-1)$, and Kadison gives the three
+non-Jordan axioms at $O(\eta)$. \stt{drafted} \risk{low}
+\sst{2} \emph{Weighted Kadison estimate}: for states $\omega=\rho\Phi$, a range contraction $b$, any
+hermitian $z$: $|\omega(b\circ z)|\lesssim\norm{Pz}+\sqrt\eta\,\omega(z^2)^{1/2}+\eta\norm z$.
+\stt{drafted} \risk{medium}
+\sst{3} \emph{Holes are doubly small}: for $h=r\circ s-P(r\circ s)$, both $\norm{P(b\circ h)}$ and
+$\norm{P(u\circ(b\circ h))}$ are $O(\eta)$; the key self-bounding inequality
+$T\le C\eta+C\sqrt{\eta T}$ for $T=\omega(bZb)$ replaces the product of two Stinespring remainders in
+Kitaev's (12.6)--(12.7). \stt{drafted in three variants} \risk{medium: this is the step on which the
+drafters split}
+\sst{4} Expand both sides of the projected Jordan identity into ambient words; every residual is a
+sum of terms controlled by $\langle2\rangle3$. Constant $\le5000$ in one draft. \stt{drafted}
+\sst{5} Sharpness: an explicit non-CP family on $M_4$ has Jordan-identity defect $\ge c\eta$; spin family
+has square-norm defect $\ge\eta/2$. \stt{drafted}
+\par\fb{if $\langle2\rangle3$ fails, the single-hole Cauchy--Schwarz argument gives $\varepsilon=O(\sqrt\eta)$
+(drafted independently in the N3/N4 draft); every later step degrades by $\eta\mapsto\sqrt\eta$.}
+
+\st{3}\textbf{T4(a): the obstruction.} Independent of everything else.
+\sst{1} \emph{Corner lemma}: if $E$ is a positive unital idempotent on $B(H)$, $e$ the support of the
+invariant state $\tau E$, then $r\mapsto ere$ is an isometric unital Jordan embedding of
+$(E(B(H)_{sa}),E(\cdot\circ\cdot))$ into $(eB(H)e)_{sa}$. \stt{cited: Effros--St{\o}rmer Lemma~1.2, Thm.~1.4;
+self-contained proof drafted and refereed}
+\sst{2} \emph{Rank lock}: if $\norm{E-\Phi}_{sa}$ is small then $\dim E(B(H)_{sa})=\dim R$ and $E$'s range
+is approximately isomorphic to the model algebra of $\Phi$; for a spin model rank $\le2$ forces a spin
+factor (HOS 2.9.6, 2.9.8); for $\ell_\infty^n$ the associator bound forces commutativity. \stt{refereed}
+\sst{3} \emph{Dimension count}: $m$ anticommuting symmetries need dimension $\ge2^{\lfloor m/2\rfloor}$;
+$n$ orthogonal projections need dimension $\ge n$. Contradiction. \stt{refereed}
+\par\risk{low (two independent referee passes, numerics at $n\le256$, $t=3$)}.
+These examples satisfy T3 with linear errors, so \emph{T3 does not imply any form of N4}.
+
+\st{4}\textbf{T4(b): what survives of N4.}
+\sst{1} Fixed $\dim H$: compactness of positive unital maps on $M_n$ gives a modulus $\omega_n$. \stt{drafted}
+\risk{low}
+\sst{2} Lower bound $\Omega(\sqrt\eta)$ against all positive competitors on $M_4$ (lifted stochastic
+sharpness family). \stt{drafted} \risk{low}
+\sst{3} Commuting-effects rounding: given positive unital $A:\ell_\infty^k\to B(H)_{sa}$,
+$M:B(H)_{sa}\to\ell_\infty^k$, $\norm{MA-I}\le t$, $\norm{AM-\Phi}\le h$ and $[A(e_i),A(e_j)]=0$, there is an
+exact idempotent within $h+O(t^{1/3})$ (and $h+O(\sqrt t)$ if decoder states are block diagonal).
+\stt{drafted} \risk{medium}
+\sst{4} Find the right \emph{intrinsic} condition (e.g.\ a lower bound on the room left in $H$) under which
+a dimension-free rate holds. \stt{open} This is a research question, not a commitment.
+
+\st{5}\textbf{T2: structure theorem for $\varepsilon$-JB-algebras.} The hard part of the project.
+\sst{1} \emph{First idempotent}: every $\varepsilon$-JB-algebra of dimension $>1$, $\varepsilon<1/2$, contains an
+\emph{exact} nontrivial idempotent (even tangent field on a sphere has a zero; mod-2 degree). Replaces
+Kitaev's \S\S5--6 (approximate unitary group, Lefschetz--Hopf). \stt{drafted twice, independently} \risk{low}
+\sst{2} \emph{Peirce splitting}: for an exact idempotent $p$, $\norm{2L_p^3-3L_p^2+L_p}\le C\varepsilon$;
+holomorphic calculus gives exact commuting projections $Q_0,Q_{1/2},Q_1$ on $J$ with
+$(L_p-i)Q_i=O(\varepsilon)$; corners $Q_1J$ are again approximate JB (norm only; order to be checked).
+\stt{drafted} \risk{low--medium}
+\sst{3} \emph{Rank-two recognition}: if $\dim Q_0J=\dim Q_1J=1$ then $J$ is $O(\varepsilon)$-isomorphic to a
+spin factor, with no dependence on $\dim Q_{1/2}J$. \stt{drafted} \risk{low}
+\sst{4} \emph{Error-reset lemma} (analogue of Kitaev Lemma~8.2/Cor.~8.3): a $\delta$-inclusion
+$v:J\to A$ of an exact JB-algebra, $\delta\le\delta_0$, can be replaced by a $C\varepsilon$-inclusion,
+$C$ independent of $J$. \stt{open} \risk{high}. Known: the literal Jordan analogue of Kitaev's diagonal
+fails already on an exact spin factor (the contraction returns $2g/(m+1)$, not $g$) \stt{drafted, two
+drafts}; a direct polar correction works for spin$\to$spin inclusions \stt{drafted}. Route: linearise the
+Jordan identity on the graph of $v$, find a bounded solution operator in the order-unit norm, first for spin
+domains (any dimension), then $H_r(\R),H_r(\mathbb C),H_r(\mathbb H)$ uniformly in $r$, then direct sums
+with arbitrarily many blocks.
+\sst{5} \emph{Frame extension and coordinatisation}: maximal approximate Jordan frame; for rank $\ge3$ build
+approximate symmetrised matrix units and coordinates in $\R,\mathbb C,\mathbb H$ (HOS 2.8.9); rank 3 also
+allows the octonions; assemble blocks by binary merging, resetting with $\langle2\rangle4$ after each step.
+\stt{open} \risk{high}
+\par\fb{(F2a) Bounded dimension: for $\dim J\le d$ a modulus $\omega_d(\varepsilon)\to0$ by compactness
+(Auerbach coordinates, limit is a JB-algebra). \stt{drafted, three drafts} (F2b) Bounded rank with arbitrary
+dimension, if $\langle2\rangle3$ plus spin reset succeed. (F2c) Restricted to map ranges and special algebras
+(Albert summands excluded by $\langle6\rangle2$). An ultraproduct gives an exact but possibly
+infinite-dimensional JB-limit and \emph{no} finite-dimensional model; it is not a fallback for T2 without
+a separate lifting theorem (the N4 examples show lifting can fail).}
+
+\st{6}\textbf{T3: positive factorization.} Depends on T1, T2.
+\sst{1} \emph{Signed legs}: from a $\delta$-isomorphism $v:J\to R$, $D_0=v$, $U_0=v^{-1}P$ give
+$U_0D_0=I$, $D_0U_0=P$, product error $O(\delta)$. \stt{drafted} \risk{low}
+\sst{2} \emph{No Albert summand}: a map range admits no almost isometric, almost multiplicative copy of
+$H_3(\mathbb O)$ for small $\eta$ (norm ultraproduct of the ambient matrix algebras, an exact positive
+projection there, Effros--St{\o}rmer Thm.~1.4, HOS Cor.~2.8.5). Non-explicit threshold. \stt{drafted, four
+drafts} \risk{low}
+\sst{3} \emph{Product estimate is free}: if $J$ is JC and $\Delta,\Upsilon$ positive unital with
+$\norm{\Upsilon\Delta-I}\le t$, then $\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}\le4t$ (Kadison twice).
+\stt{drafted} \risk{low}
+\sst{4} \emph{Positive repair of the legs}, dimension-free. Done for: commutative $J$ (sign-averaged encoder
+$\sum_ix_i\Phi(D_0(e_i)^2)$, coordinatewise decoder repair); spin-factor encoder (rescale vector part).
+\stt{drafted} Open: spin decoder and matrix-factor legs; Kitaev's Choi/Stinespring construction of the
+decoder has no positive analogue. \risk{high}. A generic linear-cost repair is impossible (signed spin
+example forces cost $\ge\sqrt h$) \stt{drafted}, so the repair must use $\Phi$.
+\par\fb{(F3a) fixed $\dim J$: repair by state nets, modulus independent of $\dim H$ \stt{drafted};
+(F3b) commutative models: full linear T3 \stt{drafted}; (F3c) inputs with a compatible UCP lift of small cb
+defect: Kitaev's repaired Thm.~12.3 transfers \stt{drafted}.}
+
+\section*{3. Question (b): what reduces to Kitaev}
+Reduces: (1) UCP $\Phi$ with small \emph{cb} defect --- Kitaev plus the repaired diagonal give an
+associative model whose hermitian part is a Jordan model; (2) UCP $\Phi$ with only ordinary defect still
+gives Kitaev's Thm.~12.1 at matrix level one, hence T1 and T2 for its range; (3) completely copositive
+$\Phi=B\tau$ via $\Phi^2$; (4) maps with a compatible Jordan embedding into a UCP map of small cb defect.
+Does not reduce: decomposable maps (the doubled UCP lift has uncontrolled odd part; drafted
+counterexample to the given-decomposition route), indecomposable maps (exist from $M_3$; exact spin-factor
+projections on $M_4$ are positive but not decomposable), enveloping $C^*$-algebras (do not turn positive
+maps into CP maps; the reversal-fixed part of a Clifford envelope is larger than the spin factor), and
+matrix amplification (transpose-type maps lose positivity). Ordinary smallness of the defect does
+\emph{not} control the cb defect even for UCP maps (drafted example, cb defect $\to$ const).
+
+\section*{4. Disagreements and how the plan resolves them}
+\begin{itemize}
+\item \emph{Rate in N1.} Three drafts prove $O(\eta)$; one obtains only $O(\sqrt\eta)$ and reports no
+cancellation. Plan: target $O(\eta)$, review $\langle2\rangle3$ first, keep $\sqrt\eta$ as fallback.
+\item \emph{N4 constants and families.} Five constructions with constants $1/2,1/3,1/10,1/20,1/64$; only
+the spin ($1/3$) and simplex ($1/64$) versions were refereed. The plan states T4(a) with those two; the
+$1/2$ claim (N3/N4 draft) is unrefereed.
+\item \emph{Order of attack on T2.} One draft wants frame-building first, two want the error-reset lemma
+first. Plan: reset first (it is needed at every step of every route, and its failure would also kill the
+frame route), tested on spin factors of growing dimension.
+\item \emph{Soft fallback for T2.} All agree compactness works only in bounded dimension; an ultraproduct
+does not return to finite dimensions. No drafter found a dimension-free soft route.
+\end{itemize}
+
+\section*{5. Questions for the advisor and the council}
+\begin{enumerate}
+\item Replace N4 by T4 (obstruction plus restricted positive results)? The refereed counterexamples make
+N4 false in every reading of ``positive unital idempotent on $B(H)$''.
+\item Should T3 allow $J$ to be represented on a \emph{larger} space (so the exact idempotent lives on
+$H\otimes K$ or $B(H)\oplus J$)? The obstruction is purely about fitting inside $H$.
+\item Is a non-explicit universal modulus acceptable for T2/T3 if the linear rate fails, given that no
+dimension-free soft route is currently known?
+\end{enumerate}
+\end{document}

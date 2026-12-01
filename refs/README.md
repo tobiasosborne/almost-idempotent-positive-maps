@@ -17,6 +17,8 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 | `hognas-mukherjea-2011/` | Högnäs, Mukherjea, *Probability Measures on Semigroups*, 2nd ed. | PDF, text |
 | `baake-sumner-2007.11433/` | Baake, Sumner, *On equal-input and monotone Markov matrices*, arXiv:2007.11433 | LaTeX source |
 | `blecher-neal-1508.01530/`, `blecher-neal-1905.05836/`, `blecher-read-2019/` | Blecher–Neal and Blecher–Read on contractive projections and Jordan operator algebras | text / LaTeX |
+| `tian-zenodo-22906336/` | C. Tian, *Almost-idempotent quantum channels need not be close to idempotent channels*, Zenodo 10.5281/zenodo.22906336 (2026) — negative answer to Kitaev's rounding question for UCP competitors | PDF, text |
+| `li-lin-ragone-2609.40214/` | H.-E. Li, L. Lin, M. Ragone, *Quantum Markov State Models for Metastable Dynamics*, arXiv:2609.40214 — exact rounding at fixed slow dimension, rate η^{1/3} | LaTeX source, PDF |
 | `itoh-1991/` | Itoh, positive projections | text |
 | `baak-moslehian/` | Baak, Moslehian, stability of J\*-homomorphisms | PDF |
 | `chu-russo-1512.03347/`, `kaup-1984/` | Chu–Russo; Kaup (contractive projections on Jordan C\*-algebras) | PDF only; the legacy repo flagged both copies as suspect, re-check before relying on them |

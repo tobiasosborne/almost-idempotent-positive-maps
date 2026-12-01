@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem*{defn}{Definition}
+\title{Dictionary, version 0}
+\author{}\date{2026-12-01}
+\begin{document}\maketitle
+Every notation and definition used by the plan, the nodes and the summary is stated here once.
+Changing an entry means checking everything that uses it.
+
+\section{Ambient objects}
+\begin{description}[leftmargin=1.2em]
+\item[$H$, $B(H)$, $B(H)_{sa}$, $M_n$.] $H$ a finite-dimensional complex Hilbert space; $B(H)$ its operators
+with the operator norm $\norm\cdot$; $B(H)_{sa}$ the hermitian ones; $M_n=B(\C^n)$.
+\item[Jordan product $\circ$.] $a\circ b=\tfrac12(ab+ba)$ on $B(H)$.
+\item[Positive, unital.] A linear $\Phi:B(H)\to B(H)$ is positive if $X\ge0\Rightarrow\Phi(X)\ge0$, unital if
+$\Phi(1)=1$. UCP = unital completely positive. A positive unital map preserves $B(H)_{sa}$.
+\item[Norms of maps.] $\norm{L}$ is the norm induced by the operator norm on $B(H)$; $\norm{L}_{sa}$ the norm of
+the restriction to $B(H)_{sa}$; $\norm{L}_{\rm cb}$ the completely bounded norm (Kitaev, \S1.2). For positive
+unital $L$, $\norm{L}=\norm{L}_{sa}=1$; in general $\norm{L}_{sa}\le\norm{L}\le2\norm{L}_{sa}$ for
+hermiticity-preserving $L$.
+\item[Defect $\eta$.] $\eta$ denotes an upper bound on $\norm{\Phi^2-\Phi}$; $\Phi$ is then called
+$\eta$-idempotent.
+\item[Kadison's inequality.] For positive unital $\Phi$ and hermitian $a$: $\Phi(a)^2\le\Phi(a^2)$.
+\item[Spectral idempotent $P$.] For $\eta<1/4$,
+$P=\tfrac12\bigl[I+(2\Phi-I)(I-4(\Phi-\Phi^2))^{-1/2}\bigr]$, the inverse square root defined by its
+binomial series (Kitaev's $\theta(2\Phi-1)$, his Prop.~3.1). $P^2=P$, $P(1)=1$, $P$ preserves $B(H)_{sa}$,
+$\norm{P-\Phi}_{sa}\le\tfrac32((1-4\eta)^{-1/2}-1)$. $P$ need not be positive.
+\item[Range algebra $(R,\bullet)$.] $R=P(B(H)_{sa})$ with $a\bullet b=P(a\circ b)$, unit $1$, order and norm
+inherited from $B(H)_{sa}$.
+\end{description}
+
+\section{Jordan algebras}
+\begin{description}[leftmargin=1.2em]
+\item[Order-unit space.] A real vector space $V$ with a closed proper cone $V_+$ and an element $e$ such that
+for each $x$ there is $\lambda$ with $-\lambda e\le x\le\lambda e$ (Archimedean); order-unit norm
+$\norm x=\inf\{\lambda:-\lambda e\le x\le\lambda e\}$.
+\item[JB-algebra.] A real Jordan algebra (commutative, $(x^2y)x=x^2(yx)$) with unit that is a Banach space with
+$\norm{xy}\le\norm x\norm y$, $\norm{x^2}=\norm x^2$, $\norm{x^2}\le\norm{x^2+y^2}$ (Hanche-Olsen--St{\o}rmer
+[HOS], Def.~3.1.4). \textbf{JC-algebra}: a norm-closed Jordan subalgebra of some $B(K)_{sa}$, up to isometric
+isomorphism (HOS 3.1.2). \textbf{Special}: isomorphic to a JC-algebra.
+\item[Finite-dimensional JB-algebras.] Direct sums of: $H_n(\R),H_n(\C),H_n(\mathbb H)$ (hermitian matrices),
+spin factors, and the Albert algebra $H_3(\mathbb O)$ (HOS \S2.9). The Albert algebra is not special (HOS
+Cor.~2.8.5).
+\item[Spin factor $S_m$.] $\R\oplus\R^m$ with $(a,v)\circ(b,w)=(ab+\langle v,w\rangle,aw+bv)$, cone $a\ge|v|$,
+norm $|a|+|v|$ (HOS 6.1.3, 6.1.6). Its minimal faithful representation by matrices needs dimension
+$2^{\lfloor m/2\rfloor}$.
+\item[$L_x$, $U_x$, rank, frame.] $L_xy=xy$; $U_x=2L_x^2-L_{x^2}$. A Jordan frame is a family of orthogonal
+minimal idempotents summing to $e$; its size is the rank.
+\item[Peirce spaces.] For an idempotent $p$, $J_i(p)=\{x:L_px=ix\}$, $i\in\{0,\tfrac12,1\}$ (HOS 2.6).
+\end{description}
+
+\section{Approximate objects}
+\begin{defn}[$\varepsilon$-JB-algebra; ``approximate JB-algebra with defect $\varepsilon$'']
+A finite-dimensional Archimedean order-unit space $(A,A_+,e)$ with its order-unit norm and a bilinear,
+commutative product with $ex=x$ exactly, such that for all $x,y$:
+\[
+\norm{xy}\le(1+\varepsilon)\norm x\norm y,\quad
+\norm{x^2}\ge(1-\varepsilon)\norm x^2,\quad
+x^2\ge-\varepsilon\norm x^2e,\quad
+\norm{(x^2y)x-x^2(yx)}\le\varepsilon\norm x^3\norm y .
+\]
+\end{defn}
+At $\varepsilon=0$ this is exactly a finite-dimensional JB-algebra with its canonical order.
+\begin{description}[leftmargin=1.2em]
+\item[$\delta$-inclusion, $\delta$-isomorphism.] A real linear $v:J\to A$ between $\varepsilon$-JB-algebras with
+$v(e)=e$, $(1-\delta)\norm x\le\norm{v(x)}\le(1+\delta)\norm x$, $\norm{v(x)v(y)-v(xy)}\le\delta\norm x\norm y$;
+an isomorphism if bijective. Positivity of $v$ is \emph{not} part of the definition.
+\item[Factorization errors.] For positive unital $\Delta:J\to B(H)_{sa}$, $\Upsilon:B(H)_{sa}\to J$: the three
+numbers $\norm{\Delta\Upsilon-\Phi}_{sa}$, $\norm{\Upsilon\Delta-I}$, $\sup\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}$
+over unit $x,y$.
+\item[Universal constant.] A number independent of $\dim H$, of $\Phi$ and of the algebra in question.
+\end{description}
+\end{document}
