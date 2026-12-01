@@ -14,6 +14,10 @@ AlmostIdempotent/Factorization/SingletonInterpolation.lean
 AlmostIdempotent/Factorization/StateRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
 AlmostIdempotent/Factorization/TraceRepair.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean
+AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/HancheOlsenStormer.lean
 AlmostIdempotent/Inputs/McCrimmon.lean
@@ -27,11 +31,8 @@ AlmostIdempotent/Jordan/OneGenerated.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
-AlmostIdempotent/Resets/Bijective.lean
-AlmostIdempotent/Resets/DirectSum.lean
 AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
-AlmostIdempotent/Resets/Newton.lean
 AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SimplexConstruction.lean
 AlmostIdempotent/SideResult/SimplexObstruction.lean
@@ -48,7 +49,3 @@ AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/LocalTable.lean
 AlmostIdempotent/Structure/Threshold.lean
-AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
-AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean
-AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean
-AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean

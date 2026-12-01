@@ -56,6 +56,8 @@ public import AlmostIdempotent.Resets.Albert
 public import AlmostIdempotent.Resets.AlbertRotations
 public import AlmostIdempotent.Resets.Averaging
 public import AlmostIdempotent.Resets.Bijective
+public import AlmostIdempotent.Resets.Bijective.Minimum
+public import AlmostIdempotent.Resets.Bijective.NormTest
 public import AlmostIdempotent.Resets.Coordinate
 public import AlmostIdempotent.Resets.Coordinate.Augment
 public import AlmostIdempotent.Resets.Coordinate.NormBounds
@@ -70,10 +72,16 @@ public import AlmostIdempotent.Resets.CoordinateAverage.OrbitExpansion
 public import AlmostIdempotent.Resets.CoordinateAverage.OrbitLinearization
 public import AlmostIdempotent.Resets.CoordinateAverage.SignMoment
 public import AlmostIdempotent.Resets.DirectSum
+public import AlmostIdempotent.Resets.DirectSum.Center
+public import AlmostIdempotent.Resets.DirectSum.Coordinate
+public import AlmostIdempotent.Resets.DirectSum.ModelLaws
+public import AlmostIdempotent.Resets.DirectSum.OffBlock
 public import AlmostIdempotent.Resets.JordanRequirements
 public import AlmostIdempotent.Resets.Linearization
 public import AlmostIdempotent.Resets.Matrix
 public import AlmostIdempotent.Resets.Newton
+public import AlmostIdempotent.Resets.Newton.Conjugation
+public import AlmostIdempotent.Resets.Newton.Variation
 public import AlmostIdempotent.Resets.Spin
 public import AlmostIdempotent.Resets.Spin.Trace
 public import AlmostIdempotent.Structure.Anchor
