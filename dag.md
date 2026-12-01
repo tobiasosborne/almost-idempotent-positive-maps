@@ -43,7 +43,7 @@ Nothing is proved unless its row says `accepted`.
 | t2-block-merge | [⟨1⟩4⟨2⟩7, Stage 4] ‖Σ x_I‖ = (1+O(ε)) max ‖x_I‖ uniformly in number of blocks (analogue of Kitaev Lemma 9.1, Cor. 9.2), then S-reset | t2-link-dichotomy, t2-reset-sums | off path (v2); draft, not reviewed | Astra |
 | t2-adversary | [⟨1⟩4⟨2⟩8] adversary: norm-only ε-JB-algebras far from every JB-algebra in growing dimension? | — | explored, no counterexample (explore/adversary-n2.md; side results: small associator ⇒ 2500ε-iso to ℓ_∞^n; exact product ⇒ 6ε-iso; candidate twisted-Clifford families fail) | Astra |
 | **N3** | | | | |
-| t3-signed-legs | [⟨1⟩5⟨2⟩1] from a δ-isomorphism v:J→R: D₀=v, U₀=v⁻¹P give U₀D₀=I, D₀U₀=P, product error O(δ) | n1-jordan, N2 | draft (fixing after r1: FIX NEEDED) | Astra |
+| t3-signed-legs | [⟨1⟩5⟨2⟩1] from a δ-isomorphism v:J→R: D₀=v, U₀=v⁻¹P give U₀D₀=I, D₀U₀=P, product error O(δ) | n1-jordan, N2 | draft (review r2, final) | Astra |
 | t3-product-free | [⟨1⟩5⟨2⟩3] J JC, Δ,Υ positive unital, ‖ΥΔ−I‖ ≤ t ⇒ ‖Υ(Δx∘Δy)−x∘y‖ ≤ 4t | — | accepted (reviewer Opus; any unital JB-algebra J, constant 3t) | Astra |
 | t3-no-albert | [⟨1⟩5⟨2⟩2] for small η, the range algebra has no almost-isometric almost-multiplicative copy of H₃(𝕆) (non-explicit threshold) | Effros–Størmer Thm 1.4, HOS 2.8.5 | accepted (reviewer Opus; non-explicit threshold) | Astra |
 | t3-repair-comm | [⟨1⟩5⟨2⟩4] positive repair of both legs for commutative J, linear cost | t3-signed-legs | accepted (reviewer Opus; ℓ_∞^n models) | Astra |

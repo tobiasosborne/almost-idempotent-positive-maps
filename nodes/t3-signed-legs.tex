@@ -1,22 +1,27 @@
 \nodehead{t3-signed-legs}{Signed factorization through a given Jordan model}{draft}
-  {\texttt{n1-spectral}; dictionary entries for $(R,\bullet)$ and $\delta$-isomorphisms}
+  {\texttt{n1-spectral}, dictionary entry for $\delta$-isomorphisms}
 
 \begin{statement}
-Let $0\le\eta<1/4$, let $P$ be the spectral idempotent of $\Phi$, and suppose
-that $v:J\to(R,\bullet)$ is a $\delta$-isomorphism from an exact JB-algebra,
-with $0\le\delta<1$. Set $D_0=v$ with values in $\BHsa$, and
+Let $H$ be a finite-dimensional complex Hilbert space and let
+$\Phi:\BH\to\BH$ be positive, unital and linear, with
+$\norm{\Phi^2-\Phi}\le\eta\le1/16$ in the full induced map norm.
+Let $P$ be its spectral idempotent and $R=P(\BHsa)$. Suppose that
+$v:J\to(R,\bullet)$ is a $\delta$-isomorphism from an exact JB-algebra,
+with $0\le\delta<1$. For this hypothesis we use only that $v$ is a unital
+real linear bijection satisfying the defining norm and product inequalities.
+Set $D_0=v$ with values in $\BHsa$, and
 $U_0=v^{-1}P$ on $\BHsa$. These real linear maps are unital and satisfy
 \[
  U_0D_0=I_J,\qquad D_0U_0=P|_{\BHsa},\qquad
  \norm{D_0U_0-\Phi}_{sa}\le r_\eta
- :=\tfrac32\big((1-4\eta)^{-1/2}-1\big).
+ :=\tfrac32\big((1-4\eta)^{-1/2}-1\big)\le4\eta.
 \]
 Their norms and product error satisfy
 \begin{align*}
  \norm{D_0}&\le1+\delta, &
  \norm{U_0}&\le\norm{v^{-1}}\norm{P}_{sa}
        \le(1+r_\eta)/(1-\delta),\\
- \norm{U_0(D_0x\circ D_0y)-x\circ y}
+ \norm{U_0(D_0x\circ D_0y)-xy}
     &\le\delta\norm{v^{-1}}\norm x\norm y
     \le\frac{\delta}{1-\delta}\norm x\norm y
     &&(x,y\in J).
@@ -26,33 +31,34 @@ Either leg can fail to be positive.
 
 \begin{proof}
 \step{1}{1} The maps preserve the units and have the asserted compositions.
-\pf By unitality of $v$ and $P$, $D_0(e)=1$ and $U_0(1)=e$.
+\pf By \texttt{n1-spectral}, $P$ is unital and idempotent.
+Since $v(e)=1$, we have $D_0(e)=1$ and $U_0(1)=e$.
 Since $P^2=P$, $P$ fixes every $v(x)\in R$, giving $v^{-1}Pv=I_J$.
 Since $v$ maps onto $R$, $vv^{-1}P=P$ on $\BHsa$.
 
 \step{1}{2} The forward composition error and both leg norms have the stated bounds.
-\pf By step $\langle1\rangle1$ and the spectral idempotent estimate,
-$\norm{D_0U_0-\Phi}_{sa}=\norm{P-\Phi}_{sa}\le r_\eta$.
-Thus $\norm{P}_{sa}\le 1+r_\eta$ since $\norm{\Phi}_{sa}=1$.
+\pf By step $\langle1\rangle1$ and the statement of \texttt{n1-spectral},
+$\norm{D_0U_0-\Phi}_{sa}=\norm{P-\Phi}_{sa}\le r_\eta\le4\eta$.
+Since $\Phi$ is positive and unital, $\norm{\Phi}_{sa}=1$, giving
+$\norm{P}_{sa}\le 1+r_\eta$.
 The two norm inequalities for a $\delta$-isomorphism give
 $\norm{v}\le1+\delta$ and $\norm{v^{-1}}\le(1-\delta)^{-1}$.
-The norm on $R$ is inherited, so the first bound applies to $D_0$;
+The norm on $R$ is inherited, so the first bound applies to $D_0$, and
 submultiplicativity gives the estimate for $U_0$.
 
 \step{1}{3} Only the multiplicativity defect of $v$ enters the product error.
 \pf By the dictionary product on $R$,
 \[
- U_0(D_0x\circ D_0y)-x\circ y
-  =v^{-1}\big(v(x)\bullet v(y)-v(x\circ y)\big).
+ U_0(D_0x\circ D_0y)-xy
+  =v^{-1}\big(v(x)\bullet v(y)-v(xy)\big).
 \]
 The parenthesis has norm at most $\delta\norm x\norm y$.
 Applying step $\langle1\rangle2$ proves the bound.
 
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give all estimates.
-For example, for $\eta\le1/8$ one has
-$r_\eta=6\eta/[\sqrt{1-4\eta}(1+\sqrt{1-4\eta})]\le6\eta$.
 For $\delta\le1/2$ the product coefficient is at most $2\delta$.
 These constants are independent of $H$, $\Phi$ and $J$.
+The example in the following remark shows that either leg can fail positivity.
 \end{proof}
 
 \begin{remark}
@@ -63,9 +69,13 @@ For $0<s<1/10$ set
 $N(x)=(s(x_2-x_3),0,0)$ and $v=I+N$.
 Since $N(1)=0$, $N^2=0$ and $\norm N=2s$, $v$ is unital with inverse
 $I-N$ and distorts norms by at most $2s\norm x$.
-Expanding $v(x)v(y)-v(xy)$ gives $N(x)y+xN(y)-N(xy)+N(x)N(y)$,
-of norm at most $(6s+4s^2)\norm x\norm y$. Thus one can take
-$\delta=6s+4s^2$. The positive coordinate vector $e_3$ has
+The bilinear defect $v(x)v(y)-v(xy)$ attains its norm on sign vectors
+$x,y$, since each unit cube is their convex hull. Only its first coordinate
+can be nonzero. Its term linear in $s$ is
+$s[(x_1-x_3)(y_1-y_3)-(x_1-x_2)(y_1-y_2)]$.
+For sign vectors each of the two products is either $0$ or $4x_1y_1$.
+The quadratic term is $s^2(x_2-x_3)(y_2-y_3)$, of magnitude at most $4s^2$.
+Thus one can take $\delta=4s+4s^2$. The positive coordinate vector $e_3$ has
 $(D_0e_3)_1=-s$, and the positive diagonal input $e_2$ has
 $(U_0e_2)_1=-s$.
 \end{remark}
