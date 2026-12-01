@@ -75,3 +75,6 @@ AlmostIdempotent/Structure/Maximal.lean
 AlmostIdempotent/Structure/MixedProjection.lean
 AlmostIdempotent/Structure/NormTest.lean
 AlmostIdempotent/Structure/Threshold.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean

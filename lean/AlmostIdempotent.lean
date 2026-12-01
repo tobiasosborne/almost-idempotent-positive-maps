@@ -114,3 +114,12 @@ public import AlmostIdempotent.SideResult.SpinObstruction
 public import AlmostIdempotent.SideResult.Theorem
 public import AlmostIdempotent.Inputs.EvenTangentField
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
+public import AlmostIdempotent.ForMathlib.Topology.Matrix.OddFamily
+public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.SignSymbol
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialLoop
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.ProjectionClutch
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialIndex
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.Divisibility
+public import AlmostIdempotent.Topology.MatrixPencil
+public import AlmostIdempotent.Topology.DivisionDimensions

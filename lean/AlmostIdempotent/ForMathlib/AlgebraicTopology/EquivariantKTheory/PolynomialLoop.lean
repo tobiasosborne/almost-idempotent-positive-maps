@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.SignSymbol
-public import Mathlib.Algebra.Polynomial.Roots
+public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
 
 /-!
 # Polynomial loops with monomial boundary values
@@ -59,7 +59,7 @@ noncomputable def PolynomialLoop.invariantZeros {d k : ℕ} {s t : Fin k → Boo
   classical
   let M : Matrix (Fin k) (Fin k) ℂ[X] := fun i j =>
     invariantEntry (P.entry 0 i j) (s j) (t i)
-  exact (M.det.roots.filter (fun z => ‖z‖ < 1)).card
+  exact M.det.unitDiskRoots.card
 
 /-- Flatten the last circle at the boundary, approximate uniformly by finite Fourier
 series and clear negative powers. -/
