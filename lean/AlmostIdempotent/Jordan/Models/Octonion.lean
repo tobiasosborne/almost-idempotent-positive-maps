@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Tobias Osborne. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tobias Osborne
 -/
 module
 
 public import Mathlib.Algebra.Quaternion
-public import Mathlib.Data.Real.Star
+public import Mathlib.Basic.Real.Star
 
 /-!
 # The octonions

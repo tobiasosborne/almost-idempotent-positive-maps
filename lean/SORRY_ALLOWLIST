@@ -1,0 +1,5 @@
+AlmostIdempotent/Jordan/Models/HermMat.lean
+AlmostIdempotent/Jordan/Models/Octonion.lean
+AlmostIdempotent/Jordan/Models/SpinFactor.lean
+AlmostIdempotent/Main.lean
+AlmostIdempotent/N1/Defs.lean
