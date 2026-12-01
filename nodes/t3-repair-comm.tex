@@ -1,0 +1,122 @@
+\nodehead{t3-repair-comm}{Positive factorization through a commutative range model}{draft}
+{\texttt{t3-signed-legs}, \texttt{t3-product-free}, dictionary entries for the spectral idempotent and $\delta$-isomorphism}
+
+\begin{statement}
+Let $0\le\eta<1/4$, let $\Phi$ be positive, unital and $\eta$-idempotent,
+and suppose $v:J\to(R,\bullet)$ is a $\delta$-isomorphism for $J=\ell_\infty^n(\R)$.
+There are positive unital $\Delta:J\to\BHsa$ and $\Upsilon:\BHsa\to J$
+whose three dictionary factorization errors are each at most $84(\eta+\delta)$,
+uniformly in $n$ and $\dim H$.
+\end{statement}
+\begin{proof}
+\step{1}{1} It suffices to treat $s=\eta+\delta<1/32$.
+\pf For $s\ge1/32$ take $\Delta(x)=x_1 1$ and
+$\Upsilon(a)=(\tr(a)/\dim H)1_J$. Both maps are positive unital contractions.
+The contractivity of $\Phi$ and of the two Jordan products then bounds each
+of the three errors by $2\le64s$.
+
+\step{1}{2} Put $r=\norm{P-\Phi}_{sa}$, $D_0=v$ and $U_0=v^{-1}P$.
+Then $r\le4\eta$, $\norm{D_0}\le1+\delta$, and $\norm{U_0}\le1+5s$.
+Both maps preserve the unit and satisfy $U_0D_0=I_J$ and $D_0U_0=P$.
+\pf The dictionary bound on $r$ rationalizes to
+$6\eta/[\sqrt{1-4\eta}(1+\sqrt{1-4\eta})]\le4\eta$ since $1-4\eta\ge7/8$.
+The signed composition identities are those of \texttt{t3-signed-legs}.
+The near-isometry of $v$ and $\norm{P}_{sa}\le1+r$ give
+$\norm{U_0}\le(1+r)/(1-\delta)$, whose excess over one is bounded by
+$(r+\delta)/(1-\delta)\le5s$.
+
+\step{1}{3} There is a positive encoder $D_1$ with
+$\norm{D_1-D_0}\le a$, where $a=\delta+r(1+\delta)^2\le5s$.
+
+\step{2}{1} For independent uniform signs $\sigma_i$ set
+$\sigma=(\sigma_1,\ldots,\sigma_n)$. With coordinatewise multiplication in $J$,
+\[
+  D_1(x)=\mathbb E_\sigma\,\Phi\big(D_0(x\sigma)\circ D_0(\sigma)\big)
+        =\sum_{i=1}^n x_i\Phi\big(D_0(e_i)^2\big).
+\]
+\pf Expand the Jordan product bilinearly and use
+$\mathbb E\sigma_i\sigma_j=\mathbf 1_{i=j}$. Each ambient hermitian square
+is positive and $\Phi$ preserves positivity, so $D_1(x)\ge0$ for $x\ge0$.
+
+\step{2}{2} Each integrand in the first expression differs from $D_0(x)$ by
+at most $a\norm{x}$.
+\pf The product inequality for the $\delta$-isomorphism applied to
+$x\sigma$ and $\sigma$ gives
+\[
+  \norm{P\big(D_0(x\sigma)\circ D_0(\sigma)\big)-D_0(x)}
+  \le\delta\norm{x},
+\]
+since $(x\sigma)\sigma=x$. Replacing $P$ by $\Phi$ costs at most
+$r(1+\delta)^2\norm{x}$ by the ambient Jordan product bound.
+Averaging preserves this norm bound. Step $\langle1\rangle 2$ and
+$4(33/32)^2<5$ give $a\le5s$.
+
+\step{1}{4} There is a positive unital encoder $\Delta$ with
+$\norm{\Delta-D_0}\le15s$.
+\pf Set $g=D_1(1_J)$. Step $\langle1\rangle 3$ gives
+$(1-a)1\le g\le(1+a)1$ with $a\le5s<1/2$. Hence
+$\Delta(x)=g^{-1/2}D_1(x)g^{-1/2}$ is positive and unital.
+Applying $\Delta$ to $-1_J\le x\le1_J$ shows it is contractive.
+Use $D_1(x)=g^{1/2}\Delta(x)g^{1/2}$ and subtract $\Delta(x)$ one factor at a time to obtain
+\[
+  \norm{D_1-\Delta}
+  \le\norm{g^{1/2}-1}(1+\norm{g^{1/2}})
+  \le a\,\frac{1+\sqrt{1+a}}{1+\sqrt{1-a}}\le2a .
+\]
+The middle bound follows by rationalizing the square root on $[1-a,1+a]$.
+The final inequality uses $a\le1/2$. Adding $\norm{D_1-D_0}$ gives $3a\le15s$.
+
+\step{1}{5} There is a positive unital decoder $\Upsilon$ with
+$\norm{\Upsilon-U_0}\le5s$.
+\pf Write the $i$th coordinate of $U_0$ as
+$a'\mapsto\tr(Y_i a')$ with $Y_i$ hermitian. Unitality gives $\tr Y_i=1$.
+Its functional norm on $\BHsa$ is $\tr|Y_i|$ by the spectral decomposition,
+with equality attained at $\operatorname{sgn}(Y_i)$. Thus
+$2m_i=\tr|Y_i|-1\le5s$ for $m_i=\tr\big((Y_i)_-\big)$, the trace of the negative part.
+Define $\Upsilon$ by the coordinate densities $Z_i=(Y_i)_+/(1+m_i)$.
+They are positive of trace one. Orthogonality of the positive and negative
+parts gives $\tr|Z_i-Y_i|=2m_i$. The norm of a map into $\ell_\infty^n$
+is the maximum of its coordinate norms, giving the asserted estimate.
+
+\step{1}{6} The first two errors are at most $25s$ and $21s$, respectively.
+\pf Use the signed identities in $\langle1\rangle 2$ and the contractivity of
+both repaired maps. Adding and subtracting $D_0\Upsilon$ in the first
+composition and $\Upsilon D_0$ in the second gives
+\begin{align*}
+ \norm{\Delta\Upsilon-\Phi}_{sa}
+ &\le\norm{\Delta-D_0}+\norm{D_0}\norm{\Upsilon-U_0}+r
+ \le 15s+6s+4s,\\
+ \norm{\Upsilon\Delta-I_J}
+ &\le\norm{\Delta-D_0}+\norm{\Upsilon-U_0}\norm{D_0}
+ \le 15s+6s .
+\end{align*}
+Here $(1+\delta)5s\le6s$.
+
+\qedstep{1} \pf Real diagonal matrices realize $J$ as a JC-algebra. Apply
+\texttt{t3-product-free} to the positive unital legs of steps
+$\langle1\rangle 4$--$5$ with $t=21s$. The mixed Jordan product error is at
+most $4t=84s$. Together with steps $\langle1\rangle 1$ and $6$, this gives
+the stated uniform bound.
+\end{proof}
+
+\begin{remark}
+The sum of the unnormalized effects can differ from the unit at arbitrarily
+small defect. Take $\Phi$ to be diagonal extraction on $M_2$ with diagonal
+output, so $P=\Phi$. Identify $R$ with $\ell_\infty^2$ and put
+$v(x_1,x_2)=(x_1,hx_1+(1-h)x_2)$ for $0<h<1/4$. This is a unital
+bijection with $\norm{v-I}\le2h$. The only product error occurs in the
+second coordinate and has magnitude
+$h(1-h)|(x_1-x_2)(y_1-y_2)|\le4h\norm{x}\norm{y}$. Thus $v$ is a
+$4h$-isomorphism, yet $D_1(1_J)=(1,h^2+(1-h)^2)$.
+\end{remark}
+
+\begin{remark}
+For a row-stochastic input $Q$, Theorem~3 of \emph{Almost-Idempotent
+Stochastic Maps via Kitaev Factorization} gives a factorization of its
+diagonal lift with errors at most $K\eta$ at every matrix level.
+Theorem~1 there gives an exact stochastic idempotent within
+$(K+4\sqrt{2K})\sqrt\eta$ of $Q$, with sharp uniform exponent $1/2$.
+Here the input acts on the full matrix algebra, and commutativity is assumed
+of the supplied range model. The conclusion concerns the three
+self-adjoint factorization errors for that model.
+\end{remark}

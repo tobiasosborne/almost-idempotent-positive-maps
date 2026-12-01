@@ -1,0 +1,64 @@
+\nodehead{t2-idempotent}{A first exact idempotent}{draft}
+{dictionary entries on order-unit spaces and $\varepsilon$-JB-algebras}
+\begin{statement}
+Let $A$ be an $\varepsilon$-JB-algebra with $\dim A>1$ and
+$0\le\varepsilon<1/2$. There are nonzero elements $p,q$ with
+$p+q=e$, $p^2=p$, $q^2=q$, and $pq=0$.
+Put $d_\varepsilon=((1-\varepsilon)^{-1/2}-1)/2$. For $r=p,q$ one has
+\[
+ (1+\varepsilon)^{-1}\le\norm r\le 1+d_\varepsilon,
+ \qquad -d_\varepsilon e\le r\le(1+d_\varepsilon)e.
+\]
+There are complementary elements of the order interval $[0,e]$ within
+$d_\varepsilon$ of $p,q$, respectively.
+\end{statement}
+\begin{proof}
+\step{1}{1} There is a nonscalar $v$ with $v^2\in\R e+\R v$.
+\pf Choose a linear complement $V$ of $\R e$ and project $A$ onto $V$
+along $\R e$ by $\pi$. Equip $V$ with an auxiliary inner product.
+On its unit sphere $S$ set
+\[
+ F(v)=\pi(v^2)-\ip{\pi(v^2)}{v}v .
+\]
+\step{2}{1} $F$ is a continuous even tangent field on $S$.
+\pf Bilinearity gives continuity in finite dimension and $(-v)^2=v^2$.
+The two sign changes in the last term cancel. That term subtracts the
+component parallel to $v$, so $F(v)\perp v$.
+\step{2}{2} $F$ vanishes somewhere.
+\pf If $\dim V=1$, then $v^\perp=\{0\}$ in $V$. Otherwise $S$ is a sphere
+of dimension $n=\dim V-1\ge1$. If $F$ never vanished, its normalization
+in the auxiliary norm would give an even map $f:S\to S$ with $f(v)\perp v$.
+The maps $v\mapsto\cos(t)v+\sin(t)f(v)$, $0\le t\le\pi/2$, would be a
+homotopy in $S$ from the identity to $f$, so $f$ would have mod-two degree
+one. But evenness gives $f=\bar f\circ c$ for the antipodal quotient
+$c:S\to\mathbb RP^n$. The image under $c$ of the mod-two fundamental
+class is zero. Indeed, lift a triangulation of $\mathbb RP^n$ to the double
+cover. The sum of all top simplices upstairs maps to twice the sum
+downstairs. Hence $f$ induces zero on top mod-two homology, a contradiction.
+\qedstep{2} \pf At a zero, $\pi(v^2)$ is a multiple of $v$, hence
+$v^2=\alpha e+\beta v$ with real $\alpha,\beta$. Since $v\in S\subset V$,
+$v$ is nonscalar.
+\step{1}{2} $A$ contains a nonscalar $s$ with $s^2=e$.
+\pf For $v$ from step $\langle1\rangle1$, set $y=v-\beta e/2$.
+Bilinearity and the exact unit give $y^2=\kappa e$ with
+$\kappa=\alpha+\beta^2/4$. The order-unit norm has $\norm e=1$, and the
+square-norm and square-positivity axioms give
+\[
+ |\kappa|\ge(1-\varepsilon)\norm y^2,\qquad
+ \kappa\ge-\varepsilon\norm y^2.
+\]
+Since $y$ is nonscalar and $1-\varepsilon>\varepsilon$, these force
+$\kappa>0$. Take $s=y/\sqrt\kappa$.
+\step{1}{3} $p=(e+s)/2$ and $q=(e-s)/2$ satisfy the stated identities
+and estimates.
+\pf Expanding their products using $s^2=e$ gives $p^2=p$, $q^2=q$,
+$pq=0$. Nonscalarity of $s$ gives $p,q\ne0$. For either $r=p,q$,
+$\norm r=\norm{r^2}\le(1+\varepsilon)\norm r^2$ gives the lower norm
+bound. Applied to $s$, the lower square-norm bound gives
+$\norm s\le(1-\varepsilon)^{-1/2}$. The two order bounds and the upper
+norm bound follow from $-\norm{s}e\le s\le\norm{s}e$.
+\qedstep{1} \pf The pair $(e\pm\sqrt{1-\varepsilon}\,s)/2$ sums to $e$
+and lies in $[0,e]$ by step $\langle1\rangle3$. The distance to the
+respective idempotent is $(1-\sqrt{1-\varepsilon})\norm{s}/2
+\le d_\varepsilon$. All bounds use only $\varepsilon$.
+\end{proof}

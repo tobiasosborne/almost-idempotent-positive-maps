@@ -1,0 +1,143 @@
+\nodehead{s-simplex}{The simplex channel and positive idempotents}{draft}
+  {\texttt{s-corner}, dictionary entries on map norms and the spectral idempotent}
+\begin{statement}
+For each $n\ge256$ there is an entanglement-breaking UCP map
+$\Psi_n:M_{n-1}\to M_{n-1}$ with $\norm{\Psi_n^2-\Psi_n}_{\rm cb}\le2/n$.
+Every positive unital idempotent $E$ on $M_{n-1}$ satisfies
+$\norm{\Psi_n-E}\ge\norm{\Psi_n-E}_{sa}\ge1/64$.
+\end{statement}
+\begin{proof}
+\step{1}{1} The regular simplex gives a channel with cb defect at most $2/n$.
+\pf Write $m=n-1$, let $p$ be the orthogonal projection in $\C^n$ onto
+$H=(1,\ldots,1)^\perp$, and identify $B(H)$ with $M_m$. For the standard
+basis vectors $e_i$, set $u_i=\sqrt{n/m}\,pe_i$ and $q_i=u_i u_i^*$.
+Since $\ip{pe_i}{pe_j}=\delta_{ij}-1/n$, the $u_i$ are unit vectors with
+$\ip{u_i}{u_j}=-1/m$ for $i\ne j$. Compression of
+$\sum_i e_i e_i^*=I_n$ gives $(m/n)\sum_iq_i=1_H$.
+
+\step{2}{1} Define $A:\ell_\infty^n(\C)\to B(H)$ and
+$B:B(H)\to\ell_\infty^n(\C)$ by
+\[
+ A(t)=p\,\operatorname{diag}(t)\,p|_H=\frac mn\sum_i t_iq_i,
+ \qquad B(X)_i=u_i^*Xu_i,\qquad \Psi_n=AB .
+\]
+\pf At every matrix level $A$ compresses a block diagonal operator and
+each coordinate of $B$ compresses to the corresponding vector subspace
+$\C^k\otimes\C u_i$ at level $k$. Thus both maps are unital, completely
+positive and completely contractive. The trace adjoint of $AB$ measures
+the effects $(m/n)q_i$ and prepares the states $q_i$, so $AB$ is
+entanglement breaking.
+
+\step{2}{2} For $D=BA$, one has $\norm{I-D}_{\rm cb}=2/n$.
+\pf Its coefficients $D_{ij}=(m/n)|u_i^*u_j|^2$ equal $m/n$ on the
+diagonal and $1/(mn)$ elsewhere. Each row of $I-D$ has absolute sum
+$1/n+m/(mn)=2/n$. This bounds the norm at every matrix level since
+the input norm is the maximum of the $n$ block norms. The signs in any
+one row attain the bound at level one. Therefore
+$\norm{\Psi_n^2-\Psi_n}_{\rm cb}=\norm{A(D-I)B}_{\rm cb}\le2/n$.
+
+\step{1}{2} The spectral idempotent $P=AD^{-1}B$ has real rank $n$
+on $B(H)_{sa}$ and $\norm{P-\Psi_n}_{\rm cb}\le 2/(n-2)$.
+\pf By step $\langle1\rangle1$, the Neumann series gives
+$\norm{D^{-1}-I}_{\rm cb}\le(2/n)/(1-2/n)$. Composing with $A,B$
+gives the claimed bound. Since $BA=D$ is invertible, $A$ is injective
+and $P$ fixes its image, with kernel $\ker B$. In particular $P$ is
+idempotent and $P(B(H)_{sa})=A(\R^n)$, of real dimension $n$.
+On $\ker B$ the channel vanishes, and on $A(\C^n)$ it is conjugate
+via $A$ to $D=(1-1/m)I+(1/m)\Pi$, where $\Pi$ averages the
+coordinates. Its eigenvalues there are $1$ and $1-1/m>1/2$.
+On this eigenspace decomposition the dictionary's spectral idempotent
+is $0$ at $0$ and $1$ at both eigenvalues above $1/2$,
+as follows by evaluating its scalar formula. Hence it equals $P$.
+
+\step{1}{3} Suppose a positive unital idempotent $E$ satisfies
+$s=\norm{\Psi_n-E}_{sa}<1/64$. Its real range $J=E(B(H)_{sa})$
+has dimension $n$ and admits a concrete corner representation.
+\pf By step $\langle1\rangle2$,
+$\norm{P-E}_{sa}\le2/(n-2)+s<1$. If $x=Px$ and $Ex=0$, then
+$\norm x\le\norm{P-E}_{sa}\norm x$ forces $x=0$. Interchanging $P$
+and $E$ gives the reverse injection of ranges, proving the dimension claim.
+Give $J$ the product $x\bullet y=E(x\circ y)$. By \texttt{s-corner},
+with $e$ the support of the normalized trace composed with $E$,
+$\pi(x)=exe$ embeds $J$ isometrically and unitally as a Jordan
+subalgebra $C$ of $B(eH)_{sa}$. This identifies the inherited orders
+as well: in either space $0\le a\le1$ exactly when
+$\norm{2a-1}\le1$, and scaling gives the entire cone.
+
+\step{1}{4} Put $v=EA|_{\R^n}:\ell_\infty^n(\R)\to J$,
+$f=B|_J:J\to\ell_\infty^n(\R)$ and $r=s+4/n<1/32$.
+For contractions $x,y,z\in J$,
+\[
+ (1-r)\norm{(x\bullet y)\bullet z-x\bullet(y\bullet z)}\le24r .
+\]
+
+\step{2}{1} Both $v$ and $f$ are positive unital contractions,
+and $\norm{vf-I_J},\norm{fv-I}\le r$.
+\pf Positivity and contractivity follow from the inherited orders and
+order-unit norms. On $J$, $vf-I_J=E(\Psi_n-E)|_J$ has norm at most $s$.
+On $\R^n$, $fv-I=B(E-\Psi_n)A+D^2-I$ has norm at most $s+4/n$ since
+$\norm{D+I}\le2$ and $\norm{D-I}=2/n$. In particular
+$\norm{fw}_\infty\ge(1-r)\norm w$ for every $w\in J$.
+
+\step{2}{2} Writing $x^{[2]}=x\bullet x$, one has
+$0\le f(x^{[2]})-(fx)^2\le3r1$ for every contraction $x\in J$.
+\pf Identify $J$ with $C$ by step $\langle1\rangle3$. For either
+map $T=f,v$ and a spectral decomposition $a=\sum_j\lambda_j h_j$
+in its concrete domain, the projections $h_j$ belong to the domain
+by real polynomial interpolation in $a$. The effects $T(h_j)$ sum
+to the unit. With $b=T(a)$, the difference $T(a^2)-b^2$ in the
+concrete codomain equals $\sum_j(\lambda_j1-b)T(h_j)(\lambda_j1-b)\ge0$.
+This gives $(fx)^2\le f(x^{[2]})$ and $v((fx)^2)\ge(vfx)^{[2]}$.
+Since $vfx$ and $x$ are contractions within $r$, their squares in the
+corner differ in norm by at most $2r$, by expanding the difference
+of squares. Applying $f$ now gives
+\[
+ f(x^{[2]})-2r1\le fv((fx)^2)\le (fx)^2+r1 ,
+\]
+where the last inequality uses step $\langle2\rangle1$.
+
+\step{2}{3} The bilinear error $f(x\bullet y)-(fx)(fy)$ has norm at most
+$6r$ on contractions.
+\pf Polarization expresses this error as one quarter of the difference
+of the square errors at $x+y$ and $x-y$. Homogeneity in step
+$\langle2\rangle2$ bounds each by $3r\cdot 2^2$. Products of
+contractions are contractions in the concrete corner. Applying the
+bilinear bound twice gives
+$\norm{f((x\bullet y)\bullet z)-(fx)(fy)(fz)}_\infty\le12r$,
+and the same bound holds for $f(x\bullet(y\bullet z))$. Subtract
+and apply the lower bound on $f$ from step $\langle2\rangle1$ to
+obtain step $\langle1\rangle4$.
+
+\step{1}{5} All elements of the concrete algebra $C$ commute as operators.
+\pf Otherwise, for some $a,b\in C$ a spectral projection $h$ of $a$
+fails to commute with $b$ (use the spectral expansion of $a$).
+As in step $\langle1\rangle4$, $h\in C$. The symmetry $u=2h-e\in C$
+satisfies $u^2=e$ and $ubu=2u\circ(u\circ b)-b\in C$. Since $u$ fails
+to commute with $b$, the element $c=b-ubu$ is nonzero. Moreover
+$ucu=-c$, so $u\circ c=0$. Set $z=c/\norm c$. The contractions
+$u,u,z$ have associator $(u\circ u)\circ z-u\circ(u\circ z)=z$ of
+norm one. Pulling back by $\pi$ in step $\langle1\rangle3$ and applying
+step $\langle1\rangle4$ would give $1\le25r<25/32$.
+
+\qedstep{1} \pf Take the joint spectral projections of a real basis of $C$,
+keeping only the nonzero ones. By step $\langle1\rangle5$ these are
+products of commuting spectral projections in $C$, so they belong to
+$C$ (the Jordan product equals their ordinary product). They are
+pairwise orthogonal, hence linearly independent, and they span $C$
+since each basis element is scalar on each joint spectral subspace.
+There are therefore $\dim_{\R} C=n$ nonzero orthogonal projections on
+$eH$, which requires $n\le\dim_{\C} eH\le n-1$. This contradicts
+$s<1/64$. The full induced norm dominates its self-adjoint restriction,
+giving both asserted inequalities.
+\end{proof}
+
+\begin{remark}
+This is Tian's simplex channel on $M_m$, with $m=n-1$
+(\emph{Almost-idempotent quantum channels need not be close to
+idempotent channels}, equations~(9)--(12)).
+Tian's Theorem~1.1 gives its exact cb defect $2(m^2-m-1)/m^3$
+and, for UCP idempotents, distance at least
+$\min\{2/3,(m-1)/(m+1)\}$ in the full induced norm.
+The $1/64$ bound here applies to every positive unital idempotent
+and already holds on self-adjoint inputs.
+\end{remark}

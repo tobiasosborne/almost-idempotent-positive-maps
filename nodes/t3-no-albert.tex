@@ -1,0 +1,88 @@
+\nodehead{t3-no-albert}{Exclusion of Albert summands}{draft}{Dictionary entries on the spectral idempotent, range algebra, and $\delta$-inclusion; Effros--St{\o}rmer, Thm.~1.4(1); Hanche-Olsen--St{\o}rmer (HOS), Cor.~2.8.5}
+
+\begin{statement}
+There are universal, non-explicit constants $0<\eta_1<1/4$ and
+$0<\delta_1\le 1/2$ with the following property.
+Let $\Phi$ be positive and unital on $B(H)$ with
+$\norm{\Phi^2-\Phi}\le\eta\le\eta_1$, and put $F=H_3(\Oc)$.
+There is no dictionary $\delta_1$-inclusion $F\to(R,\bullet)$.
+Moreover, if a JB-algebra $J$ is $\delta$-isomorphic to $(R,\bullet)$
+with $0\le\delta\le\delta_1$, then $J$ has no direct summand isomorphic
+to $F$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} There exist $\eta_1\in(0,1/4)$ and $\gamma>0$ such that
+for $\eta\le\eta_1$ there is no real linear $u:F\to R$ satisfying, for all $x,y\in F$,
+\[
+  \tfrac12\norm{x}\le\norm{u(x)}\le2\norm{x},\qquad
+  \norm{u(x)\bullet u(y)-u(x\circ y)}\le\gamma\norm{x}\norm{y}.
+\]
+This claim imposes no condition on $u(1_F)$.
+\pf Suppose the claim fails. For each $k\ge1$, take a counterexample
+with $\eta_k\le 1/(8k)$ and product error constant $1/k$. Write
+$\Phi_k,P_k,R_k,\bullet_k,u_k$ for its maps, range, product and embedding.
+
+\step{2}{1} The maps $\Phi_k$ induce a positive unital projection $E$ on
+a unital $C^*$-algebra $B$.
+\pf Fix a free ultrafilter $\mathcal U$ on $\mathbb N$. Take the norm
+ultraproduct $B$ of the $B(H_k)$, the $C^*$-algebra of bounded sequences
+modulo its closed two-sided ideal of sequences with $\lim_{\mathcal U}\norm{a_k}=0$.
+Since $\norm{\Phi_k}=1$, the formula $E([a_k])=[\Phi_k(a_k)]$
+descends to the quotient. It preserves the unit. Each positive $b\in B$
+has a positive representative: lift $b^{1/2}$ to $(c_k)$ and use $(c_k^*c_k)$.
+Coordinatewise positivity therefore gives $E(b)\ge0$.
+Finally $\norm{(\Phi_k^2-\Phi_k)(a_k)}\le\eta_k\sup_j\norm{a_j}\to0$,
+so $E^2=E$.
+
+\step{2}{2} There is an injective Jordan homomorphism
+$u:F\to E(B_{sa})$ for the range product $r*s=E(r\circ s)$.
+\pf For any bounded self-adjoint sequence $(a_k)$, the dictionary's bound
+\[
+  \norm{P_k-\Phi_k}_{sa}\le\tfrac32\big((1-4\eta_k)^{-1/2}-1\big)\longrightarrow0
+\]
+gives $E([a_k])=[P_k(a_k)]$. Set $u(x)=[u_k(x)]$.
+The upper bound in $\langle1\rangle1$ makes this real linear map
+well-defined. Since $P_k u_k(x)=u_k(x)$, its values are fixed by $E$.
+The ultraproduct norm gives $\norm{u(x)}=\lim_{\mathcal U}\norm{u_k(x)}
+\ge\norm{x}/2$. For fixed $x,y$, the sequence $u_k(x)\circ u_k(y)$
+is self-adjoint and bounded by $4\norm{x}\norm{y}$. Thus
+\[
+  u(x)*u(y)=[P_k(u_k(x)\circ u_k(y))]
+      =[u_k(x\circ y)]=u(x\circ y),
+\]
+where the middle equality uses the error $\norm{x}\norm{y}/k$.
+
+\step{2}{3} This embedding contradicts the exceptionality of $F$.
+\pf In a faithful unital Hilbert space representation of $B$, its
+self-adjoint part is a unital JC-algebra. The restriction of $E$ to that
+part is a positive unital projection by $\langle2\rangle1$.
+Effros--St{\o}rmer, Thm.~1.4(1), applies to precisely these hypotheses
+and represents $E(B_{sa})$ with product $*$ as a JC-algebra.
+Composing with $u$ from $\langle2\rangle2$ embeds $F$ into an
+associative operator algebra equipped with its symmetrized product.
+HOS, Cor.~2.8.5, excludes such an embedding. This proves $\langle1\rangle1$.
+
+\step{1}{2} Take $\delta_1=\min\{1/2,\gamma/8\}$ with the thresholds
+from $\langle1\rangle1$. A dictionary $\delta_1$-inclusion would satisfy
+both bounds in that step, which gives the first assertion.
+\pf Indeed, $1-\delta_1\ge1/2$, $1+\delta_1\le2$, and $\delta_1\le\gamma$.
+
+\qedstep{1} Suppose $J=F\oplus J'$ as a JB direct sum. The map
+$i:F\to J$, $i(x)=(x,0)$, is an isometric Jordan embedding by the maximum
+norm and coordinatewise product. A dictionary $\delta$-isomorphism
+$v:J\to R$ would give $u=vi$ satisfying $\langle1\rangle1$, even when
+$i(1_F)\ne1_J$.
+\pf Restriction along $i$ preserves the two norm bounds and the product
+error. If the isomorphism is given in the reverse direction $w:R\to J$,
+use $v=w^{-1}$. Its lower and upper norm bounds are $(1+\delta)^{-1}$
+and $(1-\delta)^{-1}$, respectively. For $a,b\in J$, apply $v$ to the
+product error for $w$ at $v(a),v(b)$ to obtain
+\[
+ \norm{v(a)\bullet v(b)-v(a\circ b)}
+ \le \delta(1-\delta)^{-3}\norm{a}\norm{b}.
+\]
+For $\delta\le\delta_1$ these norm bounds lie in $[1/2,2]$ and the
+error constant is at most $8\delta_1\le\gamma$. In either direction
+$\langle1\rangle1$ gives the contradiction, independently of $H$, $\Phi$ and $J'$.
+\end{proof}

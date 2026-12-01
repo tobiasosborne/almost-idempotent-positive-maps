@@ -1,0 +1,110 @@
+\nodehead{n1-jordan}{The projected Jordan identity}{draft}
+  {\texttt{n1-spectral}, \texttt{n1-holes}, dictionary (range algebra and $\varepsilon$-JB-algebra)}
+
+\begin{remark}[Interface]
+For contractions $r,s,b,u\in R$, write $h_{r,s}=(I-P)(r\circ s)$.
+The two estimates used from \texttt{n1-holes}, for $0\le\eta\le1/16$, are
+\[
+  \norm{P(b\circ h_{r,s})}\le C_1\eta,\qquad
+  \norm{P(u\circ(b\circ h_{r,s}))}\le C_2\eta
+  \qquad(C_1=78,\ C_2=140).
+\]
+The right Jordan word also produces $P(h_{a,a}\circ h_{a,b})$.
+Step $\langle1\rangle2$ bounds this term using only \texttt{n1-spectral} and positivity.
+\end{remark}
+
+\begin{statement}
+Let $\Phi$ be positive and unital on $B(H)$, with $\dim H<\infty$ and
+$\norm{\Phi^2-\Phi}\le\eta\le1/16$. For all $a,b\in R$,
+\[
+ \norm{((a\bullet a)\bullet b)\bullet a-(a\bullet a)\bullet(b\bullet a)}
+ \le 485\eta\norm a^3\norm b .
+\]
+With its inherited order, unit and norm, $(R,\bullet)$ is an
+$\varepsilon$-JB-algebra with $\varepsilon\le485\eta$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Put $\delta=\norm{P-\Phi}_{sa}\le4\eta\le1/4$ by
+\texttt{n1-spectral}. For a range contraction $r$ and any state
+$\omega=\rho\Phi$ on $B(H)$, one has
+$\omega(h_{r,r}^{\,2})\le5\delta$.
+
+\step{2}{1} For $q=-h_{r,r}=P(r^2)-r^2$,
+\[
+ -3\delta 1\le q\le(1+\delta)1,\qquad
+ \abs{\omega(q)}\le\delta(1+\delta).
+\]
+\pf The lower bound is the square estimate $P(r^2)\ge r^2-3\delta 1$ in
+\texttt{n1-spectral} (Kadison's inequality with $\norm{\Phi r-r}\le\delta$).
+The upper bound follows from $0\le\Phi(r^2)\le1$ and
+$\norm{P(r^2)-\Phi(r^2)}\le\delta$. Thus $\norm q\le1+\delta$.
+Since $Pq=0$, $\norm{\Phi q}\le\delta\norm q$.
+
+\step{2}{2} On the spectral interval from step $\langle2\rangle1$,
+$(t+3\delta)(1+\delta-t)\ge0$.
+\pf Applying the resulting quadratic inequality to $q$ and then applying
+$\omega$ gives
+\[
+ \omega(q^2)\le(1-2\delta)\omega(q)+3\delta(1+\delta)
+ \le4\delta(1+\delta)\le5\delta .
+\]
+
+\step{1}{2} For range contractions $a,b$,
+$\norm{P(h_{a,a}\circ h_{a,b})}\le52\eta$.
+\pf For each state $\omega=\rho\Phi$, the real form
+$(x,y)\mapsto\omega(x\circ y)$ on hermitians is positive semidefinite,
+so Cauchy--Schwarz applies and $\omega(x^2)^{1/2}$ is a seminorm.
+For $r_{\pm}=(a\pm b)/2$ bilinearity gives
+$h_{a,b}=h_{r_+,r_+}-h_{r_-,r_-}$. Both $r_{\pm}$ are contractions,
+so step $\langle1\rangle1$ gives $\omega(h_{a,b}^2)^{1/2}\le2\sqrt{5\delta}$.
+Cauchy--Schwarz now gives
+$\abs{\omega(h_{a,a}\circ h_{a,b})}\le10\delta$. Supremizing over $\rho$
+bounds the norm of the hermitian $\Phi(h_{a,a}\circ h_{a,b})$.
+Replacing $\Phi$ by $P$ adds at most
+$\delta(1+\delta)(2+\delta)\le3\delta$, since
+$\norm{h_{a,a}}\le1+\delta$ by step $\langle2\rangle1$ and
+$\norm{h_{a,b}}\le1+\norm P_{sa}\le2+\delta$. Thus the total is
+at most $13\delta\le52\eta$.
+
+\step{1}{3} For contractions $a,b\in R$, put $p=P(a^2)$ and $v=P(a\circ b)$.
+Both lie in $R$ and have norm at most $1+\delta\le5/4$.
+With $L=((a\bullet a)\bullet b)\bullet a$ and $D=(a\bullet a)\bullet(b\bullet a)$,
+the two expansions are
+\begin{align*}
+ L &= P((a^2\circ b)\circ a)
+       -P((h_{a,a}\circ b)\circ a)-P(h_{p,b}\circ a),\\
+ D &= P(a^2\circ(b\circ a))
+       -P(p\circ h_{a,b})-P(h_{a,a}\circ v)-P(h_{a,a}\circ h_{a,b}).
+\end{align*}
+\pf For $L$, substitute $P(p\circ b)=p\circ b-h_{p,b}$ and
+$p=a^2-h_{a,a}$ into $P(P(p\circ b)\circ a)$. For $D=P(p\circ v)$,
+expand $a^2\circ(b\circ a)=(p+h_{a,a})\circ(v+h_{a,b})$.
+
+\step{1}{4} The two leading terms agree, and
+$\norm{L-D}\le(\tfrac{15}{4}C_1+C_2+52)\eta\le485\eta$.
+\pf In the associative matrix product both ambient Jordan words expand to
+$(a^2ba+ba^3+a^3b+aba^2)/4$. In step $\langle1\rangle3$ the nested
+term costs $C_2\eta$ by the interface. The three terms with a single
+multiplication by a range element cost at most
+$(2\norm p+\norm v)C_1\eta$ in total, by multilinearity of the first
+interface bound. The last term costs $52\eta$ by step $\langle1\rangle2$.
+Homogeneity of degree three in $a$ and degree one in $b$ extends the
+estimate to all $a,b$ with the factor $\norm a^3\norm b$.
+
+\qedstep{1} \pf By \texttt{n1-spectral}, $R$ is a finite-dimensional
+Archimedean order-unit space with its operator norm as order-unit norm,
+and $\bullet$ is bilinear, commutative and exactly unital. The same node
+bounds the product norm by $(1+4\eta)\norm a\norm b$, the square norm
+below by $(1-12\eta)\norm a^2$, and the square below in order by
+$-4\eta\norm a^2 1$. Step $\langle1\rangle4$ supplies the fourth
+dictionary inequality. All four hold with $\varepsilon=485\eta$,
+independently of $H$, $\Phi$ and $R$.
+\end{proof}
+
+\begin{remark}[Square-root fallback]
+If the two interface bounds are instead $C_1\sqrt\eta$ and
+$C_2\sqrt\eta$, the same argument gives the Jordan coefficient
+$(\tfrac{15}{4}C_1+C_2)\sqrt\eta+52\eta$. This also bounds the full
+JB defect, since the other three axioms cost at most $12\eta$.
+\end{remark}
