@@ -70,3 +70,78 @@ Verdict: FIX NEEDED
   for `s < 1/10`, so `δ < 1`.
 - **Compilation.** `nodes/t3-signed-legs.tex` compiles without errors under the `nodes/main.tex`
   preamble plus `nodes/macros.tex`.
+
+---
+
+# Review of t3-signed-legs — round 2
+Verdict: ACCEPT
+
+## Gaps
+None.
+
+**Round-1 Gap 1 (η-range beyond `n1-spectral`) is fixed by option (a).** The statement now assumes
+exactly the hypotheses of `n1-spectral`: `H` finite-dimensional, `Φ` positive, unital and linear,
+and `‖Φ²−Φ‖ ≤ η ≤ 1/16` in the full induced map norm. Step ⟨1⟩1 takes `P² = P`, `P1 = 1` and
+`P(B(H)_sa) ⊆ B(H)_sa` from that node. Step ⟨1⟩2 takes `‖P−Φ‖_sa ≤ r_η ≤ 4η` from the *statement* of
+`n1-spectral`, which proves exactly this bound on exactly this range (its step ⟨1⟩2). The QED
+remark about `η ≤ 1/8` has been removed. No step now relies on the dictionary entry or on Kitaev
+outside the range of an accepted node.
+
+## Nits
+1. **`dag.md` dependencies are still not updated (round-1 nit 3).** The node header cites
+   `n1-spectral` and the dictionary entry for δ-isomorphisms. The `dag.md` row still lists
+   `n1-jordan, N2` and does not list `n1-spectral`. This is for the orchestrator to fix in `dag.md`.
+   The node file itself needs no change.
+2. **"Exact JB-algebra" is not a dictionary term.** The dictionary says "JB-algebra" and notes that
+   `ε = 0` gives one. The plan uses "exact JB-algebra" informally. Saying "a JB-algebra `J`" would
+   match the dictionary. `J` is finite-dimensional automatically, because `v` is a bijection onto the
+   finite-dimensional space `R`.
+
+## Checked
+- **Gap 1 fix.** The hypotheses of the statement match `n1-spectral` word for word (finite
+  dimension, positive, unital, full induced norm, `η ≤ η₀ = 1/16`). Step ⟨1⟩2 cites the statement of
+  that node, not its proof. Numerically, the largest value of `r_η/η` on `(0, 1/16]` is
+  `3.7128 < 4`, reached at `η = 1/16`, where `r_η = 0.23205 ≤ 0.25`.
+- **Product error `δ/(1−δ)` (step ⟨1⟩3).**
+  `U₀(D₀x∘D₀y) − xy = v⁻¹P(vx∘vy) − v⁻¹v(xy) = v⁻¹(vx•vy − v(xy))`. The first equality uses
+  `U₀ = v⁻¹P` and `v⁻¹v = I_J`. The second uses the dictionary product `a•b = P(a∘b)` on `R`. The
+  parenthesis is at most `δ‖x‖‖y‖` by the product inequality in the dictionary definition of a
+  δ-isomorphism, with target product `•`. The lower norm inequality and bijectivity give
+  `‖v⁻¹‖ ≤ (1−δ)⁻¹`. So the bound `δ‖v⁻¹‖‖x‖‖y‖ ≤ δ(1−δ)⁻¹‖x‖‖y‖` is correct for every `0 ≤ δ < 1`.
+  The QED claim `δ/(1−δ) ≤ 2δ` for `δ ≤ 1/2` is correct (equivalent to `1−δ ≥ 1/2`; checked on a
+  grid). The JB-product in `J` is now written as juxtaposition `xy`, and `∘` is the ambient product,
+  in line with the dictionary (round-1 nit 5).
+- **Steps ⟨1⟩1 and ⟨1⟩2 unchanged in substance and still correct.** `D₀(e) = 1` and
+  `U₀(1) = v⁻¹(P1) = e`. `U₀D₀ = v⁻¹Pv = I_J` because `P` fixes `R`. `D₀U₀ = vv⁻¹P = P` because `v`
+  maps onto `R = P(B(H)_sa)`. `‖Φ‖_sa = 1` for positive unital `Φ` (dictionary). This gives
+  `‖P‖_sa ≤ 1 + r_η`, `‖D₀‖ ≤ 1+δ` (the norm on `R` is the operator norm, by the dictionary and
+  `n1-spectral`) and `‖U₀‖ ≤ (1+r_η)/(1−δ)`.
+- **Round-1 nits.** Nit 1 (hypotheses on `Φ` restated): fixed. Nit 2 (the QED step now cites the
+  Remark for "either leg can fail to be positive"): fixed. Nit 4 (one sentence saying that only
+  bijectivity, `v(e) = 1` and the norm and product inequalities are used): fixed. Nit 5: fixed.
+  Nit 6 (`δ = 4s+4s²`): fixed, with a correct vertex argument. Nit 3: see nit 1 above.
+- **Remark (revised).** I expanded the first coordinate of `v(x)v(y) − v(xy)`. Its linear term is
+  `s[x₁(y₂−y₃) + y₁(x₂−x₃) − x₂y₂ + x₃y₃]`, which equals the stated
+  `s[(x₁−x₃)(y₁−y₃) − (x₁−x₂)(y₁−y₂)]`. The quadratic term is `s²(x₂−x₃)(y₂−y₃)`. For each fixed
+  argument, the norm of a bilinear map is convex in the other argument. So the maximum over the unit
+  cubes is attained at sign vectors. There, `x₁−x₃ ∈ {0, 2x₁}`, so each product is `0` or `4x₁y₁`.
+  The defect is therefore at most `4s+4s²`, and this bound is also at least the norm distortion `2s`.
+  Enumerating all 64 vertex pairs gives the defect exactly `4s+4s²` for
+  `s ∈ {10⁻³, 10⁻², 0.05, 0.0999}`. Sampled norm distortion lies within `[1−2s, 1+2s]`.
+  `D₀e₃ = (−s, 0, 1)` and `U₀e₂ = (−s, 1, 0)` are confirmed. The Remark is correct.
+- **Generic numerical instance.** I took `Φ = (1−t)·(diagonal extraction) + t·(a random UCP map)`
+  on `M₃`, with `t ≤ 0.02`. I computed `P = (I + sign(2Φ−I))/2` on the 9-dimensional space
+  `B(H)_sa` and set `v = P∘diag : ℓ_∞³ → R`. Over 5 trials: `‖U₀D₀ − I‖` and `‖D₀U₀ − P‖` are at
+  most `4·10⁻¹⁵`, both units are preserved, and the vertex-maximized product error
+  `U₀(D₀x∘D₀y) − xy` is at most a sampled estimate of `δ/(1−δ)` in every trial.
+- **No regression downstream.** Restricting to `η ≤ 1/16` breaks no current use of this node:
+  - `t3-repair-comm` uses it only after reducing to `η + δ < 1/32` (its step ⟨1⟩1).
+  - `t3-bounded-dim` uses it only for `s = η + δ ≤ 1/16` (its step ⟨1⟩1), and it re-derives the
+    infinite-dimensional case itself.
+  - `t3-repair-petz` works with `h = r + δ ≤ 1/16` and `η ≤ 1/32`.
+  - `t3-repair-spin-enc` does not cite this node.
+
+  Those statements still say `η < 1/4`, but each call into this node is inside the range.
+- **Dimension-freeness.** Every constant depends only on `η` and `δ`, not on `H`, `Φ` or `J`.
+- **Compilation.** `nodes/t3-signed-legs.tex` compiles without errors or undefined references under
+  the `nodes/main.tex` preamble plus `nodes/macros.tex`.
