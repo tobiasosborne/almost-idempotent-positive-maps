@@ -1,4 +1,3 @@
-AlmostIdempotent/Approx/ClassUnit.lean
 AlmostIdempotent/Approx/Compression.lean
 AlmostIdempotent/Approx/FirstIdempotent.lean
 AlmostIdempotent/Approx/Peirce.lean
