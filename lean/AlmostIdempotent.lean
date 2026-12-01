@@ -119,6 +119,10 @@ public import AlmostIdempotent.ForMathlib.LinearAlgebra.Matrix.QuaternionEigenba
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
 public import AlmostIdempotent.Jordan.Polynomial.Words
 public import AlmostIdempotent.Jordan.Polynomial.Cohn
+public import AlmostIdempotent.Jordan.Polynomial.Cohn.Induction
+public import AlmostIdempotent.Jordan.Polynomial.Cohn.Route
+public import AlmostIdempotent.Jordan.Polynomial.Cohn.Witness
+public import AlmostIdempotent.Jordan.Polynomial.CohnRepresents
 public import AlmostIdempotent.Jordan.Polynomial.Glennie
 public import AlmostIdempotent.Jordan.Hom
 public import AlmostIdempotent.Jordan.Quadratic

@@ -37,7 +37,6 @@ AlmostIdempotent/Jordan/JBOrder.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Jordan/OneGenerated.lean
-AlmostIdempotent/Jordan/Polynomial/Cohn.lean
 AlmostIdempotent/Jordan/PositiveMap.lean
 AlmostIdempotent/Jordan/Quadratic.lean
 AlmostIdempotent/Jordan/Spectral.lean
