@@ -5,6 +5,9 @@ Authors: Tobias Osborne
 -/
 module
 
+public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.SimplexFrame
+public import AlmostIdempotent.ForMathlib.Analysis.Matrix.PrincipalCompression
+public import AlmostIdempotent.ForMathlib.LinearAlgebra.Anticommuting
 public import AlmostIdempotent.Constants
 public import AlmostIdempotent.N1.Defs
 public import AlmostIdempotent.Approx.Defs
@@ -106,11 +109,14 @@ public import AlmostIdempotent.Factorization.TraceRepair
 public import AlmostIdempotent.Factorization.Theorem
 public import AlmostIdempotent.SideResult.Corner
 public import AlmostIdempotent.SideResult.Geometry
+public import AlmostIdempotent.SideResult.Geometry.PauliMatrices
 public import AlmostIdempotent.SideResult.SimplexConstruction
 public import AlmostIdempotent.SideResult.SimplexObstruction
 public import AlmostIdempotent.SideResult.SimplexTransport
 public import AlmostIdempotent.SideResult.SpinConstruction
+public import AlmostIdempotent.SideResult.SpinConstruction.Compression
 public import AlmostIdempotent.SideResult.SpinObstruction
+public import AlmostIdempotent.SideResult.SpinObstruction.Generators
 public import AlmostIdempotent.SideResult.Theorem
 public import AlmostIdempotent.Inputs.EvenTangentField
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
