@@ -44,9 +44,7 @@ AlmostIdempotent/Structure/ApproxHurwitz.lean
 AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Column.lean
-AlmostIdempotent/Structure/Composition.lean
-AlmostIdempotent/Structure/Grid.lean
-AlmostIdempotent/Structure/GridRule.lean
+AlmostIdempotent/Structure/Composition/Division.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/LocalTable.lean
