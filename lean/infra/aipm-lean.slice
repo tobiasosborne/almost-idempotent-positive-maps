@@ -1,0 +1,11 @@
+[Unit]
+Description=Resource cap for the almost-idempotent-positive-maps Lean formalisation (50% of the laptop)
+
+[Slice]
+CPUAccounting=yes
+CPUQuota=600%
+MemoryAccounting=yes
+MemoryHigh=14G
+MemoryMax=15G
+MemorySwapMax=1G
+TasksMax=4096
