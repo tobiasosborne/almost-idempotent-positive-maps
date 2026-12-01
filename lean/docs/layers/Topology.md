@@ -60,7 +60,7 @@ layer.
 | `Topology/DimensionArithmetic` | Mathlib | `twice_succ_mem_of_pow_two_dvd`, elementary arithmetic |
 | `Topology/DivisionDimensions` | ComplexSymbol, DimensionArithmetic, Divisibility | project signature |
 
-## Proof packets for the open interfaces
+## Proof packets and dependencies
 
 The estimates below are new Lean lines, including reusable helper files. They are
 planning ranges for workers familiar with the relevant Mathlib areas. The largest
@@ -98,7 +98,7 @@ the scalar- and diagonal-matrix cases before parallelizing the final assembly.
    first factor inside and those of the second outside. Uniqueness identifies the
    local factor with `unitDiskFactor`. This argument works with repeated interior roots.
    The derivative is the Sylvester linear map in coefficient coordinates.
-3. **Central character count** (200–600 lines beyond packet 2). The calculation lives in
+3. **Central character count** (implemented). The calculation lives in
    `EK/CharacterCount.lean` as `EquivariantKTheory.PolynomialLoop.twice_invariantZeros_sub`. Write `s_j,t_i ∈ {0,1}` for
    negative-character indicators. At the center `P(-z)_{ij}=(-1)^(t_i+s_j)P(z)_{ij}`.
    Over `u=z²`, invariant column and row bases are `z^s_j e_j` and `z^t_i e_i`.
@@ -164,6 +164,18 @@ analysis trees and searched the full pin for theorem and construction names.
 | Root perturbation and contour integration | `Analysis/Normed/Field/Approximation.lean` has `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` for nearby fixed-degree monic polynomials; `MeasureTheory/Integral/CircleIntegral.lean` has `circleIntegral.integral_sub_inv_of_mem_ball`; `Topology/ContinuousMap/StoneWeierstrass.lean` has `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` | Root proximity alone does not count matching multiplicities. The contour formula gives their sum and accommodates a vanishing leading coefficient |
 | Polynomial cokernels | `LinearAlgebra/FreeModule/Finite/Quotient.lean` gives `Submodule.quotientEquivPiSpan`; `RingTheory/AdjoinRoot.lean` gives `finrank_quotient_span_eq_natDegree`; `LinearAlgebra/FreeModule/Norm.lean` proves `finrank_quotient_span_eq_natDegree_norm` in the principal-ideal case | After reduction to Smith coefficients these compute the dimensions of the scalar cokernels |
 | Matrix and polynomial index tools | `Topology/Instances/Matrix.lean` (`Continuous.matrix_det`); `Analysis/Normed/Module/Connected.lean` (`isConnected_compl_singleton_of_one_lt_rank`); `Analysis/Fourier/AddCircle.lean` (`fourierSubalgebra_closure_eq_top`); `Algebra/Polynomial/Roots.lean` (`roots_mul`, `roots_multiset_prod_X_sub_C`); `LinearAlgebra/FreeModule/PID.lean` (`Submodule.smithNormalForm`); `Analysis/InnerProductSpace/Projection/Basic.lean` (`Submodule.starProjection`) | These are direct inputs to the determinant and one-line index packets |
+
+## Verification
+
+The low-priority build compiled `Topology.DivisionDimensions` and every module above.
+The only warnings in the final build were the four allowlisted open declarations.
+The axiom audit of the parity theorem, complexification, Sylvester injectivity,
+square-substitution count, and invariant determinant identity returned
+`[propext, Classical.choice, Quot.sound]`. The arithmetic endpoint returned
+`[propext, Quot.sound]`. The dimension interface returned
+`[propext, sorryAx, Classical.choice, Quot.sound]`.
+The remaining proof dependencies are polynomial approximation, continuity of the
+interior factor, construction of the cokernel projection, and radial transport.
 
 ## Acceptance
 
