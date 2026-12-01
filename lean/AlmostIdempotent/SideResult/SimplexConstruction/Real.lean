@@ -8,7 +8,7 @@ module
 public import AlmostIdempotent.SideResult.SimplexConstruction.Defs
 
 /-!
-# Real restrictions of the simplex legs
+# Hermitian restrictions of the simplex legs and competing projections
 
 ## Implementation notes
 Hermitian inputs have real readout coordinates. On real diagonal inputs the Gram formula
@@ -117,5 +117,12 @@ theorem norm_readout (x : Herm (n - 1)) : ‖p.readout x‖ ≤ ‖x‖ := by
     ((norm_le_pi_norm (p.B x) i).trans (norm_real_leg p.B p.B_unit h₁ x.2))
 
 end SimplexLegs
+
+/-- The restriction of a positive idempotent to hermitians, with codomain its fixed space. -/
+noncomputable def fixedProjection {n : ℕ} {P : Mat n →ₗ[ℂ] Mat n} (h : Inputs.Projection P) :
+    Herm n →ₗ[ℝ] fixed P where
+  toFun x := ⟨⟨P x, h.positive.isSelfAdjoint_map x.2⟩, h.idem x⟩
+  map_add' x y := Subtype.ext (Subtype.ext (map_add P (x : Mat n) (y : Mat n)))
+  map_smul' a x := Subtype.ext (Subtype.ext (P.map_smul_of_tower a (x : Mat n)))
 
 end AlmostIdempotent.SideResult
