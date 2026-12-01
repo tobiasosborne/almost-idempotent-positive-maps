@@ -1,6 +1,5 @@
 \nodehead{n1-spectral}{The spectral idempotent and squares in its range}{accepted}
-{Kitaev, Proposition~3.1; dictionary entries on map norms, Kadison's inequality,
-the spectral idempotent and the range algebra}
+{Kitaev, Proposition~3.1; dictionary entries on map norms, the spectral idempotent and the range algebra}
 
 \begin{statement}
 Let $H$ be finite-dimensional and let $\Phi:\BH\to\BH$ be positive and unital
@@ -23,7 +22,31 @@ Thus $C=12$ suffices for the three estimates simultaneously.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} The binomial series defining $P$ converges in the full induced
+\step{1}{1} Every positive unital $\Phi$ on $\BH$ satisfies Kadison's
+inequality $\Phi(a)^2\le\Phi(a^2)$ for hermitian $a$.
+\pf Write $a=\sum_i\lambda_i p_i$ in spectral projections and set
+$A_i=\Phi(p_i)$. Then $A_i\ge0$ and $\sum_i A_i=1$, so
+$V:H\to\bigoplus_i H$, $V\xi=(A_i^{1/2}\xi)_i$, is an isometry.
+For $D=\operatorname{diag}(\lambda_i 1)$ we have
+$V^*DV=\Phi(a)$ and $V^*D^2V=\Phi(a^2)$. Since $D=D^*$ and $1-VV^*$
+is an orthogonal projection,
+\[
+  \Phi(a^2)-\Phi(a)^2=V^*D(1-VV^*)DV\ge0 .
+\]
+
+\step{1}{2} Every positive unital $\Phi$ on $\BH$ is contractive in the
+full induced norm, with $\norm\Phi_{sa}=\norm\Phi=1$ when $H\ne0$.
+\pf For a unitary $u=\sum_i z_i p_i$, use its spectral projections in
+the construction of step $\langle1\rangle1$. Then
+$\Phi(u)=V^*\operatorname{diag}(z_i1)V$ is a compression of a unitary,
+so $\norm{\Phi(u)}\le1$. For any contraction $x$, take a singular value
+decomposition $x=wsv^*$ with $w,v$ unitary and $s$ diagonal in $[0,1]$.
+The matrices $s\pm i(1-s^2)^{1/2}$ are unitary and average to $s$.
+Multiplying on the left by $w$ and on the right by $v^*$ expresses $x$
+as the average of two unitaries, proving $\norm\Phi_{sa}\le\norm\Phi\le1$.
+For $H\ne0$, equality holds already on the hermitian input $1$.
+
+\step{1}{3} The binomial series defining $P$ converges in the full induced
 map norm and gives a unital idempotent preserving hermitian operators.
 \pf Work in the Banach algebra of complex-linear endomorphisms of $\BH$
 with composition and identity map $I$, as in Kitaev, Proposition~3.1.
@@ -41,24 +64,23 @@ Each term commutes with $X$. Absolute convergence allows the Cauchy
 product, so the scalar identity $(1-t)((1-t)^{-1/2})^2=1$ gives the
 claimed map identity.
 
-\step{2}{2} For $P=(I+XS)/2$ the assertions of step $\langle1\rangle1$ hold.
+\step{2}{2} For $P=(I+XS)/2$ the assertions of step $\langle1\rangle3$ hold.
 \pf Step $\langle2\rangle1$ gives $(XS)^2=X^2S^2=I$, hence $P^2=P$.
 Unitality of $\Phi$ gives $D(1)=0$ and $X(1)=1$, so $S(1)=1$ and $P(1)=1$.
 Positivity of $\Phi$ implies it preserves hermitian operators. The same
 holds for all real polynomials in $\Phi$ and their norm limits, including $P$.
 
-\step{1}{2} Put $r=\norm{P-\Phi}_{sa}$. Then
+\step{1}{4} Put $r=\norm{P-\Phi}_{sa}$. Then
 $r\le\tfrac32((1-4\eta)^{-1/2}-1)\le4\eta$.
 \pf The series bound in step $\langle2\rangle1$, omitting the constant
-term, gives $\norm{S-I}\le(1-4\eta)^{-1/2}-1$. The order inequalities
-$-\norm h1\le h\le\norm h1$ for hermitian $h$ are preserved by $\Phi$,
-so $\norm\Phi_{sa}\le1$ and $\norm X_{sa}\le3$.
+term, gives $\norm{S-I}\le(1-4\eta)^{-1/2}-1$. Step $\langle1\rangle2$
+gives $\norm\Phi_{sa}\le1$, hence $\norm X_{sa}\le3$.
 As $S-I$ preserves hermitian operators, $P-\Phi=X(S-I)/2$ gives the first
 bound by restriction. For $s=\sqrt{1-4\eta}\ge\sqrt{3}/2$,
 $\tfrac32(s^{-1}-1)=6\eta/(s+s^2)\le4\eta$ since $s+s^2\ge3/2$.
 
-\step{1}{3} The inherited order and norm have the asserted order-unit properties.
-\pf By step $\langle1\rangle1$, $R$ is a finite-dimensional real subspace
+\step{1}{5} The inherited order and norm have the asserted order-unit properties.
+\pf By step $\langle1\rangle3$, $R$ is a finite-dimensional real subspace
 of $\BHsa$ containing $1$. Its cone $R\cap B(H)_+$ is closed and proper.
 For $a\in R$ and $\lambda\ge0$, the spectral theorem gives
 $-\lambda1\le a\le\lambda1$ exactly when $\norm a\le\lambda$.
@@ -66,21 +88,21 @@ Thus $1$ is an order unit and taking the infimum over $\lambda$ gives
 the operator norm. If $a+t1$ belongs to the cone for every $t>0$,
 closedness gives $a\ge0$, the Archimedean property.
 
-\step{1}{4} The product is real bilinear and commutative, has unit $1$,
+\step{1}{6} The product is real bilinear and commutative, has unit $1$,
 and satisfies $\norm{a\bullet b}\le(1+r)\norm a\norm b$.
 \pf The ambient Jordan product is real bilinear and commutative on
 $\BHsa$. Composing it with $P$ gives values in $R$ and
 $1\bullet a=P(a)=a$ by idempotence. The triangle inequality and
 submultiplicativity give $\norm{a\circ b}\le\norm a\norm b$.
-Apply $\norm P_{sa}\le\norm\Phi_{sa}+r\le1+r$ from step $\langle1\rangle2$.
+Apply $\norm P_{sa}\le\norm\Phi_{sa}+r\le1+r$ by step $\langle1\rangle2$ and the definition of $r$.
 
-\step{1}{5} For $a\in R$, $P(a^2)\ge-r\norm a^2\,1$ and
+\step{1}{7} For $a\in R$, $P(a^2)\ge-r\norm a^2\,1$ and
 $P(a^2)\ge a^2-3r\norm a^2\,1$ in the ambient order.
 \pf Since $a^2$ is hermitian, $P(a^2)\ge\Phi(a^2)-r\norm a^2\,1$.
-Positivity of $\Phi$ gives the first bound. For the second, Kadison's
-inequality gives $\Phi(a^2)\ge\Phi(a)^2$. Write $b=\Phi(a)$.
-Steps $\langle1\rangle1$ and $\langle1\rangle2$ give
-$\norm{b-a}\le r\norm a$ and $\norm b\le\norm a$, whence
+Positivity of $\Phi$ gives the first bound. For the second, step $\langle1\rangle1$
+gives $\Phi(a^2)\ge\Phi(a)^2$. Write $b=\Phi(a)$.
+Since $P(a)=a$, the definition of $r$ gives $\norm{b-a}\le r\norm a$.
+Step $\langle1\rangle2$ gives $\norm b\le\norm a$, whence
 \[
   \norm{b^2-a^2}=\norm{b(b-a)+(b-a)a}\le2r\norm a^2 .
 \]
@@ -88,11 +110,11 @@ The difference is hermitian, so $b^2\ge a^2-2r\norm a^2\,1$.
 Combining the inequalities gives the second bound.
 
 \qedstep{1} \pf For nonzero $a$, test the second inequality of
-step $\langle1\rangle5$ on a unit eigenvector of $a^2$ for the
+step $\langle1\rangle7$ on a unit eigenvector of $a^2$ for the
 eigenvalue $\norm a^2$. This gives
 $\norm{a\bullet a}=\norm{P(a^2)}\ge(1-3r)\norm a^2$.
 For $a=0$ the same estimate is immediate. The first inequality of
 that step holds in $R$ because its order is inherited. Substituting
-$r\le4\eta$ into these estimates and step $\langle1\rangle4$
+$r\le4\eta$ into these estimates and step $\langle1\rangle6$
 gives the stated dimension-independent constants.
 \end{proof}

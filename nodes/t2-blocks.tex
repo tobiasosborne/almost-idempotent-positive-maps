@@ -2,7 +2,8 @@
 {\texttt{t2-uniformity}, \texttt{t2-links},
 \texttt{t2-idempotent} (accepted), \texttt{t2-peirce}, \texttt{t2-rank2},
 \texttt{t2-bounded-dim}, \texttt{t2-reset-linf} and
-\texttt{t2-reset-bijective} (both resets accepted), HOS 2.6.3--5, 2.8.9--19}
+\texttt{t2-reset-bijective} (both resets accepted), HOS 2.6.3--5, 2.8.9--19,
+T.~A.~Loring, arXiv:1107.0500, Corollary~2.6}
 
 \begin{statement}
 Fix $R\ge1$ bounding the output coefficients of both resets, and use
@@ -62,8 +63,12 @@ least $(1+Dh)^{-1}$ and at most $(1-Dh)^{-1}$. In the spin limit $[u]$
 is therefore nontrivial. Take $s=Dh\le10^{-14}$. Since $u$ is
 idempotent and $\norm u\le(1-Dh)^{-1}\le2$, \texttt{t2-peirce}
 applies in the corner. For $a=0,1$ its spectral projections $Q_a$
-satisfy $\norm{Q_a}\le320$. By \texttt{t2-uniformity} (U3) these
-induce the exact projections at $[u]$, and applying the projections
+satisfy $\norm{Q_a}\le320$. Apply \texttt{t2-uniformity} (U1)--(U3)
+to the varying two-vertex corners themselves, with their exact units
+and defects $Dh_n\to0$. Their products differ from ambient multiplication
+by at most $Dh_n$ on the unit balls, so multiplication by $u_n$ inside
+these corners induces $L_{[u]}$ on $U_{p+q}A_{\mathcal U}$.
+Thus (U3) identifies $[Q_a]$ with the exact Peirce projection there, and applying the projections
 to representatives identifies the ultraproduct of their ranges with the
 corresponding limit ranges. Both limit ranges are lines by the preceding
 step. The dimension test of \texttt{t2-links}(c) therefore gives
@@ -101,9 +106,8 @@ $t\in E_{ij}$ and every orthonormal pair $e_1,e_2$ with $e_1$ spanning
 the cut, \eqref{eq:t2-blocks-column} gives a unital $\tau$-isomorphism
 onto $B_{S\cup\{j\}}$ of norm less than $10^5$.
 \pf We prove this claim by contradiction in Steps~2--6 and the final
-QED step. Suppose there are failures with $h_n\to0$. At each stage choose
-witnesses to the failed assertion, including failing anchors if the
-cut has rank one. The component containing $S\cup\{j\}$ has size at
+QED step. Suppose there are failures with $h_n\to0$, and fix failing
+data $(A_n,S_n,j_n,\alpha_n)$. The component containing $S\cup\{j\}$ has size at
 least four, so \texttt{t2-links}(b) gives $k\in\{1,2,4\}$.
 By the same statement and bijectivity of the old map,
 \[
@@ -111,7 +115,12 @@ By the same statement and bijectivity of the old map,
 \]
 Thus $\dim_{\R}K=k$, excluding the octonions even when $m=3$.
 Pass to a subsequence with $K\in\{\R,\C,\Hq\}$ fixed and take a
-free ultrafilter $\mathcal U$ on it. Write $m_n=|S_n|\ge3$,
+free ultrafilter $\mathcal U$ on it. Partition the indices according to
+whether some cut fails to have rank one or all cuts have rank one and
+some anchored map fails. Exactly one cell of this finite partition belongs
+to $\mathcal U$. Restrict to it. In the first case choose $i_n$ with a
+failing cut. In the second choose $i_n,t_n,e_{1,n},e_{2,n}$ witnessing
+a failing map. Write $m_n=|S_n|\ge3$,
 $j_n$ for the new vertex,
 $P=[p_{S_n}]$, $q=[p_{j_n}]$, and $B=U_{P+q}A_{\mathcal U}$.
 The source is $M=(H_{m_n+1}(K))_{\mathcal U}$; denote its old unit
@@ -125,19 +134,21 @@ $(1-RDh_n)^{-1}$ on inverse norms.
 \step{2}{1} The spectral cuts for the given $i_n$ have rank one on a
 member of $\mathcal U$.
 \pf Put $p=[p_{i_n}]$. Its corner is scalar by \texttt{t2-links}(b)
-and \texttt{t2-uniformity} (U3). Use the given unit links $t_n\in E_{i_nj_n}$ and
-put $t=[t_n]$. Then $t^2=p+q$ by \texttt{t2-links}(c). Pull $p$ back to
+and \texttt{t2-uniformity} (U3). Pull $p$ back to
 $p'=\alpha^{-1}p$. Since $p\le P$, (U3) gives
 $[Q_{S_n}p_{i_n}]=U_Pp=p$. Thus $\alpha_n^{-1}Q_{S_n}p_{i_n}$
 represents $p'$. These Hermitians are bounded and
-asymptotically idempotent along $\mathcal U$. In an orthonormal
-eigenbasis cut their real eigenvalues at $1/2$: a bounded real
+asymptotically idempotent along $\mathcal U$. Choose an orthonormal
+eigenbasis with real eigenvalues (for $K=\Hq$, Loring, Corollary~2.6).
+Cut the eigenvalues at $1/2$. A bounded real
 number whose idempotence defect tends to zero approaches $\{0,1\}$,
 uniformly on the spectrum. This gives representative projections.
 Their ranks equal one along $\mathcal U$: rank zero would give $p'=0$,
 and rank at least two allows a splitting into orthogonal nonzero
 projections by taking a line and its complement in the range, contrary
-to the scalarity of $U_{p'}M_0$. Restrict to this member.
+to the scalarity of $U_{p'}M_0$. This contradicts the choice of $i_n$
+in the first case. In the second case put $t=[t_n]$ for the chosen unit
+links. Then $t^2=p+q$ by \texttt{t2-links}(c).
 Use the chosen unit vectors $e_{1,n},e_{2,n}$ as the first two
 vectors of an orthonormal basis of the old space. Let $t'_n$ be the
 symmetric matrix unit between the first and last line, and $s'_n$
@@ -252,15 +263,15 @@ whose restriction to each indicated corner is the isometry of Step~3.
 diagonal annihilates the old corner in source and target. Any two
 column vectors together with the two anchors and a third old basis
 vector span a right $K$-space of dimension between three and five at
-each index. Its orthogonal projections have constant rank on a member
-of $\mathcal U$. Thus products among the corresponding columns and
+each index. Partitioning the indices by these finitely many ranks gives
+a member of $\mathcal U$ on which the rank is constant. Thus products among the corresponding columns and
 the last diagonal are covered by a single $\gamma_g$ of Step~3.
 
 \step{2}{1} For an old $x=[x_n]$ and a column $Z$, first choose such
 a $g'$ supporting the column vector and containing the anchors. Let
 $f'_n$ project onto the sum of the range of $g'_n$ and its image under
-$x_n$. The rank is at most $2l$ and constant along $\mathcal U$ after
-restriction. Put $x_f=[f'_nx_nf'_n]$. Then $(x_n-f'_nx_nf'_n)g'_n=0$
+$x_n$. The rank is at most $2l$, so the same finite-partition argument
+again gives constant rank on a member of $\mathcal U$. Put $x_f=[f'_nx_nf'_n]$. Then $(x_n-f'_nx_nf'_n)g'_n=0$
 by construction, and the adjoint equality also holds. Hence $x-x_f$
 belongs to the old corner of $P'-g'$, and its product with $Z$ is zero.
 Its image under $\alpha$ belongs to the corner of $P-g$ and annihilates
