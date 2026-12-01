@@ -202,3 +202,159 @@ classify it as a nit.
   - With α perturbed by 10⁻³·(rank-one functional)·(random Hermitian), F's multiplicative error was
     (1–9)·10⁻⁴ and did not grow with m. This is a random, not worst-case, perturbation. It is only a
     sanity check, since the proof is by compactness and gives no rate.
+
+# Review of t2-blocks — round 2
+Verdict: ACCEPT
+
+Reviewer: Claude Opus 5.5 (effort xhigh). Node file as of commit 08ba672. The cited nodes were read in their
+current state on disk:
+- t2-uniformity and t2-links: both accepted in round 2. Since 08ba672 the only change to either is that the
+  definitions moved into the dictionary section "Corners of a reset diagonal"; the statements are unchanged.
+- B-reset: nodes/t2-reset-bijective.tex (accepted) and explore/reset-bijective.md.
+
+All of t2-blocks' inputs are now accepted, so this acceptance is no longer relative to any draft.
+
+## Gaps
+
+None. Round-1 Gap 1 is fixed, as follows.
+
+- **The lemma is stated.** The node statement now contains the whole-column extension lemma, and the claim
+  of ⟨1⟩2 repeats it. The quantifiers are explicit:
+  - there is a universal h_ext;
+  - for every A and maximal diagonal with h ≤ h_ext, every component, every S with |S| = m ≥ 3, every
+    j ∉ S in the same component, and every unital RDh-isomorphism α : H_m(K) → B_S;
+  - for every i ∈ S, the cut at 1/2 of α⁻¹(Q_S p_i) has rank one;
+  - for every unit t ∈ E_ij, every unit e_1 spanning that cut, and every e_2 orthogonal to e_1, the map
+    (eq:t2-blocks-column) is a unital τ-isomorphism with norm < 10⁵.
+- **The contradiction is set up and closed explicitly.**
+  - ⟨1⟩2 chooses witnesses at each stage. These include failing anchors whenever the cut has rank one.
+  - ⟨2⟩1 shows the cut has rank one on a member of 𝒰.
+  - ⟨1⟩QED combines the following on one member of 𝒰, which contradicts the choice of failures:
+    1. the norm bound of ⟨1⟩4;
+    2. isometry and multiplicativity of F on all of M (⟨1⟩5–⟨1⟩6);
+    3. the representative test (U2);
+    4. injectivity (τ < 1);
+    5. the integer dimension count (t2-links(b)).
+- **⟨1⟩3–⟨1⟩6 now have explicit claims and QED steps.**
+- **dim_ℝ K = k.** This follows from bijectivity of α and m + C(m,2)·k = dim B_S = dim H_m(K) =
+  m + C(m,2)·dim_ℝ K (⟨1⟩2).
+- **𝕆 is excluded.** The component containing S ∪ {j} has at least four vertices, so t2-links(b) gives
+  k ∈ {1, 2, 4}. This covers m = 3 as well: H_3(𝕆) is ruled out by dimension, 27 ≠ 3 + 3k.
+- **Thresholds are labelled non-effective.** The statement says so for triples and larger sets. The last
+  paragraph takes a single non-effective threshold as the minimum.
+- **B-reset output is RDh at every step.** Each B-reset is applied to a unital bijection onto a corner B_S
+  that comes from the single diagonal. Each such corner has defect ≤ Dh, and its input is a τ-isomorphism
+  with τ ≤ t_B/2. The output is therefore 4096K·Dh ≤ RDh, whatever the extension depth.
+
+## Nits
+
+1. **Scoping of ⟨1⟩2.**
+   - ⟨1⟩2 has a sub-step ⟨2⟩1 but no ⟨2⟩QED.
+   - Its proof runs forward through ⟨1⟩3–⟨1⟩6, which work inside the failure sequence set up in ⟨1⟩2.
+   - The contradiction is closed in the first paragraph of ⟨1⟩QED, and the second paragraph is the B-reset
+     assembly.
+
+   The logic is not circular: ⟨1⟩3–⟨1⟩6 use only ⟨1⟩2's set-up, not its claim. The cleaner layout would
+   demote ⟨1⟩3–⟨1⟩6 to ⟨2⟩2–⟨2⟩6 under ⟨1⟩2, and move that first paragraph into ⟨1⟩2's ⟨2⟩QED.
+2. **"Perpendicular" must mean K-orthogonal.** The statement should say e_1*e_2 = 0 for the K-valued inner
+   product. The proof says "orthonormal pair" and "orthonormal basis", which gives the right meaning.
+   Real orthogonality alone is not enough:
+   - Over ℂ, I took e_2 = (i·e_1 + f)/√2 with f ⊥ e_1. This e_2 is real-orthogonal to e_1 but not
+     ℂ-orthogonal.
+   - With that e_2 and an exact old map, F has multiplicative error 0.2–0.5 and norm error up to 0.26
+     (m = 3, 6, 12).
+   - With a ℂ-orthogonal e_2, F is exact to 10⁻¹⁵.
+3. **Stages where the cut fails.** At such stages no t_n, e_{1,n} or e_{2,n} is "given". ⟨2⟩1 nevertheless
+   says "use the given unit links t_n". Say that any unit t_n ∈ E_{i_n j_n} is chosen there; this space is
+   nonzero because i_n and j_n are linked. These stages form a 𝒰-null set, so the choice does not matter.
+4. **The map is defined only in the proof.** The statement refers to (eq:t2-blocks-column), whose
+   ingredients are defined only in ⟨1⟩4. These ingredients are the decomposition X ↦ (x, λ, Z_b, Z_p),
+   z = Z_b◇t′, a = (Z_p◇s′)◇t′, and s = α(s′). For citation it would be better to put the decomposition
+   and formula in the statement, or in a remark before it.
+5. **Size-two threshold.**
+   - My round-1 remark that "the size-two threshold is explicit" was inaccurate. The one-dimensionality of
+     the two scalar spectral ranges is itself proved by compactness (the fixed-dimension test of
+     t2-links(c)).
+   - Scalar singleton corners come from the non-effective Stage 1. So the size-one and size-two thresholds
+     are also non-effective.
+   - The node's wording ("once the two scalar spectral ranges are identified, the numerical conditions
+     are …") is accurate. It could simply say that all thresholds are non-effective.
+6. **dag.md.** The t2-blocks row's depends-on list still omits t2-uniformity, t2-idempotent and t2-peirce,
+   and should add t2-reset-linf (now in the header). This is for the orchestrator. The header's
+   "(accepted)" for t2-idempotent is fixed.
+7. **‖U_P‖ ≤ 3 in ⟨1⟩6.** This is still the crude bound, and still harmless (round-1 nit 7).
+
+## Checked
+
+- **Round-1 nits.**
+  - 2: the ultrafilter is on the index set of the final subsequence (⟨2⟩3). Fixed.
+  - 3: t2-peirce's hypotheses are recorded. Fixed. The details:
+    - s = Dh ≤ 10⁻¹⁴, δ = 0;
+    - ‖u‖ ≤ (1 − Dh)⁻¹ ≤ 2;
+    - the norm bounds hold because ‖u‖ = ‖u◇u‖ lies between (1 − Dh)‖u‖² and (1 + Dh)‖u‖², and the
+      same holds for p − u, which is idempotent since the unit is exact;
+    - ‖Q_a‖ ≤ 320, and ran[Q_n] = ∏ ran Q_n by (U3).
+  - 4: corner product versus ambient product. Fixed: they are within Dh by the "Corners" clause of
+    t2-uniformity, so they have the same limit.
+  - 5: ‖p_j‖ ≤ 1 + Rh ≤ 2. Fixed.
+  - 6: the rank of f′ lies in [3, 2l], f′ contains both anchors, and F = γ_f on U_{f′+q′}M. Fixed.
+  - 8: the vague sentence has been dropped.
+- **Citations against the current statements.**
+  - **t2-uniformity.**
+    - D, τ and R: τ = min(1/4, t_C/2, t_B/2); R bounds both reset coefficients.
+    - "Corners": exact unit p_S, defect ≤ Dh, product within Dh of ambient, ‖Q_S‖ ≤ 320.
+    - (U2): representative test into B_{S_n} with corner products; bijections with bounded inverses.
+    - (U3): [Q_{S_n}] = U_P; range ultraproducts; t2-peirce projections go to exact Peirce projections.
+    - Stage 1 ("maximal eligible size" matches).
+  - **t2-links.**
+    - (b): scalar singleton corners; dim B_S = |S| + Σ dim E_ij; a common k ∈ {1, 2, 4, 8} in components of
+      size ≥ 3, with 8 only in size 3.
+    - (c): ∏E = {pA_𝒰q}; the fixed-dimension test; x² = ‖x‖²(p + q); the l-clique corner ≅ H_l(K) for
+      l = 3, 4.
+  - All these match the uses in ⟨1⟩1⟨2⟩1–3, ⟨1⟩2, ⟨2⟩1, ⟨1⟩4⟨2⟩1 and ⟨1⟩QED.
+  - **B-reset statement.** The hypothesis is a δ-isomorphism onto the whole target, with δ ≤ 10⁻⁴/K². The
+    output is a 4096Kε-isomorphism. Its remark covers corners B_S. The dictionary's δ-inclusion includes
+    v(e) = e and "isomorphism" means bijective, so the output is unital and onto, as the node claims.
+  - **Other accepted inputs.**
+    - t2-idempotent: exact unit, ε ≤ 1/4, dimension > 1. Here dim B_ij = 2 + dim E_ij ≥ 3.
+    - t2-rank2: ε + δ ≤ 10⁻¹⁴ and dim Q_0 = dim Q_1 = 1. It gives S_{1+dim W}, with
+      dim W = dim B_ij − 2 = dim E_ij.
+    - t2-bounded-dim ⟨1⟩1–3 with d = 27: dim B_S = 3 + 3k ≤ 27.
+- **Quantifier logic of ⟨1⟩2/⟨1⟩QED.**
+  - The negation of "∃ h_ext ∀ data with h ≤ h_ext …" gives failures with h_n → 0. Along 𝒰, either the cut
+    fails or the map fails with the chosen anchors.
+  - ⟨2⟩1 rules out the first on a member of 𝒰, and ⟨1⟩QED rules out the second on a member of 𝒰. Their
+    intersection is nonempty, which is a contradiction.
+  - No step uses a special i, t, e_1 or e_2. The proof uses only that e_1, e_2 are the first two vectors of
+    an orthonormal K-basis; see nit 2.
+- **Rank-one argument (⟨2⟩1).**
+  - α_n⁻¹Q_{S_n}p_{i_n} is Hermitian and bounded by 2·320·2.
+  - ‖x_n² − x_n‖ → 0 along 𝒰 because [x_n] = p′ is idempotent. The cut π_n satisfies
+    ‖π_n − x_n‖ ≤ max over eigenvalues λ of dist(λ, {0, 1}) → 0.
+  - A rank-≥ 2 splitting gives orthogonal norm-one idempotents under p′, inside U_{p′}M_0 ≅ U_pA_𝒰 = ℝp.
+    That is impossible.
+- **No regression.**
+  - ‖F_n‖ ≤ 320·(2 + 2 + 16 + 256) = 88320 < 10⁵, recounted term by term. No m_n appears.
+  - Unitality is exact.
+  - Every ultraproduct transfer is of an allowed kind:
+    - explicit bounded projections (⟨2⟩2, ⟨2⟩1);
+    - the fixed domain J with dim ≤ 27 (⟨2⟩3);
+    - α induced from the given α_n, never lifted (⟨1⟩2);
+    - finite-stage cuts and bases;
+    - γ_g only in the exact limit;
+    - F_n an explicit formula tested by (U2) after isometry and multiplicativity on all of M;
+    - surjectivity by an integer dimension count.
+
+    Nothing on the growing domain H_{m_n}(K) is lifted. This matches (U4) of t2-uniformity: only fixed
+    finite-dimensional domains are lifted.
+- **Numerics.** I wrote a fresh script in the session scratchpad; it is not kept in the repo. Setup:
+  - The target is H_{m+1}(ℂ), with a random unitary old map onto the top-left corner.
+  - e_1 spans α⁻¹(p_i) with a random phase.
+  - t = ω·e_{i,m+1} + h.c., with a random phase ω.
+
+  Results:
+  - With e_2 ℂ-orthogonal to e_1, for m = 3, 6, 12, F is unital, with multiplicative error ≤ 1.3·10⁻¹⁵
+    and norm error ≤ 7·10⁻¹⁶ on random pairs. The anchor phase does not matter, consistent with "every
+    unit e_1".
+  - With e_2 only real-orthogonal to e_1, F fails (nit 2).
+  - The round-1 numerics over ℝ, ℂ and ℍ for m up to 40 still apply, since the formula is unchanged.
