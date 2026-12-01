@@ -47,6 +47,8 @@ public import AlmostIdempotent.Resets.Matrix
 public import AlmostIdempotent.Resets.Newton
 public import AlmostIdempotent.Resets.Spin
 public import AlmostIdempotent.Structure.Anchor
+public import AlmostIdempotent.Structure.Anchor.Estimates
+public import AlmostIdempotent.Structure.Anchor.SpectralCut
 public import AlmostIdempotent.Structure.Assembly
 public import AlmostIdempotent.Structure.BlockTypes
 public import AlmostIdempotent.Structure.Certificates
