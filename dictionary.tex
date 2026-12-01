@@ -102,4 +102,35 @@ numbers $\norm{\Delta\Upsilon-\Phi}_{sa}$, $\norm{\Upsilon\Delta-I}$, $\sup\norm
 over unit $x,y$.
 \item[Universal constant.] A number independent of $\dim H$, of $\Phi$ and of the algebra in question.
 \end{description}
+\section{Corners of a reset diagonal (structure theorem)}
+Write $D_r=\ell_\infty^r(\R)$ with coordinatewise product. A reset
+diagonal (an $Rh$-diagonal) is a unital $d$-inclusion $v:D_r\to A$,
+$d=Rh$. Put $p_S=v(1_S)$, abbreviating singletons by $i$.
+When $bh\le10^{-14}$ as below, for each nonempty proper $S\subset[r]$
+fix once a real functional
+$l_S$ with $l_S(e)=0$, $l_S(p_S)=1$ and $\norm{l_S}\le2/(1-d)$.
+Set
+\[
+ m_S(x,y)=xy-l_S(x)l_S(y)(p_S^2-p_S),\qquad T_S x=m_S(p_S,x).
+\]
+Let $Q_S$ be the Riesz projection of $T_S$ for the positively oriented
+radius-$1/8$ circle about $1$. Give $B_S=Q_S A$ the inherited norm.
+On $B_S$ put $x*y=Q_S m_S(x,y)$, $L^*_{p_S}x=p_S*x$, and
+$x\diamond_S y=(L^*_{p_S})^{-1}(x*y)$. Set $Q_\varnothing=0$,
+$B_\varnothing=0$, $Q_{[r]}=I$ and $B_{[r]}=A$ with its working product.
+A scalar singleton corner means $B_i=\R p_i$.
+
+\smallskip
+For disjoint subsets $S,T$ of a reset diagonal, use the ambient
+multiplications to form $F=4L_{p_S}L_{p_T}$ and put
+\[
+ H_{S,T}=\tfrac12\{I+(2F-I)(I+4(F^2-F))^{-1/2}\},\qquad
+ E_{S,T}=H_{S,T}A ,
+\]
+using the binomial series at $I$ in the smallness range below.
+Write $E_{ij}$ for singleton arguments. Linking means $i=j$ or
+$E_{ij}\ne0$. When linking is an equivalence relation, its classes
+are called components. The link dimension of a distinct linked pair
+is $\dim_{\R}E_{ij}$.
+
 \end{document}

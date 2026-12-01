@@ -213,3 +213,137 @@ Each gap is cheap to fix.
   - In $H_2(\mathbb R)$, $(e_{12}+e_{21})^2=e_{11}+e_{22}$.
 - **Not re-reviewed.** `t2-uniformity` itself (in its own round 1); this review takes U1–U4
   above as inputs.
+
+---
+
+# Review of t2-links — round 2
+Reviewer: Claude Opus 5.5 (effort xhigh). Node file: `nodes/t2-links.tex` (revised draft, prover Astra).
+
+Verdict: ACCEPT
+
+All three round-1 gaps are fixed.
+- The statement is split into (a) any diagonal, (b) maximal size and (c) limit facts, with the
+  maximality hypothesis exactly where it is needed.
+- Every result that `t2-blocks` (current revision on disk) and `t2-assembly` cite from this node
+  is now a clause of the statement.
+- The two-vertex clause is a structured step with an elementary proof that does not use C-reset.
+
+No step is false. No ultraproduct transfer is of a forbidden kind, and nothing regressed. The
+companion node `t2-uniformity` is accepted in its own round 2, so the inherited facts (U1)–(U5)
+are now covered.
+
+## Round-1 gaps
+
+1. **The maximal-diagonal hypothesis was missing — fixed.**
+   - (a) covers any $Rh$-diagonal: the two dimension identities, symmetry, and the cross sum
+     $\dim E_{S,T}=\sum_{i\in S,j\in T}\dim E_{ij}$, with a threshold depending only on $R$.
+     None of these uses scalarity; Steps ⟨1⟩1–⟨1⟩3 (first display) prove them for any diagonal.
+   - (b) begins "Suppose the given $Rh$-diagonal has size maximal among unital
+     $\tau$-inclusions". Its threshold depends on $R,\tau$. Every use of scalar singletons is
+     now under (b): ⟨1⟩3 (second display), ⟨1⟩4, ⟨1⟩5 and ⟨1⟩6.
+   - The round-1 counterexample, a non-maximal exact diagonal in
+     $H_2(\mathbb R)\oplus H_2(\mathbb R)$ with link dimensions $(1,1,0)$ and $\dim B_1=2$, is
+     consistent with (a) and is excluded from (b). That is correct, since $r=3$ is not maximal
+     there: $r=4$ is attainable.
+   - The square identity and the clique identification in (c) are stated "in limits of (b)".
+     The range identification and the dimension test are stated for (a). That matches what
+     their proofs use.
+
+2. **Results cited downstream were not in the statement — fixed.** Each item from round 1 is now
+   in the statement.
+   - The cross sum over pairs → (a), line 3. `t2-assembly` ⟨1⟩2 uses it with absent cross edges
+     between different components. These edges are absent because linking means
+     $E_{ij}\ne0$ and components are its classes.
+   - The symmetry and $\dim B_S=|S|+\sum\dim E_{ij}$ → (a) and (b).
+   - $x^2=\norm x^2(p+q)$ → (c). Cited by `t2-blocks` ⟨2⟩1 and ⟨1⟩2⟨2⟩1.
+   - The three-point (and four-point) identification $U_{\sum p_i}A_{\mathcal U}\cong H_l(K)$,
+     with $p_i\mapsto e_{ii}$ and mixed spaces $\cong K$ → (c). Cited by `t2-blocks` ⟨2⟩3.
+   - The fixed-dimension test → (c). Cited by `t2-blocks` ⟨2⟩2.
+   - $\prod_{\mathcal U}E_{S_n,T_n}=\{pA_{\mathcal U}q\}$ → (c).
+
+   The revised `t2-blocks` also cites (b) for:
+   - $k\in\{1,2,4\}$ when the component has size at least four;
+   - the dimension formula $m+\binom m2k$;
+   - scalar singleton corners.
+
+   All three are in (b). Each of these facts is now its own ⟨1⟩-step: ⟨1⟩4 square identity,
+   ⟨1⟩6 cliques, ⟨1⟩7 dimension test.
+
+3. **The two-vertex clause was proved only in a remark, through C-reset — fixed** (now ⟨1⟩8;
+   C-reset is no longer used). I checked every line.
+   - $p_\pm=(1,\pm w)/2$ satisfy $p_\pm^2=p_\pm$, $p_+p_-=0$ and $p_++p_-=e$.
+   - $\norm{ap_++bp_-}=\lvert a+b\rvert/2+\lvert a-b\rvert/2=\max(\lvert a\rvert,\lvert b\rvert)$,
+     so the diagonal is exact, unital and isometric. It is an $Rh$-diagonal at $h=0$.
+   - $4L_{p_+}L_{p_-}(b,v)=(0,v-\langle w,v\rangle w)$, which has rank $k$ in $S_{k+1}$. At
+     $h=0$, $F^2=F$, so $H=F$.
+   - Maximality: for a coordinate image $p=(a,v)$ of a unital $\tau$-inclusion, the spectral
+     values $s=a\pm\lvert v\rvert$ satisfy $\lvert s(s-1)\rvert\le\norm{p^2-p}\le\tau$, and
+     $\norm p=\max\lvert s\rvert\ge1-\tau$.
+     - Each $s$ is within $2\tau$ of $\{0,1\}$.
+     - The one of largest modulus is not within $2\tau$ of $0$, because $1-\tau>2\tau$. So it is
+       within $2\tau$ of $1$.
+     - Hence $t(p)=a\ge(1-2\tau-2\tau)/2=1/2-2\tau$.
+     - Unitality gives $\sum_it(v(1_i))=t(e)=1$. So $r\ge3$ forces $1\ge3/2-6\tau$, which is
+       impossible for $\tau<1/12$.
+   - $\tau=\min(1/4,t_C/2,t_B/2)\le\tfrac12\cdot10^{-320}$ is far inside this range.
+   - At $h=0$ the singleton corners are $U_{p_\pm}S_{k+1}=\mathbb Rp_\pm$, which is consistent
+     with (b).
+
+## Gaps
+
+None.
+
+## Nits
+
+- **Dictionary (orchestrator, on acceptance).** Move the remark into `dictionary.tex`. It
+  covers $F$, $H_{S,T}$, $E_{S,T}$, $E_{ij}$, linking, component and link dimension. "Component"
+  is now defined (an equivalence class, when linking is one).
+- **Step ⟨1⟩1.** "by testing operators on near-norming vectors as in `t2-uniformity`" could cite
+  (U2) by name, as Step ⟨1⟩2 does.
+- **(b), last sentence.** "Every positive integer link dimension occurs in a two-vertex component
+  of an exact spin factor" would read better with "(the exact diagonal $p_\pm$ of ⟨1⟩8, which
+  has maximal size)". The point is that the example satisfies the hypothesis of (b), not only
+  the hypothesis of (a).
+- **Spin-factor norm.** ⟨1⟩8 uses $\norm{(a,v)}=\max\lvert a\pm\lvert v\rvert\rvert$. This
+  equals the dictionary's $\lvert a\rvert+\lvert v\rvert$; one clause saying so would help.
+
+## Checked
+
+- **Regressions.** The rounding (⟨1⟩1), exact integer additivity (⟨1⟩2), transitivity (⟨1⟩5),
+  clique identification (⟨1⟩6) and dimension test (⟨1⟩7) are unchanged in substance from
+  round 1, and I re-verified them.
+  - The bound $\norm{(I+X)^{-1/2}-I}\le\norm X/(1-\norm X)\le2\norm X$ follows from
+    $\lvert\binom{-1/2}{k}\rvert\le1$.
+  - $H-F=\tfrac12(2F-I)((I+X)^{-1/2}-I)$ gives the displayed $4(2\norm F+1)\norm{F^2-F}$.
+  - In the limit, $\Psi\Theta=U_p+U_q+4L_pL_q=I$ on $U_{p+q}A$, and $\Theta\Psi=I$ on the
+    $\ell_\infty$-sum.
+  - With $[L_x,L_{x^2}]p=(a-b)x/4$: $a=b$, $\lvert a\rvert=\norm x^2$, and $a<0$ is excluded by
+    the square-sum axiom.
+  - HOS 2.8.20: two present edges of a triangle share a vertex, so the third pair is strongly
+    connected.
+  - HOS 2.7.8: its hypotheses are met via $c^*c=\lambda1$ from (2.97) and 2.8.18.
+- **Ultraproduct transfers.** All are of the allowed kind.
+  - (T1) and (T2): norm tests (U2) on explicit polynomials in $L_{p_S}$ and on the fixed
+    projections $Q_S$ and $H_{S,T}$, over growing domains, with nothing lifted.
+  - (T3): nonzero finite range ⇔ nonzero limit range, via unit representatives.
+  - (T4): the dimension test, which transfers only coefficient vectors in a fixed
+    $\mathbb R^{k}$, $k\le 9$.
+  - (T5): the contradiction arguments of ⟨1⟩5, ⟨1⟩6 and the QED, which return only through T3
+    and T4.
+  - ⟨1⟩8 involves no ultraproduct.
+- **Thresholds.**
+  - (a) depends only on $R$, through $b$, $D$ and the contradiction in ⟨1⟩1–⟨1⟩2.
+  - (b) depends on $R$ and $\tau$, through Stage 1 and the contradictions in ⟨1⟩5 and the QED.
+  - Both are labelled non-effective.
+  - Only triples and quadruples are tested, so the threshold does not depend on the size of a
+    component.
+- **HOS.** I re-read 2.6.5 ((2.66)–(2.70)), 2.8.1, 2.8.9, 2.8.20 and 2.7.8 in
+  `refs/hos/joa-m.md`.
+- **Numerics** (`python3`; script `r2_spin.py` in the session scratchpad).
+  - Minimizing $t(p)$ over spectral pairs allowed by the ⟨1⟩8 constraints:
+    - $\tau=10^{-3}$: true minimum $0.4991$, bound $1/2-2\tau=0.498$;
+    - $\tau=0.05$: $0.451$ against $0.40$;
+    - $\tau\to1/12$: $0.4197$ against $1/3$.
+
+    So the bound holds, and $3\min t>1$ throughout.
+  - $\operatorname{rank}4L_{p_+}L_{p_-}=k$ for $k=1,2,3,5,8,11$, with $F^2=F$ to $10^{-16}$.

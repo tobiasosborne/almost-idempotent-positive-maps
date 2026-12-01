@@ -205,3 +205,170 @@ justification. All four gaps are fixes of a few lines each.
     `2·10^{-3}` of the ambient product.
 
   This agrees with ⟨1⟩2 and ⟨2⟩1.
+
+---
+
+# Review of t2-uniformity — round 2
+Reviewer: Claude Opus 5.5 (effort xhigh). Node file: `nodes/t2-uniformity.tex` (revised draft, prover Astra).
+
+Verdict: ACCEPT
+
+All four round-1 gaps are fixed. No mathematical error remains, and none was introduced by the
+revision. Every ultraproduct transfer is still one of the two allowed kinds: a norm test on
+explicit, uniformly bounded finite-stage formulas, or a basis lift from a fixed finite-dimensional
+domain. Every fact that `t2-links`, `t2-blocks` (the current revision on disk) and `t2-assembly`
+cite from this node now appears in its statement. What remains is the nits below; the first one
+is bookkeeping that the orchestrator must do when the node is accepted.
+
+## Round-1 gaps
+
+1. **The smallness hypothesis was missing — fixed.** The corner clause now reads "Given any
+   $Rh$-diagonal with $bh\le10^{-14}$". Step ⟨1⟩2 derives $d=Rh\le1/4$ and $h+8d\le1$ from this,
+   which is correct because $R\le b/192$. The Stage 1 clause is labelled "a non-effective
+   universal threshold depending only on $R,\tau$". The proposed definition is made only "when
+   $bh\le10^{-14}$", so $B_S$ is never used outside the range where it is defined.
+
+2. **The uniformity principle was not stated — fixed.** Clauses (U1)–(U5) are now in the
+   statement, essentially as requested.
+   - (U2) says "uniformly bounded inverses".
+   - (U4) says explicitly "For varying domains (U2) tests given representatives. Only fixed
+     finite-dimensional domains are lifted."
+   - (U5) is stated for pairwise orthogonal idempotents that need not sum to $1$. Its proof
+     adjoins the complement, uses (2.66) and (2.69), and then the successive-squares argument.
+     I re-derived it: $\norm{\sum x_i}^{2^a}\le k\max\norm{x_i}^{2^a}$, and
+     $\max\norm{x_i}^{2^a}\le3\norm{\sum x_i}^{2^a}$ by $x_i=U_{P_i}\sum_jx_j$. Taking roots
+     gives equality.
+   - (U3) now contains the Lagrange-polynomial transfer of the three `t2-peirce` spectral
+     projections. That is the "localization bounds as in t2-uniformity" that `t2-blocks` cites.
+
+3. **$B_S$, $Q_S$ and the corner product were not self-contained, and depended on a non-canonical
+   choice — fixed.** The proposed dictionary remark now defines all of these explicitly, given a
+   fixed admissible functional $l_S$ ($l_S(e)=0$, $l_S(p_S)=1$, $\norm{l_S}\le2/(1-d)$):
+   - $m_S$;
+   - $T_S=m_S(p_S,\cdot)$;
+   - $Q_S$, the Riesz projection on the radius-$1/8$ circle about $1$;
+   - $B_S=Q_SA$ with the inherited norm;
+   - $*$, $L^*_{p_S}$ and $\diamond_S$;
+   - the conventions for $\varnothing$ and $[r]$.
+
+   This is exactly the `t2-peirce` construction with $u=p_S$. Since $\delta=0$, we have
+   $b=Q_Sp_S=p_S$ and $p_S*p_S=p_S$. `t2-peirce` ⟨2⟩2–⟨2⟩3 use only $u*u=u$ and
+   $\norm{u-b}\le\rho$, so their bounds hold with $u=p_S$. $L^*_{p_S}$ is invertible on $B_S$
+   because $\norm{L^*_{p_S}-I_B}\le\alpha<1/2$.
+
+   **Choice independence** (Step ⟨1⟩3). The argument is correct.
+   - The interpolation $l_t=(1-t)l+tl'$ of two admissible functionals is admissible, by
+     convexity of the norm bound.
+   - Each $m_t$ satisfies $m_t(p,p)=p$ exactly and has defect at most $h+24\norm{l_t}^2d\le bh$.
+     So `t2-peirce` applies for every $t$ with $s=bh\le10^{-14}$, and the contour
+     $\lvert z-1\rvert=1/8$ lies in the resolvent set (spectrum within the open discs, ⟨2⟩1 there).
+   - $T_t x=px-l_t(x)(p^2-p)$ is affine in $t$. The resolvent is therefore jointly continuous
+     on the compact contour, $Q_t$ is norm-continuous, and its trace, which equals the rank of
+     the complexification and hence the real rank, is a continuous integer.
+   - So $\dim B_S$ is choice-independent. In particular "scalar singleton corner"
+     ($\dim B_i=1$) is a choice-free notion, which is what Stage 1, `t2-links`(b) and the
+     dimension counts downstream need.
+   - The subspace $B_S$ itself is still not canonical; it moves by $O(d)$ between choices (see
+     the numerics). Fixing $l_S$ once per $S$, as the remark does, is enough for every
+     downstream use.
+
+4. **The three limit terms in ⟨1⟩3⟨2⟩1 were placed in orthogonal corners without proof — fixed**
+   (now ⟨1⟩5⟨2⟩1). The added lines are all correct.
+   - $[v_n]$ is a Jordan homomorphism (U1), and $\widetilde z\,1_{i_n}=0$. So
+     $[v_n(\widetilde z_n)]\circ P=0$, and the first term lies in $\ker L_P=A_0(P)=U_{1-P}A_{\mathcal U}$.
+     I checked HOS 2.6.2: $U_{p^\perp}$ is the projection onto $A_0$.
+   - The corner products converge to the ambient product (U3). The `t2-idempotent` relations
+     $u_n\diamond u_n=u_n$, $u_n\diamond w_n=0$ and $u_n+w_n=p_{i_n}$ therefore give $u^2=u$,
+     $uw=0$ and $u+w=P$. Hence $Pu=u$ and $Pw=w$.
+   - So $1-P$, $u$, $w$ are pairwise orthogonal idempotents with sum $1$. $u$ and $w$ are
+     nonzero because their norms are at least $(1+Dh_n)^{-1}$.
+   - The norm bounds are right. The lower bound $(1+Dh)^{-1}$ comes from the product bound and
+     the upper bound $(1-Dh)^{-1}$ from the lower square bound, both applied to $x=x\diamond x$.
+     The upper bound is in fact sharper than the $1+\tfrac43\varepsilon$ in the `t2-idempotent`
+     statement.
+   - The domain is now written as $z\in\ell_\infty([r_n]\setminus\{i_n\})$. The input norm on
+     $\prod_{\mathcal U}D_{r_n+1}$ is $\max(\lim\norm{z_n},|a|,|c|)$, as required.
+   - (U5) then gives an isometric homomorphism, and (U2) gives a unital $\tau$-inclusion of size
+     $r_n+1$ on a member of $\mathcal U$, which contradicts maximality.
+
+## Gaps
+
+None.
+
+## Nits
+
+- **Dictionary (orchestrator, on acceptance).** The two "Proposed dictionary entry" remarks have
+  not yet been moved into `dictionary.tex`, and CLAUDE.md rule 1 requires that. The remark in
+  this node covers $D_r$, reset ($Rh$-) diagonal, $p_S$, $l_S$, $m_S$, $T_S$, $Q_S$, $B_S$, $*$,
+  $\diamond_S$ and scalar singleton corner; the remark in `t2-links` covers its own entries. Also
+  record the choice-independence of $\dim B_S$, and the fact that $\dim B_i=1$ is what "scalar"
+  means.
+- **C-reset is now accepted.** "Existence … is conditional on C-reset" (in the statement) and
+  "Assuming C-reset" (in ⟨1⟩5) can now say "is supplied by C-reset (`t2-reset-linf`, accepted;
+  $R\ge10^{311}$, $t_C=10^{-320}$)". The use is legitimate: C-reset's input radius
+  $\tau\le t_C/2$ is respected, and C-reset preserves unitality.
+- **(U3), last sentence.** Say that the sequence of algebras in which `t2-peirce` is applied may
+  be the $A_n$ or the corners $(B_{S_n},\diamond_{S_n})$, with the limit operator taken in
+  $A_{\mathcal U}$ or in $U_PA_{\mathcal U}$ respectively. `t2-blocks` ⟨2⟩2 uses the corner
+  version. Step ⟨1⟩4's proof already covers both cases, because it needs only
+  $[T_n]=L_{\text{limit}}$, and the first sentence of (U3) gives that.
+- **Order and forward references.**
+  - The remark uses $b$ before the statement defines it.
+  - ⟨1⟩1⟨2⟩2 cites "Step 4 below". This is not circular, because Step 4 does not use ⟨2⟩2, but
+    a parenthetical saying so would help.
+- **dag row.** It says "defect ≤ Dε". The node gives $Dh$ in working units, which is $20D\varepsilon$
+  in original units (end of ⟨1⟩3). Align the row with the node.
+- **Notation.** $Q_S$ (indexed by subsets) and `t2-peirce`'s $Q_a$ (indexed by $a\in\{0,1/2,1\}$)
+  still collide visually. One sentence would settle it.
+
+## Checked
+
+- **Regressions.** Steps ⟨1⟩2 (modified product, $c\le8d$, defect $h+24c\le bh$), ⟨1⟩3 (corner
+  constants $2\cdot10^{11}bh=Dh$; distance $7\cdot10^9bh+8Rh\le Dh$; $\norm{Q_S}\le320$; full
+  and empty sets) and ⟨1⟩4 (explicit polynomial comparison) are unchanged in substance from
+  round 1. I re-verified them:
+  - $T_S-L_{p_S}=-l_S(\cdot)(p_S^2-p_S)$, so $\norm{T_S-L_{p_S}}\le\norm{l_S}Rh$.
+  - $g(z)-g(a)=(z-a)(2z+2a-1)$ with $\norm{2T+(2a-1)I}\le5$.
+  - The three Lagrange polynomials on $\{0,1/2,1\}$ are $2z^2-3z+1$, $4z-4z^2$ and $2z^2-z$.
+  - $[g(T_n)]=2L_P^2-L_P=U_P$ since $P^2=P$.
+
+  Nothing was lost in the restructuring. The Lamport structure is now claim-per-step, and the
+  QED names which step proves which clause.
+- **(U2) lower-bound test.** "≤": take near-minimizers at each stage. "≥": renormalize the
+  representatives of a unit class, so that $\norm{T_nx_n}\ge m_n\norm{x_n}$. Valid on nonzero
+  domains of any dimension. The bilinear defect
+  $M_n(x,y)=w_n(x)w_n(y)-w_n(xy)$ is uniformly bounded and induces $0$, so its norm tends to $0$
+  along $\mathcal U$.
+- **Ultraproduct transfers (complete list).**
+  - (U2) tests explicit sequences: the $T_n$; the defects of $w_n$; the enlarged map of ⟨1⟩5.
+  - (U3) tests explicit polynomials in $T_{S_n}$.
+  - (U4) lifts only from a fixed finite-dimensional $J$, with coordinate functionals bounded on
+    $J$.
+  - ⟨1⟩5 builds the enlarged map at every finite stage from $v_n,u_n,w_n$, on the growing
+    domain $\ell_\infty^{r_n+1}$; nothing is lifted.
+
+  No map with a growing domain is obtained from the limit.
+- **Citations from downstream nodes.** Every citation resolves to a stated clause.
+  - `t2-assembly`:
+    - "Form all $B_S$" → Corners/remark;
+    - "each product and norm identified" → (U3);
+    - "successive-squares calculation there" → (U5);
+    - "representative test" → (U2);
+    - $\norm{Q}\le320$ and the exact unit $p_{S\cup T}$ → Corners.
+  - `t2-blocks` (revision on disk):
+    - (U2)–(U3) for $\alpha$ and the $F_{S,j}$;
+    - (U3) for the corner spectral projections in ⟨2⟩2;
+    - Corners for the $Dh$ product comparison and $\norm Q\le320$;
+    - (U3) together with `t2-links`(b) for scalar singleton limits.
+- **HOS.** I re-read 2.6.2 ($U_p,2U_{p,p^\perp},U_{p^\perp}$ are the Peirce projections), 2.6.3
+  and 2.6.5 ((2.66), (2.69), (2.70)) in `refs/hos/joa-m.md`.
+- **Numerics** (`python3`; script `r2_choice.py` in the session scratchpad).
+  - Setup: $H_3(\mathbb R)$ with a unit-preserving symmetric perturbation of size $10^{-3}$, and
+    a perturbed unital diagonal with $\norm{p^2-p}\approx1.1\cdot10^{-3}$ for $S=\{1,2\}$.
+  - Four different admissible functionals $l(x)=\operatorname{tr}(Wx)$: trace-free $W$, with
+    $l(p)=1$ and dual (trace) norm $\approx1.999\le2/(1-d)$.
+  - Each gives $m(p,p)=p$ to $10^{-16}$, $Q_Sp=p$ to $10^{-15}$, and
+    $\operatorname{rank}Q_S=3=\dim H_2(\mathbb R)$.
+  - Along the linear interpolation between two of them (21 points) the rank stays 3.
+  - The projections themselves differ by up to $3\cdot10^{-3}$. This confirms that the
+    dimension is choice-independent while the subspace is not.

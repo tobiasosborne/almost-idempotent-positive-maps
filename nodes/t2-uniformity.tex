@@ -1,26 +1,9 @@
-\nodehead{t2-uniformity}{Uniform corners and a maximal diagonal}{draft}
+\nodehead{t2-uniformity}{Uniform corners and a maximal diagonal}{accepted}
 {Dictionary (norm-only class and inclusions), \texttt{t2-class-unit},
 \texttt{t2-idempotent} and \texttt{t2-peirce} (accepted),
 \texttt{t2-reset-linf} (C-reset input), HOS 2.6.2--5, 3.1.4}
 
-\begin{remark}[Proposed dictionary entry]
-Write $D_r=\ell_\infty^r(\R)$ with coordinatewise product. A reset
-diagonal (an $Rh$-diagonal) is a unital $d$-inclusion $v:D_r\to A$,
-$d=Rh$. Put $p_S=v(1_S)$, abbreviating singletons by $i$.
-When $bh\le10^{-14}$ as below, for each nonempty proper $S\subset[r]$
-fix once a real functional
-$l_S$ with $l_S(e)=0$, $l_S(p_S)=1$ and $\norm{l_S}\le2/(1-d)$.
-Set
-\[
- m_S(x,y)=xy-l_S(x)l_S(y)(p_S^2-p_S),\qquad T_S x=m_S(p_S,x).
-\]
-Let $Q_S$ be the Riesz projection of $T_S$ for the positively oriented
-radius-$1/8$ circle about $1$. Give $B_S=Q_S A$ the inherited norm.
-On $B_S$ put $x*y=Q_S m_S(x,y)$, $L^*_{p_S}x=p_S*x$, and
-$x\diamond_S y=(L^*_{p_S})^{-1}(x*y)$. Set $Q_\varnothing=0$,
-$B_\varnothing=0$, $Q_{[r]}=I$ and $B_{[r]}=A$ with its working product.
-A scalar singleton corner means $B_i=\R p_i$.
-\end{remark}
+\begin{remark}[Definitions] The terms reset diagonal, $D_r$, $p_S$, $Q_S$, $B_S$, the corner products, scalar singleton corner, $E_{S,T}$, linking, components and link dimension are defined in \texttt{dictionary.tex}, section ``Corners of a reset diagonal''.\end{remark}
 \begin{statement}
 Let $A$ be a norm-only $h$-JB-algebra with exact unit $e$, $\norm e=1$.
 For an original defect $\varepsilon\le1/8$, \texttt{t2-class-unit}
