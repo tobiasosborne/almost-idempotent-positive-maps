@@ -46,6 +46,7 @@ public import AlmostIdempotent.Resets.Linearization
 public import AlmostIdempotent.Resets.Matrix
 public import AlmostIdempotent.Resets.Newton
 public import AlmostIdempotent.Resets.Spin
+public import AlmostIdempotent.Resets.Spin.Trace
 public import AlmostIdempotent.Structure.Anchor
 public import AlmostIdempotent.Structure.Assembly
 public import AlmostIdempotent.Structure.BlockTypes
