@@ -23,8 +23,9 @@ none in anything it imports. Nothing else counts.
 |---|---|---|---|
 | `ForMathlib/Quaternion` | API | proved | orchestrator |
 | `Ambient/Defs` | defs | proved | orchestrator |
-| `Ambient/PositiveMap` | interface | sorry (5 lemmas) | Astra (in flight) |
-| `Ambient/Kadison` | interface | sorry | Astra (in flight) |
+| `Ambient/PositiveMap` | proofs | proved | Astra |
+| `Ambient/Kadison` | proofs | proved (Kadison inequality) | Astra |
+| `ForMathlib/Algebra/Order/Star/Variance` | API | proved | Astra |
 | `OrderUnit/Defs` | defs | proved | orchestrator |
 | `Approx/Defs` | defs | proved | orchestrator |
 | `Constants` | defs | proved | orchestrator |
