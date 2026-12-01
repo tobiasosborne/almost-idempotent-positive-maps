@@ -33,8 +33,9 @@ open Matrix
 
 namespace Quaternion
 
+-- TODO: agrees with Mathlib's `Quaternion.ofComplex` (Mathlib.Analysis.Quaternion); switch to it.
 /-- Inclusion of the distinguished complex slice into Hamilton's quaternions. -/
-def ofComplex (z : ℂ) : ℍ[ℝ] := ⟨z.re, z.im, 0, 0⟩
+def complexSlice (z : ℂ) : ℍ[ℝ] := ⟨z.re, z.im, 0, 0⟩
 
 /-- Coordinates of a quaternionic column in the right complex basis `1, j`. -/
 def complexCoords {n : Type*} : (n → ℍ[ℝ]) ≃+ (n × Fin 2 → ℂ) where
@@ -49,11 +50,11 @@ def complexCoords {n : Type*} : (n → ℍ[ℝ]) ≃+ (n × Fin 2 → ℂ) where
     fin_cases a <;> apply Complex.ext <;> simp [add_comm]
 
 /-- Right complex multiplication in complex coordinates. -/
-theorem complexCoords_mul_ofComplex {n : Type*} (v : n → ℍ[ℝ]) (z : ℂ) :
-    complexCoords (fun i ↦ v i * ofComplex z) = z • complexCoords v := by
+theorem complexCoords_mul_complexSlice {n : Type*} (v : n → ℍ[ℝ]) (z : ℂ) :
+    complexCoords (fun i ↦ v i * complexSlice z) = z • complexCoords v := by
   funext ⟨i, a⟩
   fin_cases a <;> apply Complex.ext <;>
-    simp [complexCoords, ofComplex, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [complexCoords, complexSlice, Complex.mul_re, Complex.mul_im] <;> ring
 
 end Quaternion
 
@@ -73,7 +74,7 @@ def quaternionComplexMap (A : Matrix m n ℍ[ℝ]) : (n × Fin 2 → ℂ) →ₗ
   map_add' v w := by simp [mulVec_add]
   map_smul' z v := by
     obtain ⟨v, rfl⟩ := Quaternion.complexCoords.surjective v
-    simp [← Quaternion.complexCoords_mul_ofComplex, mulVec_mul_right]
+    simp [← Quaternion.complexCoords_mul_complexSlice, mulVec_mul_right]
 
 /-- A quaternionic operator admits a right eigenvector in every invariant kernel cut out
 by fewer quaternionic equations than unknowns. The eigenvalue is in the complex slice. -/
@@ -81,7 +82,7 @@ theorem exists_quaternion_eigenvector_in_ker [Fintype m] (A : Matrix n n ℍ[ℝ
     (B : Matrix m n ℍ[ℝ]) (hdim : Fintype.card m < Fintype.card n)
     (hinv : ∀ v, B *ᵥ v = 0 → B *ᵥ (A *ᵥ v) = 0) :
     ∃ (z : ℂ) (v : n → ℍ[ℝ]), v ≠ 0 ∧ B *ᵥ v = 0 ∧
-      A *ᵥ v = fun i ↦ v i * Quaternion.ofComplex z := by
+      A *ᵥ v = fun i ↦ v i * Quaternion.complexSlice z := by
   classical
   let K := B.quaternionComplexMap.ker
   have hK : K ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt (by
@@ -100,7 +101,7 @@ theorem exists_quaternion_eigenvector_in_ker [Fintype m] (A : Matrix n n ℍ[ℝ
     apply Subtype.ext
     simpa using congrArg Quaternion.complexCoords h
   · apply Quaternion.complexCoords.injective
-    rw [Quaternion.complexCoords_mul_ofComplex, AddEquiv.apply_symm_apply]
+    rw [Quaternion.complexCoords_mul_complexSlice, AddEquiv.apply_symm_apply]
     exact congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv)
 
 end Matrix

@@ -67,11 +67,11 @@ variable (A : Matrix n n ℍ[ℝ])
 slice, when each right eigenvector in that slice is also a right eigenvector of the adjoint. -/
 private theorem exists_quaternion_eigenfamily
     (hadj : ∀ (z : ℂ) (v : n → ℍ[ℝ]), v ≠ 0 →
-      A *ᵥ v = (fun j ↦ v j * ofComplex z) → ∃ c : ℍ[ℝ], Aᴴ *ᵥ v = fun j ↦ v j * c)
+      A *ᵥ v = (fun j ↦ v j * complexSlice z) → ∃ c : ℍ[ℝ], Aᴴ *ᵥ v = fun j ↦ v j * c)
     (k : ℕ) (hk : k ≤ Fintype.card n) :
     ∃ (u : Fin k → n → ℍ[ℝ]) (l : Fin k → ℂ),
       (∀ i j, star (u i) ⬝ᵥ u j = if i = j then 1 else 0) ∧
-      ∀ i, A *ᵥ u i = fun j ↦ u i j * ofComplex (l i) := by
+      ∀ i, A *ᵥ u i = fun j ↦ u i j * complexSlice (l i) := by
   classical
   induction k with
   | zero => exact ⟨Fin.elim0, Fin.elim0, fun i ↦ i.elim0, fun i ↦ i.elim0⟩
@@ -109,15 +109,15 @@ private theorem exists_quaternion_eigenfamily
 by the adjoint. -/
 theorem exists_quaternion_unitary_diagonalization {d : ℕ} (T : Matrix (Fin d) (Fin d) ℍ[ℝ])
     (hadj : ∀ (z : ℂ) (v : Fin d → ℍ[ℝ]), v ≠ 0 →
-      T *ᵥ v = (fun j ↦ v j * ofComplex z) → ∃ c : ℍ[ℝ], Tᴴ *ᵥ v = fun j ↦ v j * c) :
+      T *ᵥ v = (fun j ↦ v j * complexSlice z) → ∃ c : ℍ[ℝ], Tᴴ *ᵥ v = fun j ↦ v j * c) :
     ∃ (Q : Matrix (Fin d) (Fin d) ℍ[ℝ]) (l : Fin d → ℂ),
-      Q * Qᴴ = 1 ∧ Qᴴ * Q = 1 ∧ Qᴴ * T * Q = diagonal (ofComplex ∘ l) := by
+      Q * Qᴴ = 1 ∧ Qᴴ * Q = 1 ∧ Qᴴ * T * Q = diagonal (complexSlice ∘ l) := by
   obtain ⟨u, l, hu, hl⟩ := exists_quaternion_eigenfamily T hadj d (by simp)
   let Q : Matrix (Fin d) (Fin d) ℍ[ℝ] := of fun i j ↦ u j i
   have hQ : Qᴴ * Q = 1 := by
     ext i j : 1
     exact (hu i j).trans Matrix.one_apply.symm
-  have hT : T * Q = Q * diagonal (ofComplex ∘ l) := by
+  have hT : T * Q = Q * diagonal (complexSlice ∘ l) := by
     ext i j : 1
     rw [mul_diagonal]
     exact congrFun (hl j) i

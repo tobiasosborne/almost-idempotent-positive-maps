@@ -44,9 +44,9 @@ theorem quat_hermitian_diagonalize {n : ℕ} (x : Matrix (Fin n) (Fin n) ℍ[ℝ
     ∃ (Q : Matrix (Fin n) (Fin n) ℍ[ℝ]) (l : Fin n → ℝ), IsQuatUnitary Q ∧
       Q.conjTranspose * x * Q = Matrix.diagonal (fun j ↦ (l j : ℍ[ℝ])) := by
   obtain ⟨Q, l, hQ, hQ', h⟩ := exists_quaternion_unitary_diagonalization x
-    (fun z v _ hv ↦ ⟨Quaternion.ofComplex z, by rw [hx.eq, hv]⟩)
+    (fun z v _ hv ↦ ⟨Quaternion.complexSlice z, by rw [hx.eq, hv]⟩)
   refine ⟨Q, fun j ↦ (l j).re, ⟨hQ, hQ'⟩, h.trans ?_⟩
-  have hd : (diagonal (Quaternion.ofComplex ∘ l)).IsHermitian := by
+  have hd : (diagonal (Quaternion.complexSlice ∘ l)).IsHermitian := by
     rw [← h]
     exact isHermitian_conjTranspose_mul_mul Q hx
   congr 1
@@ -63,7 +63,7 @@ theorem quat_unitary_diagonalize {n : ℕ} (U : Matrix (Fin n) (Fin n) ℍ[ℝ])
         Matrix.diagonal (fun j ↦ (⟨Real.cos (θ j), Real.sin (θ j), 0, 0⟩ : ℍ[ℝ])) := by
   obtain ⟨Q, l, hQ, hQ', hd⟩ := exists_quaternion_unitary_diagonalization U (by
     intro z v hv he
-    let c := Quaternion.ofComplex z
+    let c := Quaternion.complexSlice z
     have hc : v = fun j ↦ (Uᴴ *ᵥ v) j * c := by
       calc
         v = Uᴴ *ᵥ (U *ᵥ v) := by rw [mulVec_mulVec, hU.2, one_mulVec]
@@ -76,22 +76,22 @@ theorem quat_unitary_diagonalize {n : ℕ} (U : Matrix (Fin n) (Fin n) ℍ[ℝ])
   refine ⟨Q, fun j ↦ (l j).arg, ⟨hQ, hQ'⟩, fun j ↦ Complex.abs_arg_le_pi _, hd.trans ?_⟩
   have hQu : Q ∈ unitary _ := ⟨hQ', hQ⟩
   have hUu : U ∈ unitary _ := ⟨hU.2, hU.1⟩
-  have hDu : diagonal (Quaternion.ofComplex ∘ l) ∈ unitary _ := hd ▸
+  have hDu : diagonal (Quaternion.complexSlice ∘ l) ∈ unitary _ := hd ▸
     (unitary _).mul_mem ((unitary _).mul_mem (Unitary.star_mem hQu) hUu) hQu
   have hD := Unitary.star_mul_self_of_mem hDu
   congr 1
   funext j
-  have h1 : star (Quaternion.ofComplex (l j)) * Quaternion.ofComplex (l j) = 1 := by
+  have h1 : star (Quaternion.complexSlice (l j)) * Quaternion.complexSlice (l j) = 1 := by
     simpa [star_eq_conjTranspose, diagonal_mul_diagonal] using congrFun (congrFun hD j) j
   rw [Quaternion.star_mul_self] at h1
   have hs : Complex.normSq (l j) = 1 := by
-    simpa [Quaternion.normSq_def', Quaternion.ofComplex, Complex.normSq_apply, sq] using
+    simpa [Quaternion.normSq_def', Quaternion.complexSlice, Complex.normSq_apply, sq] using
       congrArg QuaternionAlgebra.re h1
   have hn : ‖l j‖ = 1 := by
     rw [Complex.normSq_eq_norm_sq] at hs
     nlinarith [norm_nonneg (l j)]
   refine Quaternion.ext _ _ ?_ ?_ rfl rfl
-  · simpa [hn, Quaternion.ofComplex] using (Complex.norm_mul_cos_arg (l j)).symm
-  · simpa [hn, Quaternion.ofComplex] using (Complex.norm_mul_sin_arg (l j)).symm
+  · simpa [hn, Quaternion.complexSlice] using (Complex.norm_mul_cos_arg (l j)).symm
+  · simpa [hn, Quaternion.complexSlice] using (Complex.norm_mul_sin_arg (l j)).symm
 
 end AlmostIdempotent.Inputs
