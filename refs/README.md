@@ -21,6 +21,9 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 | `li-lin-ragone-2609.40214/` | H.-E. Li, L. Lin, M. Ragone, *Quantum Markov State Models for Metastable Dynamics*, arXiv:2609.40214 — exact rounding at fixed slow dimension, rate η^{1/3} | LaTeX source, PDF |
 | `itoh-1991/` | Itoh, positive projections | text |
 | `baak-moslehian/` | Baak, Moslehian, stability of J\*-homomorphisms | PDF |
+| `loring-1107.0500/` | T. A. Loring, *Factorization of matrices of quaternions*, arXiv:1107.0500v2 (Cor. 2.6: normal quaternionic matrices are unitarily diagonalisable with diagonal in M_N(ℂ)) | PDF, text |
+| `wiegmann-1955/` | N. A. Wiegmann, *Some theorems on matrices with real quaternion elements*, Canad. J. Math. 7 (1955) 191–201 (§5: normal quaternion matrices unitarily diagonalisable) | PDF, text |
+| `philippe-quaternionic/` | Z. Philippe, *Maximal radius of quaternionic hyperbolic manifolds*, arXiv:1509.02875 — has NO Theorem 2.2; the spectral fact is an unnumbered remark in §2.1; do not cite | PDF, text |
 | `schafer-standard-algebras/` | R. D. Schafer, *Standard algebras*, Pacific J. Math. 29 (1969) 203–223, doi:10.2140/pjm.1969.29.203 (Thm. 4: Wedderburn principal theorem, printed p. 215) | PDF scan, text (OCR garbles Fraktur; check quotes against PDF) |
 | `chu-russo-1512.03347/`, `kaup-1984/` | Chu–Russo; Kaup (contractive projections on Jordan C\*-algebras) | PDF only; the legacy repo flagged both copies as suspect, re-check before relying on them |
 
