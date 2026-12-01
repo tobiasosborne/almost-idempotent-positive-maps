@@ -11,7 +11,7 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\id}{\mathrm{id}}
 % Lamport-style steps: \step{level}{number} Claim. \pf justification
-\newcommand{\step}[2]{\par\smallskip\noindent\hspace*{\dimexpr(#1-1)\parindent*2\relax}$\langle#1\rangle#2.$\ }
+\newcommand{\step}[2]{\par\smallskip\noindent\hspace*{\dimexpr\parindent*2*(#1-1)\relax}$\langle#1\rangle#2.$\ }
 \newcommand{\pf}{\par\noindent\hspace*{2em}\textsc{Proof:}\ }
 \newcommand{\qedstep}[1]{\step{#1}{\textsc{qed}}}
 % Node header: \node{id}{title}{status}{depends-on}

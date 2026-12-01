@@ -1,0 +1,91 @@
+\nodehead{t3-repair-spin-enc}{Positive repair of a spin-factor encoder}{draft}
+{dictionary entries for the spin factor, $\delta$-isomorphism, range algebra and spectral idempotent}
+
+\begin{statement}
+Let $\Phi$ be positive, unital and $\eta$-idempotent, $0\le\eta<1/4$.
+Let $v:S_m\to(R,\bullet)$ be a $\delta$-isomorphism. The real linear map
+\[
+   \Delta(a,w)=a1+\frac{v(0,w)}{1+\delta}
+\]
+is positive and unital, takes values in $R\subset\BHsa$, and satisfies
+$\norm{\Delta-v}\le\delta$. In particular the requested bound
+$C(\eta+\delta)$ holds with $C=1$ for every $m$ and $\dim H$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For every $w\in\R^m$, $\norm{v(0,w)}\le(1+\delta)|w|$.
+\pf Apply the upper norm bound of the $\delta$-isomorphism to $(0,w)$.
+The spin norm of this one element is $|w|$, and its image has the inherited
+operator norm on $R$.
+
+\step{1}{2} $\Delta$ is positive and unital.
+\pf If $(a,w)\ge0$, then $a\ge |w|$. By step~1 the hermitian operator
+$v(0,w)/(1+\delta)$ lies between $-|w|1$ and $|w|1$. Thus
+$\Delta(a,w)\ge(a-|w|)1\ge0$. The formula gives $\Delta(1,0)=1$.
+
+\qedstep{1} \pf Since $v(a,w)=a1+v(0,w)$, step~1 gives
+$\norm{\Delta(a,w)-v(a,w)}\le\delta|w|\le\delta\norm{(a,w)}$.
+Both summands defining $\Delta$ belong to $R$.
+\end{proof}
+
+\begin{remark}[What the encoder gives for the decoder]
+Assume $0\le\delta<1$. Put $U_0=v^{-1}P$ and
+$r=\tfrac32((1-4\eta)^{-1/2}-1)$. The dictionary bound
+$\norm{P-\Phi}_{sa}\le r$ and $\norm{\Phi}_{sa}=1$ give
+$\norm{U_0}_{sa}\le(1+r)/(1-\delta)$ by the lower norm bound for $v$.
+Since $P$ fixes $R$, we have $U_0\Delta(a,w)=(a,w/(1+\delta))$ and
+$vU_0=P$. Consequently
+\[
+  \norm{U_0\Delta-I}\le\frac{\delta}{1+\delta},\qquad
+  \norm{\Delta U_0-\Phi}_{sa}\le r+\delta\,\frac{1+r}{1-\delta}.
+\]
+The second bound follows by writing $\Delta U_0-\Phi=(\Delta-v)U_0+P-\Phi$.
+A positive unital $\Upsilon$ within $s$ of $U_0$ in self-adjoint map norm
+would increase each upper bound by at most $s$, since $\norm{\Delta}=1$
+by the formula and step~1.
+
+Writing $\Upsilon(X)=(f(X),F(X))$, positivity requires
+$f(X)\ge |F(X)|$ for every $X\ge0$. Equivalently, the same functional
+$f$ must dominate $X\mapsto\langle w,F(X)\rangle$ on the whole positive
+cone for every unit vector $w$. The estimates above leave this simultaneous
+choice for the spin decoder open.
+\end{remark}
+
+\begin{remark}[Obstruction to a linear repair from the decoder norm alone]
+For each $m\ge1$ put $h=1/(2m)$. There is a unital real linear
+$T:(M_{2m})_{sa}\to S_m$ of norm $1+2h$ whose distance to every positive
+unital map is at least $\sqrt h$.
+
+\step{1}{1} On the diagonal algebra $\ell_\infty^{2m}$, let $p_{j,\pm}$
+be the coordinate atoms, $1\le j\le m$, and set
+$T(p_{j,\pm})=(h,\pm2h e_j)$ for the Euclidean coordinate vectors $e_j$.
+Then $T(1)=(1,0)$ and $\norm T=1+2h$.
+\pf Summing the atoms gives unitality. The unit ball is the convex hull of
+sign vectors. For a sign vector with $k$ opposite-sign pairs, the scalar
+output has magnitude at most $2h(m-k)$ and the vector output has length
+$4h\sqrt k$. Thus the spin norm is at most
+$1+2h(2\sqrt k-k)\le1+2h$. Equality holds with one opposite-sign pair
+and all other signs positive.
+
+\step{1}{2} Let $S$ be positive and unital on the diagonal algebra.
+Writing its atom images as $(a_i,u_i)$, we have
+$\sum_i|u_i|\le\sum_i a_i=1$ by the spin cone and unitality. The vector
+parts of the $T$-images have total length $2$. Hence the vector parts
+$b_i$ of $(T-S)(p_i)$ satisfy $\sum_i|b_i|\ge1$.
+\pf For independent uniform signs $\sigma_i$, cancellation of mixed terms
+and Cauchy--Schwarz give
+\[
+ \mathbb E\Big|\sum_i\sigma_i b_i\Big|^2
+ =\sum_i|b_i|^2\ge\frac{(\sum_i|b_i|)^2}{2m}\ge h .
+\]
+Some diagonal sign input of norm one therefore has output difference of
+spin norm at least $\sqrt h$.
+
+\qedstep{1} \pf Extend $T$ by precomposing with diagonal extraction, a
+unital contraction fixing diagonal inputs. This preserves its norm, and
+every positive unital matrix-domain competitor restricts to a positive
+unital diagonal competitor. Step~2 gives the asserted distance. As
+$h\downarrow0$, this rules out a universal repair cost linear in
+$\norm T-1$. The example imposes no identity $T=v^{-1}P$, so the rate for
+repairing that structured decoder remains open.
+\end{remark}

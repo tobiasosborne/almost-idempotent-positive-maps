@@ -1,0 +1,98 @@
+\nodehead{n1-spectral}{The spectral idempotent and squares in its range}{draft}
+{Kitaev, Proposition~3.1; dictionary entries on map norms, Kadison's inequality,
+the spectral idempotent and the range algebra}
+
+\begin{statement}
+Let $H$ be finite-dimensional and let $\Phi:\BH\to\BH$ be positive and unital
+with $\norm{\Phi^2-\Phi}\le\eta\le\eta_0=1/16$ in the full induced map norm.
+The dictionary's spectral idempotent $P$ satisfies $P^2=P$, $P(1)=1$,
+$P(\BHsa)\subseteq\BHsa$, and
+\[
+  \norm{P-\Phi}_{sa}\le\tfrac32\bigl((1-4\eta)^{-1/2}-1\bigr)\le4\eta .
+\]
+With its inherited order, $R=P(\BHsa)$ is an Archimedean order-unit space
+with order unit $1$ and order-unit norm equal to the operator norm.
+Its product $a\bullet b=P(a\circ b)$ is real bilinear, commutative and
+unital with unit $1$. For all $a,b\in R$,
+\begin{align*}
+  \norm{a\bullet b}&\le(1+4\eta)\norm a\norm b,\\
+  \norm{a\bullet a}&\ge(1-12\eta)\norm a^2,\\
+  a\bullet a&\ge-4\eta\norm a^2\,1 .
+\end{align*}
+Thus $C=12$ suffices for the three estimates simultaneously.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The binomial series defining $P$ converges in the full induced
+map norm and gives a unital idempotent preserving hermitian operators.
+\pf Work in the Banach algebra of complex-linear endomorphisms of $\BH$
+with composition and identity map $I$, as in Kitaev, Proposition~3.1.
+Set $X=2\Phi-I$ and $D=I-X^2=4(\Phi-\Phi^2)$.
+
+\step{2}{1} The series
+\[
+  S=\sum_{k=0}^\infty c_kD^k,\qquad
+  c_k=4^{-k}\binom{2k}{k},
+\]
+commutes with $X$ and satisfies $(I-D)S^2=I$.
+\pf Since $\norm D\le4\eta<1$, the scalar binomial series for
+$(1-t)^{-1/2}$ at $t=\norm D$ majorizes the series absolutely.
+Each term commutes with $X$. Absolute convergence allows the Cauchy
+product, so the scalar identity $(1-t)((1-t)^{-1/2})^2=1$ gives the
+claimed map identity.
+
+\step{2}{2} For $P=(I+XS)/2$ the assertions of step $\langle1\rangle1$ hold.
+\pf Step $\langle2\rangle1$ gives $(XS)^2=X^2S^2=I$, hence $P^2=P$.
+Unitality of $\Phi$ gives $D(1)=0$ and $X(1)=1$, so $S(1)=1$ and $P(1)=1$.
+Positivity of $\Phi$ implies it preserves hermitian operators. The same
+holds for all real polynomials in $\Phi$ and their norm limits, including $P$.
+
+\step{1}{2} Put $r=\norm{P-\Phi}_{sa}$. Then
+$r\le\tfrac32((1-4\eta)^{-1/2}-1)\le4\eta$.
+\pf The series bound in step $\langle2\rangle1$, omitting the constant
+term, gives $\norm{S-I}\le(1-4\eta)^{-1/2}-1$. The order inequalities
+$-\norm h1\le h\le\norm h1$ for hermitian $h$ are preserved by $\Phi$,
+so $\norm\Phi_{sa}\le1$ and $\norm X_{sa}\le3$.
+As $S-I$ preserves hermitian operators, $P-\Phi=X(S-I)/2$ gives the first
+bound by restriction. For $s=\sqrt{1-4\eta}\ge\sqrt{3}/2$,
+$\tfrac32(s^{-1}-1)=6\eta/(s+s^2)\le4\eta$ since $s+s^2\ge3/2$.
+
+\step{1}{3} The inherited order and norm have the asserted order-unit properties.
+\pf By step $\langle1\rangle1$, $R$ is a finite-dimensional real subspace
+of $\BHsa$ containing $1$. Its cone $R\cap B(H)_+$ is closed and proper.
+For $a\in R$ and $\lambda\ge0$, the spectral theorem gives
+$-\lambda1\le a\le\lambda1$ exactly when $\norm a\le\lambda$.
+Thus $1$ is an order unit and taking the infimum over $\lambda$ gives
+the operator norm. If $a+t1$ belongs to the cone for every $t>0$,
+closedness gives $a\ge0$, the Archimedean property.
+
+\step{1}{4} The product is real bilinear and commutative, has unit $1$,
+and satisfies $\norm{a\bullet b}\le(1+r)\norm a\norm b$.
+\pf The ambient Jordan product is real bilinear and commutative on
+$\BHsa$. Composing it with $P$ gives values in $R$ and
+$1\bullet a=P(a)=a$ by idempotence. The triangle inequality and
+submultiplicativity give $\norm{a\circ b}\le\norm a\norm b$.
+Apply $\norm P_{sa}\le\norm\Phi_{sa}+r\le1+r$ from step $\langle1\rangle2$.
+
+\step{1}{5} For $a\in R$, $P(a^2)\ge-r\norm a^2\,1$ and
+$P(a^2)\ge a^2-3r\norm a^2\,1$ in the ambient order.
+\pf Since $a^2$ is hermitian, $P(a^2)\ge\Phi(a^2)-r\norm a^2\,1$.
+Positivity of $\Phi$ gives the first bound. For the second, Kadison's
+inequality gives $\Phi(a^2)\ge\Phi(a)^2$. Write $b=\Phi(a)$.
+Steps $\langle1\rangle1$ and $\langle1\rangle2$ give
+$\norm{b-a}\le r\norm a$ and $\norm b\le\norm a$, whence
+\[
+  \norm{b^2-a^2}=\norm{b(b-a)+(b-a)a}\le2r\norm a^2 .
+\]
+The difference is hermitian, so $b^2\ge a^2-2r\norm a^2\,1$.
+Combining the inequalities gives the second bound.
+
+\qedstep{1} \pf For nonzero $a$, test the second inequality of
+step $\langle1\rangle5$ on a unit eigenvector of $a^2$ for the
+eigenvalue $\norm a^2$. This gives
+$\norm{a\bullet a}=\norm{P(a^2)}\ge(1-3r)\norm a^2$.
+For $a=0$ the same estimate is immediate. The first inequality of
+that step holds in $R$ because its order is inherited. Substituting
+$r\le4\eta$ into these estimates and step $\langle1\rangle4$
+gives the stated dimension-independent constants.
+\end{proof}

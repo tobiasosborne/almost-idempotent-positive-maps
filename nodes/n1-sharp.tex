@@ -1,0 +1,154 @@
+\nodehead{n1-sharp}{Linear lower bounds for the four range axioms}{draft}
+  {n1-spectral; dictionary entries on the spectral idempotent, range algebra,
+  spin factors and approximate JB-algebras}
+\begin{statement}
+For each $0<\eta<1/4$ there is an explicit positive unital map on $M_4$
+which is not completely positive and has $\norm{\Phi^2-\Phi}=\eta$.
+Put $L=\eta/(2-\eta)$. On unit inputs in its spectral range the
+Jordan-identity defect reaches $L+L^2$, the product norm reaches $1+L$,
+and a square has least eigenvalue $-L$. There are also positive unital
+maps through spin factors with $\norm{\Phi^2-\Phi}\le\eta$ and
+a norm-one range element whose projected square has norm $1-\eta/2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Construct the map on $M_4$ and compute its full defect.
+\step{2}{1} Write $Y_{11},X,Y_{44}$ for the diagonal blocks of $Y\in M_4$
+of sizes $1,2,1$. Put $u=\eta/2$, $\tau(X)=\operatorname{Tr}(X)/2$,
+$S(X)=(X+X^{\mathsf T})/2$, and define
+\[
+ D(s,A)=\operatorname{diag}(s,A,\tau(A)),\qquad
+ U(Y)=\big((1-u)Y_{11}+uY_{44},S(X)\big),\qquad \Phi=DU.
+\]
+Here $A$ is a complex symmetric $2\times2$ matrix. These formulas are
+complex linear and $\Phi(I_4)=I_4$. If $Y\ge0$, both end entries are
+nonnegative, $X\ge0$ by compression, and $X^{\mathsf T}\ge0$ since
+transposition sends $BB^*$ to $\overline B B^{\mathsf T}$. Thus $S(X)$ and
+its trace are positive or zero, and all diagonal blocks of $\Phi(Y)$ are
+positive semidefinite.
+\step{2}{2} Complete positivity fails already on the middle corner.
+\pf Including $M_2$ as that corner and compressing back after $\Phi$ gives
+$S$. Both corner operations preserve positivity at every matrix level by
+conjugation with the corresponding inclusion or its adjoint. For
+$\Omega=e_1\otimes e_1+e_2\otimes e_2$,
+$(\id_{M_2}\otimes S)(\Omega\Omega^*)=(\Omega\Omega^*+F)/2$,
+where $F(\xi\otimes\zeta)=\zeta\otimes\xi$: partial transposition sends
+$\sum_{ij}e_{ij}\otimes e_{ij}$ to $\sum_{ij}e_{ij}\otimes e_{ji}=F$.
+The vector $e_1\otimes e_2-e_2\otimes e_1$ is orthogonal to $\Omega$ and has
+$F$-eigenvalue $-1$, giving eigenvalue $-1/2$ for the image.
+\step{2}{3} $\norm{\Phi^2-\Phi}=2u$.
+\pf For $U(Y)=(s,A)$ one has
+$UD(s,A)=((1-u)s+u\tau(A),A)$, so
+$(\Phi^2-\Phi)(Y)=D(u(\tau(X)-s),0)$. Both $|\tau(X)|$ and $|s|$
+are at most $\norm Y$ even for complex $Y$. Equality in the resulting
+bound $2u$ is attained on $Y=\operatorname{diag}(-1,I_2,-1)$.
+
+\step{1}{2} Compute the range product in graph coordinates.
+\pf Let $K=UD$. Its eigenvalues are $1$ on pairs $(\tau(A),A)$ and
+$1-u$ on $(s,0)$, two complementary subspaces. Since $K$ is invertible,
+$M_4=\operatorname{im}D\oplus\ker U$: the graph component of $Y$ is
+$DK^{-1}U(Y)$ and subtracting it gives an element of $\ker U$.
+There $\Phi$ vanishes, and on $\operatorname{im}D$ it acts as $K$ via $D$.
+On a real eigenvalue $\lambda$ the dictionary formula for $P$ is
+$(1+(2\lambda-1)/|2\lambda-1|)/2$. Hence
+$P=DK^{-1}U$ since both graph eigenvalues exceed $1/2$.
+The hermitian graph is parametrized by real $s$ and real symmetric $A$,
+with norm $\max(|s|,\norm A)$ because $|\tau(A)|\le\norm A$.
+For $a=D(s,A)$ and $b=D(r,B)$ their ambient product has diagonal blocks
+$sr,A\circ B,\tau(A)\tau(B)$. Applying $U$ then
+$K^{-1}(z,C)=((z-u\tau(C))/(1-u),C)$ yields
+\[
+ a\bullet b=D\big(sr+L[\tau(A)\tau(B)-\tau(A\circ B)],\ A\circ B\big),
+ \qquad L=\frac{u}{1-u}.
+\]
+
+\step{1}{3} Test the four axioms on the graph.
+\pf Put $Z=\operatorname{diag}(1,-1)$, so $\tau(Z)=0$ and $Z^2=I_2$.
+For $a=D(0,Z)$, of norm one, step $\langle1\rangle2$ gives
+\[
+ p=a\bullet a=D(-L,I_2),\qquad p\bullet a=a,\qquad
+ p\bullet p=D(L^2,I_2).
+\]
+The least eigenvalue of $p$ is $-L$. With both Jordan-identity arguments
+equal to $a$ the residual is
+$(p\bullet a)\bullet a-p\bullet(a\bullet a)=D(-L-L^2,0)$.
+For the product bound, the two norm-one elements $D(1,Z)$ and $D(1,-Z)$
+have product $D(1+L,-I_2)$ of norm $1+L$. The same map also gives a
+square-norm witness: $D(1,\sqrt{1-u}\,Z)$ has norm one and its square is
+$D(1-L(1-u),(1-u)I_2)=(1-u)I_4$.
+
+\step{1}{4} Construct spin-factor examples by retaining different vector
+coordinates in different matrix blocks.
+\step{2}{1} Fix $m\ge2$ and sets $K_j\subset\{1,\ldots,m\}$ of even
+cardinality, with positive weights $w_j$ summing to one. Suppose that
+$\sum_{j:i\in K_j}w_j=c$ for every coordinate $i$, with $1/2<c<1$.
+For $|K_j|=2k$ take $d_j=2^k$ and assign the following $2k$ matrices,
+in any fixed order, to its retained coordinates:
+\[
+ Z^{\otimes(l-1)}\otimes T\otimes I_2^{\otimes(k-l)}
+ \quad(1\le l\le k,\ T\in\{X_0,Y_0\}),\quad
+ X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y_0=\begin{pmatrix}0&-i\\i&0\end{pmatrix}.
+\]
+Write $G_{ji}$ for the assigned matrix, and set $G_{ji}=0$ at omitted
+coordinates. An empty set uses a scalar block. The displayed matrices
+are traceless hermitian involutions. Distinct ones anticommute since
+$X_0,Y_0,Z$ anticommute pairwise and exactly one tensor position
+contributes a sign. With $\tau_j$ normalized trace this gives
+$\tau_j(G_{ji}G_{jh})=\delta_{ih}\mathbf1_{i\in K_j}$ by trace cyclicity.
+For real $v$, $G_j(v)=\sum_i v_iG_{ji}$ therefore satisfies
+$G_j(v)^2=(\sum_{i\in K_j}v_i^2)I_{d_j}$.
+
+\step{2}{2} Define complex-linear maps on the complexified spin space
+and the full matrix algebra of size $N=\sum_jd_j$ by
+\[
+ D_c(a,v)=\bigoplus_j(aI_{d_j}+G_j(v)),\qquad
+ U_c(B)=\left(\sum_jw_j\tau_j(B_{jj}),\
+       \Big(\sum_jw_j\tau_j(B_{jj}G_{ji})\Big)_{i=1}^m\right),
+ \qquad \Phi_c=D_cU_c .
+\]
+They preserve the respective units and are positive on the real ordered
+spaces. Indeed $a\ge|v|$ implies $D_c(a,v)\ge0$ by the square formula.
+For $B\ge0$ each $C=B_{jj}\ge0$ has real vector coefficients
+$\tau_j(CG_{ji})$ by trace cyclicity. For real unit $v$,
+$I_{d_j}-G_j(v)\ge0$, so $\tau_j(CG_j(v))\le\tau_j(C)$ by taking the
+trace after conjugation by $C^{1/2}$. Summing with weights and taking the
+supremum over $v$ gives precisely the spin cone inequality for $U_c(B)$.
+Thus $\Phi_c$ is positive unital on $M_N$.
+
+\step{2}{3} Trace orthogonality and the coverage condition give
+$U_cD_c(a,v)=(a,cv)$. Let $F_c(B)=D_c(a,0)$ where $(a,v)=U_c(B)$.
+Then
+\[
+ (\Phi_c^2-\Phi_c)(B)=-(1-c)(\Phi_c-F_c)(B),\qquad
+ \norm{\Phi_c^2-\Phi_c}\le2(1-c).
+\]
+Here both $F_c$ and $\Phi_c$ are positive unital maps, hence have
+full complex norm one by the dictionary's map norm entry. Whenever
+$2(1-c)<1/4$, the graph/kernel decomposition of step $\langle1\rangle2$
+applies with $K=U_cD_c$: its two eigenvalues $1,c$ both exceed $1/2$, and
+$P=D_cK^{-1}U_c$. In fact the graph product has spin coordinates
+\[
+ (a,v)\bullet(b,w)=(ab+c\langle v,w\rangle,aw+bv) .
+\]
+Indeed the ambient product has scalar part
+$ab+\sum_{i\in K_j}v_iw_i$ and vector part $G_j(aw+bv)$ on block $j$,
+by anticommutation. Applying $U_c$ averages the scalars and multiplies
+$aw+bv$ by $c$, undone on the vector part by $K^{-1}$. Thus
+$(a,v)\mapsto(a,\sqrt c\,v)$ identifies the graph product with the
+dictionary spin product. For any coordinate $i$, $x=D_c(0,e_i)$ has norm
+one because $c>0$ ensures some block retains $i$. Its projected square
+is $cI_N$, of norm $c$.
+
+\step{2}{4} For each prescribed $\eta$ use $m=2$, retain both coordinates
+on a block of weight $c=1-\eta/2$, and omit both on the scalar block of
+weight $1-c$. Step $\langle2\rangle3$ gives the asserted bounds on $M_3$.
+For the planned equal-weight family, take an integer $t\ge9$, partition
+$m=2t^2$ coordinates into $t$ groups of size $2t$, and let $K_j$ omit
+just group $j$. Each coordinate occurs with weight $c=(t-1)/t$, and each
+block has $2(t^2-t)$ generators. With $\eta=2/t$ the same calculation
+gives square-norm loss $1/t=\eta/2$.
+
+\qedstep{1} Since $L=\eta/(2-\eta)\ge\eta/2$, each of the four normalized
+axioms requires error at least $\eta/2$ in the worst case, with constants
+independent of the matrix size.
+\end{proof}
