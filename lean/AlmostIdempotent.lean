@@ -80,6 +80,7 @@ public import AlmostIdempotent.Factorization.AlbertExclusion
 public import AlmostIdempotent.Factorization.AlbertExclusion.Witness
 public import AlmostIdempotent.Factorization.AlbertTransfer
 public import AlmostIdempotent.Factorization.AlbertTransfer.Expansion
+public import AlmostIdempotent.Factorization.AlbertTransfer.Sandwich
 public import AlmostIdempotent.Factorization.AlbertTransfer.Weighted
 public import AlmostIdempotent.Factorization.Commutative
 public import AlmostIdempotent.Factorization.Constants
