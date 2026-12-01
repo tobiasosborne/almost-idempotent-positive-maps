@@ -1,0 +1,123 @@
+\nodehead{t2-reset-spin}{Spin inclusions with no dimension-free displacement tending to zero}{draft}
+  {Dictionary entries for spin factors and inclusions, Stokes' theorem}
+
+\begin{statement}
+For each odd $m=2k+1\ge3$, put $d=2^k$, $N=(m-1)d$ and
+$\delta_m=4(m-1)/m^2$. There is an isometric unital
+$\delta_m$-inclusion $v:S_m\to H_N(\C)$ in the canonical matrix
+product such that
+\[
+ \norm{v-u}\ge 2-2/m
+ \quad\text{for every exact unital inclusion }u,\qquad
+ \norm{v-u}\ge1
+ \quad\text{for every exact inclusion }u.
+\]
+The target admits exact unital inclusions. In particular even with
+$\varepsilon=0$ no universal displacement modulus tending to zero
+can hold for spin reset.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Construct a Clifford pencil $G(x)=\sum_{j=1}^m x_jG_j$
+of size $d$ whose ordered volume element $G_1\cdots G_m=i^k I$.
+\pf Take the Hermitian Pauli matrices
+$X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+$Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$ and
+$Z=\operatorname{diag}(1,-1)$. For $j=1,\ldots,k$ take the pair
+$G_{2j-1},G_{2j}$ given by $Z$ on sites before $j$, $X$ or $Y$
+on site $j$, and $I$ afterwards. Append $G_m=Z^{\otimes k}$.
+Distinct strings anticommute since exactly one site contributes a
+minus sign. Each string squares to $I$, and the product of each
+successive pair is $iZ$ on its site. Hence the volume element is as
+claimed and $G(x)^2=|x|^2 I$.
+
+\step{1}{2} Compress $D(x)=I_m\otimes G(x)$ to a space of dimension $N$.
+\pf Set $Th=m^{-1/2}(G_1h,\ldots,G_mh)$, an isometry, and put
+$K=(\operatorname{ran}T)^\perp$. In $\C^d\oplus K$ coordinates,
+with the first summand identified by $T$, write
+\[
+ D(x)=\begin{pmatrix}-rG(x)&B(x)^*\\B(x)&F(x)\end{pmatrix},
+ \qquad r=1-2/m .
+\]
+The first block is $m^{-1}\sum_jG_jG(x)G_j=-rG(x)$ by step 1.
+Squaring and taking both diagonal blocks gives
+\[
+ B(x)^*B(x)=(1-r^2)|x|^2 I,\qquad
+ F(x)^2=|x|^2 I_K-B(x)B(x)^* .
+\]
+In particular $1-r^2=\delta_m<1$. For $|x|=1$ the least
+singular value of $F(x)$ is at least $r$.
+
+\step{1}{3} The map $v(a,x)=aI_K+F(x)$ has product defect at most
+$\delta_m$ on the spin unit ball and is isometric.
+\pf For vector inputs the defect equals
+$-(B(x)B(y)^*+B(y)B(x)^*)/2$ by polarization of step 2.
+Its norm is at most $\delta_m|x||y|$ and scalar inputs are exact.
+For unit $x$, conjugation by $G(y)$ with $y$ unit and perpendicular
+to $x$ exchanges the two eigenspaces of $G(x)$. Each sign eigenspace
+of $D(x)$ therefore has dimension $md/2>d$ and intersects $K$
+nontrivially. Its intersection gives eigenvectors of $F(x)$ of that sign.
+Compression is contractive, so $\norm{aI_K+F(x)}=|a|+|x|$ by homogeneity.
+
+\step{1}{4} An additive integral distinguishes homotopy classes needed here.
+\pf Write $n=m-1$ and orient $S^n$ by its outward normal.
+For a smooth family of invertible Hermitian matrices $H(x)$ on $S^n$,
+put $S=H(H^2)^{-1/2}$ and set
+\[
+ I(H)=\frac{\int_{S^n}\tr\big(S(\mathrm dS)^n\big)}
+ {n!\,\operatorname{vol}(S^n)\,i^k d}.
+\]
+Products of differential forms use exterior multiplication and matrix
+composition. The sign $S$ is smooth, for example by the resolvent
+formula for its positive spectral projection, with a fixed contour
+locally around the positive spectrum. Direct sums add the traces.
+The integral is invariant under a smooth invertible Hermitian homotopy:
+on its cylinder $S^2=I$ gives $S\,\mathrm dS=-(\mathrm dS)S$.
+Thus $\tr((\mathrm dS)^{n+1})=0$ by conjugation by $S$, since
+$n+1$ is odd. This trace is the exterior derivative of the integrand.
+Stokes' theorem gives equality of the endpoint integrals.
+
+\step{2}{1} If $C(x)=\sum_j x_j C_j$ is a Hermitian Clifford
+pencil of size $s$, then $I(C)=\tr(C_1\cdots C_m)/(i^k d)$,
+so $|I(C)|\le s/d$.
+\pf On the sphere $S=C(x)$. At a positively oriented orthonormal
+tangent frame $(t_1,\ldots,t_n)$, the numerator integrand is
+$n!\tr(C(x)C(t_1)\cdots C(t_n))$ by anticommutation.
+For any oriented orthonormal basis the product equals $C_1\cdots C_m$:
+it equals its normalized antisymmetrization on orthogonal inputs, and
+that alternating $m$-linear function changes by the determinant under
+a basis change. The trace bound follows from unitarity.
+In particular $I(G)=1$ by step 1 and $I(-rG)=-1$ by the sign formula.
+
+\step{1}{5} The compressed pencil has $I(F)=m+1$.
+\pf Replacing the off-diagonal blocks of $D(x)$ by zero costs
+$\norm{B(x)}=\sqrt{\delta_m}<1$ on the sphere. The straight segment is
+invertible throughout by the Neumann series since $D(x)^2=I$ there.
+The block decomposition uses a constant unitary change of coordinates,
+which preserves the trace integral. Step 4 gives
+$m=I(D)=I(-rG)+I(F)=-1+I(F)$.
+
+\step{1}{6} Every exact unital inclusion $u$ has distance at least $1+r$.
+\pf Its vector pencil $C(x)=u(0,x)$ satisfies $C(x)^2=|x|^2I$.
+Polarization gives the Clifford relations and step 4 gives
+$|I(C)|\le N/d=m-1$. By step 5 the straight segment from $F(x)$
+to $C(x)$ must be singular for some $x\in S^n$ and $0<t<1$.
+Take a unit kernel vector $h$ there. Then
+\[
+ t\norm{C(x)-F(x)}\ge\norm{F(x)h}\ge r,\qquad
+ (1-t)\norm{C(x)-F(x)}\ge\norm{C(x)h}=1 .
+\]
+Adding yields $\norm{u-v}\ge1+r$. For a non-unital exact inclusion,
+$u(1)$ is a proper orthogonal projection, so $\norm{v(1)-u(1)}=1$.
+
+\qedstep{1} Taking $m-1$ identical blocks of $G$ gives an exact
+unital isometric inclusion into the target by step 1 and the two
+spectral signs in step 3. Since $\delta_m\to0$, step 6 proves the
+claimed obstruction.
+\end{proof}
+
+\begin{remark}
+This addresses the displacement clause of the reset problem.
+Existence without proximity in an arbitrary norm-only
+$\varepsilon$-JB target remains open here.
+\end{remark}

@@ -1,0 +1,113 @@
+\nodehead{t2-reset-BK}{Spin inclusions a unit distance from every exact representation}{draft}
+  {dictionary entries on $S_m$, map norms and non-unital inclusions; Stokes' theorem}
+\begin{statement}
+For each $m=4l+1$, $l\ge1$, and either scalar field $\mathbb F=\R,\C$,
+there are a finite-dimensional $\mathbb F$-Hilbert space $K$ and a positive,
+unital, isometric real-linear map $v:S_m\to B(K)_{sa}$ of Jordan product
+defect at most $\delta_m=4(m-1)/m^2$. Its distance to the set of all exact
+Jordan homomorphisms is $1$. Every unital exact Jordan homomorphism has
+distance at least $2-2/m$ from $v$, and such homomorphisms exist on $K$.
+Thus no universal displacement modulus tending to zero exists.
+\end{statement}
+\begin{proof}
+\step{1}{1} On a space $D$ of dimension $d$ take self-adjoint Clifford
+generators $G_1,\ldots,G_m$ with $G_1\cdots G_m=\pm I$.
+\pf Put $k=(m-1)/2$. Over $\C$ take $D=(\C^2)^{\otimes k}$,
+the strings $Z^{\otimes(j-1)}\otimes X\otimes I^{\otimes(k-j)}$ and
+$Z^{\otimes(j-1)}\otimes Y\otimes I^{\otimes(k-j)}$ in pairs
+($1\le j\le k$), then $Z^{\otimes k}$ last. Here $X,Y,Z$ are the
+Pauli matrices with $XY=iZ$. These symmetries anticommute in distinct indices
+by the single anticommuting tensor position. Each consecutive pair multiplies
+to $iZ$ at its active position, so the full product is $i^k I=\pm I$.
+Over $\R$ use these same operators on the underlying real Euclidean space.
+Both the Clifford relations and the scalar full product persist.
+
+\step{1}{2} Let $G(x)=\sum_j x_jG_j$, $A(x)=I_m\otimes G(x)$ on $D^m$.
+Define the isometry $W:D\to D^m$ by $Wh=(G_j h/\sqrt m)_j$,
+let $P=WW^*$, $K=(I-P)D^m$, and put $B(x)=(I-P)A(x)|_K$.
+With $c=1-2/m$ and $E(x)=(I-P)A(x)W$, the matrix of $A(x)$ on $D\oplus K$ is
+\[
+ \begin{pmatrix}-cG(x)&E(x)^*\\E(x)&B(x)\end{pmatrix},\qquad
+ \norm{E(x)}^2=(1-c^2)|x|^2=\delta_m |x|^2.
+\]
+\pf Each $G_j$ is a symmetry, so $W^*W=I$.
+Conjugation by $G_j$ preserves $G_j$ and negates every other generator.
+Consequently $W^*A(x)W=-cG(x)$. The upper diagonal block of
+$A(x)^2=|x|^2 I$ gives $E(x)^*E(x)=(1-c^2)|x|^2I$.
+The lower diagonal block gives $B(x)^2=|x|^2I-E(x)E(x)^*$,
+so $B(x)$ has least singular value at least $c|x|$.
+
+\step{1}{3} The map $v(a,x)=aI+B(x)$ has the claimed norm, positivity,
+unit and defect.
+\pf For $|x|=1$, $G(x)$ has equally many eigenvalues $+1,-1$ because
+conjugation by $G(y)$ interchanges the signs for any unit $y\perp x$.
+Each corresponding eigenspace of $A(x)$ has dimension $md/2>d$ and
+hence meets the codimension-$d$ space $K$ nontrivially. Thus $B(x)$
+attains both spectral endpoints and is a contraction. This gives
+$\norm{v(a,x)}=|a|+|x|$ and positivity when $a\ge|x|$.
+The lower block of $A(x)\circ A(y)=\ip{x}{y}I$ gives the defect on
+vector inputs as $-(E(x)E(y)^*+E(y)E(x)^*)/2$. Its norm is at most
+$\delta_m |x||y|$ by step 2. Scalar terms cancel by unitality.
+
+\step{1}{4} For a smooth invertible self-adjoint matrix family $T(x)$ on
+the oriented unit sphere $S^{m-1}$, define $F=T(T^2)^{-1/2}$ and
+\[
+ I(T)=\int_{S^{m-1}}\tr\bigl(F(\mathrm dF)^{m-1}\bigr).
+\]
+Products of differential forms include exterior multiplication. This
+quantity is additive on direct sums, invariant under constant orthogonal or
+unitary coordinate changes, and constant along smooth invertible
+self-adjoint homotopies.
+\pf The first two properties follow from the ordinary, unnormalized trace.
+On a homotopy cylinder the sign $F$ is smooth by smoothness of the
+positive definite inverse square root. Since $F^2=I$, $F$ anticommutes
+with $\mathrm dF$. Conjugating $(\mathrm dF)^m$ by $F$ negates it, so
+$\tr((\mathrm dF)^m)=0$. This is the exterior derivative of the
+integrand. Stokes' theorem on the cylinder gives the assertion.
+
+\step{1}{5} For any tuple $H_1,\ldots,H_m$ of exact self-adjoint Clifford
+generators on a space of dimension $N$, let $H(x)=\sum_j x_jH_j$. Then
+\[
+ I(H)=b_m\tr(H_1\cdots H_m),\qquad
+ b_m=(m-1)!\operatorname{vol}(S^{m-1}),\qquad |I(H)|\le b_m N.
+\]
+In particular $|I(G)|=b_m d$.
+\pf On the sphere $F=H$. At a point $x$, take an oriented orthonormal
+tangent frame $t_1,\ldots,t_{m-1}$ so $(x,t_1,\ldots,t_{m-1})$ has
+positive orientation. Evaluating the integrand gives $(m-1)!$ times the
+trace of $H(x)H(t_1)\cdots H(t_{m-1})$ by anticommutation.
+For orthogonal arguments their product equals its normalized full
+antisymmetrization. This alternating $m$-linear function changes by
+the determinant on changing basis, so the product equals $H_1\cdots H_m$.
+Integrating gives the formula. Its trace bound follows from unitarity
+of the product. Step 1 attains equality.
+
+\step{1}{6} The complementary compression has $I(B)=(m+1)I(G)$.
+\pf On the unit sphere suppressing both off-diagonal blocks of $A$
+has norm cost $\norm{E(x)}=\sqrt{1-c^2}<1$. Interpolation therefore stays
+invertible, since $A(x)$ is a symmetry. Step 4 and the two decompositions
+in step 2 give $mI(G)=I(-cG)+I(B)$. Negating the sign of a family
+negates the integrand ($m$ is odd), and $c>0$, so $I(-cG)=-I(G)$.
+
+\step{1}{7} Every unital exact Jordan homomorphism $\rho$ has
+$\norm{\rho-v}\ge 1+c$.
+\pf Its vector images give a Clifford pencil $H$ by the spin multiplication
+table. Step 5 gives $|I(H)|\le b_m(m-1)d$, whereas
+$|I(B)|=b_m(m+1)d$ by steps 5--6. A straight-line homotopy between
+$H$ and $B$ must become singular by step 4. At such a point a unit
+kernel vector $h$ has $B(x)h$ and $H(x)h$ pointing in opposite directions,
+since both endpoints are invertible. Hence
+$\norm{(B(x)-H(x))h}=\norm{B(x)h}+\norm{H(x)h}\ge c+1$ by step 2.
+Testing the map on $(0,x)$ proves the claim.
+
+\qedstep{1} \pf A non-unital exact homomorphism sends the unit to a proper
+projection and hence has distance at least one, witnessed by the unit.
+The zero homomorphism attains one by step 3. Since $\dim K=(m-1)d$,
+$m-1$ copies of $G$ give an exact unital inclusion. Finally
+$\delta_m\to0$.
+\end{proof}
+\begin{remark}
+This obstruction concerns proximity to a prescribed spin inclusion.
+The existence-only reset used in the extension plan allows choosing
+an unrelated exact inclusion, as is possible in the example above.
+\end{remark}

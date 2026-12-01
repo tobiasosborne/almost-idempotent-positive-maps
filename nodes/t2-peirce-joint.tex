@@ -1,0 +1,264 @@
+\nodehead{t2-peirce-joint}{Peirce multiplication and joint projections for a diagonal inclusion}{draft}{\texttt{t2-peirce}, dictionary v1 (norm-only class, exact unit, inclusions). Exact comparison: HOS Lemma 2.6.3 and Theorem 2.6.5.}
+
+\begin{statement}
+Let $A$ be a norm-only $\varepsilon$-JB-algebra with exact unit.
+For a $\delta$-idempotent $p$, put $s=\varepsilon+\delta\le10^{-14}$,
+$h=1/2$, and write $Q_a$ for the projections of \texttt{t2-peirce}.
+The allowed product indices for pairs $00,11,01,0h,1h,hh$ are,
+respectively, $\{0\},\{1\},\varnothing,\{h\},\{h\},\{0,1\}$.
+Every forbidden component satisfies
+\[
+ \norm{Q_c((Q_ax)(Q_by))}\le 10^{16}s\norm x\norm y .
+\]
+The corner conclusions of \texttt{t2-peirce} apply also to $Q_0A$ with
+$p$ replaced by $e-p$.
+
+For a $\delta$-inclusion $v:\ell_\infty^n\to A$ with
+$t=\varepsilon+\delta\le10^{-64}$, put $p_i=v(e_i)$.
+Suppose $\norm{e-v(1)}\le1/4$ (in particular $v$ may be unital).
+There are real, pairwise annihilating projections $Q_{ij}$, $1\le i\le j\le n$,
+with sum $I$ and $\norm{Q_{ij}}\le821$. For every subset $B$ of indices,
+put $q_B=\sum_{k\in B}p_k$ and $m_B(i,j)=1_B(i)+1_B(j)$. Then
+\[
+ \left\|L_{q_B}-\tfrac12\sum_{i\le j}m_B(i,j)Q_{ij}\right\|\le 2\cdot10^{47}t .
+\]
+In particular on $Q_{ij}A$ the error in the prescribed eigenvalue of
+each $L_{p_k}$ is at most $2\cdot10^{47}t$ in operator norm.
+For an arbitrary non-unital inclusion the same assertions hold with
+one additional index and $p_{n+1}=e-v(1)$.
+
+For any subset $S$ of the pairs on $N$ indices the projections constructed
+here satisfy $\norm{\sum_{(i,j)\in S}Q_{ij}}\le 2\cdot10^4\sqrt N$.
+The order $\sqrt N$ is sharp. For every $N=2^d$ there is an exact unital
+inclusion for which some such sum has norm at least $(N+1)/(2\sqrt N)$
+for every decomposition with the stated localization.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The first Jordan coefficient gives all rules involving an endpoint.
+\pf Write $T=L_p$, $r=p^2-p$, $d_0=10^5s$, and $A_a=Q_a A$.
+For any $\delta$-idempotent $q$ we have
+$(1-\varepsilon)\norm q^2\le\norm q+\delta$, hence $\norm q\le2$
+(the quadratic is positive and increasing from $2$ onwards).
+We can apply \texttt{t2-peirce}. In particular $\norm T\le3$,
+$\norm{(T-a)|_{A_a}}\le d_0$, and its step $\langle1\rangle1$ gives
+\[
+ \norm{[L_u,T]+2[T,L_{Tu}]}\le28s\norm u .
+\]
+For $u\in A_a$, $a=0,1$, the expression in brackets is
+$(2a-1)[T,L_u]+2[T,L_{(T-a)u}]$. Thus for unit $u\in A_a$,
+$\norm{[T,L_u]}\le28s+24d_0$. For unit $w\in A_b$ and $z=uw$
+we get $\norm{(T-b)z}\le28s+26d_0$ by commuting $T$ past $L_u$.
+If $c\ne b$, subtract $Q_c(T-b)z$ from $(T-c)Q_c z$ to get
+\[
+ |b-c|\norm{Q_c z}\le 2d_0+320(28s+26d_0).
+\]
+Here $\norm z\le2$. For the pair $01$ we can use either endpoint first,
+so every $c$ is excluded. In all these cases $\norm{Q_c z}\le2\cdot10^9 s$.
+
+\step{1}{2} For unit $u,w\in A_h$ one has $\norm{Q_h(uw)}\le10^{10}s$.
+\pf Put $F(x)=[L_x,L_{x^2}]$. The Jordan defect gives
+$\norm{F(x)}\le\varepsilon\norm x^3$. For unit $u$ the quadratic
+coefficient of $F(p+zu)$ in the real scalar $z$ is
+\[
+ [T,L_{u^2}]+2[L_u,L_{Tu}]
+ =\tfrac12(F(p+u)+F(p-u))-F(p).
+\]
+Its norm is at most $35\varepsilon$. For $u\in A_h$,
+$[L_u,L_{hu}]=0$, so $\norm{[T,L_{u^2}]}\le(35\varepsilon+16d_0)\norm u^2$
+by homogeneity. Polarization at $u+w,u-w$ costs at most a factor two
+for unit inputs, giving $\norm{[T,L_{uw}]}\le 2(35\varepsilon+16d_0)$.
+With $z=uw$, $[T,L_z]p=(T^2-T)z-zr$, hence
+$\norm{(T^2-T)z}\le7\cdot10^6s$. On $A_h$ we have
+$T^2-T=(T-h)^2-I/4$. Consequently
+$(1/4-d_0^2)\norm{Q_hz}\le320\cdot7\cdot10^6s$, as claimed.
+Multiplying the bounds of steps $\langle1\rangle1$--$2$ by $320^2$
+gives the stated estimates for arbitrary projected inputs.
+
+\step{1}{3} The zero corner is the top corner for $e-p$.
+\pf Exact unitality gives $(e-p)^2-(e-p)=r$ and $L_{e-p}=I-T$.
+Reflection of the three spectral discs gives $Q_a(e-p)=Q_{1-a}(p)$.
+Step $\langle1\rangle1$ bounds $\norm{e-p}$ by $2$, so all the corner
+estimates of \texttt{t2-peirce} apply with approximate unit $Q_0(e-p)$.
+
+\step{1}{4} Two phase vectors require at most nine single-idempotent splittings.
+\pf For the joint assertion append the complementary index even when its
+element is zero. Write $N=n+1$ and define the unital linear map
+$w(f,c)=ce+v(f-c1)$ on $\ell_\infty^{N}$. Its real norm is at most $4$.
+For a subset $D$ write $q_D=w(1_D)$. Each $q_D$ is either $v(1_E)$ or
+$e-v(1_E)$ and has idempotence defect $\le\delta$. If $D,D'$ are disjoint,
+$\norm{q_Dq_{D'}}\le\delta$. Indeed the only additional case is
+$v(1_E)(e-v(1_F))$ with $E\subseteq F$, covered by the inclusion defect.
+Use the complexification and norm of \texttt{t2-peirce}, step $\langle1\rangle2$,
+and extend real operators complex linearly. Write $T_z=L_{w(z)}$ for
+complex coefficient vectors $z$, extending in $z$ by complex linearity.
+For $\norm z_\infty\le1$, the real and imaginary parts separately give
+$\norm{T_z}\le16\le20$. Let $G=\{1,\omega,\omega^2\}^{N}$ with
+$\omega=\exp(2\pi\mathrm{i}/3)$, and define
+\[
+ R_g=2T_g^2-T_{g^2},\qquad g\in G ,
+\]
+where vector products are coordinatewise. We have $R_1=I$, $\norm{R_g}\le820$.
+We claim $\norm{R_gR_l-R_{gl}}\le10^{43}t$ for all $g,l$.
+
+\step{2}{1} Partition the indices by the values of $(g_k,l_k)$.
+There are $m\le9$ nonempty cells $D_j$. With $T_j=L_{q_{D_j}}$,
+write $P_{j,a}$ for their single-idempotent projections.
+For $i\ne j$, $\norm{[T_i,P_{j,a}]}\le10^8t$.
+\pf The first coefficient in step $\langle1\rangle1$, for $p=q_{D_i}$
+and $u=q_{D_j}$, gives
+$\norm{[T_i,T_j]}\le56t+24\delta\le80t$. The resolvent commutator
+places $[T_i,T_j]$ between two resolvents of $T_j$.
+Integration on the radius-$1/8$ contour using the resolvent bound
+$2500$ of \texttt{t2-peirce} proves the assertion.
+
+\step{2}{2} For $\alpha\in\{0,h,1\}^m$, set
+$P=P_{1,\alpha_1}\cdots P_{m,\alpha_m}$ in this order. Then
+$\sum_\alpha P=I$ and $\norm{(T_j-\alpha_j)P}\le10^{30}t$.
+\pf Distribute the ordered product of the $m$ identity resolutions.
+Move $T_j$ past the at most eight factors preceding its own.
+The norm cost, including the final localization error, is at most
+$320^{m-1}(8\cdot10^8+10^5)t$. No idempotence of $P$ is used.
+
+\step{2}{3} If $\sum_j\alpha_j\ne1$, then $\norm P\le18\cdot10^{30}t$.
+Otherwise, the weights consist of two halves on cells $u,v$,
+allowing $u=v$ for a single weight one.
+\pf Sum the estimates of the previous step using $\sum_j T_j=I$.
+The gap from one is at least $1/2$ unless the weights sum to one.
+The list in the latter case follows from the three possible weights.
+
+\step{2}{4} On each term with weight sum one, $R_zP$ differs from
+$z_u z_v P$ by at most $4\cdot10^{32}t$ for every phase vector constant
+on the cells, where $z_j$ denotes its cell value.
+\pf The previous localization gives
+$\norm{(T_z-b)P}\le9\cdot10^{30}t$ with $b=(z_u+z_v)/2$.
+Use $T_z^2-b^2=(T_z+b)(T_z-b)$, apply the same bound to $z^2$,
+and use $2b^2-(z_u^2+z_v^2)/2=z_u z_v$.
+
+\qedstep{2} \pf For a weight sum of one, $z\mapsto z_u z_v$ is multiplicative.
+Applying the preceding step to $l,g,gl$ bounds the defect on $P$ by
+$(820+2)4\cdot10^{32}t$. For other weights it is at most
+$(820^2+820)18\cdot10^{30}t$. Sum over at most $3^9$ terms.
+This proves step $\langle1\rangle4$ with the claimed constant.
+
+\step{1}{5} There is an exact complex representation $V$ of $G$ with
+$\sup_g\norm{V_g-R_g}\le10^{47}t$, $\sup_g\norm{V_g}\le821$ and
+$\overline{V_g}=V_{\bar g}$, where the bar on operators denotes conjugation.
+\pf We give the correction argument. For a family $D$ of invertible operators
+with $D_1=I$, let $b=\sup_{g,l}\norm{D_gD_l-D_{gl}}$. Set
+$A_g(l)=D_{gl}D_l^{-1}$ and $D'_g=\mathbb E_l A_g(l)$, with uniform
+averages on $G$. If $\sup_l\norm{D_l^{-1}}\le4000$ then
+$\sup_g\norm{D'_g-D_g}\le4000b$. The identity
+$A_{gk}(l)=A_g(kl)A_k(l)$ shows that the new defect is bounded by
+$(8000b)^2$: subtract the product of means and write the difference as
+the mean of the products of the two centered factors. Also $D'_1=I$.
+
+Initially $b_0\le10^{43}t\le10^{-21}$. The near-inverse $R_{g^{-1}}$
+gives $\norm{R_g^{-1}}\le820/(1-b_0)<821$ by the Neumann series.
+Inductively $b_j\le2^{-j}b_0$: each correction satisfies the preceding
+quadratic estimate, and the total displacement is at most $8000b_0$.
+This keeps every inverse norm below $4000$ by Neumann perturbation
+of $R_g$. The iteration converges in operator norm and its limit $V$
+has zero defect. The initial conjugation symmetry is preserved by
+inversion, multiplication and reindexing the average.
+
+\step{1}{6} Exactly the degree-two characters can contribute to $V$.
+\pf For a character $\chi$ put $P_\chi=\mathbb E_g\overline{\chi(g)}V_g$.
+Orthogonality of the characters (a geometric sum in each coordinate)
+and the representation law give $V_lP_\chi=\chi(l)P_\chi$,
+$P_\chi P_\psi=1_{\chi=\psi}P_\psi$, and $\sum_\chi P_\chi=I$.
+All are real by conjugation and $g\mapsto\bar g$.
+The operator $R_g$ is a linear combination of the distinct characters
+$g\mapsto g_i g_j$, $i\le j$, since $T_g$ is linear in $g$.
+Every other Fourier coefficient of $V$ has norm at most $10^{47}t<1$,
+so its projection vanishes. Denoting the remaining projections by
+$Q_{ij}$ gives
+\[
+ V_g=\sum_{i\le j}g_i g_j Q_{ij},\qquad \norm{Q_{ij}}\le821.
+\]
+Here a repeated index gives $g_i^2$, which distinguishes diagonal
+components that a sign group would merge.
+
+\step{1}{7} Subset sums of the $p_k$ have the claimed localization.
+\pf For $B\subseteq\{1,\ldots,N\}$ restrict to $g$ equal to $z$ on
+$B$ and one elsewhere, $z\in\{1,\omega,\omega^2\}$. By step
+$\langle1\rangle6$, $V_g$ is the value of the degree-two polynomial
+$\sum z^{m_B(i,j)}Q_{ij}$. By $T_g=I+(z-1)L_{q_B}$, the corresponding
+polynomial for $R_g$ is
+\[
+ I+2(z-1)L_{q_B}+(z-1)^2(2L_{q_B}^2-L_{q_B}).
+\]
+Each coefficient in the difference (in powers of $z$) has norm at most
+$10^{47}t$ by three-point Fourier inversion and step $\langle1\rangle5$.
+Subtract the derivatives at one and divide by two to obtain the stated
+bound. If $\norm{e-v(1)}\le1/4$, its idempotence defect gives
+$\norm{e-v(1)}\le\delta+(1+\varepsilon)\norm{e-v(1)}^2\le
+\delta+\tfrac12\norm{e-v(1)}$. Thus for the complementary singleton
+$\norm{L_{q_B}}\le4\delta$. The bound on each nonzero summand meeting
+that index would imply $1/2\le4\delta+2\cdot10^{47}t$, impossible.
+Discarding its zero summands leaves the original $n$ indices.
+
+\step{1}{8} Arbitrary subset sums cost at most $2\cdot10^4\sqrt N$.
+\pf Use $M=821$. In the near-unital case we can set the discarded
+coordinate to one and use just the $N=n$ original variables. For
+$x\in[-1,1]^N$ take independent cube roots of unity $g_i$ with
+$\mathbb E g_i=x_i/2$. Such distributions exist since the real
+interval $[-1/2,1]$ is in the convex hull of these roots. Also
+$\mathbb E g_i^2=x_i/2$ by conjugation. Thus $\mathbb E V_g$ has
+off-diagonal part $P(x)/4$ with $P(x)=\sum_{i<j}x_ix_j Q_{ij}$
+and diagonal part $\sum_i x_i Q_{ii}/2$. Taking half-sums and
+half-differences for $x$ and $-x$ shows
+\[
+ \norm{P(x)}\le4M,\qquad \left\|\sum_i x_i Q_{ii}\right\|\le2M.
+\]
+The symmetric polar form $B(x,y)=\sum_{i<j}(x_i y_j+x_j y_i)Q_{ij}/2$
+has norm at most $8M$ on two real unit cubes, by evaluating $P$ at
+$(x+y)/2$ and $(x-y)/2$.
+
+\step{2}{1} For each symmetric zero-diagonal $0,1$ mask $a_{ij}$,
+there are jointly distributed real unit-cube vectors $x,y$ such that
+$\mathbb E x_i y_j=a_{ij}/\sqrt{3N}$.
+\pf Take independent uniform signs $x_i$. For column $j$ with
+$d>0$ selected rows, set $Z=\sum_{k:a_{kj}=1}x_k$. For a selected row,
+$\mathbb E x_i\operatorname{sgn}Z=\mathbb E|Z|/d$ by permutation
+symmetry; for other rows this expectation vanishes by independence.
+Here $\operatorname{sgn}0=0$.
+H\"older's inequality gives $\mathbb E|Z|\ge
+(\mathbb E Z^2)^{3/2}/(\mathbb E Z^4)^{1/2}\ge\sqrt{d/3}$
+since the moments are $d$ and $3d^2-2d$.
+Set $y_j=d\operatorname{sgn}Z/(\sqrt{3N}\,\mathbb E|Z|)$,
+or $y_j=0$ for an empty column. This has the required size and moments.
+
+\qedstep{2} \pf Averaging $B(x,y)$ bounds the off-diagonal mask
+by $8M\sqrt{3N}$. Add $2M$ for the selected diagonal to obtain the claim.
+
+\step{1}{9} The square-root growth is necessary at zero defect.
+\pf Take $A=H_N(\R)$ with operator norm and the diagonal inclusion,
+where $N=2^d$. The symmetric matrix entries are simultaneous eigenvectors
+in the following sense: on the line spanned by $E_{ij}+E_{ji}$ each
+$L_{p_k}$ acts by $(\delta_{ki}+\delta_{kj})/2$, also when $i=j$.
+These weight tuples are distinct and the lines span. Thus localization
+at zero defect and the resolution of the identity force the projections
+to be the individual symmetric entry masks.
+Index rows and columns by $\mathbb F_2^d$, and set $H_{ij}=(-1)^{i\cdot j}$.
+Orthogonality gives $H^2=NI$, hence $\norm H=\sqrt N$. Select the pairs
+where $H_{ij}=1$. The masked matrix is $(J+H)/2$ with $J$ all ones.
+Its quadratic form on the unit constant vector equals $(N+1)/2$,
+since the row sums of $H$ are $N$ at zero and zero elsewhere.
+Dividing by $\norm H$ proves the lower bound.
+
+\qedstep{1} \pf Steps $\langle1\rangle1$--$3$ give the single-idempotent
+claims. Steps $\langle1\rangle4$--$7$ construct the joint projections
+in the ambient algebra, and steps $\langle1\rangle8$--$9$ give the
+optimal order for their subset sums.
+\end{proof}
+
+\begin{remark}
+Kitaev's Lemma~9.1 and Corollary~9.2 concern merging two complementary
+parts. His Lemma~9.3 composes finite splittings to obtain a dimension
+identity. None provides an arbitrary matrix-entry mask estimate.
+The exact example in step $\langle1\rangle9$ already has isometric
+conjugations by diagonal signs. Averaging a single character controls
+one Fourier projection, while selecting an arbitrary set of characters
+can have the growth exhibited there.
+\end{remark}

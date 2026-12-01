@@ -1,0 +1,169 @@
+\nodehead{t3-repair-petz}{A balanced Petz decoder for one spin factor}{draft}
+{dictionary, \texttt{t3-repair-spin-enc}, \texttt{t3-product-free}}
+
+\begin{statement}
+Let $v:S_m\to(R,\bullet)$ be a $\delta$-isomorphism for the spectral
+idempotent $P$ of a positive unital $\eta$-idempotent $\Phi$, $\eta<1/4$.
+Set $r=\norm{P-\Phi}_{sa}$, $h=r+\delta\le1/16$, $T=v^{-1}P$,
+$s_u=v(0,u)/(1+\delta)$ and $\Delta(t,u)=tI+s_u$.
+Pair spin elements by $(x,y)=\tau(x\circ y)$ with $\tau(t,u)=t$, and use
+ordinary trace on the ambient matrices to define $\Delta^*$.
+There is an ambient density $W$ with
+\[
+ \norm{\Phi^*(W)-W}_1\le\eta,\qquad \sigma=\Delta^*(W)=1_{S_m}.
+\]
+The Petz map $L(X)=U_{\sigma^{-1/2}}\Delta^*(\sqrt W X\sqrt W)$ is positive
+unital. For $G_{ij}=\tr(\sqrt W s_{e_i}\sqrt W s_{e_j})$ one has
+\[
+ (1-32h)I_m\le G\le I_m,\qquad
+ \norm{L\Delta-I}\le32h,\qquad \norm{L-T}_{sa}\le9\sqrt h .
+\]
+For the positive unital decoder $\Upsilon=L\Phi$, the three dictionary
+factorization errors are at most $42h,33h,99h$, respectively.
+For the bare pair $\Delta,L$ these errors are at most $10\sqrt h,32h,96h$.
+All constants are independent of $m$ and $\dim H$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The encoder is positive unital, $\norm{s_u}\le |u|$,
+$T\Delta(t,u)=(t,u/(1+\delta))$ and
+$\norm{T}_{sa}\le(1+r)/(1-\delta)\le1+2h\le9/8$.
+\pf The upper norm bound on $v$ gives the bound on $s_u$, which gives
+positivity by the spin cone. Use $P|_R=I$, $\norm{P}_{sa}\le1+r$ and
+the lower norm bound on $v$. In particular $\norm{\Delta-v}\le\delta$.
+
+\step{1}{2} There is a state $\lambda$ with $\lambda\Phi(s_u)=0$ for every $u$.
+\pf For $|u|=1$, $I+s_u$ is positive and its distance from $v(1,u)$ is
+at most $\delta$. Hence its largest eigenvalue is at least
+$2(1-\delta)-\delta$. Since $Ps_u=s_u$,
+$\lambda_{\max}(\Phi(s_u))\ge1-3\delta-r>0$.
+The vectors $(\lambda'\Phi(s_{e_i}))_{i=1}^m$ as $\lambda'$ runs through
+states form a compact convex set. Its support function at each unit $u$
+is the displayed largest eigenvalue. Strict separation would give a
+negative support value in some direction if zero lay outside that set.
+
+\step{1}{3} Take $W$ to represent $\lambda\Phi$ from step~2. It satisfies
+the stated marginal and invariance bounds. If $f$ is the trace density
+of $\tau T$, then $\norm{W-f}_1\le3r$.
+\pf Unitality and positivity make $W$ a density. Step~2 gives
+$\tr(W\Delta x)=\tau(x)$, so $\sigma=e=1_{S_m}$. Invariance follows
+by evaluating $\lambda(\Phi^2-\Phi)$ on self-adjoint contractions.
+On the spin space $\norm{\lambda v-\tau}\le(1+\delta)r$ because
+$|\lambda(s_u)|=|\lambda((P-\Phi)s_u)|\le r|u|$.
+Use $vT=P$ to compare $\lambda\Phi$ with $\lambda P=(\lambda v)T$.
+The norm of a hermitian functional is the trace norm of its density,
+as seen by testing its sign. Thus the cost is at most
+$r+(1+\delta)r\norm T\le3r$.
+
+\step{1}{4} Fix $|u|=1$ and let $b$ be the trace density of the functional
+$X\mapsto\langle u,\pi_2 TX\rangle$, where $\pi_2$ selects the spin vector.
+There are a density $B$ and a hermitian $Z$ such that
+\[
+ -B\le Z\le B,\quad \norm{B-W}_1\le5h,\quad
+ \norm{Z-b}_1\le2h,\quad \tr(Zs_u)\ge1-3h.
+\]
+\pf Both $f\pm b$ have trace one and trace norm at most $\norm T\le1+2h$,
+since the two spin functionals $(t,w)\mapsto t\pm\langle u,w\rangle$
+are states. For a hermitian $Y$ of trace one the density
+$Y_+/\tr Y_+$ is at trace distance $\norm{Y}_1-1$ from $Y$.
+Take $B,Z$ to be the half sum and half difference of the two repaired
+densities. Then $\norm{B-f}_1,\norm{Z-b}_1\le2h$. Use step~3 and
+$\tr(bs_u)=1/(1+\delta)$ by step~1.
+
+\step{1}{5} For a density $D$ write $K_D(a,c)=\tr(\sqrt D a\sqrt D c)$
+on hermitian matrices. It is the Hilbert--Schmidt inner product after
+sandwiching with $D^{1/4}$. It obeys $0\le K_D(a,a)\le1$ for every
+hermitian contraction $a$.
+\pf In an eigenbasis of $D$ the terms in $K_D(a,a)$ are
+$\sqrt{d_i d_j}|a_{ij}|^2$. Bound their sum using
+$\sqrt{d_i d_j}\le(d_i+d_j)/2$ to obtain $K_D(a,a)\le\tr(Da^2)\le1$.
+
+\step{1}{6} With $a=s_u$ there is a contraction $c=c^*$ with
+$Z=\sqrt B c\sqrt B$. We have
+$1-K_B(a,a)\le6h$ and $K_B(c-a,c-a)\le6h$.
+\pf The inequalities on $Z$ in step~4 imply it is supported on the
+support of $B$ (both $B\pm Z$ annihilate $\ker B$). Use
+$c=B^{-1/2}ZB^{-1/2}$ there, extended by zero. By step~4,
+$K_B(c,a)\ge1-3h$. Cauchy--Schwarz and step~5 imply
+$K_B(a,a)\ge(1-3h)^2$.
+Expanding the second quadratic form gives its bound by steps~4--5.
+
+\step{1}{7} $1-K_W(a,a)\le32h$.
+\step{2}{1} $\norm{\sqrt B-\sqrt W}_2^2\le\norm{B-W}_1$.
+\pf Put $X=\sqrt B$, $Y=\sqrt W$, $F=X-Y$. Testing $XF+FY$ against
+$\operatorname{sign}F$ and cycling the trace yields
+$\norm{X^2-Y^2}_1\ge\tr(|F|(X+Y))$. In an eigenbasis of $F$, positivity
+of $X,Y$ gives $(X+Y)_{ii}\ge|F_{ii}|$. Summing gives $\tr F^2$.
+\step{2}{2} On hermitian matrices the quadratic form
+$Q(C)=\tr(C^2)-\tr(CaCa)$ has $0\le Q(C)\le2\norm{C}_2^2$.
+\pf In an eigenbasis of $a$ the coefficients multiplying $|C_{ij}|^2$
+are $1-a_i a_j\in[0,2]$. Thus $\sqrt Q$ is a seminorm. Since
+$Q(\sqrt D)=1-K_D(a,a)$ for densities, its triangle inequality, step~6,
+step~4 and the preceding square-root estimate give
+$\sqrt{1-K_W(a,a)}\le(\sqrt6+\sqrt{10})\sqrt h<\sqrt{32h}$
+for $h>0$, with equality of the zero bounds for $h=0$.
+
+\step{1}{8} The bare Petz decoder has the two asserted norm estimates.
+\pf The spin pairing is $(t,u)\cdot(t',u')=tt'+\langle u,u'\rangle$
+and its cone is self-dual by Cauchy--Schwarz and testing $(1,w)$ with
+$|w|=1$. Hence $\Delta^*$ is positive. Since $\sigma=e$, $U_e=I$
+and $L$ is positive unital. Its scalar output is $\tr(WX)$ and its
+vector output in direction $u$ is $K_W(s_u,X)$. Step~3 now gives
+$L\Delta(t,w)=(t,Gw)$. The quadratic estimate of steps~5 and 7 in
+every unit direction gives the asserted operator inequalities and
+$\norm{L\Delta-I}\le32h$.
+
+For $\norm X\le1$, Cauchy--Schwarz for $K_B$ and steps~5--6 give
+$|\tr(ZX)-K_B(a,X)|\le\sqrt{6h}$. Expanding the change of the two
+square-root factors and using Hilbert--Schmidt Cauchy--Schwarz gives
+$|K_W(a,X)-K_B(a,X)|\le2\norm{\sqrt B-\sqrt W}_2$, since $a,X$
+are contractions and both square roots have Hilbert--Schmidt norm one.
+Taking the supremum over $u$, then adding the scalar error from step~3,
+bounds $\norm{L-T}_{sa}$ by $3r+2h+(\sqrt6+2\sqrt5)\sqrt h\le9\sqrt h$.
+
+\qedstep{1} \pf Write $d=\norm{\Phi-\Delta T}_{sa}
+\le r+\delta\norm T\le9h/8$. Contractivity of $L$, step~8 and step~1
+give $\norm{L\Phi-T}\le d+32h\norm T$ and
+$\norm{\Delta L\Phi-\Phi}_{sa}\le2d+32h\norm T\le42h$.
+Since $P\Delta=\Delta$, $\norm{L\Phi\Delta-I}\le r+32h\le33h$.
+Apply the $3t$ statement of \texttt{t3-product-free} to the positive
+unital pair $\Delta,L\Phi$ for the last bound.
+For the bare pair, $\norm{\Delta L-\Phi}_{sa}\le\norm{L-T}_{sa}+d
+\le10\sqrt h$ by step~8, and the same product estimate gives $96h$.
+\end{proof}
+
+\begin{remark}
+For $\eta\le1/32$ the dictionary bound gives $r\le4\eta$ by
+rationalizing the inverse square root. Thus the bounds in $h$ give
+the corresponding moduli in $\delta+\eta$. Already with $\Phi=I$ on
+$M_2$ and the Pauli realization of $S_3$, one can take
+$v(t,u)=(t,(1-d)u)$, $0<d<1/32$, in spin coordinates. This is a
+$(2d-d^2)$-isomorphism: the product error is only the scalar
+$-(2d-d^2)\langle u,w\rangle$, and the lower norm factor is $1-d$.
+For the encoder in the statement, $\norm{s_u}=(1-d)/(1+\delta)<1$
+at unit $u$. Step~5 then gives $u^tGu\le\norm{s_u}^2<1$ for every
+density, although $\eta=0$.
+\end{remark}
+
+\begin{remark}[An arbitrary supplied positive unital spin encoder]
+Let $D:S_m\to\BHsa$ be positive unital, $a=\norm{D-v}$, and
+$k=r+\delta+a\le1/16$. The same conclusions hold with $\Delta=D$,
+$s_u=D(0,u)$ and $h=k$, with constants $42,34,102$ for the pair $D,L\Phi$.
+Indeed $\norm{s_u}\le1$ for unit $u$, and
+\[
+  \norm{\Phi(s_u)-v(0,u)}\le a+r(1+\delta)
+\]
+by changing $s_u$ to $v(0,u)$ before applying $\Phi$. Since
+$I+\Phi(s_u)\ge0$, its largest eigenvalue is its norm, at least
+$\norm{v(1,u)}-a-r(1+\delta)>1$. Thus step~2 again gives
+$\lambda\Phi(s_u)=0$ for all $u$. In step~3,
+$\norm{\lambda v-\tau}\le a+r(1+\delta)$, whence
+$\norm{W-f}_1\le r+(a+r(1+\delta))\norm T\le3k$.
+In step~4, $\norm{TD-I}\le a\norm T\le9a/8$, so
+$\tr(Zs_u)\ge1-9a/8-2(r+\delta)\ge1-3k$.
+Steps~5--8 now apply verbatim with $k$.
+In the last step use
+$\norm{\Phi-DT}\le r+a\norm T\le9k/8$ and
+$\norm{\Phi D-D}\le2a+r(1+\delta)\le2k$
+to get the claimed composition and product bounds.
+\end{remark}

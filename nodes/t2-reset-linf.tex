@@ -1,0 +1,260 @@
+\nodehead{t2-reset-linf}{Local error reset for a finite coordinate algebra}{draft}
+{Dictionary entries for norm-only $\varepsilon$-JB-algebras and non-unital inclusions.
+The power calculation follows Hanche-Olsen--St{\o}rmer (2.33)--(2.35), Lemma 2.4.5.}
+
+\begin{statement}
+Let $J=\ell_\infty^n(\R)$ and let $v:J\to A$ be a possibly non-unital
+$\delta$-inclusion into a norm-only $\varepsilon$-JB-algebra, with
+$\delta\le10^{-320}$. One can move $v$ by at most $200\delta$ in
+operator norm to a $10^{310}(\delta^2+\varepsilon)$-inclusion, keeping
+$v(1)=e$ if it held originally. There is a $10^{311}\varepsilon$-inclusion
+$v'$ at distance at most $400\delta$ from $v$, again preserving unitality.
+In particular $\norm{v'(1)^2-v'(1)}\le10^{311}\varepsilon$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} We first work with an exactly unital commutative product of norm at most
+two, a unit of norm at most two and Jordan defect at most $\eta$.
+Suppose $f:\ell_\infty^N(\R)\to A$ is linear, $f(1)=e$, $\norm f\le5$ and
+$B(x,y)=f(x)f(y)-f(xy)$ has bilinear norm $d$, where $d,\eta\le10^{-300}$.
+No lower norm bound is needed. Write $\rho=d^2+\eta$.
+On any unital coordinate subalgebra $F$ given by a partition into $m\le8$
+nonempty cells there is a unital linear $h:F\to A$ satisfying
+\[
+ \norm{h-f|_F}\le10^{48}d,\quad \norm h\le6,\quad
+ \norm{h(x)h(y)-h(xy)}\le10^{240}\rho,\quad
+ \norm{[L_{h(x)},L_{h(y)}]}\le10^{240}\eta
+\]
+on contractions. All products used to construct $h$ are taken in $A$.
+
+\step{2}{1} We record the polynomial estimates used in this assertion.
+Put $F_3(b)=[L_b,L_{b^2}]$. For unit-ball $b,c,g$, the sum
+$[L_b,L_{cg}]+[L_c,L_{gb}]+[L_g,L_{bc}]$ has norm at most $14\eta$.
+Indeed it is one half the signed average of
+$F_3(\pm b\pm c\pm g)$, with weight the product of the three signs.
+Consequently
+\[
+ b((cg)k)+c((gb)k)+g((bc)k)
+\]
+differs from $(bk)(cg)+(ck)(gb)+(gk)(bc)$ by at most
+$14\eta\norm b\norm c\norm g\norm k$. The latter sum is symmetric in
+all four variables. Swapping $b,k$ thus gives the approximate operator identity
+\[
+ L_{b(cg)}\ \simeq\
+ L_bL_{cg}+L_cL_{gb}+L_gL_{bc}-L_cL_bL_g-L_gL_bL_c ,
+\]
+with error $28\eta\norm b\norm c\norm g$.
+The same symmetry shows that $D=[L_b,L_c]$ obeys
+\[
+ \norm{D(xy)-(Dx)y-x(Dy)}
+ \le28\eta\norm b\norm c\norm x\norm y .
+\]
+Indeed subtract the two four-variable sums with outer triples $(b,x,y)$
+and $(c,x,y)$ and fourth arguments $c$ and $b$, respectively.
+
+\step{2}{2} For $\norm u\le1/4$ use the powers $u^0=e$, $u^{j+1}=uu^j$.
+Write $T_j=L_{u^j}$, $P=T_1$, $Q=T_2$. We have
+$\norm P,\norm Q\le1$, $\norm{[P,Q]}\le\eta$, and $\norm{T_j}\le2$
+for $j\ge1$. The preceding operator identity with $(b,c,g)=(u,u^{j-2},u)$
+gives, for $j\ge3$,
+\[
+ T_j=2PT_{j-1}+T_{j-2}Q-T_{j-2}P^2-P^2T_{j-2}+E_j,\qquad
+ \norm{E_j}\le28\eta .
+\]
+Then $\norm{[T_j,T_l]}\le100^{j+l}\eta$ for $j,l\ge1$, and more
+particularly $\max(\norm{[T_j,P]},\norm{[T_j,Q]})\le100^j\eta$.
+\pf For an operator $S$ of norm at most two let
+$c_j=\norm{[T_j,S]}$, $b=\max(\norm{[P,S]},\norm{[Q,S]})$.
+Expanding commutators in the recurrence gives
+$c_j\le2c_{j-1}+3c_{j-2}+14b+112\eta$:
+the two terms with $P^2$ cost at most $4b$ apiece besides $c_{j-2}$.
+For $S=P,Q$ we have $b\le\eta$, $c_1,c_2\le\eta$, proving the
+particular estimate by induction. Now take $S=T_l$, use $b\le100^l\eta$
+and the same induction starting at $c_1,c_2\le b$.
+
+\step{2}{3} For ordinary real polynomials write $p[u]=\sum_j p_j u^j$
+and $|p|_1=\sum_j|p_j|$. For degrees at most 32 separately,
+\[
+ \norm{p[u]q[u]-(pq)[u]}\le10^{67}\eta |p|_1|q|_1,\qquad
+ \norm{p[u]}\le2|p|_1 .
+\]
+Indeed $\norm P\le1$, and for $1\le i,j\le32$ the difference
+$T_i P^j e-P^j T_i e$ is bounded by $2j\,100^i\eta$, by commuting one
+$P$ at a time. Constant powers multiply exactly. The second inequality
+follows from $\norm{u^k}\le2$. For degrees at most 15 the operator
+commutator of two such evaluations is bounded by
+$100^{30}\eta|p|_1|q|_1$ by step $\langle2\rangle2$ and $L_e=I$.
+
+\step{2}{4} Give the cells of $F$ distinct values $t_j=j/256$,
+$1\le j\le m$, and let $t\in F$ have these values. Then $u=f(t)$
+has norm below $1/4$. For every $k$, $\norm{u^k-f(t^k)}\le2d$:
+the difference is zero for $k=0$ and its next value in norm is at most
+$\norm{L_u}$ times the previous bound plus $d$, with $\norm{L_u}\le1/2$.
+Put $M(X)=\prod_j(X-t_j)$ and let $\ell_j$ be the Lagrange polynomial
+$\prod_{i\ne j}(X-t_i)/(t_j-t_i)$. Use the Hermite polynomials
+\[
+ H_j(X)=\bigl(1-2\ell'_j(t_j)(X-t_j)\bigr)\ell_j(X)^2 .
+\]
+They have values $\delta_{ij}$ and zero derivatives at $t_i$. Their sum
+is identically one since its difference from one is divisible by $M^2$
+and has degree $<2m$. Each $|H_j|_1\le10^{45}$, since
+$|\ell_j|_1\le512^7<10^{20}$ and
+$|\ell'_j(t_j)|=|\sum_{i\ne j}(t_j-t_i)^{-1}|\le7\cdot256$.
+Define $h$ on the cell indicators by $h_j=H_j[u]$. The power comparison
+gives $\norm{h-f|_F}\le8\cdot2\cdot10^{45}d$ and $\norm h\le6$.
+The commutator claim follows from step $\langle2\rangle3$, summing over at
+most 64 pairs.
+
+\step{2}{5} The polynomial $H_i H_j-\delta_{ij}H_i$ is $M^2G_{ij}$
+with $|G_{ij}|_1\le10^{115}$, degree at most 30 (allowing the zero
+polynomial). Indeed divisibility follows from its double zeros. Its
+coefficient norm is at most $2\cdot10^{90}$, and $|M|_1\le(1+8/256)^8<2$,
+$|M^2|_1\le(1+8/256)^{16}<2$. Each monic long-division step costs a
+quotient coefficient of magnitude at most the current coefficient norm
+and multiplies the remainder bound by at most three. There are at most
+31 steps. Since $M(t)=0$, $\norm{M[u]}\le 4d$. By step $\langle2\rangle3$,
+$\norm{(M^2)[u]}\le32d^2+4\cdot10^{67}\eta$. Evaluate $M^2G_{ij}$
+by that same step, first multiplying $(M^2)[u]$ by $G_{ij}[u]$, and
+compare $H_i[u]H_j[u]$ to $(H_iH_j)[u]$. This gives
+\[
+ \norm{h_i h_j-\delta_{ij}h_i}
+ \le 10^{67}\eta(10^{90}+2\cdot10^{115})
+       +4\cdot10^{115}(32d^2+4\cdot10^{67}\eta).
+\]
+Summing over the at most 64 pairs proves the remaining estimate of
+step $\langle1\rangle1$.
+
+\step{1}{2} Define, using uniformly random independent coordinate signs $s$,
+\[
+ C(z)=\mathbb E_s B(s,sz),\qquad
+ f_+(z)= f(z)+C(z)-f(z)C(1).
+\]
+This is a unital linear map, $\norm{f_+-f}\le11d$, and its bilinear
+product defect is at most $10^{300}\rho$.
+\pf Unitality and movement follow from the formula, exact unitality of
+$f$, and $\norm C\le d$. It suffices to test products on two signs
+$x,y$, since every contraction is a convex combination of signs. Fix these
+tests, let $p_a$ be the indicators of their nonempty joint level sets
+(at most four), and $E$ the algebra of functions constant on these sets.
+
+\step{2}{1} Partition the signs $s$ into orbits under multiplication by signs
+constant on each $p_a$. For one orbit take a representative $s$ and
+write $s_a=sp_a$. The algebra $F$ generated by $E,s$ has at most eight
+cells and contains the whole orbit. Use a single $h$ from step $\langle1\rangle1$
+for this orbit and write $T=f|_F-h$, $l=10^{48}d$, $r=10^{240}\rho$.
+For contractions $u,w\in F$, expansion gives
+\[
+ B(u,w)=h(u)T(w)+h(w)T(u)-T(uw)+R(u,w),\qquad
+ \norm R\le r+2l^2.
+\]
+Let $C_o$ denote the average for this orbit and put $b_a=h(s_a)T(s_a)$.
+For $z=\sum z_a p_a\in E$ of norm at most one,
+\[
+ \left\|C_o(z)+T(z)-2\sum_a z_a b_a\right\|\le r+2l^2 .
+\]
+Indeed an orbit sign is $t'=\sum_a\sigma_a s_a$ with independent signs
+$\sigma_a$, and $t'(t'z)=z$. Averaging the two mixed terms in the
+expansion kills the terms with distinct indices.
+
+\step{2}{2} On $E$ set $W_o(z)=f(z)+C_o(z)-f(z)C_o(1)$ and
+$D=2\sum_a[L_{T(s_a)},L_{h(s_a)}]$. We have
+\[
+ \norm{W_o-(h+Dh)|_E}\le 10^{244}\rho,\qquad \norm D\le400l .
+\]
+\pf In the orbit formula $T(1)=0$. Thus $W_o(z)$ differs from
+$h(z)+2\sum_a(z_a b_a-h(z)b_a)$ by at most
+$11(r+2l^2)+2l\cdot 2\sum_a\norm{b_a}$, using $\norm f\le5$ and
+$\norm{T(z)}\le l$. Here $\norm{b_a}\le12l$.
+For each summand, expansion of $[L_{T(s_a)},L_{h(s_a)}]h(z)$ gives
+$T(s_a)(h(s_a)h(z))-h(s_a)(T(s_a)h(z))$.
+The first term differs from $z_a b_a$ by at most $2lr$, since
+$s_a z=z_a s_a$. The second differs from $h(z)b_a$ by at most
+$10^{240}\eta l$ by the local commutator estimate. Summing these errors,
+using $l\le1$, proves the bound. The operator norm estimate follows
+from $\norm{L_b}\le2\norm b$ and $\norm{h(s_a)}\le6$.
+
+\step{2}{3} Every $W_o$ has product defect at most $10^{247}\rho$ on $E$.
+\pf For $H=h+Dh$ the defect on contractions is bounded by
+\[
+ (1+400l)r+
+  2\cdot4\cdot28\eta\, l\cdot6\cdot6^2+
+  2(400l\cdot6)^2 .
+\]
+Indeed its terms besides the local defect are $D$ applied to that
+defect, the error in the derivation identity of step $\langle1\rangle1$,
+substep $\langle2\rangle1$, and the product of the two corrections.
+Here $\norm H\le7$ since $d\le10^{-300}$. Also $\norm{W_o}\le5+11d\le6$.
+Replacing $H$ by $W_o$ in the defect costs at most
+$(1+2(7+6))10^{244}\rho$ by the previous substep. This gives the claim.
+
+\qedstep{2} Average the orbit maps with their probabilities. Their mean
+is $f_+|_E$ and $\norm{W_o-f_+|_E}\le22d$, since both are within $11d$
+of $f|_E$. The mean of their products differs from the product of the means
+by the mean of the products of their centered parts, of norm at most
+$2(22d)^2$. Substep $\langle2\rangle3$ now bounds the defect on $x,y$,
+which proves step $\langle1\rangle2$.
+
+\step{1}{3} Apply the correction to the dictionary inclusion. If
+$\varepsilon\ge\delta$, the original map already satisfies the one-step
+bound. Otherwise put $a*b=L_e^{-1}(ab)$, retaining the original norm.
+This product has exact unit $e$, norm at most two and Jordan defect
+$\eta=100\varepsilon$.
+\pf The approximate unit gives $\norm{I-L_e}\le\varepsilon$, hence
+$\norm{L_e^{-1}}\le(1-\varepsilon)^{-1}$ and the bilinear norm of
+$*-({\rm original\ product})$ is at most $2\varepsilon$.
+In either Jordan word replace the three products successively:
+each replacement costs at most $2^2\cdot2\varepsilon$ on unit inputs.
+The original Jordan defect plus the six replacements is below $\eta$
+(with the non-strict bound when $\varepsilon=0$).
+
+\step{2}{1} If $v$ is unital put $f=v$. Otherwise adjoin one coordinate
+to the domain and put $f(x,b)=v(x-b1)+be$.
+In both cases $f$ is unital, has norm at most five, and its product
+defect for $*$ is $d\le 16\delta$.
+\pf On the original domain,
+\[
+ v(x)*v(y)-v(xy)=L_e^{-1}\big(v(x)v(y)-v(xy)+(I-L_e)v(xy)\big).
+\]
+Its norm on contractions is at most
+$(\delta+(1+\delta)\varepsilon)/(1-\varepsilon)\le4\delta$.
+The extended map has norm at most $2(1+\delta)+\norm e\le5$.
+On $(x,b),(y,c)$ its defect is precisely the original $*$-defect on
+$x-b1,y-c1$, by exact $*$-unitality and $(x-b1)(y-c1)+b(y-c1)+c(x-b1)
+=xy-bc1$. This costs a factor of at most four. The extended map need
+only satisfy the upper bound in step $\langle1\rangle1$.
+
+\step{2}{2} Take $w=f_+$ in the unital case and $w(x)=f_+(x,0)$ in the
+extended case. Then $\norm{w-v}\le11d\le200\delta$ and its original
+product defect $g$ is at most $10^{304}(\delta^2+\varepsilon)$.
+\pf The hypotheses $d,\eta\le10^{-300}$ follow from $\varepsilon<\delta\le10^{-320}$.
+The restriction is along a multiplicative isometry of domains. Returning
+from $*$ to the original product costs at most
+$2\varepsilon\norm w^2\le8\varepsilon$, since the movement gives
+$\norm w\le1+201\delta\le2$. Now use step $\langle1\rangle2$.
+The unital construction fixes $e$ exactly.
+
+\step{2}{3} The two-sided norm distortion of $w$ is at most $2g+2\varepsilon$.
+\pf Write $M_0,m_0$ for the largest and smallest norms attained by $w$
+on the unit sphere. Both are in $[1/2,2]$ by the original distortion
+and the movement. Every unit vector $x$ of the domain has $\norm{x^2}=1$.
+Testing the square lower bound at a maximizer and the product upper bound
+at a minimizer yields
+\[
+ (1-\varepsilon)M_0^2\le M_0+g,\qquad
+ m_0\le (1+\varepsilon)m_0^2+g .
+\]
+Dividing by the respective extrema proves the assertion and completes
+the one-step estimate on the whole sup-norm ball.
+
+\qedstep{1} Put $K=10^{310}$. While the current inclusion parameter
+$\gamma$ exceeds $4K\varepsilon$, apply the one-step estimate with
+$\delta=\gamma$ and take $K(\gamma^2+\varepsilon)$ as the next parameter.
+Since $K\gamma\le 1/4$, this at least halves the parameter and preserves
+the smallness hypothesis. The sum of the movements is at most $400\delta$.
+For $\varepsilon>0$ the iteration stops with parameter at most
+$4K\varepsilon$. For $\varepsilon=0$ an infinite iteration converges in
+operator norm and continuity gives a multiplicative isometry.
+Evaluation of the final product bound at $(1,1)$ gives the asserted
+idempotent defect. All estimates involve at most eight local cells,
+independently of the number of coordinates in the given inclusion.
+\end{proof}

@@ -1,0 +1,144 @@
+\nodehead{t2-link-dichotomy}{Near-symmetries on the spectral part of a pair of Peirce projections}{draft}
+{Dictionary (norm-only algebra and inclusion); single-operator contour calculation in \texttt{t2-peirce}; HOS Lemma 2.9.4(iv) for the exact analogue}
+
+\begin{statement}
+Let $v:\ell_\infty^n\to A$ be a possibly non-unital $\delta$-inclusion in a
+norm-only $\varepsilon$-JB-algebra. Write $p_i=v(e_i)$, $T_i=L_{p_i}$,
+and $Q_b(i)$ for the Riesz projection of $T_i$ on $|z-b|<1/8$,
+$b=0,1/2,1$. Take $h\le10^{-100}$ with $h\ge\max(\delta,\varepsilon)$.
+Assume $\operatorname{dist}(u,\R p_i)\le h\norm u$ on $Q_1(i)A$ for
+the indices in question. Alternatively assume $\dim Q_1(i)A=1$.
+For $i<j$ put $P_i=Q_{1/2}(i)$, $M=P_iP_j$, and let $E_{ij}$ be
+the spectral projection of $M$ near one (disc of radius $1/2$). Set
+$W_{ij}=E_{ij}A$, using the same space and projection for the reverse pair.
+Then $\norm{E_{ij}-M}\le10^{23}h$ and $W_{ij}\subset MA$.
+There is a positive definite quadratic form $g_{ij}$ on $W_{ij}$ with
+\[
+ |g_{ij}(x)-\norm x^2|\le10^{32}h\norm x^2,\qquad
+ \norm{x^2-g_{ij}(x)(p_i+p_j)}\le10^{32}h\norm x^2.
+\]
+Thus either $\norm M\le10^{23}h$, or $MA$ contains an element $u$ with
+$g_{ij}(u)=1$ and $\norm{u^2-p_i-p_j}\le2\cdot10^{32}h$.
+The quadratic conclusions concern $W_{ij}$. The range $MA$ can be larger.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} We record single-index estimates also valid for $a=v(1_S)$
+for any nonempty subset $S$. Write $T=L_a$, $F(b)=[L_b,L_{b^2}]$,
+$[U,V]=UV-VU$. Then $\norm a\le1+h$, $\norm T\le2$, and
+$\norm{a^2-a}\le h$. For $\norm x=1$ the linear and quadratic coefficients
+of $F(a+tx)$ have norms at most $28h$ and $35h$, respectively.
+\pf Take the half-difference at $t=\pm1$ and subtract $F(x)$ for the
+linear coefficient, and take the half-sum and subtract $F(a)$ for the
+quadratic coefficient. Use $\norm{F(b)}\le h\norm b^3$. In particular
+\[
+ \norm{[L_x,T]+2[T,L_{ax}]}\le40h,\qquad
+ \norm{[T,L_{x^2}]+2[L_x,L_{ax}]}\le35h .
+ \tag{1}
+\]
+Here replacing $L_{a^2}$ by $T$ in the first coefficient costs at most
+$8h$. Applied to $a$, the first expression in (1) differs from
+$(2T^3-3T^2+T)x$ by $x(a^2-a)-2(ax)(a^2-a)$.
+Consequently $\norm{2T^3-3T^2+T}\le100h$.
+
+\step{2}{1} For each of the three spectral clusters of $T$ one has
+\[
+ \norm{Q_b}\le200,\quad \norm{(T-b)Q_b}\le10^5h,\quad
+ \norm{(I-Q_b)z}\le1200\norm{(T-b)z}.
+ \tag{2}
+\]
+\pf In the real-space complexification and on the radius-$1/8$ contours
+of \texttt{t2-peirce}, step $\langle1\rangle2$, the polynomial
+$f(z)=2z^3-3z^2+z$ has $|f(z)|\ge9/256$.
+Outside the three discs $|f(z)|\ge1/256$.
+The same factorization of $f(z)-f(T)$ gives resolvent norm at most
+$26\cdot 2/(9/256)<1500$. Integrate the resolvent for the first bound;
+integrate it times $(z-b)/f(z)$ on the $b$ contour and multiply by $f(T)$
+for the second. For the last bound integrate it times $(z-b)^{-1}$ on
+the other two contours, whose distances from $b$ are at least $3/8$.
+These three integrals follow on each generalized eigenspace by the
+resolvent expansion. In particular
+$\norm{2T^2-T-Q_1}\le 2\cdot10^6 h$: on each cluster subtract the value
+of $2z^2-z$ at its center and use (2), factoring out $T-b$.
+
+\step{1}{2} A projection captures all the uniformly simultaneous half-eigenvectors.
+\pf Disjoint subsets have $\norm{v(1_S)v(1_D)}\le h$ by the inclusion.
+Apply (1) to $a=v(1_S)$, scaling $x=v(1_D)$ by homogeneity.
+This gives $\norm{[L_a,L_x]}\le100h$.
+Commuting two resolvents introduces the commutator of their operators
+between four resolvent factors (multiply out the two inverse identities).
+Integrating on the two half-cluster contours gives
+$\norm{[P_i,P_j]}\le100h\,1500^4/64<10^{13}h$.
+Hence $\norm{M^2-M}\le4\cdot10^{17}h$ by inserting this commutator
+between $P_i,P_j$. We may take
+\[
+ E=\tfrac12 I+(M-\tfrac12 I)(I+4(M^2-M))^{-1/2}.
+\]
+The binomial series has $\norm{(I+D)^{-1/2}-I}\le2\norm D$
+for $\norm D\le1/4$. For the present $D$ one can use
+$\norm{(I+D)^{-1/2}-I}\le\norm D$ by summing the absolute coefficients
+at $\norm D\le1/4$. Since $\norm M\le40000$, the claimed
+$10^{23}h$ bound follows. Squaring $2E-I$ gives $I$. On each spectral
+cluster about 0 or 1 the scalar formula is respectively zero or one,
+by the branch with value 1 for the inverse square root at 1
+($|z^2-z|\le4\cdot10^{17}h$ on the spectrum).
+Thus $E$ has the asserted range inside $MA$, since $M$ is invertible
+on the cluster at 1.
+
+\step{2}{1} Write $s=10^{24}h$. On $W_{ij}$, both $\norm{(T_l-1/2)x}
+\le s\norm x$ for $l=i,j$. For arbitrary $z$ one has
+\[
+ \norm{Ez-z}\le 10^{23}h\norm z+
+ 240000\norm{(T_j-1/2)z}+1200\norm{(T_i-1/2)z}. \tag{3}
+\]
+\pf For $x=Ex$, use $(T_i-1/2)P_iP_j$ and (2) and replace $E$ by
+$M$ at cost $2.5\cdot10^{23}h$. For $j$ interchange $P_i$ and $P_j$
+at additional cost $2.5\cdot10^{13}h$. For (3) expand
+$Mz-z=P_i(P_j-I)z+(P_i-I)z$ and use (2).
+
+\step{1}{3} For $x\in W_{ij}$ of norm one put $y=x^2$, $p=p_i$,
+$q=p_j$, $r=p+q$. There are fixed linear forms $b_p,b_q$ on $A$ such that
+\[
+ \norm{y-b_p(y)p-b_q(y)q}\le 10^4s,\qquad |b_p(y)|,|b_q(y)|\le8.
+ \tag{4}
+\]
+\pf We have $\norm{rx-x}\le2s$. For $a=r$ in (1) subtract $2[T,L_{ax-x}]$
+to get $\norm{[T,L_x]}\le40h+32s$. Thus
+$\norm{ry-y}\le40h+36s$. For $a=p,q$ use the quadratic coefficient
+in (1). The second commutator is $2[L_x,L_{ax-x/2}]$ of norm at most
+$16s$. Evaluating at $a$ shows
+$\norm{(T^2-T)y}\le (35h+16s)(1+h)+4h\le40s$.
+Since $\norm y\le2$, (2) and its polynomial consequence give
+$\norm{Ty-Q_1y}\le80s+4\cdot10^6 h\le81s$.
+Take a norming functional rescaled to $l_a(a)=1$ with $\norm{l_a}\le2$
+and $b_a(y)=l_a(Ty)$. The operator $I-a l_a$ has norm at most 5.
+By minimality, $\operatorname{dist}(Q_1 y,\R a)\le400h$.
+Under the alternative dimension hypothesis, (2) gives
+$\norm{Q_1 a-a}\le1200h$; the vector $Q_1 a$ spans the line and
+has norm at least $1/2$. Consequently the same distance is at most
+$400\cdot 2\cdot1200h$. Both bounds are at most $s$.
+Applying $I-a l_a$ yields $\norm{Ty-b_a(y)a}\le410s$.
+Sum this at the two indices and use the estimate for $ry-y$.
+
+\step{1}{4} The coefficients in (4) agree to first order.
+\pf Write $b=b_p(y)$, $c=b_q(y)$, $d=bp+cq$. Since $\norm{F(x)}\le h$,
+(4) gives $\norm{[L_x,L_d]p}\le h(1+h)+ 8(1+h)10^4s\le 2\cdot10^5s$.
+In this commutator $dp$ differs from $bp$ by at most $16h$, and
+$dx$ differs from $(b+c)x/2$ by at most $16s$.
+Replacing $x(dp)$ by $bx/2$ costs at most $32h+8s$.
+Replacing $d(xp)$ by $(b+c)x/4$ costs at most
+$2\norm d s+8s\le72s$.
+Thus $|b-c|/4\le 3\cdot10^5s$. Set $g_{ij}(x)=b_p(x^2)$.
+We have $\norm{y-g_{ij}(x)r}\le3\cdot10^6s$.
+
+\qedstep{1} The square coefficient has the positive sign.
+\pf Since $1-h\le\norm r,\norm y\le1+h$, the preceding bound gives
+$\big||g_{ij}(x)|-1\big|\le 4\cdot10^6s$. If $g_{ij}(x)=-t<0$,
+take $w=\sqrt t\,r$. Then $t\le2$ and $\norm{y+w^2}\le3\cdot10^6s+2h$
+by the inclusion estimate at $r$. The norm-only sum-of-squares axiom
+would give $1-h\le\norm y\le3\cdot10^6s+2h+h(1+2\norm r^2)$,
+which is impossible. Homogeneity gives the statement on the whole
+space; the form is quadratic by bilinearity. Normalize a nonzero vector
+in its associated Euclidean norm to obtain $u$. If $E=0$, use (3)'s
+operator comparison with $M$.
+\end{proof}

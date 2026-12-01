@@ -1,0 +1,9 @@
+# Coarse recognition of finite-dimensional norm-only approximate JB-algebras
+
+Research note for the open node `t2-coarse`. The proof tags refer to the arguments in this note. Write \(d(A)\) for the infimum of dictionary errors of unital linear bijections from exact finite-dimensional JB-algebras to \(A\).
+
+**[PROVED] ⟨1⟩1. A norm ultraproduct of finite exact JB-algebras can fail monotone completeness.** Let \(B=(\ell_\infty^n(\mathbb R))_{\mathcal U}\), with a free ultrafilter on the integers. Every projection is represented by characteristic functions of sets \(S_n\): round a bounded representative pointwise at \(1/2\), using \(|t^2-t|\ge\tfrac12\operatorname{dist}(t,\{0,1\})\). The coordinate order passes through this quotient, since taking positive parts commutes with the quotient and positive elements are squares. In particular domination of two projections means containment of the sets on a member of \(\mathcal U\).
+
+**[PROVED] ⟨2⟩1.** The partial sums of the first standard coordinate atoms have no supremum. If their supremum \(b\) existed then \(0\le b\le1\). At each standard coordinate its value would be one, so \(b^2\) would still dominate every partial sum. Minimality and \(b^2\le b\) imply \(b^2=b\). Write this projection as \([1_{S_n}]\). The length \(h_n\) of the initial segment contained in \(S_n\) tends to infinity along \(\mathcal U\). Deleting coordinate \(h_n\) when positive gives a strictly smaller projection which still contains every fixed initial segment along \(\mathcal U\). This contradicts minimality. Thus even exact commutative stages do not give a JBW-algebra in general.
+
+**[GUESS] Stopping question.** A coarse bijection requires simultaneous control of the entire unit ball. The remaining sections examine the structure that survives passage to the quotient, the distinction between an abstract and a coordinatewise identification, and the hypotheses needed in the frame construction.

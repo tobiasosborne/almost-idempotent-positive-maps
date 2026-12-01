@@ -1,0 +1,239 @@
+\nodehead{t2-coord-rigidity}{Multiplication on a triangle of corrected Peirce links}{draft}
+{\texttt{t2-link-dichotomy}; Adams, \emph{Vector fields on spheres}, Theorem 1.1; HOS Theorem 2.2.6 and formula (2.89)}
+
+\begin{statement}
+Use $h\le10^{-100}$, $W_{ij}$, $E_{ij}$ and $|x|=\sqrt{g_{ij}(x)}$
+as in \texttt{t2-link-dichotomy}. For distinct $i,j,k$ and
+$x\in W_{ij}$, $y\in W_{jk}$ put $B(x,y)=2E_{ik}(xy)$.
+Then, with $\eta=10^{44}h$,
+\[
+ \big||B(x,y)|^2-|x|^2|y|^2\big|\le 10^3\eta |x|^2 |y|^2 .
+\]
+Two nonzero incident links force the third to be nonzero.
+The three dimensions in such a triangle are equal to
+$d\in\{1,2,4,8\}$. There exist separate linear Euclidean isometries
+from $W_{ij},W_{jk},W_{ik}$ to $\mathbb K=\R,\C,\Hq,\Oc$,
+respectively of dimension $d$, in which $B$ differs from
+$(a,b)\mapsto ab$ by at most $10^{75}h$ in bilinear norm.
+Choosing unit base vectors on the first two edges and transporting $B$
+to a unital product on the third edge gives a multiplication within
+$20\cdot10^{75}h$ of $\mathbb K$ in a single orthonormal coordinate system.
+If four indices are pairwise linked, their triangles have $d\le4$.
+All statements hold in the ambient algebra, including for non-unital
+frame inclusions. The exact projection defining a link here is $E_{ij}$;
+the unrounded range $Q_{1/2}(i)Q_{1/2}(j)A$ need not obey the dimension bound.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} We establish estimates for individual products.
+Write $s=10^{24}h$, $t=10^{32}h$. The link node gives, on ambient unit
+vectors $x\in W_{ij}$, $|\,|x|^2-1|\le t$ and
+$\norm{T_i x-x/2},\norm{T_j x-x/2}\le s$.
+We use its equations (1)--(3), with the same commutator convention.
+
+\step{2}{1} For $k\notin\{i,j\}$ one has $\norm{T_k x}\le t$.
+\pf Put $r=p_i+p_j$, $T=L_r$. The disjoint-subset bound in the link
+node gives $\norm{[T,T_k]}\le100h$. On one hand
+$\norm{T(T_kx)-T_k x}\le100h+4s$ since $\norm{Tx-x}\le2s$.
+On the other, (1) at $r$ gives $\norm{[T,L_x]}\le40h+32s$ as in
+the square estimate there. Hence $\norm{T(xp_k)}\le (40h+32s)(1+h)+2h$
+because $\norm{rp_k}\le h$. Adding yields the claim.
+
+\step{2}{2} For ambient unit $x\in W_{ij}$, $y\in W_{jk}$, write $z=xy$.
+Then $\norm{(T_l-1/2)z}\le25t$ for $l=i,k$, and
+$\norm{E_{ik}z-z}\le10^7t$.
+\pf Equation (1) at $p_i$ gives $\norm{[T_i,L_y]}\le40h+16t$,
+using the preceding step. Apply it to $x$ and replace $T_ix$ by $x/2$.
+Interchange $x,y$ and $i,k$ for the other estimate. Equation (3) of
+the link node applies in either index ordering with both residuals
+bounded by $25t$, giving the stated projection error.
+
+\step{2}{3} For the same $x,y$,
+$\norm{x(xy)-|x|^2 y/4}\le 300t$.
+\pf The linear coefficient in $F(x+uy)$ has norm at most $9h$
+by the half-difference argument. Thus
+$[L_y,L_{x^2}]+2[L_x,L_z]$ has norm at most $9h$.
+Evaluate at $p_k$. In the first commutator replace $x^2$ by
+$|x|^2 r$ at cost at most $8(1+h)t$. Here $\norm{rp_k}\le h$,
+$\norm{ry-y/2}\le t+s$ and $\norm{yp_k-y/2}\le s$.
+Consequently this commutator on $p_k$ differs from $-|x|^2 y/4$
+by at most $25t$ (use $|x|^2\le2$, $\norm{L_r}\le2$).
+In the other commutator $2x(zp_k)$ differs from $xz$ by at most $100t$
+and $\norm{2z(xp_k)}\le8t$. These bounds prove the assertion.
+
+\step{2}{4} With Euclidean input norms, $|B(x,y)|\le2|x||y|$ and
+\[
+ |B(x,B(x,y))-|x|^2 y|\le\eta |x|^2|y| . \tag{4}
+\]
+\pf First, in ambient norm $B(x,y)$ differs from $2xy$ by at most
+$2\cdot10^7t\norm x\norm y$, so its ambient bilinear norm is at most 3.
+Apply that difference estimate to the outer product in the nested $B$,
+at cost at most $6\cdot10^7t$ on ambient unit inputs, and then to the
+inner one, at cost at most $8\cdot10^7t$. Step $\langle2\rangle3$
+bounds the remaining error from $4x(xy)$ by $1200t$.
+Converting all input and output norms via
+$(1-t)\norm u^2\le|u|^2\le(1+t)\norm u^2$ multiplies the bound by
+less than 2. This gives (4), and the same norm conversion gives the
+preliminary bound $|B(x,y)|\le4|x||y|$.
+For Euclidean unit $x,y$, put $w=B(x,y)$; then $|w|\le4$.
+By (4), $|B(w,y)-x|,|B(w,x)-y|\le\eta$. Applying (4) with $w,y$,
+\[
+ \big||w|^2 y-y\big|\le |w|^2\eta+4|w|\eta+\eta\le33\eta .
+\]
+This proves the claimed squared-norm estimate, and improves the
+preliminary product bound to 2. All estimates extend by homogeneity.
+
+\step{1}{2} The dimension bound precedes the choice of coordinates.
+\pf The lower estimate is positive on pairs of nonzero vectors,
+so two incident links give a third. Fix an element on the first edge.
+Multiplication injects the second space into the third, and by the
+same estimate in the reverse direction injects the third into the
+second. Cycling gives a common dimension $d$. In particular the
+resulting bilinear map $U\times V\to Z$ has all nonzero left and right
+multipliers invertible. Fix a basis $u_1,\ldots,u_d$ of $U$, identify
+$Z$ with $V$ by the inverse of $B(u_1,\cdot)$, and consider its unit
+sphere. The images $B(u_j,v)$ form a basis, with first vector $v$,
+for each unit $v$. Tangential projection of the last $d-1$ vectors
+therefore gives $d-1$ independent continuous tangent vector fields.
+Adams' Theorem 1.1 gives $d\le\rho(d)$, where
+$\rho((2m+1)2^{4a+b})=8a+2^b$, $0\le b\le3$. For $a\ge1$,
+$8a+2^b<2^{4a+b}$ (first check $a=1$, then induct).
+Thus $a=m=0$ and $d\in\{1,2,4,8\}$, including the trivial $d=1$ case.
+
+\step{1}{3} We correct the triangle product with linear cost.
+The following calculation works for any equal-dimensional Euclidean
+spaces and bilinear $B$ with squared-norm defect $u=10^3\eta$.
+\step{2}{1} In orthonormal coordinates on $U$ write
+$B(a,b)=\sum a_j A_j b$. Identify $Z$ isometrically with $V$ using
+the inverse of the orthogonal polar factor of $A_1$. Then
+$\norm{A_1-I}\le u$, $\norm{A_j}\le2$,
+$\norm{A_j^*A_j-I}\le u$, and
+$\norm{A_i^*A_j+A_j^*A_i}\le2u$ for $i\ne j$.
+\pf Use the defect at the basis vectors and polarize at
+$(e_i\pm e_j)/\sqrt2$ by subtraction. Singular values of $A_1$
+lie between $\sqrt{1-u}$ and $\sqrt{1+u}$. In particular
+$\norm{A_j^*+A_j}\le6u$ for $j>1$. Replacing adjoints by negatives
+gives $\norm{A_iA_j+A_jA_i}\le26u$ for $i,j>1$, $i\ne j$.
+
+\step{2}{2} Successively choose skew orthogonal $J_j$ for $2\le j\le d$
+anticommuting with all their predecessors, with
+$\norm{J_j-A_j}\le100^{j}u$.
+\pf Put $D=100^{j-1}u$, so $D\ge100u$. Take the skew part of $A_j$,
+then apply for each earlier $J_i$ the contraction
+$X\mapsto (X+J_i X J_i)/2$. The operations preserve skewness and
+are commuting projections onto the anticommutation conditions:
+$J_i^2=-I$ and $J_iJ_k=-J_kJ_i$ make the two conjugations commute.
+Skew projection commutes with them as well. The distance from $A_j$
+to the resulting $S$ is at most the sum of residuals at $A_j$ by
+telescoping the contractions. This gives
+\[
+ \norm{S-A_j}\le3u+(j-2)(26u+4D)/2\le14D .
+\]
+All singular values of $S$ are within $14D+u$ of one. This is less
+than $1/2$ since $j\le8$ and $h\le10^{-100}$.
+Take $J_j=S(S^*S)^{-1/2}$. The factor is skew because $S^*=-S$;
+$S^*S=-S^2$ commutes with the earlier $J_i$. The distance from $S$
+is at most $14D+u$ by the singular value bounds, proving the induction.
+
+\step{2}{3} There are separate orthogonal identifications of the
+three spaces in which the corrected product is ordinary multiplication
+in $\mathbb K$.
+\pf Replace $A_1$ by $I$ and each $A_j$ by $J_j$.
+For $C(a)=a_1I+\sum_{j>1}a_jJ_j$, skewness, orthogonality and
+anticommutation give $C(a)^*C(a)=|a|^2 I$.
+The resulting exactly norm-multiplicative tensor $m$ differs from
+$B$ by at most $\sqrt8\,100^8u<10^{75}h$ by Cauchy--Schwarz.
+Choose unit vectors $a_0\in U$, $b_0\in V$ and put
+$R(a)=m(a,b_0)$, $L(b)=m(a_0,b)$. Both maps are surjective isometries
+to $Z$. On $Z$ put $v*w=m(R^{-1}v,L^{-1}w)$, whose unit is
+$1=m(a_0,b_0)$. This product has multiplicative Euclidean norm.
+For completeness, write $D_v$ for left multiplication.
+Polarizing $D_v^*D_v=|v|^2 I$ against $1$ yields
+$D_v+D_v^*=2\langle v,1\rangle I$ and hence
+$D_v^2-2\langle v,1\rangle D_v+|v|^2 I=0$.
+Evaluation at $1$ gives the quadratic equation for $v$.
+It follows that $D_v^2=D_{v*v}$; right multiplication gives the right
+alternative law in exactly the same way. Each nonzero $v$ has two-sided
+inverse $(2\langle v,1\rangle 1-v)/|v|^2$.
+HOS Theorem 2.2.6 identifies this quadratic alternative division algebra
+with $\R,\C,\Hq$ or $\Oc$. The isomorphism preserves the norm:
+for a nonscalar the constant coefficient in the monic quadratic relation
+is unique, and for scalars the unit has norm one. Composing with $R,L$
+gives the claimed three coordinates. These also control the reverse
+products. For unit $a$ the forward map $B(a,\cdot)$ differs from
+left multiplication by $a$ by at most $\lambda=10^{75}h$, and its
+inverse has norm at most 2. By (4) the reverse multiplier differs
+from that inverse by at most $2\eta$. The inverse is within
+$2\lambda$ of left multiplication by $\bar a$ by the inverse
+difference identity. Fixing the other input gives the corresponding
+right multiplication estimate.
+For the unital product obtained directly from $B$, use
+$R_B(a)=B(a,b_0)$ and $L_B(b)=B(a_0,b)$ in the same transport formula.
+These maps are within $\lambda=10^{75}h$ of $R,L$ and have inverse norm
+at most 2. Thus their inverses differ from $R^{-1},L^{-1}$ by at most
+$2\lambda$. On the unit ball of $Z$, replacing $B$ by $m$ costs at
+most $4\lambda$, and replacing the two inverse maps then costs at most
+$4\lambda+2\lambda$. The transported product has exact unit $B(a_0,b_0)$
+and the comparison with the preceding $*$-multiplication costs less than
+$20\lambda$.
+
+\step{1}{4} Four pairwise linked indices exclude $\Oc$.
+\step{2}{1} For $a\in W_{12}$, $b\in W_{23}$, $c\in W_{34}$ of
+Euclidean norm one,
+\[
+ |B(B(a,b),c)-B(a,B(b,c))|\le10^{12}t. \tag{5}
+\]
+\pf First use ambient unit inputs and put $r=p_1+p_2$, $T=L_r$.
+One has $\norm{ra-a}\le2s$, $\norm{rc}\le2t$.
+By (1) of the link node, $\norm{[T,L_a]}\le40h+32s$,
+$\norm{[T,L_c]}\le40h+32t$. In $T(ac)$ commute first past $L_a$
+to see $\norm{T(ac)}\le40h+32s+4t$, and then past $L_c$ to see
+$\norm{T(ac)-ac}\le40h+32t+4s$. Thus $\norm{ac}\le100t$.
+The trilinear polarization of $F$ gives
+\[
+ \norm{[L_r,L_{ac}]+[L_a,L_{rc}]+[L_c,L_{ra}]}\le100h .
+\]
+Indeed sum $F(\pm r\pm a\pm c)$ against the product of the three signs
+and divide by 16, bounding each term by $(3+h)^3h$.
+Replacing $ra$ by $a$ and using $\norm{L_v}\le2\norm v$ now gives
+$\norm{[L_c,L_a]}\le 2000t$.
+Step $\langle2\rangle2$ bounds the ambient cost of replacing each
+nested $B$ by its corresponding nested ambient product times four by
+$6\cdot10^7t+8\cdot10^7t$, as in (4). The remaining difference is
+$4[L_c,L_a]b$. Norm conversion costs a factor less than 2, yielding (5).
+
+\step{2}{2} In the coordinates for triangle $123$, every ordinary
+associator in $\mathbb K$ has norm at most $10^4\lambda$ on unit inputs,
+where $\lambda=10^{75}h$.
+\pf Use Euclidean operator norms. For unit $a\in W_{12}$ denote the
+multipliers from $W_{23}$ to $W_{13}$ and from $W_{24}$ to $W_{14}$ by
+$A_a,D_a$. For unit $c\in W_{34}$ denote the multipliers from $W_{13}$
+to $W_{14}$ and from $W_{23}$ to $W_{24}$ by $M_c,N_c$.
+All have norm and inverse norm at most 2 by the squared-norm estimate
+and equality of dimensions in each triangle. By (5),
+$\norm{M_c A_a-D_a N_c}\le\lambda$.
+Fix one unit $c_0$ and use subscripts $0$ for its maps.
+Put $M'_c=M_0^{-1}M_c$, $N'_c=N_0^{-1}N_c$, $D'_a=M_0^{-1}D_a N_0$.
+Then $\norm{D'_a-A_a}\le2\lambda$ by (5) at $c_0$, and so
+$\norm{M'_c A_a-A_a N'_c}\le10\lambda$.
+Here $\norm{M'_c},\norm{N'_c}\le4$.
+Identify all three spaces of triangle $123$ with $\mathbb K$ by step
+$\langle1\rangle3$, so $A_a$ is within $\lambda$ of ordinary left
+multiplication $L^{\mathbb K}_a$. The intertwining error becomes at most
+$18\lambda$. At $a=1$ this gives $\norm{M'_c-N'_c}\le18\lambda$.
+Thus $\norm{[N'_c,L^{\mathbb K}_a]}\le36\lambda$.
+Evaluating at $1$ shows $\norm{N'_c-R^{\mathbb K}_{v(c)}}\le36\lambda$,
+where $v(c)=N'_c1$ and $R^{\mathbb K}$ is right multiplication. Therefore
+$\norm{[R^{\mathbb K}_{v(c)},L^{\mathbb K}_a]}\le108\lambda$.
+The map $c\mapsto v(c)$ is linear, and $|v(c)|\ge1/4$ on the unit
+sphere by the inverse bounds. Its domain and target have dimension $d$,
+so its inverse has norm at most 4. We obtain the asserted associator
+bound (indeed $432\lambda$).
+
+\qedstep{1} Octonions have an associator of norm two on unit inputs.
+\pf In Cayley--Dickson coordinates take quaternion units $i,j$ and the
+doubling unit $\ell$; $(ij)\ell=k\ell$ and $i(j\ell)=-k\ell$
+under the convention $(a,b)(c,d)=(ac-\bar d b,da+b\bar c)$.
+This contradicts $10^4\lambda<1$. Steps $\langle1\rangle1$--$3$ give
+the triangle assertions and the coordinate error uniformly in the frame.
+\end{proof}
