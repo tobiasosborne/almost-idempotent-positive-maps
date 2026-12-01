@@ -18,6 +18,7 @@ public import AlmostIdempotent.ForMathlib.Topology.CubicalDegree
 public import AlmostIdempotent.ForMathlib.Topology.EvenBoundary
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.Compression
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.PositiveTrace
+public import AlmostIdempotent.ForMathlib.Algebra.Ring.IsFormallyReal
 public import AlmostIdempotent.Ambient.Kadison
 public import AlmostIdempotent.N1.BinomialSeries
 public import AlmostIdempotent.N1.Contractivity
@@ -152,6 +153,7 @@ public import AlmostIdempotent.Jordan.Hom
 public import AlmostIdempotent.Jordan.Quadratic
 public import AlmostIdempotent.Jordan.Frame
 public import AlmostIdempotent.Jordan.OneGenerated
+public import AlmostIdempotent.Jordan.Spectral.Refinement
 public import AlmostIdempotent.Jordan.Spectral
 public import AlmostIdempotent.Jordan.SquareCone
 public import AlmostIdempotent.Jordan.FiniteOrderNorm
