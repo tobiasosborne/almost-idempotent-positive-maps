@@ -92,7 +92,7 @@ end Additive
 
 section Product
 
-variable [NonUnitalNonAssocRing 𝕜] [One 𝕜] [StarRing 𝕜] [Module ℝ 𝕜] [StarModule ℝ 𝕜]
+variable [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ 𝕜] [StarModule ℝ 𝕜]
 
 /-- The Jordan product `x ∘ y = (x y + y x) / 2`. -/
 noncomputable instance : Mul (HermMat 𝕜 n) :=
@@ -112,7 +112,7 @@ theorem norm_def (x : HermMat 𝕜 n) : ‖x‖ = jordanNorm x := rfl
 
 /-- The cases in which `HermMat 𝕜 n` is a JB-algebra: `𝕜 = ℝ, ℂ, ℍ[ℝ]` with any `n`, and
 `𝕜 = 𝕆` with `n ≤ 3`. -/
-class IsJBCase (𝕜 : Type*) [NonUnitalNonAssocRing 𝕜] [One 𝕜] [StarRing 𝕜] (n : ℕ) : Prop where
+class IsJBCase (𝕜 : Type*) [NonAssocRing 𝕜] [StarRing 𝕜] (n : ℕ) : Prop where
   out : True
 
 instance (n : ℕ) : IsJBCase ℝ n := ⟨trivial⟩
@@ -123,7 +123,7 @@ instance : IsJBCase Octonion 3 := ⟨trivial⟩
 variable [IsJBCase 𝕜 n]
 
 /-- `jordanNorm` as an additive group norm, in the JB cases. -/
-noncomputable def addGroupNorm (𝕜 : Type*) [NonUnitalNonAssocRing 𝕜] [One 𝕜] [StarRing 𝕜]
+noncomputable def addGroupNorm (𝕜 : Type*) [NonAssocRing 𝕜] [StarRing 𝕜]
     [Module ℝ 𝕜] [StarModule ℝ 𝕜] (n : ℕ) [IsJBCase 𝕜 n] : AddGroupNorm (HermMat 𝕜 n) where
   toFun x := ‖x‖
   map_zero' := sorry

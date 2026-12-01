@@ -86,11 +86,13 @@ instance : Star Octonion := ⟨fun x ↦ ⟨star x.fst, -x.snd⟩⟩
 @[simp] theorem star_fst (x : Octonion) : (star x).fst = star x.fst := rfl
 @[simp] theorem star_snd (x : Octonion) : (star x).snd = -x.snd := rfl
 
-instance : NonUnitalNonAssocRing Octonion where
+instance : NonAssocRing Octonion where
   left_distrib := sorry
   right_distrib := sorry
   zero_mul := sorry
   mul_zero := sorry
+  one_mul := sorry
+  mul_one := sorry
 
 instance : StarRing Octonion where
   star_involutive := sorry
