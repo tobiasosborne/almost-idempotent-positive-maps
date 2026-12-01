@@ -1,0 +1,46 @@
+\nodehead{t2-reset-local-fails}{A spin obstruction to local reset}{draft}
+{Dictionary entries for $S_m$, the Jordan product and $\delta$-inclusions}
+
+\noindent\emph{Recorded obstruction, off the N2 route.}
+This concerns the displacement needed to correct a prescribed non-surjective spin
+inclusion. N2 uses existence of resets for commutative inclusions and bijective maps.
+
+\begin{remark}[Proposed dictionary entry]
+For an exact unital inclusion $\gamma:S_m\to H_n(\C)$, a normalized
+one-cochain is a real linear $z:S_m\to H_n(\C)$ with $z(1)=0$.
+Its Jordan coboundary is the symmetric real bilinear map
+\[
+ d_\gamma z(p,q)=\gamma(p)\circ z(q)+z(p)\circ\gamma(q)-z(p\circ q).
+\]
+Use $\norm{z}=\sup_{\norm p\le1}\norm{z(p)}$ for linear maps and
+$\norm{g}=\sup_{\norm p,\norm q\le1}\norm{g(p,q)}$ for bilinear maps,
+with the spin norm $\norm{(a,x)}=|a|+|x|$ and the matrix operator norm.
+A right inverse is a real linear map $R$ on $\operatorname{im}d_\gamma$
+into normalized one-cochains satisfying $d_\gamma Rg=g$.
+\end{remark}
+
+\begin{statement}
+For each $k\ge2$ there is a unital $\delta_k$-inclusion
+$v:S_{2k}\to H_{4^k}(\C)$, $\delta_k=\pi/k^2$, such that the distance $D_k$
+to the exact unital Jordan inclusions with the same domain and target satisfies
+\[
+ \frac1{2k}\le D_k\le\frac\pi k,\qquad
+ \frac{D_k}{\delta_k}\ge\frac{k}{2\pi}.
+\]
+In particular no universal linear displacement bound holds even in an exact target.
+
+For exact unital spin inclusions $\gamma:S_m\to H_n(\C)$, let
+$C_m=\sup_{n,\gamma}\inf_R\norm R$. For $m\ge4$,
+\[
+ \tfrac12\lfloor m/2\rfloor\le C_m\le 2m+\tfrac12\sqrt m.
+\]
+Thus the worst-case right-inverse norm is $\Theta(m)$ over finite-dimensional
+complex hermitian matrix targets. The lower bound occurs as a bound for one
+inclusion into $H_{4^k}(\C)$ with $k=\lfloor m/2\rfloor$.
+\end{statement}
+
+\begin{proof}
+% Occupation operators and the twisted family.
+% Inclusion estimates and the word obstruction.
+% Linearized word test and a right inverse by averaging.
+\end{proof}
