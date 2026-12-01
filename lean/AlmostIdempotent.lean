@@ -112,3 +112,5 @@ public import AlmostIdempotent.SideResult.SimplexTransport
 public import AlmostIdempotent.SideResult.SpinConstruction
 public import AlmostIdempotent.SideResult.SpinObstruction
 public import AlmostIdempotent.SideResult.Theorem
+public import AlmostIdempotent.Inputs.EvenTangentField
+public import AlmostIdempotent.Inputs.QuaternionSpectrum
