@@ -16,8 +16,8 @@ Nothing is proved unless its row says `accepted`.
 | s-spin | [⟨1⟩3⟨2⟩2–3] spin-factor family: positive unital Φ, ‖Φ²−Φ‖→0, distance ≥ 1/3 to every positive unital idempotent | s-corner, HOS 2.9.6/2.9.8 | accepted (reviewer Opus) | Astra |
 | s-simplex | [⟨1⟩3⟨2⟩2–3] simplex family: UCP entanglement-breaking Φ, small cb defect, distance ≥ 1/64 to every positive unital idempotent | s-corner | accepted (reviewer Opus) | Astra |
 | **N2** (norm-only class, dictionary v1) | | | | |
-| t2-class-unit | [⟨1⟩4] ordered ε-JB ⊂ norm-only ε-JB (same ε); unit made exact via x⋆y = L_e⁻¹(xy), defect ≤ 20ε, identity a 2ε-isomorphism (ε ≤ 1/8) | dictionary | draft (review r1) | Astra |
-| t2-idempotent | [v2 ⟨1⟩4⟨2⟩2] norm-only ε-algebra with EXACT unit, dim > 1 ⇒ exact nontrivial idempotent (false with approximate unit: council/r2-astra.md A8) | t2-class-unit | draft (review r1) | Astra |
+| t2-class-unit | [⟨1⟩4] ordered ε-JB ⊂ norm-only ε-JB (same ε); unit made exact via x⋆y = L_e⁻¹(xy), defect ≤ 20ε, identity a 2ε-isomorphism (ε ≤ 1/8) | dictionary | accepted (reviewer Opus) | Astra |
+| t2-idempotent | [v2 ⟨1⟩4⟨2⟩2] norm-only ε-algebra with EXACT unit, dim > 1 ⇒ exact nontrivial idempotent (false with approximate unit: council/r2-astra.md A8) | t2-class-unit | draft (fixing after r1: FIX NEEDED) | Astra |
 | t2-peirce | [⟨1⟩4⟨2⟩2] for a δ-idempotent p in a norm-only ε-algebra: ‖2L_p³−3L_p²+L_p‖ ≤ C(ε+δ); exact Peirce projections with errors C(ε+δ). Earlier draft (exact p, ordered) superseded; being restated | t2-class-unit | accepted (reviewer Opus; single idempotent only) | Astra |
 | t2-peirce-joint | [⟨1⟩4⟨2⟩2, second half] Peirce multiplication rules for a δ-idempotent (incl. A_{1/2}·A_{1/2} ⊂ A_0+A_1) and the joint decomposition A = ⊕_{i≤j} A_ij for the image of an ℓ_∞^n-inclusion, projections bounded uniformly in n (Jordan analogue of Kitaev Lemma 9.1) | t2-peirce | off path (v2: no simultaneous decomposition used) | Astra |
 | t2-rank2 | [⟨1⟩4⟨2⟩3] rank-two recognition, norm-only class, uniform in dim Q_{1/2}. Being restated | t2-peirce | accepted (reviewer Opus) | Astra |
