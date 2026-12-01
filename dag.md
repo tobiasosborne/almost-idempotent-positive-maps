@@ -39,7 +39,7 @@ Nothing is proved unless its row says `accepted`.
 | t3-product-free | [⟨1⟩5⟨2⟩3] J JC, Δ,Υ positive unital, ‖ΥΔ−I‖ ≤ t ⇒ ‖Υ(Δx∘Δy)−x∘y‖ ≤ 4t | — | draft (review r1) | Astra |
 | t3-no-albert | [⟨1⟩5⟨2⟩2] for small η, the range algebra has no almost-isometric almost-multiplicative copy of H₃(𝕆) (non-explicit threshold) | Effros–Størmer Thm 1.4, HOS 2.8.5 | accepted (reviewer Opus; non-explicit threshold) | Astra |
 | t3-repair-comm | [⟨1⟩5⟨2⟩4] positive repair of both legs for commutative J, linear cost | t3-signed-legs | draft (review r1) | Astra |
-| t3-repair-spin-enc | [⟨1⟩5⟨2⟩4] positive repair of the encoder for a spin-factor J | t3-signed-legs | draft (review r1) | Astra |
+| t3-repair-spin-enc | [⟨1⟩5⟨2⟩4] positive repair of the encoder for a spin-factor J | t3-signed-legs | accepted (reviewer Opus; single spin factor J) | Astra |
 | t3-repair-spin-dec | [⟨1⟩5⟨2⟩4] positive repair of the decoder for a spin-factor J | t3-signed-legs | draft (review r1); explore/repair-spin-decoder.md | Astra |
 | t3-repair-matrix | [⟨1⟩5⟨2⟩4] positive repair of both legs for matrix-factor J. Drafted for H_r(ℝ) only, rate √(η+δ), uniform in r (explore/repair-matrix.md); ℂ, ℍ, linear rate, direct sums open | t3-signed-legs | draft (review r1, H_r(ℝ) part) | Astra |
 | t3-repair-petz | [⟨1⟩5⟨2⟩4] Petz-type decoder Υ(X) = U_{σ^{-1/2}} Δ*(W^{1/2}XW^{1/2}), W approximately invariant; open estimate: Gram bound G ≥ (1−Cη)I for spin ranges | t3-signed-legs | open | Astra |
