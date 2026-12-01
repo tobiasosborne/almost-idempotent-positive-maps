@@ -11,3 +11,5 @@ public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.Ambient.Kadison
+public import AlmostIdempotent.Jordan.Peirce
+public import AlmostIdempotent.Jordan.Models.Instances
