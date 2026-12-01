@@ -30,11 +30,11 @@ none in anything it imports. Nothing else counts.
 | `Approx/Defs` | defs | proved | orchestrator |
 | `Constants` | defs | proved | orchestrator |
 | `Jordan/Models/JordanNorm` | defs | proved | orchestrator |
-| `Jordan/Models/SpinFactor` | defs + instance obligations | sorry (norm axioms) | Sol (in flight) |
-| `Jordan/Models/Octonion` | defs + instance obligations | sorry (ring/star axioms) | Sol (in flight) |
-| `Jordan/Models/HermMat` | defs + instance obligations | sorry (closure: Sol in flight; norm axioms: Jordan library) | Sol |
+| `Jordan/Models/SpinFactor` | defs + instances | proved | Sol |
+| `Jordan/Models/Octonion` | defs + instances | proved | Sol |
+| `Jordan/Models/HermMat` | defs + instances | sorry (norm axioms only; Jordan library) | orchestrator |
 | `Jordan/Models/Model` | defs | proved | orchestrator |
-| `N1/Defs` | defs + linearity obligations | sorry | Sol (in flight) |
+| `N1/Defs` | defs | proved | Sol |
 | `Main` | statements | sorry | — |
 
 ## Inputs (literature results, to be proved like everything else)
