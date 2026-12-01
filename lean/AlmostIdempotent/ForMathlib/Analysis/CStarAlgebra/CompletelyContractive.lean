@@ -26,8 +26,7 @@ open scoped CStarAlgebra
 
 namespace CStarMatrix
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Type*} [CStarAlgebra A]
-  [PartialOrder A] [StarOrderedRing A]
+variable {ι A : Type*} [CStarAlgebra A]
 
 /-- Use the real structure provided by a C⋆-algebra for square-root factorization. -/
 private theorem factor_nonneg {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
@@ -36,10 +35,11 @@ private theorem factor_nonneg {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrde
 
 /-- A two-by-two matrix of blocks of equal size. -/
 private def blocks (a b c d : CStarMatrix ι ι A) : CStarMatrix (ι ⊕ ι) (ι ⊕ ι) A :=
-  ofMatrix (Matrix.fromBlocks (ofMatrix.symm a) (ofMatrix.symm b) (ofMatrix.symm c) (ofMatrix.symm d))
+  ofMatrix (Matrix.fromBlocks (ofMatrix.symm a) (ofMatrix.symm b)
+    (ofMatrix.symm c) (ofMatrix.symm d))
 
 /-- Multiplication of block matrices. -/
-private theorem blocks_mul (a b c d e f g h : CStarMatrix ι ι A) :
+private theorem blocks_mul [Fintype ι] (a b c d e f g h : CStarMatrix ι ι A) :
     blocks a b c d * blocks e f g h = blocks (a*e+b*g) (a*f+b*h) (c*e+d*g) (c*f+d*h) :=
   Matrix.fromBlocks_multiply ..
 
@@ -47,6 +47,8 @@ private theorem blocks_mul (a b c d e f g h : CStarMatrix ι ι A) :
 private theorem blocks_star (a b c d : CStarMatrix ι ι A) :
     star (blocks a b c d) = blocks (star a) (star c) (star b) (star d) :=
   Matrix.fromBlocks_conjTranspose ..
+
+variable [Fintype ι] [PartialOrder A] [StarOrderedRing A]
 
 /-- Positivity of the lower diagonal block follows by factoring the matrix as a square. -/
 private theorem nonneg_last {a b c d : CStarMatrix ι ι A} (h : 0 ≤ blocks a b c d) : 0 ≤ d := by
@@ -63,20 +65,21 @@ private theorem nonneg_last {a b c d : CStarMatrix ι ι A} (h : 0 ≤ blocks a 
   exact hh ▸ add_nonneg (star_mul_self_nonneg _) (star_mul_self_nonneg _)
 
 /-- The Schur complement of an identity block of a positive matrix is nonnegative. -/
-private theorem schwarz_block {x y : CStarMatrix ι ι A}
+private theorem schwarz_block [DecidableEq ι] {x y : CStarMatrix ι ι A}
     (h : 0 ≤ blocks 1 x (star x) y) : star x*x ≤ y := by
   have hh := star_left_conjugate_nonneg h (blocks 0 (-x) 0 1)
   simp only [blocks_star, blocks_mul, star_zero, star_neg, star_one, zero_mul, mul_zero,
-    add_zero, zero_add, one_mul, mul_one, neg_mul, mul_neg, neg_add_cancel, add_neg_cancel] at hh
+    add_zero, one_mul, mul_one, neg_mul, mul_neg, neg_add_cancel] at hh
   exact sub_nonneg.mp (by simpa [sub_eq_neg_add] using nonneg_last hh)
 
 /-- The amplification of a unital completely positive map satisfies the Schwarz inequality. -/
 theorem schwarz_map {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     (T : A →CP B) (hT : T 1 = 1) (x : CStarMatrix ι ι A) :
     star (x.map T) * x.map T ≤ (star x*x).map T := by
+  classical
   have H := T.map_cstarMatrix_nonneg _ (star_mul_self_nonneg (blocks 1 x 0 0))
   simp only [blocks_star, blocks_mul, star_one, star_zero, mul_one, one_mul, mul_zero,
-    zero_mul, add_zero] at H
+    add_zero] at H
   apply schwarz_block
   convert H using 1
   apply CStarMatrix.ext
@@ -90,7 +93,8 @@ theorem schwarz_map {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRi
 /-- All matrix amplifications of a unital completely positive map are contractions. -/
 theorem norm_map_le_of_unital {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     (T : A →CP B) (hT : T 1 = 1) (x : CStarMatrix ι ι A) : ‖x.map T‖ ≤ ‖x‖ := by
-  let L := mapₗ ι ι T.toLinearMap
+  classical
+  let L := mapₗ (m := ι) (n := ι) T.toLinearMap
   have mono {a b : CStarMatrix ι ι A} (hab : a ≤ b) : L a ≤ L b := by
     have hh := T.map_cstarMatrix_nonneg _ (sub_nonneg.mpr hab)
     change 0 ≤ L (b-a) at hh
@@ -100,7 +104,8 @@ theorem norm_map_le_of_unital {B : Type*} [CStarAlgebra B] [PartialOrder B] [Sta
     change T ((1 : CStarMatrix ι ι A) i j) = (1 : CStarMatrix ι ι B) i j
     simp [one_apply, apply_ite T, hT]
   have h := mono (CStarAlgebra.star_mul_le_algebraMap_norm_sq x)
-  rw [Algebra.algebraMap_eq_smul_one, L.map_smul_of_tower, hu, ← Algebra.algebraMap_eq_smul_one] at h
+  rw [Algebra.algebraMap_eq_smul_one, L.map_smul_of_tower, hu,
+    ← Algebra.algebraMap_eq_smul_one] at h
   have hn := (CStarAlgebra.norm_le_iff_le_algebraMap _ (sq_nonneg ‖x‖)
     (star_mul_self_nonneg (x.map T))).mpr ((schwarz_map T hT x).trans h)
   rw [CStarRing.norm_star_mul_self] at hn
