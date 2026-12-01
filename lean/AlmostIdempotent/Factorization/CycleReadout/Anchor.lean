@@ -25,7 +25,7 @@ variable {s : ModelSpec} {Φ : Op E →ₗ[ℂ] Op E} {η δ : ℝ}
 variable {v : JBModel s ≃ₗ[ℝ] rangeAlgebra Φ}
 
 /-- The spectral error is nonnegative on the small interval. -/
-theorem Small.rho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
+theorem Small.cycleRho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
   have hnear := Real.sqrt_pos.mpr (show 0 < 1 - 4 * η by linarith [h.eta_lt])
   have hle := Real.sqrt_le_one.mpr (show 1 - 4 * η ≤ 1 by linarith [h.eta_nonneg])
   unfold rho
@@ -33,7 +33,7 @@ theorem Small.rho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
 
 /-- The sum of the three errors is nonnegative. -/
 theorem Small.budget_nonneg (h : Small v η δ) : 0 ≤ budget η δ :=
-  add_nonneg (add_nonneg h.eta_nonneg h.rho_nonneg) h.delta_nonneg
+  add_nonneg (add_nonneg h.eta_nonneg h.cycleRho_nonneg) h.delta_nonneg
 
 /-- A bound for fixed data that holds for every positive budget extends to budget zero
 by increasing the allowed distortion. The admissible upper endpoint is positive. -/
@@ -48,7 +48,7 @@ theorem Small.le_mul_budget (h : Small v η δ) {x c : ℝ} (hc : 0 ≤ c)
     have ht : 0 < t := lt_min (by norm_num [normalizeThreshold, sandwichConst]) (by positivity)
     have hδ₀ : δ = 0 := by
       unfold budget at he
-      linarith [h.rho_nonneg, h.eta_nonneg, h.delta_nonneg]
+      linarith [h.cycleRho_nonneg, h.eta_nonneg, h.delta_nonneg]
     have hbudget : budget η t = t := by unfold budget at he ⊢; linarith
     have ht₁ := min_le_left normalizeThreshold (ε / (c + 1))
     have hh : Small v η t := { h with

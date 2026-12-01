@@ -118,7 +118,7 @@ theorem RectLift.localEncoder {F : Type} [NormedDivisionRing F] [NormedAlgebra �
       (by linarith)
     have hW : ‖Z C * star (Z C)‖ ≤ 600 ^ 2 := by
       exact (norm_mul_le _ _).trans (by rw [norm_star, sq]; gcongr)
-    have hδ : δ ≤ budget η δ := by unfold budget; linarith [h.eta_nonneg, h.rho_nonneg]
+    have hδ : δ ≤ budget η δ := by unfold budget; linarith [h.eta_nonneg, h.cycleRho_nonneg]
     have hshift : ‖Φ ((δ / 2) • (Z C * star (Z C)))‖ ≤ 360000 * budget η δ := by
       rw [Φ.map_smul_of_tower, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg (by linarith [h.delta_nonneg])]
