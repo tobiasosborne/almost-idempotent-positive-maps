@@ -22,3 +22,4 @@ __pycache__/
 # prover scratch and Lean build products
 /scratch/
 .lake/
+lean/scratch/
