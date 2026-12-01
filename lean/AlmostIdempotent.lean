@@ -148,10 +148,15 @@ public import AlmostIdempotent.Inputs.EffrosStormer
 public import AlmostIdempotent.Inputs.HancheOlsenStormer
 public import AlmostIdempotent.Inputs.McCrimmon
 public import AlmostIdempotent.Factorization.AlbertExclusion
+public import AlmostIdempotent.Factorization.AlbertExclusion.Restriction
+public import AlmostIdempotent.Factorization.AlbertExclusion.Witness
 public import AlmostIdempotent.Factorization.AlbertTransfer
 public import AlmostIdempotent.Factorization.Commutative.Normalize
 public import AlmostIdempotent.Factorization.Commutative.Signed
 public import AlmostIdempotent.Factorization.Commutative.Errors
+public import AlmostIdempotent.Factorization.AlbertTransfer.Expansion
+public import AlmostIdempotent.Factorization.AlbertTransfer.Sandwich
+public import AlmostIdempotent.Factorization.AlbertTransfer.Weighted
 public import AlmostIdempotent.Factorization.Commutative
 public import AlmostIdempotent.Factorization.Constants
 public import AlmostIdempotent.Factorization.Coordinates
