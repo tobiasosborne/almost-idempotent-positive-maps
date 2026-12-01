@@ -15,7 +15,7 @@ Throughout, `E` has `[NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
 - `FiniteDimensional.complexToReal` — `Mathlib/LinearAlgebra/Complex/FiniteDimensional.lean:47` — restriction of scalars preserves finite dimension — compatible real and complex modules, scalar tower and finite complex dimension. `#synth FiniteDimensional ℝ B` succeeded.
 - `FiniteDimensional.finiteDimensional_submodule`, `FiniteDimensional.of_injective` — `Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean:131`, `Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean:84` — finite dimensionality of a submodule or of a space with a linear injection into a finite-dimensional space — division ring and ambient finite dimension.
 
-`#synth FiniteDimensional ℝ S` fails. Instance search sees the additive-subgroup subtype and does not discover the corresponding `Submodule ℝ B` on its own. Both explicit proofs elaborated:
+`#synth FiniteDimensional ℝ S` fails. Instance search sees the additive-subgroup subtype and does not discover the corresponding `Submodule ℝ B` on its own. Both explicit proofs below elaborated.
 
 ```lean
 example : FiniteDimensional ℝ ↥(selfAdjoint B) :=
@@ -47,12 +47,12 @@ For downstream inference, install either proof as a local instance or use the su
 
 ## Positive unital maps and Kadison's inequality
 
-- `PositiveLinearMap`, `PositiveLinearMap.mk₀`, `PositiveLinearMap.map_nonneg` — `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:32`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:206`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:132` — `E₁ →ₚ[R] E₂` bundles a linear map with monotonicity. `mk₀` builds it by showing preservation of the nonnegative cone — semiring and preordered additive modules, with ordered subtraction for `mk₀`. Record unitality with a separate hypothesis `Φ 1 = 1`.
+- `PositiveLinearMap`, `PositiveLinearMap.mk₀`, `PositiveLinearMap.map_nonneg` — `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:32`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:206`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean:132` — `E₁ →ₚ[R] E₂` bundles a linear map with monotonicity. `mk₀` builds it by showing preservation of the nonnegative cone — semiring and partially ordered additive modules, with ordered additive groups for `mk₀`. Record unitality with a separate hypothesis `Φ 1 = 1`.
 - `IsSelfAdjoint.map'` — `Mathlib/Algebra/Order/Star/Basic.lean:489` — sends a selfadjoint element to a selfadjoint element under an additive order hom — ordered star additive groups with a selfadjoint decomposition in the domain and star order in the codomain. It supplies the predicate needed to restrict a positive complex map to `S`.
 - `PositiveLinearMap.apply_le_of_isSelfAdjoint`, `PositiveLinearMap.norm_apply_le_of_nonneg` — `Mathlib/Analysis/CStarAlgebra/PositiveLinearMap.lean:43`, `Mathlib/Analysis/CStarAlgebra/PositiveLinearMap.lean:48` — the selfadjoint upper scalar bound passes through a positive map, and `‖Φ x‖ ≤ ‖Φ 1‖ * ‖x‖` for `0 ≤ x` — unital C*-algebras with partial orders, star order on the domain and additionally on the codomain for the norm bound. The two-sided scalar bounds also yield contractivity on the selfadjoint part for a unital map.
 - `PositiveLinearMap.exists_norm_apply_le` — `Mathlib/Analysis/CStarAlgebra/PositiveLinearMap.lean:63` — boundedness without a finite-dimensional hypothesis, with a `ContinuousLinearMapClass` instance at line 112 — complex-linear order-preserving maps between star-ordered nonunital C*-algebras.
 
-**UNVERIFIED as an existing theorem:** targeted searches for Kadison and positive-map Schwarz inequalities located no reusable `Φ(a)^2 ≤ Φ(a^2)` theorem for positive unital maps and selfadjoint `a`. The scalar-valued Cauchy–Schwarz results below cover functionals. A finite-dimensional proof can use the spectral projections of `a`: with `b = Φ a`, spectrum values `λᵢ`, and `Pᵢ = Φ pᵢ ≥ 0`, expand the sum of `(λᵢ • 1 - b) * Pᵢ * (λᵢ • 1 - b)`. This uses positivity under adjoint conjugation and `∑ i, Pᵢ = 1`. The restricted-map version should take squares in `B` and package their selfadjointness where needed.
+**UNVERIFIED** — targeted searches for Kadison and positive-map Schwarz inequalities located no reusable `Φ(a)^2 ≤ Φ(a^2)` theorem for positive unital maps and selfadjoint `a`. The scalar-valued Cauchy–Schwarz results below cover functionals. A finite-dimensional proof can use the spectral projections of `a`: with `b = Φ a`, spectrum values `λᵢ`, and `Pᵢ = Φ pᵢ ≥ 0`, expand the sum of `(λᵢ • 1 - b) * Pᵢ * (λᵢ • 1 - b)`. This uses positivity under adjoint conjugation and `∑ i, Pᵢ = 1`. The restricted-map version should take squares in `B` and package their selfadjointness where needed.
 
 ## Operator norm of superoperators and the composition algebra
 
@@ -71,7 +71,7 @@ For downstream inference, install either proof as a local instance or use the su
 - `PositiveContinuousLinearMap`, `PositiveContinuousLinearMap.ofReal_opNorm_eq_map_one` — `Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Positive.lean:30`, `Mathlib/Analysis/CStarAlgebra/PositiveLinearFunctional.lean:80` — a positive continuous linear map and the identity `(‖f‖ : ℂ) = f 1` for a positive functional — preordered structures for the bundle and an ordered unital C*-algebra for the identity. Complex positivity here uses `ComplexOrder`.
 - `PositiveLinearMap.cauchy_schwarz_star_mul`, `PositiveLinearMap.gnsStarAlgHom` — `Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean:117`, `Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean:245` — scalar-valued Cauchy–Schwarz and the GNS representation — complex positive linear functionals, with selfadjoint decomposition for the former and ordered C*-algebra assumptions for the latter.
 
-**UNVERIFIED as an existing API:** no bundled density matrix, normalized C*-state, or density/state equivalence surfaced in the source search. The natural finite-dimensional construction pairs a positive trace-one `ρ` with `a ↦ trace (ρ * a)`. For positivity, cyclicity rewrites the trace as `trace (sqrt ρ * a * sqrt ρ)`. For the converse in coordinates, matrix units give the coefficients and trace-pairing extensionality gives uniqueness.
+**UNVERIFIED** — the source search did not locate a bundled density matrix, normalized C*-state, or density/state equivalence. The natural finite-dimensional construction pairs a positive trace-one `ρ` with `a ↦ trace (ρ * a)`. For positivity, cyclicity rewrites the trace as `trace (sqrt ρ * a * sqrt ρ)`. For the converse in coordinates, matrix units give the coefficients and trace-pairing extensionality gives uniqueness.
 
 ## Formal series, the inverse square root and Neumann inversion
 
@@ -85,14 +85,14 @@ For downstream inference, install either proof as a local instance or use the su
 - `Units.oneSub`, `isUnit_one_sub_of_norm_lt_one`, `geom_series_eq_inverse`, `hasSum_geom_series_inverse` — `Mathlib/Analysis/SpecificLimits/Normed.lean:450`, `Mathlib/Analysis/SpecificLimits/Normed.lean:467`, `Mathlib/Analysis/SpecificLimits/Normed.lean:456`, `Mathlib/Analysis/SpecificLimits/Normed.lean:462` — construct the unit `1 - x` and identify its inverse with the geometric series for `‖x‖ < 1` — `[NormedRing R] [HasSummableGeomSeries R]`. Completeness supplies `HasSummableGeomSeries` at line 305, and this synthesized for `D).
 - `NormedRing.inverse_one_sub`, `NormedRing.inverse_one_sub_nth_order'` — `Mathlib/Analysis/Normed/Ring/Units.lean:97`, `Mathlib/Analysis/Normed/Ring/Units.lean:111` — identify the total inverse with the inverse of `Units.oneSub` and give its finite-order expansion — same normed-ring and geometric-summability assumptions.
 
-Direct `#synth IsTopologicalRing D` failed, including with `[Nontrivial E]`. Lean accepted the explicit instance below, and it enabled `binomialSeries D (-1 / 2 : ℂ)` and `NormedSpace.exp` on `D`:
+Direct `#synth IsTopologicalRing D` failed, including with `[Nontrivial E]`. Lean accepted the explicit instance below, and it enabled `binomialSeries D (-1 / 2 : ℂ)` and `NormedSpace.exp` on `D`.
 
 ```lean
 local instance : IsTopologicalRing D :=
   NonUnitalSeminormedRing.toIsTopologicalRing (α := D)
 ```
 
-The general-algebra radius and summability arguments can use the scalar coefficient bounds above. For `[Nontrivial E]`, `ContinuousLinearMap.normOneClass` (`Mathlib/Analysis/Normed/Operator/Basic.lean:325`) supplies norm-one identity at both operator levels. **UNVERIFIED as an existing API:** a Banach-algebra theorem for `(1 - x)^(-1/2)`, its square and inverse identities, and the project's quantitative estimates. The formal convolution and normed Cauchy product provide inputs to those proofs.
+The radius and summability arguments can use the scalar coefficient bounds above. A probe verified absolute summability of `fun n : ℕ => Ring.choose a n • x ^ n` on `‖x‖ < 1` for a complex normed algebra with `‖(1 : A)‖ ≤ 1`. Use `ContinuousMultilinearMap.norm_mkPiAlgebraFin_le` (`Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean:765`) to majorize the coefficient norms by the scalar ones, then use `FormalMultilinearSeries.radius_le_of_le` and `FormalMultilinearSeries.summable_norm_apply`. The proof specialized to `D` with `ContinuousLinearMap.norm_id_le`, so it also covers zero dimension. For `[Nontrivial E]`, `ContinuousLinearMap.normOneClass` (`Mathlib/Analysis/Normed/Operator/Basic.lean:325`) supplies norm-one identity at both operator levels. **UNVERIFIED** — the source search did not locate a Banach-algebra theorem for the square and inverse identities of `(1 - x)^(-1/2)` or the project's quantitative estimates. The formal convolution and normed Cauchy product provide inputs to those proofs.
 
 ## Resolvents, holomorphic calculus and Riesz projections
 
@@ -102,7 +102,7 @@ The general-algebra radius and summability arguments can use the scalar coeffici
 - `circleIntegral` — `Mathlib/MeasureTheory/Integral/CircleIntegral.lean:433` — circle contour integral of a vector-valued function — normed complex target; the integral theorems use their own completeness and regularity hypotheses.
 - `isIdempotentElem_iff_spectrum_subset` — `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.lean:30` — relates idempotence to spectrum in `{0, 1}` under the functional calculus predicate — star algebra over a topological star field and nonunital CFC.
 
-**UNVERIFIED as an existing API:** no general holomorphic functional calculus or contour-defined Riesz projection constructor surfaced. The resolvent, derivative and circle integral are available for building one. For selfadjoint operators with a spectral gap, a real continuous function equal to the selected indicator on the spectrum can be used with `cfc_mul` and `cfc_congr` to prove idempotence. The composition algebra `D` already suffices for the Banach-algebra series route.
+**UNVERIFIED** — the source search did not locate a general holomorphic functional calculus or contour-defined Riesz projection constructor. The resolvent, derivative and circle integral are available for building one. For selfadjoint operators with a spectral gap, a real continuous function equal to the selected indicator on the spectrum can be used with `cfc_mul` and `cfc_congr` to prove idempotence. The composition algebra `D` already suffices for the Banach-algebra series route.
 
 ## Continuous functional calculus, square roots and real powers
 
@@ -125,14 +125,14 @@ The CFC and square-root API supply the operations on `B`. **UNVERIFIED** as a CF
 
 - `Submodule.starProjection` — `Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean:131` — orthogonal projection as a continuous endomorphism — `RCLike` inner product space and `[U.HasOrthogonalProjection]`. This applies to eigenspaces.
 
-**UNVERIFIED as an existing packaged bridge:** a one-step projection API indexed by the spectral subsets needed in the project. Individual eigenspaces and their orthogonal decomposition are available.
+**UNVERIFIED** — the source search did not locate a one-step projection API indexed by the spectral subsets needed in the project. Individual eigenspaces and their orthogonal decomposition are available.
 
 ## Euclidean matrices, Loewner order and the operator norm
 
 - `Matrix.toEuclideanCLM`, `Matrix.coe_toEuclideanCLM_eq_toEuclideanLin` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:100`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:120` — star algebra equivalence from square matrices to continuous endomorphisms of `EuclideanSpace 𝕜 n`, with the expected linear-map coercion — `[RCLike 𝕜] [Fintype n] [DecidableEq n]`.
 - `stdOrthonormalBasis`, `OrthonormalBasis.repr`, `LinearIsometryEquiv.conjStarAlgEquiv` — `Mathlib/Analysis/InnerProductSpace/PiL2.lean:1058`, `Mathlib/Analysis/InnerProductSpace/PiL2.lean:373`, `Mathlib/Analysis/InnerProductSpace/Adjoint.lean:905` — choose an orthonormal basis, identify the space with Euclidean coordinates and transport endomorphisms by isometric conjugation — `RCLike` and inner product spaces, finite dimension for the standard basis, and complete spaces for the star algebra equivalence.
-- `Matrix.instL2OpNormedAddCommGroup`, `Matrix.instL2OpNormedRing`, `Matrix.instCStarAlgebra` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:189`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:275`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:306` — matrix norm induced by the Euclidean operator norm, with instances registered in `Matrix.Norms.L2Operator` — finite indices and `RCLike` coefficients for the norm, square matrices and decidable equality for the ring, and `ℂ) for the C*-algebra instance.
-- `Matrix.l2_opNorm_def` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:195` — rectangular matrix norm equals the norm of the induced continuous map between Euclidean spaces — `[RCLike 𝕜] [Fintype m] [Fintype n]`.
+- `Matrix.instL2OpNormedAddCommGroup`, `Matrix.instL2OpNormedRing`, `Matrix.instCStarAlgebra` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:189`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:275`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:306` — matrix norm induced by the Euclidean operator norm, with instances registered in `Matrix.Norms.L2Operator` — finite indices and `RCLike` coefficients with decidable equality on the column type for the norm, and square matrices for the ring, and `ℂ) for the C*-algebra instance.
+- `Matrix.l2_opNorm_def` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:195` — rectangular matrix norm equals the norm of the induced continuous map between Euclidean spaces — `[RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]`.
 - `Matrix.l2_opNorm_toEuclideanCLM`, `Matrix.cstar_norm_def` — `Mathlib/Analysis/CStarAlgebra/Matrix.lean:239`, `Mathlib/Analysis/CStarAlgebra/Matrix.lean:282` — equality of the matrix and continuous-operator norms in both orientations — same square matrix assumptions. `#check Matrix.l2OpNorm` reported an unknown constant. Open `Matrix.Norms.L2Operator` and use `‖A‖`.
 - `Matrix.PosSemidef`, `Matrix.PosDef`, `Matrix.posSemidef_iff_dotProduct_mulVec` — `Mathlib/LinearAlgebra/Matrix/PosDef.lean:62`, `Mathlib/LinearAlgebra/Matrix/PosDef.lean:176`, `Mathlib/LinearAlgebra/Matrix/PosDef.lean:311` — Hermitian matrices whose quadratic forms are nonnegative or strictly positive on nonzero vectors. The definitions quantify over finitely supported vectors. The equivalence exposes the ordinary finite dot product — ordered star ring, with `[Fintype n]` for the dot-product formulation.
 - `Matrix.nonneg_iff_posSemidef`, `Matrix.instPartialOrder`, `Matrix.instStarOrderedRing` — `Mathlib/Analysis/Matrix/Order.lean:56`, `Mathlib/Analysis/Matrix/Order.lean:75`, `Mathlib/Analysis/Matrix/Order.lean:111` — Loewner order under `MatrixOrder`, with `A ≤ B` meaning `(B - A).PosSemidef` — `RCLike` coefficients, with finite indices and decidable equality for the star order.
@@ -145,7 +145,7 @@ With `Matrix.Norms.L2Operator` and `MatrixOrder` open, `NormedRing`, `StarOrdere
 
 - `matrixNotation`, `Matrix.single` — `Mathlib/LinearAlgebra/Matrix/Notation.lean:97`, `Mathlib/Data/Matrix/Basis.lean:34` — matrix literals and single-entry matrices — literals over any coefficient type, single-entry construction with a zero coefficient and decidable row and column equality. The three Pauli matrices can be expressed by literals on `Fin 2` with `Complex.I`.
 
-**UNVERIFIED as an existing API:** no Pauli matrices or bundled Pauli identities surfaced under Pauli, qubit or common sigma names. The local work is the three definitions and the identities required by the examples.
+**UNVERIFIED** — searches under Pauli, qubit and common sigma names did not locate Pauli matrices or bundled Pauli identities. The local work is the three definitions and the identities required by the examples.
 
 ## Kronecker products and tensor products
 
@@ -173,9 +173,11 @@ The project still needs to assemble these facts for its sets. For example, inter
 - `CompletelyPositiveMap.map_cstarMatrix_nonneg` — `Mathlib/Analysis/CStarAlgebra/CompletelyPositiveMap.lean:133` — positivity of amplification for any finite index type after reindexing — same source and target assumptions with `[Fintype n]`.
 - `NonUnitalStarAlgHomClass.instCompletelyPositiveMapClass` — `Mathlib/Analysis/CStarAlgebra/CompletelyPositiveMap.lean:153` — nonunital star algebra homomorphisms are completely positive — `FunLike`, `NonUnitalAlgHomClass` and `StarHomClass` between the same ordered C*-algebras.
 - `CStarMatrix.map`, `CStarMatrix.mapₗ`, `CStarMatrix.reindexₐ`, `CStarMatrix.instStarOrderedRing` — `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:70`, `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:255`, `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:411`, `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:806` — entrywise maps, bundled linear amplification, algebra reindexing and the star order on square finite C*-matrices — plain functions, compatible modules, finite matrix algebras and ordered nonunital C*-algebras, respectively.
-- `CStarMatrix.ofMatrixStarAlgEquiv`, `Matrix.compAlgEquiv` — `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:383`, `Mathlib/Data/Matrix/Composition.lean:184` — convert between ordinary and C*-matrices, and flatten matrix-valued matrices into product-indexed matrices — finite square index types and compatible semiring algebra structures. `Matrix.comp_conjTranspose` at line 91 in the composition file supplies compatibility with conjugate transpose.
+- `CStarMatrix.ofMatrixStarAlgEquiv`, `Matrix.compAlgEquiv` — `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean:383`, `Mathlib/Data/Matrix/Composition.lean:184` — convert between ordinary and C*-matrices, and flatten matrix-valued matrices into product-indexed matrices — finite square index types and compatible semiring algebra structures.
 
-**UNVERIFIED as existing APIs:** a Choi matrix constructor, Choi's equivalence, a finite amplification test, Kraus decomposition and Stinespring dilation. The source search located the CP bundle and its basic order API. For matrix-algebra maps, a Choi proof can use `Matrix.single` for matrix units, flatten the block matrix to product indices, and relate `CStarMatrix` nonnegativity to ordinary `Matrix.PosSemidef`.
+- `Matrix.conjTranspose_comp` — `Mathlib/LinearAlgebra/Matrix/Hermitian.lean:127` — flattening commutes with conjugate transpose applied to the outer and inner indices — star on the coefficient type.
+
+**UNVERIFIED** — the source search did not locate a Choi matrix constructor, Choi's equivalence, a finite amplification test, Kraus decomposition or Stinespring dilation. The source search located the CP bundle and its basic order API. For matrix-algebra maps, a Choi proof can use `Matrix.single` for matrix units, flatten the block matrix to product indices, and relate `CStarMatrix` nonnegativity to ordinary `Matrix.PosSemidef`.
 
 ## Missing (must be built)
 
