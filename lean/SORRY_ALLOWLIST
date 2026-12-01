@@ -60,11 +60,9 @@ AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Column.lean
 AlmostIdempotent/Structure/Components.lean
-AlmostIdempotent/Structure/Composition.lean
+AlmostIdempotent/Structure/Composition/Division.lean
 AlmostIdempotent/Structure/CornerBounds.lean
 AlmostIdempotent/Structure/Corners.lean
-AlmostIdempotent/Structure/Grid.lean
-AlmostIdempotent/Structure/GridRule.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/Links.lean
