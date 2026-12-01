@@ -175,3 +175,8 @@ public import AlmostIdempotent.Jordan.Products
 public import AlmostIdempotent.Jordan.FunctionalCalculus
 public import AlmostIdempotent.Jordan.JBOrder
 public import AlmostIdempotent.Jordan.PositiveMap
+public import AlmostIdempotent.Jordan.Special
+public import AlmostIdempotent.Jordan.Models.OctonionNorm
+public import AlmostIdempotent.Jordan.Models.Classical
+public import AlmostIdempotent.Jordan.Models.Albert
+public import AlmostIdempotent.Jordan.Models.SpinGeometry
