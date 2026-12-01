@@ -152,5 +152,10 @@ public import AlmostIdempotent.Jordan.PositiveMap
 public import AlmostIdempotent.Jordan.Special
 public import AlmostIdempotent.Jordan.Models.OctonionNorm
 public import AlmostIdempotent.Jordan.Models.Classical
+public import AlmostIdempotent.Jordan.Models.Albert.ConceptualCoordinates
+public import AlmostIdempotent.Jordan.Models.Albert.ConceptualCubic
+public import AlmostIdempotent.Jordan.Models.Albert.ConceptualLinearization
+public import AlmostIdempotent.Jordan.Models.Albert.ConceptualProduct
+public import AlmostIdempotent.Jordan.Models.Albert.ConceptualTrace
 public import AlmostIdempotent.Jordan.Models.Albert
 public import AlmostIdempotent.Jordan.Models.SpinGeometry

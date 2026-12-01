@@ -31,7 +31,6 @@ AlmostIdempotent/Jordan/FunctionalCalculus.lean
 AlmostIdempotent/Jordan/JBOrder/Cone.lean
 AlmostIdempotent/Jordan/JBOrder/Invertibility.lean
 AlmostIdempotent/Jordan/JBOrder.lean
-AlmostIdempotent/Jordan/Models/Albert.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Jordan/OneGenerated.lean
