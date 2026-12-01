@@ -5,7 +5,6 @@ AlmostIdempotent/Jordan/Peirce.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/N1/BinomialSeries.lean
 AlmostIdempotent/N1/Contractivity.lean
-AlmostIdempotent/N1/HoleMultipliers.lean
 AlmostIdempotent/N1/HoleSquares.lean
 AlmostIdempotent/N1/JordanDefect.lean
 AlmostIdempotent/N1/RangeAlgebra.lean
