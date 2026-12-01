@@ -40,16 +40,9 @@ def Represents {ι : Type} (w : List ι) (ts : List (ℝ × Monomial ι)) : Prop
     (w.map a).prod + (w.reverse.map a).prod =
       (ts.map fun t ↦ t.1 • t.2.eval (fun x y ↦ (2⁻¹ : ℝ) • (x * y + y * x)) a).sum
 
-/-- Cohn, Thm 4.2 (p. 259), nonempty homogeneous reversible-word specialization over ℝ,
-`refs/cohn-1954/paper.pdf`. Used in `t3-linear-general` ⟨1⟩4. -/
-theorem cohn_reversal (w : List (Fin 3)) (hw : w ≠ []) :
-    ∃ ts, Represents w ts ∧ ∀ t ∈ ts, t.2.degree = w.length := by
-  sorry
-
-/-- Cohn, Scholium 4.3 (pp. 259–260), `refs/cohn-1954/paper.pdf`: the tetrad on four
-distinct letters is outside the generated Jordan algebra, `t3-linear-general` ⟨1⟩4. -/
-theorem cohn_tetrad (ts : List (ℝ × Monomial (Fin 4))) :
-    ¬ Represents ([0, 1, 2, 3] : List (Fin 4)) ts := by
-  sorry
+-- The qualitative statements of Cohn's Thm 4.2 (all word lengths) and Scholium 4.3 (the tetrad)
+-- were removed (orchestrator, 2026-12-01): no proof uses them. The project uses only the
+-- quantitative form for words of length ≤ 11 (`Factorization.boundedReversal`), which is proved
+-- from `Jordan/Polynomial/Cohn.lean`.
 
 end AlmostIdempotent.Inputs
