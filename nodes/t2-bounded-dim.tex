@@ -1,108 +1,115 @@
 \nodehead{t2-bounded-dim}{Compactness in bounded dimension (partial result)}{draft}
- {Dictionary entries for order-unit spaces and approximate JB-algebras;
- HOS Lemma~1.2.5, Definition~3.1.4 and Propositions~3.1.6, 3.3.10}
+ {Dictionary entries for norm-only $\varepsilon$-JB-algebras and $\delta$-isomorphisms,
+ HOS Definitions~3.1.3--3.1.4, \texttt{t2-class-unit} for the ordered consequence}
 
 \begin{statement}
 For each positive integer $d$ there is a nondecreasing function
 $\omega_d:[0,\infty)\to[0,\infty)$ with $\omega_d(0)=0$ and
-$\lim_{t\downarrow0}\omega_d(t)=0$ such that every $\varepsilon$-JB-algebra
-$A$ of dimension at most $d$ admits an $\omega_d(\varepsilon)$-isomorphism
-$v:J\to A$ from a finite-dimensional JB-algebra with its canonical order.
+$\lim_{t\downarrow0}\omega_d(t)=0$ with the following property.
+Every norm-only $\varepsilon$-JB-algebra $(A,e_A)$ of dimension at most $d$
+with $0\le\varepsilon<1$ admits a unital $\omega_d(\varepsilon)$-isomorphism
+$v:J\to A$ from a finite-dimensional JB-algebra. The conclusion holds for
+all $\varepsilon\ge0$ if $e_A\ne0$. For a nonzero ordered
+$\varepsilon$-JB-algebra of dimension at most $d$ the modulus is
+$\omega_d(2\varepsilon)$.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} For a sequence $A_n$ with $\dim A_n\le d$ and defects
-$\varepsilon_n\to0$, take a subsequence of constant dimension $m$.
-The case $m=0$, if admitted, has the identity as an exact model. For $m>0$
-choose coordinates on $V=\R^m$ as follows.
+\step{1}{1} Given norm-only algebras $A_n$ with $\dim A_n\le d$ and
+$\varepsilon_n\to0$, a subsequence admits coordinates on a common space
+$V=\R^m$ in which the norms $N_n$ converge uniformly on bounded sets,
+the product tensors $M_n$ converge coefficientwise, and the distinguished
+elements $e_n$ converge.
+\pf Discard finitely many terms so $\varepsilon_n<1$. Then
+$\norm{e_n}\ge1-\varepsilon_n>0$. Pass to a subsequence of constant
+dimension $1\le m\le d$.
 
-\step{2}{1} Write $N_n$ for the norm in Auerbach coordinates. Then
-$\|x\|_\infty\le N_n(x)\le\|x\|_1$.
-\pf Choose a tuple maximizing the absolute determinant in the product of $m$
-unit balls. Its determinant is nonzero. Replacing the $i$th vector by a unit
-ball vector shows that its $i$th coordinate has absolute value at most one.
-The triangle inequality gives the other bound.
-
-\step{2}{2} After passage to a further subsequence the units $e_n$ converge
-to $e$, the product tensors $M_n$ converge to $M$, and the state spaces
-$S_n\subset V^*$ converge in Hausdorff distance to a nonempty compact set $S$.
-\pf By step $\langle2\rangle1$, the coordinates of $e_n$ have modulus at
-most one, and those of a product of two basis vectors have modulus at most
-$1+\varepsilon_n$. The states, meaning positive functionals taking the unit
-to one, have norm one, so $S_n$ is a closed subset of the fixed dual
-coordinate cube $[-1,1]^m$. These sets are nonempty by HOS Lemma~1.2.5.
-Use finite-dimensional compactness for the tensors and units, and compactness
-of the nonempty closed subsets of the cube in the Hausdorff metric for $S_n$.
-For the latter, finite nets of the cube give finite nets of its subsets, and
-a Hausdorff-Cauchy sequence converges to the set of its subsequential point limits.
-
-\step{1}{2} The limit cone $C=\{x:f(x)\ge0\text{ for every }f\in S\}$
-is closed and proper, with Archimedean order unit $e$ and order-unit norm
-$N(x)=\max_{f\in S}|f(x)|$.
-\pf Hausdorff convergence and $e_n\to e$ imply $f(e)=1$ for every $f\in S$.
-By HOS Lemma~1.2.5, $N_n(x)=\max_{f\in S_n}|f(x)|$ and the cone of $A_n$
-is determined by $S_n$. On each bounded set the maxima for $S_n$ converge
-uniformly to those for $S$, since evaluation at $x$ has Euclidean Lipschitz
-constant $\|x\|_2$ in the functional variable. The minima converge by the
-same estimate. Thus $\|x\|_\infty\le N(x)\le\|x\|_1$ and
-$C\cap(-C)=\{0\}$. This intersection of closed half-spaces defining $C$
-is a convex cone. The relations $-te\le x\le te$ are equivalent to $N(x)\le t$.
-They establish the order-unit assertion, and closedness gives the Archimedean
-property. Explicitly, if $x_n\ge_n0$ and $x_n\to x$, then $x\in C$ by
-convergence of the minima. Conversely, for $x\in C$, let
-$t_n=\max(0,-\min_{f\in S_n} f(x))$. Then $x+t_ne_n\ge_n0$ and $t_n\to0$.
-This identifies the cone itself in the limit.
-
-\step{1}{3} $J=(V,M,e,N)$ is a JB-algebra with canonical cone $C$.
-\pf Tensor convergence preserves commutativity, bilinearity and $M(e,x)=x$.
-If $x_n\to x$ and $y_n\to y$, then $M_n(x_n,y_n)\to M(x,y)$ and
-$N_n(x_n)\to N(x)$. Applying these facts to the product bound, lower square
-bound and Jordan defect gives, with juxtaposition for $M$,
+\step{2}{1} Choose in each $A_n$ a basis that maximizes the absolute
+determinant of an $m$-tuple in the closed unit ball, using any initial
+coordinates to compute the determinant. In the maximizing basis,
 \[
- N(xy)\le N(x)N(y),\qquad N(x^2)=N(x)^2,\qquad (x^2y)x=x^2(yx).
+  \|x\|_\infty\le N_n(x)\le\|x\|_1 .
 \]
-The upper square bound is the product bound with $y=x$.
-Since $M_n(x,x)+\varepsilon_n N_n(x)^2e_n\ge_n0$, step $\langle1\rangle2$
-gives $x^2\in C$. Hence $0\le x^2\le x^2+y^2$ and the order-unit norm gives
-$N(x^2)\le N(x^2+y^2)$. These are the axioms of HOS Definition~3.1.4,
-with completeness from finite dimension. Equivalently, a contraction has
-$0\le x^2\le e$, the order criterion of HOS Proposition~3.1.6.
+\pf The maximum exists by compactness and is positive since the ball
+contains a basis. Replacing the $i$th basis vector by any vector in the ball
+multiplies the determinant by its $i$th coordinate, so this coordinate
+has modulus at most one. The upper bound follows by the triangle inequality.
 
-\step{2}{1} The canonical ordering agrees with the limiting ordering.
-\pf By HOS Proposition~3.3.10 the canonical JB order also has order unit
-$e$ and order norm $N$. In any closed order-unit cone with these data, writing
-$r=N(x)$ gives $x\ge0$ if and only if $N(x-re)\le r$. Indeed $0\le x\le re$
-implies the norm bound, and the bound gives $x-re\ge-re$. Thus $N$ and $e$
-determine the cone. The argument of step $\langle1\rangle3$ applies verbatim
-to an individual zero-defect algebra. Conversely, HOS Definition~3.1.4
-and Proposition~3.3.10 give all four zero-defect axioms for a unital JB-algebra
-in its canonical order (scale the square of a contraction for square positivity).
+\step{2}{2} Extract simultaneous limits $N,M,e$.
+\pf The norms are $1$-Lipschitz for $\|\cdot\|_1$ and bounded by one on
+its unit ball, so the Arzelà--Ascoli theorem gives uniform convergence there
+along a subsequence. Homogeneity extends convergence to every bounded set,
+and the bounds of step $\langle2\rangle1$ ensure the limit seminorm is a norm.
+Each coordinate of a product of basis vectors has modulus at most
+$1+\varepsilon_n$ by the product bound and step $\langle2\rangle1$.
+The coordinates of $e_n$ satisfy the same bound since $N_n(e_n)\le1+\varepsilon_n$.
+There are finitely many coefficients, so a further subsequence yields $M,e$.
 
-\step{1}{4} There are unital bijections $v_n:J\to A_n$ on this subsequence
-whose dictionary isomorphism errors tend to zero.
-\pf Fix $f\in S$ and put $v_n(x)=x+f(x)(e_n-e)$. Then $v_n(e)=e_n$,
-and $v_n\to I$ in operator norm on $V$, so $v_n$ is eventually invertible.
-On $N(x)\le1$, $N_n(v_nx)\to N(x)$ uniformly by step $\langle1\rangle2$.
-On the product of two such balls the coefficients of the bilinear difference
-$M_n(v_nx,v_ny)-v_nM(x,y)$ tend to zero, hence its $N_n$-norm tends uniformly
-to zero by step $\langle2\rangle1$. Homogeneity gives the dictionary bounds.
+\step{1}{2} $J=(V,M,N)$ is a JB-algebra with unit $e$.
+\pf If $x_n\to x$ and $y_n\to y$, step $\langle1\rangle1$ gives
+$M_n(x_n,y_n)\to M(x,y)$ by the coordinate formula and
+$N_n(x_n)\to N(x)$ by uniform convergence on bounded sets and continuity.
+Iterating gives convergence of all the nested products in the dictionary.
+The limit product is bilinear and commutative. Writing $xy=M(x,y)$,
+pass to the limit in the unit bounds and Jordan defect to get
+$ex=x$, $N(e)=1$ and $(x^2y)x=x^2(yx)$. The three remaining
+norm inequalities give
+\[
+ N(xy)\le N(x)N(y),\qquad N(x^2)\ge N(x)^2,\qquad
+ N(x^2)\le N(x^2+y^2).
+\]
+Taking $y=x$ in the product bound gives the reverse square inequality.
+Completeness follows from finite dimension. These are precisely the
+conditions of HOS Definitions~3.1.3--3.1.4 with a unit.
+Conversely, a nonzero finite-dimensional unital JB-algebra satisfies all
+the zero-defect axioms, including $N(e)=1$ since $e^2=e$ and
+$N(e^2)=N(e)^2$.
 
-\qedstep{1} \pf Let $b(A)$ be the infimum of the errors over unital bijections
-from exact JB models. These infima are uniformly finite for defects at most
-$t$: for $m>0$ take $\ell_\infty^m$ with coordinate product. Map its unit to
-$e_A$, and map the complement $\{x_1=0\}$ bijectively to any complement of
-$\R e_A$. Scaling that bijection by a sufficiently small positive scalar
-makes the whole map have norm at most two, since its scalar part
-$x\mapsto x_1e_A$ has norm one. The multiplicative error is at most
-$4(1+t)+2$, which also suffices for both norm inequalities.
-For $t>0$ put $\omega_d(t)=t+\sup_A b(A)$ over such $A$ of dimension at
-most $d$, so each $A$ admits a map within this bound even if its infimum
-is unattained. If the supremum failed to tend to zero, some sequence with
-defects tending to zero would have $b(A_n)$ bounded below by a positive
-constant, contradicting step $\langle1\rangle4$. At zero apply step
-$\langle1\rangle3$ to $A$ itself.
+\step{1}{3} On this subsequence there are eventually unital bijections $v_n:J\to A_n$
+whose dictionary errors tend to zero.
+\pf Choose a linear functional $f$ on $V$ with $f(e)=1$ and set
+$v_nx=x+f(x)(e_n-e)$. Then $v_ne=e_n$ exactly, and $v_n\to I$
+in operator norm, so $v_n$ is eventually invertible. On $N(x)=1$,
+$|N_n(v_nx)-1|$ tends uniformly to zero by step $\langle1\rangle1$
+and $|N_n(v_nx)-N_n(x)|\le\|(v_n-I)x\|_1$.
+The coefficients of the bilinear map
+$(x,y)\mapsto M_n(v_nx,v_ny)-v_nM(x,y)$ tend to zero.
+Its $N_n$-norm thus tends uniformly to zero for $N(x),N(y)\le1$,
+since these vectors have coordinates bounded by one and $N_n\le\|\cdot\|_1$.
+Homogeneity gives both dictionary estimates for all $x,y$.
+
+\step{1}{4} A single finite modulus works for all the norm-only algebras in the statement.
+\pf For $e_A\ne0$, let $b(A)$ be the infimum of dictionary errors over
+unital bijections from finite-dimensional JB-algebras to $A$.
+For any defect bound $t\ge0$, these infima are uniformly finite.
+Indeed, for $m=\dim A$ use $\ell_\infty^m$ with its coordinate product.
+Decompose $x=x_1\mathbf{1}+h$ with $h_1=0$. Choose a linear bijection $T$
+from $\{h:h_1=0\}$ to a complement of $\R e_A$, scaled to have norm
+at most $1/2$. Then $v(x)=x_1e_A+Th$ is a unital bijection of norm at most
+$K=2+t$, since $\|h\|_\infty\le2\|x\|_\infty$.
+Its multiplicative error is at most $(1+t)K^2+K$ by the two product
+bounds. This number exceeds both $1$ and $K$, so it also suffices for
+the two norm estimates in the dictionary.
+
+For $t>0$ define $\omega_d(t)=t+\sup_A b(A)$ over the norm-only algebras
+of defect at most $t$, dimension at most $d$, and $e_A\ne0$.
+This is nondecreasing, and the slack $t$ ensures a map with error at
+most $\omega_d(t)$ for each $A$. If the supremum failed to tend to zero,
+there would be $t_n\downarrow0$ and eligible $A_n$ with $b(A_n)$ bounded
+below by a positive constant, contradicting step $\langle1\rangle3$.
+Set $\omega_d(0)=0$. Step $\langle1\rangle2$ applied at zero defect
+gives the identity map as an exact isomorphism.
+
+\qedstep{1} \pf The norm-only assertion follows from step $\langle1\rangle4$
+since $\|e_A\|\ge1-\varepsilon$. For the ordered consequence,
+\texttt{t2-class-unit} gives norm-only defect at most $2\varepsilon$ for
+the same product, norm and unit. The order unit of a nonzero order-unit
+space has norm one, so step $\langle1\rangle4$ applies.
 \end{proof}
 \begin{remark}
-This compactness argument gives a qualitative modulus for fixed $d$.
-Its decay rate and uniformity as $d$ grows remain open here.
+The modulus depends on the dimension bound $d$ and compactness supplies
+no decay rate. The condition $e_A\ne0$ for large defects is necessary.
+For example, $\R$ with its usual norm, zero product and $e_A=0$ satisfies
+every norm-only axiom at $\varepsilon=1$. A bijection from a nonzero
+unital JB-algebra cannot send its unit to zero.
 \end{remark}
