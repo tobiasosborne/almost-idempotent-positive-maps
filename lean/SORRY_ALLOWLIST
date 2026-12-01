@@ -48,3 +48,7 @@ AlmostIdempotent/Structure/InitialBlocks.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/LocalTable.lean
 AlmostIdempotent/Structure/Threshold.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean
+AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean
+AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
