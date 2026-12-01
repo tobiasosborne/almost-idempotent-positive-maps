@@ -86,6 +86,8 @@ public import AlmostIdempotent.Resets.Newton.Variation
 public import AlmostIdempotent.Resets.Spin
 public import AlmostIdempotent.Resets.Spin.Trace
 public import AlmostIdempotent.Structure.Anchor
+public import AlmostIdempotent.Structure.Anchor.Estimates
+public import AlmostIdempotent.Structure.Anchor.SpectralCut
 public import AlmostIdempotent.Structure.ApproxHurwitz
 public import AlmostIdempotent.Structure.Assembly
 public import AlmostIdempotent.Structure.Assembly.MergeEstimates
@@ -93,7 +95,13 @@ public import AlmostIdempotent.Structure.Assembly.ProjectedSum
 public import AlmostIdempotent.Structure.BlockTypes
 public import AlmostIdempotent.Structure.Certificates
 public import AlmostIdempotent.Structure.Column
+public import AlmostIdempotent.Structure.Column.Dimensions
 public import AlmostIdempotent.Structure.ColumnCompression
+public import AlmostIdempotent.Structure.ColumnCompression.Adapted
+public import AlmostIdempotent.Structure.ColumnCompression.Approximation
+public import AlmostIdempotent.Structure.ColumnCompression.Map
+public import AlmostIdempotent.Structure.ColumnCompression.Source
+public import AlmostIdempotent.Structure.ColumnCompression.Support
 public import AlmostIdempotent.Structure.ColumnFormula
 public import AlmostIdempotent.Structure.Components
 public import AlmostIdempotent.Structure.Composition
