@@ -216,8 +216,16 @@ theorem finrank_eq : Module.finrank ℝ Albert = 27 := by
   rw [Module.finrank_eq_card_basis standardBasis]
   decide
 
+-- heartbeats: specializing the generic Hermitian product compares the eight real coordinate paths.
+set_option maxHeartbeats 1600000 in
+-- Comparing underlying matrices avoids normalizing the Hermitian closure proofs.
 /-- The exceptional coefficient case supplies the real Jordan instance on the fixed product. -/
-instance : HermMat.SatisfiesJordanIdentity Octonion 3 := ⟨jordan_identity⟩
+instance : HermMat.SatisfiesJordanIdentity Octonion 3 where
+  jordan x y := by
+    apply HermMat.ext
+    have h := congrArg HermMat.val (jordan_identity x y)
+    simp only [HermMat.mul_val] at h ⊢
+    exact h
 
 example (x y : Albert) :
     ((inferInstance : RealJordanAlgebra Albert).mul x y).val =
