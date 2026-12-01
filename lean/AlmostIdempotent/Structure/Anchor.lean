@@ -26,8 +26,8 @@ variable (d : Diagonal m e h r)
 
 /-- Rank-one anchor assertion for a fixed concrete classical coefficient algebra
 (t2-effective 5.3). The input is the particular reset map, before any basis change. -/
-def AnchorTest (K : Type*) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    [∀ n, HermMat.IsJBCase K n] : Prop :=
+def AnchorTest (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    [∀ n, HermMat.StandardCase K n] : Prop :=
   ∀ (S : Finset (Fin r)) (i : Fin r), i ∈ S → 3 ≤ S.card →
     ∀ α : HermMat K S.card ≃ₗ[ℝ] d.B S, IsApproxIncl (t h) (· * ·) 1
       (fun x y ↦ d.diamond S x y) (d.unit S) α.toLinearMap →

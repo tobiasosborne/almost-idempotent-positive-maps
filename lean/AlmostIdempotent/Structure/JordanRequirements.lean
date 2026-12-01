@@ -60,8 +60,8 @@ theorem hurwitz {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- Simultaneous unitary diagonalization and JB norm of a single classical Hermitian matrix
 (t2-effective 5.3; HOS 3.3.10, Loring Cor. 2.6 for quaternions). -/
-def HermitianSpectralTheorem (K : Type*) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    [∀ n, HermMat.IsJBCase K n] : Prop :=
+def HermitianSpectralTheorem (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    [∀ n, HermMat.StandardCase K n] : Prop :=
   ∀ (n : ℕ) (x : HermMat K n), ∃ (U : Matrix (Fin n) (Fin n) K) (l : Fin n → ℝ),
     U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧
       x.val = U * Matrix.diagonal (fun i ↦ l i • (1 : K)) * U.conjTranspose ∧ ‖x‖ = ‖l‖
@@ -73,13 +73,13 @@ theorem classicalSpectral :
   sorry
 
 /-- Rank-one matrix projection as a vector times its conjugate transpose (t2-effective 5.3). -/
-def RankOne {K : Type*} [Ring K] [StarRing K] {n : ℕ} (p : HermMat K n) : Prop :=
+def RankOne {K : Type} [Ring K] [StarRing K] {n : ℕ} (p : HermMat K n) : Prop :=
   ∃ v : Fin n → K, (∑ i, star (v i) * v i) = 1 ∧ ∀ i j, p.val i j = v i * star (v j)
 
 /-- Two rank-one projections are conjugate by a single Hermitian symmetry (t2-effective 6.1).
 Multiplication in the conclusion is the canonical Jordan multiplication. -/
-def ReflectionTest (K : Type*) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    [∀ n, HermMat.IsJBCase K n] : Prop :=
+def ReflectionTest (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    [∀ n, HermMat.StandardCase K n] : Prop :=
   ∀ (n : ℕ) (p q : HermMat K n), RankOne p → RankOne q →
     ∃ z : HermMat K n, z * z = 1 ∧ ‖z‖ = 1 ∧ (2 : ℝ) • (z * (z * p)) - p = q
 
@@ -89,8 +89,8 @@ theorem classicalReflections : ReflectionTest ℝ ∧ ReflectionTest ℂ ∧ Ref
 
 /-- Exact Peirce-one operator of a classical idempotent and its rank-one test
 (HOS 2.6.2–5; t2-effective 5.3). -/
-def CompressionTest (K : Type*) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    [∀ n, HermMat.IsJBCase K n] : Prop :=
+def CompressionTest (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    [∀ n, HermMat.StandardCase K n] : Prop :=
   ∀ (n : ℕ) (c : HermMat K n), c * c = c →
     (∀ x, ((2 : ℝ) • (c * (c * x)) - c * x).val = c.val * x.val * c.val) ∧
     (c ≠ 0 → (∀ x : HermMat K n, c * x = x → ∃ t : ℝ, x = t • c) → RankOne c)

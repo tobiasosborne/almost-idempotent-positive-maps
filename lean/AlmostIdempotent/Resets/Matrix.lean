@@ -22,8 +22,8 @@ open scoped Quaternion
 
 /-- Conjugations by unitary matrices, including orthogonals in the real case
 (t2-reset-bijective 3–4). -/
-def matrixActions (K : Type*) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    (n : ℕ) [HermMat.IsJBCase K n] : Set (HermMat K n ≃ₗ[ℝ] HermMat K n) :=
+def matrixActions (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    (n : ℕ) [HermMat.StandardCase K n] : Set (HermMat K n ≃ₗ[ℝ] HermMat K n) :=
   {g | ∃ U : Matrix (Fin n) (Fin n) K, U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧
     ∀ x, (g x).val = U * x.val * U.conjTranspose}
 

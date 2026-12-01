@@ -8,6 +8,9 @@ module
 public import AlmostIdempotent.Constants
 public import AlmostIdempotent.N1.Defs
 public import AlmostIdempotent.N1.Theorem
+public import AlmostIdempotent.Structure.Theorem
+public import AlmostIdempotent.Factorization.Theorem
+public import AlmostIdempotent.SideResult.Theorem
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
@@ -77,8 +80,8 @@ theorem n3 (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) (hpos : IsPositive
       (∀ X : selfAdjoint (E →L[ℂ] E),
         ‖((Δ (Υ X) : selfAdjoint (E →L[ℂ] E)) : E →L[ℂ] E) - Φ X‖ ≤ n3Const * η * ‖X‖) ∧
       (∀ x : JBModel s, ‖Υ (Δ x) - x‖ ≤ n3Const * η * ‖x‖) ∧
-      (∀ x y : JBModel s, ‖Υ (jordanMul (Δ x) (Δ y)) - x * y‖ ≤ n3Const * η * ‖x‖ * ‖y‖) := by
-  sorry
+      (∀ x y : JBModel s, ‖Υ (jordanMul (Δ x) (Δ y)) - x * y‖ ≤ n3Const * η * ‖x‖ * ‖y‖) :=
+  n3_main Φ hpos hunit hη hdef
 
 /-- **N3, optimality of the linear rate.** For every positive unital `Φ` on `B(H)`, every model
 JB-algebra `J` and all positive unital real-linear `Δ : J → B(H)_sa`, `Υ : B(H)_sa → J`:
@@ -92,8 +95,8 @@ theorem n3_lower_bound (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) (hpos 
     (hH : ∀ X : selfAdjoint (E →L[ℂ] E),
       ‖((Δ (Υ X) : selfAdjoint (E →L[ℂ] E)) : E →L[ℂ] E) - Φ X‖ ≤ c * ‖X‖)
     (hJ : ∀ x : JBModel s, ‖Υ (Δ x) - x‖ ≤ c * ‖x‖) :
-    ∀ X, ‖Φ (Φ X) - Φ X‖ ≤ n3LowerConst * c * ‖X‖ := by
-  sorry
+    ∀ X, ‖Φ (Φ X) - Φ X‖ ≤ n3LowerConst * c * ‖X‖ :=
+  n3_lower_bound_main Φ hpos hunit s Δ Υ hΔpos hΔunit hΥpos hΥunit hH hJ
 
 end Ambient
 
@@ -106,8 +109,8 @@ theorem n2 {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (hA : IsNormApproxJB ε m e) :
     ∃ (s : ModelSpec) (v : JBModel s ≃ₗ[ℝ] A),
       IsApproxIncl (resetConstB * ε) (fun x y : JBModel s ↦ x * y) (1 : JBModel s)
-        (fun x y ↦ m x y) e v.toLinearMap := by
-  sorry
+        (fun x y ↦ m x y) e v.toLinearMap :=
+  n2_main m e hε₀ hε hA
 
 /-- The Hilbert space `ℂⁿ`, so that `B(ℂⁿ) = Mₙ(ℂ)` with the operator norm. -/
 abbrev Cn (n : ℕ) : Type := EuclideanSpace ℂ (Fin n)
@@ -121,8 +124,8 @@ theorem side_spin (k : ℕ) (hk : 4 ≤ k) :
       (∀ X, ‖Φ (Φ X) - Φ X‖ ≤ 2 / ((2 ^ k - 1 : ℕ) : ℝ) * ‖X‖) ∧
       ∀ Ε : (Cn (2 ^ k - 1) →L[ℂ] Cn (2 ^ k - 1)) →ₗ[ℂ] (Cn (2 ^ k - 1) →L[ℂ] Cn (2 ^ k - 1)),
         IsPositiveMap Ε → Ε 1 = 1 → (∀ X, Ε (Ε X) = Ε X) →
-        ∃ X, IsSelfAdjoint X ∧ ‖X‖ = 1 ∧ 1 / 3 ≤ ‖Φ X - Ε X‖ := by
-  sorry
+        ∃ X, IsSelfAdjoint X ∧ ‖X‖ = 1 ∧ 1 / 3 ≤ ‖Φ X - Ε X‖ :=
+  side_spin_main k hk
 
 /-- **Side result, completely positive family** (node `s-simplex`). For every `n ≥ 256` there is
 a unital completely positive `Ψ` on `M_{n-1}(ℂ)` whose completely bounded defect
@@ -135,7 +138,7 @@ theorem side_simplex (n : ℕ) (hn : 256 ≤ n) :
         ‖M.map (fun X ↦ Ψ (Ψ X) - Ψ X)‖ ≤ 2 / (n : ℝ) * ‖M‖) ∧
       ∀ Ε : (Cn (n - 1) →L[ℂ] Cn (n - 1)) →ₗ[ℂ] (Cn (n - 1) →L[ℂ] Cn (n - 1)),
         IsPositiveMap Ε → Ε 1 = 1 → (∀ X, Ε (Ε X) = Ε X) →
-        ∃ X, IsSelfAdjoint X ∧ ‖X‖ = 1 ∧ 1 / 64 ≤ ‖Ψ X - Ε X‖ := by
-  sorry
+        ∃ X, IsSelfAdjoint X ∧ ‖X‖ = 1 ∧ 1 / 64 ≤ ‖Ψ X - Ε X‖ :=
+  side_simplex_main n hn
 
 end AlmostIdempotent
