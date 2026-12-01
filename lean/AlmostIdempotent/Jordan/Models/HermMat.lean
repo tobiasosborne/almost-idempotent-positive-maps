@@ -62,8 +62,10 @@ instance : Zero (HermMat 𝕜 n) := ⟨⟨0, Matrix.isHermitian_zero⟩⟩
 instance : Add (HermMat 𝕜 n) := ⟨fun x y ↦ ⟨x.val + y.val, x.isHermitian.add y.isHermitian⟩⟩
 instance : Neg (HermMat 𝕜 n) := ⟨fun x ↦ ⟨-x.val, x.isHermitian.neg⟩⟩
 instance : Sub (HermMat 𝕜 n) := ⟨fun x y ↦ ⟨x.val - y.val, x.isHermitian.sub y.isHermitian⟩⟩
-instance : SMul ℕ (HermMat 𝕜 n) := ⟨fun k x ↦ ⟨k • x.val, sorry⟩⟩
-instance : SMul ℤ (HermMat 𝕜 n) := ⟨fun k x ↦ ⟨k • x.val, sorry⟩⟩
+instance : SMul ℕ (HermMat 𝕜 n) :=
+  ⟨fun k x ↦ ⟨k • x.val, by rw [Matrix.IsHermitian, Matrix.conjTranspose_nsmul, x.isHermitian.eq]⟩⟩
+instance : SMul ℤ (HermMat 𝕜 n) :=
+  ⟨fun k x ↦ ⟨k • x.val, by rw [Matrix.IsHermitian, Matrix.conjTranspose_zsmul, x.isHermitian.eq]⟩⟩
 instance : AddCommGroup (HermMat 𝕜 n) :=
   Function.Injective.addCommGroup val val_injective rfl (fun _ _ ↦ rfl)
     (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
@@ -77,7 +79,9 @@ def valAddHom : HermMat 𝕜 n →+ Matrix (Fin n) (Fin n) 𝕜 where
 
 variable [Module ℝ 𝕜] [StarModule ℝ 𝕜]
 
-instance : SMul ℝ (HermMat 𝕜 n) := ⟨fun t x ↦ ⟨t • x.val, sorry⟩⟩
+instance : SMul ℝ (HermMat 𝕜 n) :=
+  ⟨fun t x ↦ ⟨t • x.val, by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, x.isHermitian.eq, star_trivial]⟩⟩
 
 instance : Module ℝ (HermMat 𝕜 n) :=
   Function.Injective.module ℝ (valAddHom 𝕜 n) val_injective (fun _ _ ↦ rfl)
@@ -96,10 +100,13 @@ variable [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ 𝕜] [StarModule ℝ �
 
 /-- The Jordan product `x ∘ y = (x y + y x) / 2`. -/
 noncomputable instance : Mul (HermMat 𝕜 n) :=
-  ⟨fun x y ↦ ⟨(2⁻¹ : ℝ) • (x.val * y.val + y.val * x.val), sorry⟩⟩
+  ⟨fun x y ↦ ⟨(2⁻¹ : ℝ) • (x.val * y.val + y.val * x.val), by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,
+      Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, x.isHermitian.eq, y.isHermitian.eq,
+      star_trivial, add_comm]⟩⟩
 
 /-- The identity matrix. -/
-instance : One (HermMat 𝕜 n) := ⟨⟨1, sorry⟩⟩
+instance : One (HermMat 𝕜 n) := ⟨⟨1, Matrix.isHermitian_one⟩⟩
 
 @[simp] theorem mul_val (x y : HermMat 𝕜 n) :
     (x * y).val = (2⁻¹ : ℝ) • (x.val * y.val + y.val * x.val) := rfl

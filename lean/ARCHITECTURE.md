@@ -122,6 +122,11 @@ it is what tells the orchestrator which modules are unblocked).
 
 ## 5. Interfaces and the worker contract
 
+**Pitfall (found by a worker).** A `sorry` proof inside a definition or instance can make Lean
+drop an unused instance hypothesis from the exported signature, so the interface silently says
+more than intended. For every data-carrying interface declaration with a `sorry`, check the
+exported signature with `#print sig` before committing it.
+
 Interfaces come first: every layer has statement files (definitions final, theorems with `sorry`
 bodies) committed to `main` before its proofs start, so layers are proved in parallel against
 stable interfaces. Files with `sorry` are listed in `lean/SORRY_ALLOWLIST`.
