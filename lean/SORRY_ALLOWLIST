@@ -18,7 +18,6 @@ AlmostIdempotent/Factorization/RectangularLift.lean
 AlmostIdempotent/Factorization/RepairSums.lean
 AlmostIdempotent/Factorization/Reversal.lean
 AlmostIdempotent/Factorization/Sandwich.lean
-AlmostIdempotent/Factorization/SignedLegs.lean
 AlmostIdempotent/Factorization/SingletonInterpolation.lean
 AlmostIdempotent/Factorization/StateRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
