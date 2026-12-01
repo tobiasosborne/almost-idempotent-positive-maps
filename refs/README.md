@@ -9,7 +9,7 @@ image `~/Documents/x1-backup-2026-10-26/home.sqfs`, paths
 |---|---|---|
 | `kitaev-2405.02434/` | A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434v2 | LaTeX source, PDF |
 | `aism-paper/` | The stochastic theorem (commutative case), from `../almost-idempotent-stochastic-maps/paper/` | LaTeX source |
-| `vlw-2604.08380/` | van Luijk, Wilming, positive trace-preserving maps and Jordan algebras, arXiv:2604.08380v2 | LaTeX source, PDF |
+| `vlw-2604.08380/` | van Luijk, Wilming, *Sufficiency and Petz recovery for positive maps*, arXiv:2604.08380v2 | LaTeX source, PDF |
 | `hos/` | Hanche-Olsen, Størmer, *Jordan Operator Algebras* | PDF, Markdown extraction |
 | `effros-stormer-1979/` | Effros, Størmer, *Positive projections and Jordan structure in operator algebras* | PDF, OCR text |
 | `idel-2013/` | Idel, *On the structure of positive maps* (thesis) | Markdown extraction |
