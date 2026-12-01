@@ -1,0 +1,60 @@
+\nodehead{t3-theorem-linear}{Linear N3 for scalar, spin and real matrix models}{draft}
+{\texttt{n1-spectral}, \texttt{n1-jordan}, \texttt{t2-class-unit},
+\texttt{t2-assembly}, \texttt{t3-theorem} (threshold),
+\texttt{t3-repair-sums}, \texttt{t3-repair-comm}}
+
+\begin{statement}
+Let $H$ be a finite-dimensional complex Hilbert space and let
+$\Phi:\BH\to\BH$ be positive and unital with $\norm{\Phi^2-\Phi}\le\eta$
+in the full induced norm. Take $0\le\eta\le\eta_*$, with the universal
+non-effective threshold of \texttt{t3-theorem}. Let $J$ be a model
+given by N2 for the range algebra $(R,\bullet)$ of $\Phi$.
+Suppose $J$ is a finite supremum direct sum of scalars, spin factors
+and real matrix algebras $H_r(\R)$. Then there are positive unital
+real linear maps $\Delta:J\to\BHsa$ and $\Upsilon:\BHsa\to J$ such that
+\[
+ \max\left\{\norm{\Delta\Upsilon-\Phi}_{sa},\
+ \norm{\Upsilon\Delta-I_J},\
+ \sup_{\norm{x},\norm{y}\le1}\norm{\Upsilon(\Delta x\circ\Delta y)-x\circ y}
+ \right\}\le C'\eta,\qquad C'=11000000(5+485R_B),
+\]
+where $R_B$ is the output coefficient of N2. If $J=\ell_\infty^n(\R)$,
+one can take $C'=84(1+485R_B)$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Use the threshold of \texttt{t3-theorem}. With
+$\varepsilon_*,R_B$ from \texttt{t2-assembly} and $\eta_1,\delta_1$
+from \texttt{t3-no-albert}, it is
+\[
+ K=5+485R_B,\qquad
+ \eta_*=\min\left\{\frac1{16},\frac{\varepsilon_*}{485},\eta_1,
+             \frac{\delta_1}{485R_B},\frac{10^{-12}}{K}\right\}.
+\]
+\pf This minimum gives $\eta\le1/16$, $485\eta\le\varepsilon_*$ and
+$K\eta\le10^{-12}$ throughout the stated interval.
+
+\step{1}{2} N2 supplies a unital $\delta$-isomorphism
+$v:J\to(R,\bullet)$ for $\delta=485R_B\eta$ in the inherited norm.
+\pf Since $\eta\le1/16$, \texttt{n1-spectral} and \texttt{n1-jordan}
+give the spectral idempotent $P$ fixing $1$ and the ordered
+$485\eta$-JB-algebra $R=P(\BHsa)$ with $a\bullet b=P(a\circ b)$.
+Step $\langle1\rangle1$ of \texttt{t2-class-unit} gives the norm-only
+axioms with the same defect. The unit has norm one and $L_1=I_R$,
+so exact-unit normalization preserves the product and norm. By
+$485\eta\le\varepsilon_*$, the conclusion of \texttt{t2-assembly}
+gives the claimed bijection onto the original range.
+
+\step{1}{3} The block hypothesis gives the linear bound for all three errors.
+\pf By \texttt{n1-spectral},
+$\rho=\tfrac32((1-4\eta)^{-1/2}-1)\le4\eta$ for $\eta\le1/16$.
+Hence $s=\eta+\rho+\delta\le K\eta\le10^{-12}$ and $\delta\le s<1$.
+Apply step $\langle1\rangle9$ of \texttt{t3-repair-sums} to the global
+map $v$ of step $\langle1\rangle2$. For the stated summands its positive
+unital legs bound each displayed error by $11000000s\le11000000K\eta$,
+uniformly in $\dim H$, the block dimensions and the number of blocks.
+
+\qedstep{1} \pf For $J=\ell_\infty^n(\R)$, apply \texttt{t3-repair-comm}
+to the same $v$. Since $\eta<1/4$, its positive unital legs give all three
+errors at most $84(\eta+\delta)=84(1+485R_B)\eta$, uniformly in $n$.
+\end{proof}
