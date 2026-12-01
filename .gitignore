@@ -14,3 +14,7 @@ refs/*
 *.blg
 *.nav
 *.snm
+
+# council working files (briefs, seat results, ledger)
+/council/
+__pycache__/

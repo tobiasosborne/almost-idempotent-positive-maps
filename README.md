@@ -4,7 +4,7 @@ Generalising Kitaev's theorem on almost-idempotent quantum channels (arXiv:2405.
 completely positive maps to merely positive maps, where the approximate C\*-algebra becomes an
 approximate Jordan algebra.
 
-- [`NORTHSTAR.md`](NORTHSTAR.md) — the four statements to prove.
+- [`NORTHSTAR.md`](NORTHSTAR.md) — the three statements to prove.
 - [`CLAUDE.md`](CLAUDE.md) — how the work is organised.
 - `summary/summary.pdf` — the current state in plain language (once the campaign has started).
 
