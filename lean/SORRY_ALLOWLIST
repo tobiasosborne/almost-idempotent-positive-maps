@@ -57,6 +57,7 @@ AlmostIdempotent/SideResult/SimplexTransport.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
 AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/Anchor.lean
+AlmostIdempotent/Structure/ApproxHurwitz.lean
 AlmostIdempotent/Structure/Assembly.lean
 AlmostIdempotent/Structure/Certificates.lean
 AlmostIdempotent/Structure/ColumnCompression.lean

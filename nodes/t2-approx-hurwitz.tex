@@ -1,4 +1,4 @@
-\nodehead{t2-approx-hurwitz}{The dimension of a linked triangle from three corrected multipliers}{draft}
+\nodehead{t2-approx-hurwitz}{The dimension of a linked triangle from three corrected multipliers}{accepted}
 {Dictionary edge spaces. The local estimates of \texttt{t2-effective},
 $\langle1\rangle2$ through $\langle2\rangle1$, are the hypotheses below.}
 
@@ -11,8 +11,7 @@ $l=10^6s$, with $R=10^{311}$, $D=2\cdot10^{11}(1+192R)$ as in
 \texttt{t2-effective}. Write $B$ for the doubled product projected onto
 the third edge as in $\langle2\rangle1$ there, in each ordering of the
 three spaces. For the ambient norm $\|\cdot\|$ and the Euclidean edge
-norms $|\cdot|$ of (4), use the following bounds from (4), (5) and
-the estimate preceding (5):
+norms $|\cdot|$ of (4), suppose
 \[
 \begin{aligned}
  \big|\,|x|^2-\|x\|^2\,\big|&\le l\|x\|^2,\\
@@ -20,6 +19,10 @@ the estimate preceding (5):
  \|B(x,B(x,y))-\|x\|^2 y\|&\le200l\|x\|^2\|y\|.
 \end{aligned}
 \]
+The first bound is (4). The second follows from the dictionary product axiom
+$\|xy\|\le(1+h)\|x\|\,\|y\|$ in the working algebra and the estimate for
+$B(x,y)-2xy$ preceding (5). Bilinearity extends (5) from ambient unit
+vectors to the third bound for arbitrary $x,y$.
 Here $x,y$ belong to any two different edges, and $B(y,x)=B(x,y)$
 since the output projection is fixed on each edge. Then
 $\boxed{n\in\{1,2,4,8\}}$.
@@ -127,6 +130,8 @@ they preserve its eigenspaces and commute with $F^{-1}$ as well.
 Hence $J_j=SF^{-1}$ is orthogonal, skew and anticommutes with the
 earlier family. From $S=J_jF$ we obtain
 $\|J_j-A_j\|\le(5d'+u)+5d'\le100^ju$, closing the induction.
+For odd $n\ge3$, already at $j=2$ an invertible skew operator $S$ is
+impossible, since $\det S=\det S^*=\det(-S)=-\det S$.
 
 \step{1}{4} The common dimension is at most eight.
 \step{2}{1} For $n\ge5$, $K=J_2J_3J_4$ is a symmetric involution.
@@ -169,7 +174,8 @@ Each is skew. Thus their four images of any unit $z$ are orthonormal,
 since $\langle z,C^*Dz\rangle=0$ for the distinct pairs. Their span
 is invariant under $J_2,J_3$, which permute the four vectors up to sign.
 Its orthogonal complement is invariant under both by skewness.
-Every nonzero complement therefore supplies another four-plane by
+The restrictions of $J_2,J_3$ to this complement are still skew, orthogonal
+and anticommuting. Every nonzero complement therefore supplies another four-plane by
 the same construction. The dimension decreases by four each time,
 so finite dimensionality forces a decomposition into four-planes.
 
@@ -180,7 +186,7 @@ possibilities are $4,8$.
 
 \begin{remark}[Threshold at the insertion point]
 For $\varepsilon\le10^{-1105}$, $D<4\cdot10^{324}$ gives
-$t=20RD\varepsilon\le8\cdot10^{-468}<10^{-110}$, which suffices
+$t=20RD\varepsilon\le8\cdot10^{-469}<10^{-110}$, which suffices
 for every estimate above. The proof corrects at most three operators
 and tests each remaining direction directly. Once $n\le8$ is available,
 the full polar induction in \texttt{t2-effective}, $\langle1\rangle3$,

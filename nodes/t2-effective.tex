@@ -1,8 +1,8 @@
 \nodehead{t2-effective}{An explicit threshold for the N2 structure theorem}{accepted}
 {\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks}, \texttt{t2-assembly},
 \texttt{t2-peirce}, \texttt{t2-rank2}, \texttt{t2-idempotent}, \texttt{t2-class-unit},
-\texttt{t2-reset-linf}, \texttt{t2-reset-bijective}, \texttt{t2-albert-reset-structural};
-HOS 2.2.6 and 3.2.4, Adams Thm.~1.1, Loring Cor.~2.6;
+\texttt{t2-approx-hurwitz}, \texttt{t2-reset-linf}, \texttt{t2-reset-bijective}, \texttt{t2-albert-reset-structural};
+HOS 2.2.6 and 3.2.4, Loring Cor.~2.6;
 certificates in \texttt{scratch/effective-A2/cert/}}
 
 \begin{statement}
@@ -186,17 +186,12 @@ triangle by finite dimensionality. For unit $x,y$, $B(x,y)\ne0$, hence the bilin
 the three equal-dimensional spaces has no zero divisors. No dimension bound on the inputs was
 used.
 
-\step{2}{2} The common dimension satisfies the vector fields bound.
-\pf For common dimension $n$, fix a basis $x_1,\ldots,x_n$ on the first edge, and identify the
-third with the second using the inverse of $B(x_1,\cdot)$. For every unit $v$ in the second edge
-the images of $B(x_j,v)$ are independent, with first image $v$. Orthogonal projection of the
-last $n-1$ to $v^\perp$ gives $n-1$ everywhere independent continuous tangent fields. By
-J.~F.~Adams, \emph{Vector fields on spheres}, Ann. of Math. (2) 75
-(1962), 603--632, Thm.~1.1, p.~603, the number of such fields is strictly
-less than $\rho(n)$. In Adams's notation $n=(2a+1)2^{c+4d}$,
-$0\le c\le3$, and $\rho(n)=2^c+8d$. Thus $n\le\rho(n)$.
-For $d\ge1$, $2^{c+4d}>2^c+8d$ by induction from $d=1$.
-Hence $d=a=0$, giving $n\in\{1,2,4,8\}$.
+\step{2}{2} The common dimension belongs to $\{1,2,4,8\}$.
+\pf Apply \texttt{t2-approx-hurwitz} to the three linked edges, using (4)
+and the estimates and dimension equalities of $\langle2\rangle1$.
+\begin{remark}
+Alternatively, Adams (1962), Thm.~1.1, gives the same dimension restriction.
+\end{remark}
 \step{1}{3} Triangle coordinates approximate a composition algebra, associative on a four-vertex clique.
 \pf Use the Euclidean norms from (4). In these norms $\|B\|\le5$ (the ambient bound is actually
 $2(1+h)+1200s$). Homogeneity in (5), followed by changing $\|x\|^2$ to $|x|^2$, gives
