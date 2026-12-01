@@ -16,9 +16,6 @@ AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
 AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
-AlmostIdempotent/SideResult/Geometry.lean
-AlmostIdempotent/SideResult/SpinConstruction.lean
-AlmostIdempotent/SideResult/SpinObstruction.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/ColumnCompression/Source.lean
 AlmostIdempotent/Structure/Composition/Division.lean
