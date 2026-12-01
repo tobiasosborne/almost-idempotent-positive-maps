@@ -30,16 +30,19 @@ def realDecodeConst : ℝ := 6300
 /-- Singleton encoder coefficient, ⟨1⟩9. -/
 def realEncodeConst : ℝ := 206000
 
+/-- The spectral error is nonnegative throughout the small regime. -/
+theorem Small.rho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
+  have hpos : 0 < Real.sqrt (1 - 4 * η) := Real.sqrt_pos.2 (by linarith [h.eta_lt])
+  have hle : Real.sqrt (1 - 4 * η) ≤ 1 := Real.sqrt_le_one.2 (by linarith [h.eta_nonneg])
+  unfold rho
+  exact mul_nonneg (by norm_num) (sub_nonneg.mpr ((one_le_inv₀ hpos).2 hle))
+
 /-- The nonnegative spectral error is part of the small repair budget. -/
 theorem Small.budget_bounds (h : Small v η δ) :
     0 ≤ budget η δ ∧ rho η ≤ budget η δ ∧ budget η δ ≤ 1 / 2 := by
   have hη := h.eta_nonneg
   have hδ := h.delta_nonneg
-  have hr : 0 ≤ rho η := by
-    have hpos : 0 < Real.sqrt (1 - 4 * η) := Real.sqrt_pos.2 (by linarith [h.eta_lt])
-    have hle : Real.sqrt (1 - 4 * η) ≤ 1 := (Real.sqrt_le_one).2 (by linarith)
-    unfold rho
-    exact mul_nonneg (by norm_num) (sub_nonneg.mpr ((one_le_inv₀ hpos).2 hle))
+  have hr := h.rho_nonneg
   exact ⟨by unfold budget; positivity, by unfold budget; linarith,
     h.small.trans (by norm_num [normalizeThreshold, sandwichConst])⟩
 
