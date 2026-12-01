@@ -1,0 +1,376 @@
+\nodehead{t3-linear-general}{Linear factorization through the N2 model and an optimality bound}{accepted}
+{\texttt{n1-spectral}, \texttt{n1-weighted-kadison}, \texttt{n1-jordan},
+\texttt{t2-class-unit}, \texttt{t2-assembly} (N2), \texttt{t3-no-albert},
+\texttt{t3-signed-legs}, \texttt{t3-repair-matrix}, \texttt{t3-repair-sums},
+\texttt{t3-product-free}, \texttt{t3-theorem}, \texttt{t3-theorem-linear};
+dictionary entries on map norms, the range product and $\delta$-isomorphisms;
+Cohn (1954), Theorem~4.2 and Scholium~4.3}
+
+\begin{statement}
+Let $H$ be a finite-dimensional complex Hilbert space and
+$\Phi:\BH\to\BH$ a positive unital map.
+For real linear maps $\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$, write
+\[
+ e_H=\|\Delta\Upsilon-\Phi\|_{sa},\qquad e_J=\|\Upsilon\Delta-I_J\|,\qquad
+ e_{\circ}=\sup_{\|x\|,\|y\|\le1}
+ \|\Upsilon(\Delta x\circ\Delta y)-x\circ y\|.
+\]
+
+\noindent\textup{(a)} Suppose $\|\Phi^2-\Phi\|\le\eta\le\eta_*$ in the
+full induced norm, with $\eta_*$ and $R_B$ as in \texttt{t3-theorem}.
+For the model $J$ supplied by N2 there are positive unital real linear
+maps $\Delta:J\to\BHsa$ and $L:\BHsa\to J$ such that
+$\Upsilon=L\circ\Phi|_{\BHsa}$ satisfies
+\[
+ \max\{e_H,e_J,e_{\circ}\}\le 3\cdot10^{69}(5+485R_B)\eta.
+\]
+More generally, suppose $\|\Phi^2-\Phi\|\le\eta<1/4$, let $P$ be the
+spectral idempotent and $R=P(\BHsa)$ with $a\bullet b=P(a\circ b)$.
+Suppose $J$ is a finite supremum direct sum of scalars, spin factors
+and $H_r(F)$ for $F\in\{\R,\C,\Hq\}$, and $v:J\to(R,\bullet)$ is
+a unital $\delta$-isomorphism, $0\le\delta<1$. Put
+\[
+ \rho=\tfrac32((1-4\eta)^{-1/2}-1),\qquad
+ s=\eta+\rho+\delta,\qquad K=10^{65}.
+\]
+For every such $s$ the same conclusion holds on the supplied $J$ with
+$\max\{e_H,e_J,e_{\circ}\}\le30000K s$. Both estimates are uniform in
+the ranks, the number of blocks and $\dim H$.
+
+\noindent\textup{(b)} For every positive unital $\Phi$, every
+finite-dimensional unital JB-algebra $J$ and every positive unital
+pair $\Delta,\Upsilon$ as above,
+\[
+ \max\{e_H,e_J\}\ge\tfrac18\|\Phi^2-\Phi\|.
+\]
+Thus the linear rate in the actual defect is optimal up to universal constants.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part \textup{(b)} follows from contractivity on hermitian inputs.
+\pf Put $t=\max\{e_H,e_J\}$ and $F=\Delta\Upsilon$. Positive unital
+maps contract the order-unit norm. The identities
+\[
+ F^2-F=\Delta(\Upsilon\Delta-I_J)\Upsilon,\qquad
+ \Phi^2-F^2=\Phi(\Phi-F)+(\Phi-F)F
+\]
+bound these terms by $t$ and $2t$ on hermitians. Adding $F-\Phi$ gives
+$\|\Phi^2-\Phi\|_{sa}\le4t$. For $X=A+iB$ with $A,B$ hermitian,
+$\|A\|,\|B\|\le\|X\|$, so the full defect is at most $8t$.
+This uses only contractivity on the real spaces and the full-norm
+comparison, for arbitrary defect and independently of the spectral
+projection or a Jordan product on $J$. Nonzero defects tending to zero
+occur for $\Phi=(1-a)I+aE$ on $M_2(\C)$ as $a\downarrow0$, with $E$
+the normalized trace projection and $I$ the identity map, since
+$\Phi^2-\Phi=-a(1-a)(I-E)$.
+
+\step{1}{2} On the interval of \texttt{t3-theorem}, the supplied-model
+estimate in \textup{(a)} gives the stated N2 estimate.
+\pf With $\varepsilon_*,R_B$ from \texttt{t2-assembly} and
+$\eta_1,\delta_1$ from \texttt{t3-no-albert}, the same threshold is
+\[
+ \eta_*=\min\{1/16,\ \varepsilon_*/485,\ \eta_1,\ 
+ \delta_1/(485R_B),\ 10^{-12}/(5+485R_B)\}.
+\]
+By \texttt{n1-spectral}, $P1=1$ and $\rho\le4\eta$. By
+\texttt{n1-jordan} and \texttt{t2-class-unit} the exact-unit range
+satisfies the norm-only axioms with defect $485\eta\le\varepsilon_*$.
+Use the conclusion of N2 as in \texttt{t3-theorem}, steps
+$\langle1\rangle2$--$3$, to obtain a unital $\delta$-isomorphism onto $R$
+with $\delta=485R_B\eta$. The bounds $\eta\le\eta_1$, $\delta\le\delta_1$
+exclude Albert summands by \texttt{t3-no-albert}. Thus this $J$ has the
+required special blocks, and $s\le(5+485R_B)\eta$.
+
+
+\step{1}{3} Let $J$ be the supplied special model, $P$ the spectral
+projection, $v:J\to R$ its unital $\delta$-isomorphism, $T=v^{-1}P$,
+and $\rho$ the spectral bound on $\|P-\Phi\|_{sa}$. Assume
+$0<s\le10^{-12}$. The case $s=0$ has exact positive legs $v,T$
+by \texttt{t3-repair-sums}, step $\langle1\rangle7$, with
+$T\Phi=T$ since $\Phi=P=P^2$. For $s>0$ use steps $\langle1\rangle1$--$2$
+of that node. Thus $\|v\|\le2$, $\|T\|\le1+2s$,
+$Tv=I$, $vT=P$.
+
+For an ambient hermitian $z$ put
+\[
+ n(z)=\|\Phi(z^2)\|^{1/2},\qquad
+ b_s(z)=\|z\|+s^{-1}\|\Phi z\|+s^{-1/2}n(z).
+\]
+The seminorm $n$ is the supremum of the Hilbert seminorms from
+$\lambda\Phi$ with $\lambda$ an ambient state. All three terms satisfy
+the triangle inequality.
+
+\step{2}{1} If $c$ is a range contraction and $b_s(z)\le1$,
+then $b_s(c\circ z)\le11$.
+\pf Since $\eta\le s\le10^{-12}$, \texttt{n1-weighted-kadison}
+applied to each state $\lambda\Phi$ gives
+$\|\Phi(c\circ z)\|\le s+3\sqrt{\eta s}+4\eta\le8s$.
+To propagate the square estimate, take $Y=(I-z^2/2)^{-1}$.
+Then $I\le Y\le I+z^2$ and $\Phi Y\le (1+s)I$.
+The positive unital map
+$X\mapsto(\Phi Y)^{-1/2}\Phi(Y^{1/2}XY^{1/2})(\Phi Y)^{-1/2}$
+satisfies Kadison's inequality on $Y^{-1/2}cY^{-1/2}$. After
+conjugation this gives
+\[
+ \Phi(cY^{-1}c)\ge(\Phi c)(\Phi Y)^{-1}(\Phi c)
+ \ge (\Phi c)^2-sI .
+\]
+Thus $\Phi(cz^2c)\le2(G(c)+sI)$ with
+$G(c)=\Phi(c^2)-(\Phi c)^2\ge0$. Since $\|\Phi c-c\|\le\rho$,
+$\|\Phi G(c)\|\le\eta+2\rho\le2s$. Apply $\Phi$ to the last upper
+bound and change $\Phi^2$ back to $\Phi$ at cost $\eta$ to get
+$\|\Phi(cz^2c)\|\le7s$. Finally
+$(c\circ z)^2\le(cz^2c+zc^2z)/2$ and $zc^2z\le z^2$, so
+$n(c\circ z)\le2\sqrt s$. Together with $\|c\circ z\|\le1$ these
+estimates give $b_s(c\circ z)\le11$.
+
+\step{2}{2} If $b_s(z),b_s(w)\le1$, then $b_s(z\circ w)\le3$.
+\pf For every state $\omega=\lambda\Phi$,
+$|\omega(z\circ w)|\le\omega(z^2)^{1/2}\omega(w^2)^{1/2}\le s$.
+Also $(z\circ w)^2\le(zw^2z+wz^2w)/2\le(z^2+w^2)/2$, and the
+operator norm of $z\circ w$ is at most one.
+
+\step{2}{3} For model contractions $a,b$,
+$b_s(v(a)\circ v(b)-v(a\circ b))\le70$.
+\pf For range contractions $c,d$, write $h=c\circ d-P(c\circ d)$.
+Then $\|h\|\le3$, $\|\Phi h\|\le3\rho$ since $Ph=0$,
+and $n(h)\le2(\sqrt{2s}+3\rho)$ by
+\texttt{t3-repair-sums}, $\langle1\rangle2$, $\langle2\rangle1$ (Kadison on squares and polarization).
+This gives $b_s(h)\le15$. Apply it to $v(a)/2,v(b)/2$, then add the
+range error $P(v(a)\circ v(b))-v(a\circ b)$, of norm at most $\delta$.
+Its $b_s$ norm is at most $\delta(1+s^{-1}+s^{-1/2})\le3$.
+
+\step{2}{4} For any Jordan monomial $m$ of length $k\ge1$
+in model contractions $a_j$,
+\[
+ \|\Phi(m(v(a_j)))-v(m(a_j))\|\le3\cdot100^{k-1}s. \tag{1}
+\]
+\pf For a pair $(a,X)$ of model and ambient hermitians, use
+$M(a,X)=\|a\|+b_s(X-v(a))$. The three preceding steps and bilinearity
+give $M(a\circ b,X\circ Y)\le100M(a,X)M(b,Y)$. In the expansion,
+the coefficient of $\|a\|\|b\|$ is at most $1+70$, the two mixed
+coefficients are at most $2\cdot11$, and the last is at most $3$.
+Initially $M(a_j,v(a_j))\le1$. At the end
+$\|\Phi X-v(a)\|\le s b_s(X-v(a))+2\rho\|a\|\le3sM(a,X)$.
+The constant monomial $1$ transfers exactly.
+
+\step{1}{4} Write $w^*$ for reversal of a word in three
+self-adjoint letters, and $[w]=w+w^*$. For $1\le k\le11$, every
+$[w]$ of length $k$ is a real linear combination of length-$k$ Jordan
+monomials with coefficient absolute sum at most $4000^k$.
+
+\pf P.~M.~Cohn, \emph{On homomorphic images of special Jordan algebras},
+Canad. J. Math. \textbf{6} (1954), 253--264, Theorem~4.2 (p.~259),
+states: \textquotedblleft If the number of free generators is less than four then every
+reversible element is in $J_0$.\textquotedblright{}
+Here the field has characteristic different from two, reversibility
+means invariance under word reversal in the free associative algebra,
+and $J_0$ is its Jordan subalgebra generated by the free generators.
+Apply this over $\R$ to $[w]$. Evaluation at self-adjoint elements
+of an associative algebra preserves Jordan products, so it gives the
+same identity in any special realization. Scholium~4.3 (pp.~259--260)
+shows that the tetrad $(abcd+dcba)/2$ on four distinct free generators
+lies outside their Jordan subalgebra. The repeated letter used below
+is precisely what four distinct letters would lack. We retain the
+following calculation to bound the coefficients in Theorem~4.2.
+
+\step{2}{1} In lengths one and two use $[a]=2a$, $[ab]=2a\circ b$.
+In length three use
+$atb+bta=2((a\circ t)\circ b+(b\circ t)\circ a-(a\circ b)\circ t)$.
+For the induction at length $k\ge4$, two moves on $[w]$ have sign
+minus modulo explicitly represented Jordan polynomials. Rotation by
+one position satisfies $[au]+[ua]=2a\circ[u]$. Exchanging endpoints
+satisfies
+\[
+ [aub]+[bua]=a[u]b+b[u]a .
+\]
+The right side has the length-three representation just given with
+$t=[u]$. Each move (also a reverse rotation) has an additive Jordan
+term with coefficient sum at most $6\max_{j<k}4000^j$ by induction.
+
+\step{2}{2} At least two letter positions agree. Interchange these by
+at most $2k-1$ adjacent transpositions, an odd number (move one letter
+to the other position, then move the displaced one back). Each adjacent
+swap can be effected by at most $k$ rotations, an endpoint exchange
+and the inverse rotations. It therefore has sign minus. At the end
+the word is unchanged and the total sign is minus, so twice $[w]$ is
+the sum of the accumulated Jordan terms with signs. For $k\le11$ the
+number of moves is at most $(2k-1)(2k+1)\le483$, and the asserted
+bound follows since $(483/2)\,6\cdot4000^{k-1}<4000^k$. This real polynomial identity
+holds in both the ambient complex matrix algebra and associative
+quaternionic matrices with their adjoints.
+
+\step{1}{5} Let $p_1(t)=t(t-1)/2$, $p_2(t)=1-t^2$,
+$p_3(t)=t(t+1)/2$, and interpret subscripts cyclically modulo three.
+Put
+\[
+ Z(b,A)=\sum_{j=1}^3 p_j(b) A p_{j+1}(b).
+\]
+For hermitian $b,A,y$ in the model, with $\|b\|\le1$, put
+$Z_0=Z(b,A)$, $\widehat Z=Z(v(b),v(A))$. Then
+\[
+ \begin{split}
+ \|\Phi(\widehat Z^*v(y)\widehat Z)-v(Z_0^*yZ_0)\|
+ &\le K s\,\|A\|^2\|y\|,\\
+ \|\Phi(\widehat Z v(y)\widehat Z^*)-v(Z_0yZ_0^*)\|
+ &\le K s\,\|A\|^2\|y\|,\qquad K=10^{65}.
+ \end{split}\tag{2}
+\]
+Here and below matrix elements supported on one summand are extended
+by zero. Compute the model products in a unital special matrix
+realization of $J$, which exists by its block types, and the ambient
+products in the associative algebra $\BH$. In the free letters $b,A,y$,
+reversal fixes each letter and $p_j(b)$ and interchanges $Z$ and $Z^*$.
+It therefore fixes both $Z^*yZ$ and $ZyZ^*$. Applying
+Theorem~4.2 as in $\langle1\rangle4$ to these two polynomials puts
+both model sandwiches in $J$. On quaternionic blocks
+the calculation agrees with ordinary quaternionic matrix multiplication
+in its standard complex realization.
+
+\step{2}{1} Normalize $A,y$ to contractions by homogeneity. Each
+sandwich polynomial is self-adjoint with real coefficients, has length
+at most eleven and word coefficient absolute sum at most $25$
+(the three $p_j$ have sums $1,2,1$). Replace each word by half its
+reversal sum in the expansion, which leaves this polynomial unchanged.
+Apply $\langle1\rangle4$ and (1) and sum. The cost is at most
+$(25/2)\cdot3\cdot4000^{11}\cdot100^{10}s<10^{65}s$.
+Moreover $\|\widehat Z\|\le150\|A\|$ since all three $p_j(v(b))$
+have norm at most five and $\|v\|\le2$.
+
+\step{1}{6} In a matrix block $H_r(F)$, $F=\mathbb C$ or
+$\mathbb H$, $r\ge3$, choose a partition of the coordinates into three
+parts with orthogonal projections $P_j$ of ranks at least
+$\lfloor r/3\rfloor$. Set $b=-P_1+P_3$. For $1\le m\le\lfloor r/3\rfloor$
+take coordinate isometries $V_j:F^m\to P_j F^r$ and define
+$V=(V_1+V_2+V_3)/\sqrt3$. For any right-$F$-linear rectangular
+matrix $C:F^m\to F^r$ put
+\[
+ L=\sqrt3\sum_j P_j C V_{j+1}^*,\qquad A(C)=L+L^* .
+\]
+Then $A(C)$ is real linear in $C$, $\|A(C)\|\le2\sqrt3\|C\|$,
+$Z(b,A(C))=L$, and $LV=C$. Indeed the three blocks defining $L$
+have orthogonal initial and final subspaces, giving the norm estimate.
+The $p_j(b)$ are the chosen coordinate projections in the selected
+block. A directed three-cycle contains none of its reversed edges,
+so applying $Z$ discards all the blocks of $L^*$ and retains $L$.
+The identity $LV=C$ follows by $V_j^*V_k=\delta_{jk}I_m$.
+On other summands $A=0$, so $Z_0=0$ there as well. This is the step
+that retains every complex or quaternionic component of $C$.
+
+\step{1}{7} For block $i$ of rank $r\ge3$ as above there
+is a positive map $T_i$ with $\|T_i-\pi_i T\|\le100Ks$, where $\pi_i$
+is the coordinate projection. Set $m=1$ and let $V_j=e_{a_j}$ be the
+selected coordinate column in part $j$. For
+$e=V=(e_{a_1}+e_{a_2}+e_{a_3})/\sqrt3$ we have
+$V_{j+1}^*e=1/\sqrt3$, so for $C=uh$ the matrix $L$ of
+$\langle1\rangle6$ satisfies $Le=\sum_jP_juh=uh$. The state
+$f(y)=e^*y_i e$ gives a unital functional $fT$ of norm at most
+$1+2s$. Normalizing the positive part of its trace density gives an
+ambient state $\sigma$ with $\|\sigma-fT\|\le2s$, as in
+\texttt{t3-repair-sums}, $\langle1\rangle4$. For a column $u$ let
+$\widehat Z_u=Z(v(b),v(A(u)))$. Define $W_i(X)$ by
+\[
+ u^*W_i(X)u =
+ \mathbb E_h\,\sigma\Phi(\widehat Z_{uh}^* X\widehat Z_{uh}), \tag{3}
+\]
+where $h$ is uniform over $\{\pm1,\pm i\}$ or over
+$\{\pm1,\pm i,\pm j,\pm k\}$ according to the field.
+
+\step{2}{1} The right side is a real quadratic form in $u$, invariant
+under these right scalar multiplications. Its symmetric real
+representing operator commutes with the finite group, hence with the
+real span of all its elements, which includes all right scalars.
+It is therefore right-$F$-linear and hermitian, giving a unique
+$W_i(X)$. The form is linear in hermitian $X$ and positive for $X\ge0$.
+The operator bound in $\langle1\rangle5$ gives $\|W_i\|\le 150^2\cdot12$.
+
+\step{2}{2} For unit $u$ and a contraction $y$ in the whole model, (2)
+costs at most $12Ks$ on $X=v(y)$. On the resulting
+$v(Z_0^*yZ_0)$ the cost of replacing $\sigma$ by $fT$ is at most
+$12s$, since $\|L\|\le\sqrt3$. The model evaluation is exactly
+$(uh)^*y_i(uh)=u^*y_i u$ by $Le=uh$ and reality of the quadratic
+form. Thus $\|W_i v-\pi_i\|\le(12K+12)s$.
+Set $T_i=W_i\Phi$. Inserting $P=vT$ gives
+$\|T_i-\pi_i T\|\le\|W_i\|\rho+\|W_iv-\pi_i\|\|T\|\le100Ks$.
+The construction estimates arbitrary ambient inputs after this last
+precomposition by $\Phi$.
+
+\step{1}{8} For the same block there is a positive map $D_i$
+with $\|D_i-v_i\|\le200Ks$, where $v_i$ is $v$ on the block extended
+by zero. Set $m=\lfloor r/3\rfloor$, $q=VV^*$ and $\alpha=m/r\ge1/5$.
+Let $O$ be the first $m$ columns of a uniform permutation matrix with
+independent uniform phases from the group in (3) on the nonzero
+entries. For an effect $x$ put $C=x^{1/2}O$ and use the notation
+$\widehat Z_C=Z(v(b),v(A(C)))$. Define
+\[
+ D_i(x)=\alpha^{-1}\mathbb E_O
+       \Phi\big(\widehat Z_C\,(v_i(q)+(\delta/2)I)\,\widehat Z_C^*\big).
+ \tag{4}
+\]
+The middle is positive because $2q-1_J$ is a model contraction
+(with $q$ extended by zero), and $v$ is unital of norm at most $1+\delta$.
+
+\step{2}{1} Formula (4) extends real linearly on $H_r(F)$. Every
+entry of the integrand is a real quadratic polynomial in the coordinates
+of $C$, since $b$ is fixed. With $d=\dim_{\mathbb R}F$, each column
+of $O$ has real covariance $I_{dr}/(dr)$, by the uniform coordinate
+and phase choices. Distinct columns have zero cross covariance by
+independent signs. Therefore each column of $C$ has covariance
+$x_{\mathbb R}/(dr)$, where the subscript denotes the matrix of the
+right-linear operator in real coordinates. This is real linear in
+$x$. These second moments give the claimed extension. Its positivity
+follows from (4) on effects and scaling.
+
+\step{2}{2} For an effect $x$, $\|C\|\le1$. Dropping the scalar shift
+costs at most $(\delta/2)150^2\cdot12$ before the factor
+$\alpha^{-1}$. On the resulting sandwich (2) costs at most $12Ks$.
+The model sandwich is $LqL^*=(LV)(LV)^*=CC^*$.
+Since $\mathbb E OO^*=\alpha I$, the average is exactly $\alpha x$.
+Thus the error on effects is bounded by
+$5(12K+135000)s$. Subtract the positive and negative spectral parts
+of a contraction to get $\|D_i-v_i\|\le200Ks$.
+
+\step{1}{9} Apply $\langle1\rangle7$--$8$ in all
+complex and quaternionic blocks of rank at least three. In ranks at
+most two use the small-rank trace estimates of \texttt{t3-repair-sums},
+steps $\langle1\rangle3$ and $\langle1\rangle5$. On contractions the
+encoder shift satisfies $\|(r\delta/2)\tau(x)I\|\le r\delta/2\le\delta$,
+where $\tau$ is the normalized real trace. The decoder costs at most
+$1000rs\le2000s$. Use step
+$\langle1\rangle9$ there for real matrix blocks, and its spin and scalar estimates
+for the remaining factors. Thus in every block the unnormalized local
+encoder and decoder errors are at most $200Ks$ and $100Ks$, respectively.
+Each local decoder has the form $T_i=W_i\Phi$ with $W_i$ positive, by
+$\langle1\rangle7$ and the cited constructions.
+
+\step{2}{1} Write $E_i=v(1_i)$. Form the positive maps
+$D'(x)=\sum_i\Phi(E_i D_i(x_i) E_i)$ and $T'(X)=(T_i(X))_i$.
+The maximum norm gives $\|T'-T\|\le100Ks$. Step $\langle1\rangle6$ of
+\texttt{t3-repair-sums} gives $\sum_i\Phi(E_i^2)\le4I$ by random signs.
+Replacing $D_i$ by $v_i$ inside the sum thus costs at most $800Ks$
+in order on contractions. That same step's two independent sign
+averages and polarized sandwich transfer give an additional $680s$
+to compare with $v$. Hence $\|D'-v\|\le1000Ks$.
+
+\step{2}{2} If $s\le(2000K)^{-1}$, normalize at the units by sandwiching
+with the inverse square roots of $D'(1),T'(1)$. The normalization estimate
+of \texttt{t3-repair-sums}, $\langle1\rangle6$, adds at most three times each unit error.
+This yields positive unital $\Delta,\Upsilon$ with distances at most
+$4000Ks,400Ks$ from $v,T$. In fact $W(X)=(W_i(X))_i$ is positive,
+$g=T'(I)=W(I)$ by unitality of $\Phi$, and $L=U_{g^{-1/2}}W$ is
+positive unital with $\Upsilon=L\Phi$. Using $Tv=I$, $vT=P$ gives
+\[
+ e_J\le\|\Delta-v\|+\|\Upsilon-T\|\,\|v\|,\qquad
+ e_H\le\|\Delta-v\|+\|v\|\,\|\Upsilon-T\|+\rho .
+\]
+Both are at most $10000Ks$, since $\|v\|\le2$ and $\rho\le s$.
+By \texttt{t3-product-free}, $e_\circ\le3e_J$.
+For every $s>(2000K)^{-1}$, including $s>10^{-12}$, take states
+$f$ on the supplied $J$ and $\lambda$ on $\BHsa$. Set $\Delta x=f(x)I$
+and $L(X)=\lambda(X)1_J$. Then $\Upsilon=L\Phi$ is positive unital,
+and contractivity bounds each of the three errors by $2\le4000Ks$.
+Together with the exact case of $\langle1\rangle3$, this proves the
+bound $30000Ks=3\cdot10^{69}s$ for every $s$.
+
+\qedstep{1} \pf Step $\langle1\rangle9$ gives the supplied-model bound. Step $\langle1\rangle2$ applies it to the N2 model, and step $\langle1\rangle1$ proves optimality.
+\end{proof}

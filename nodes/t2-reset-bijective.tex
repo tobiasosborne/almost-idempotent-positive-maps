@@ -2,17 +2,18 @@
   {Plan $\langle1\rangle4\langle2\rangle5$ (B-reset).
    Dictionary entries on finite-dimensional JB-algebras, spin factors,
    approximate JB-algebras and $\delta$-isomorphisms.
-   HOS 2.9.6, 3.2.4, 3.3.3 and 3.3.10. Loring, arXiv:1107.0500, Cor.~2.6.
-   Schafer, \emph{Standard algebras}, Theorem~4, equation~(52)}
+   HOS 2.9.6, 3.3.3 and 3.3.10. Loring, arXiv:1107.0500, Cor.~2.6.
+   \texttt{t2-albert-reset-structural}, step~5}
 \begin{statement}
 Let $J$ be a finite-dimensional exact JB-algebra and $A$ an ordered or
 norm-only $\varepsilon$-JB-algebra. Suppose $v:J\to A$ is a dictionary
 $\delta$-isomorphism onto the \emph{whole} algebra $A$, with
 $\delta\le 10^{-4}/K^2$. There is a $4096K\varepsilon$-isomorphism
 $W:J\to A$ with $\|W-v\|\le34K\delta$. One may take $K=10^4$ for a
-single classical matrix block, $K=10^7$ for any finite direct sum of
-classical matrix, scalar and spin blocks, and $K=10^{300003}$ for all
-finite-dimensional JB-algebras, including sums with Albert blocks.
+single classical matrix block, $K=10^3$ for a single Albert block, and
+$K=10^7$ for any finite direct sum, including sums with Albert blocks.
+For arbitrary sums the input radius is $t_B=10^{-18}$ and the output
+coefficient is $R_B=4096\cdot10^7$.
 These bounds are independent of rank, spin dimension and number of summands.
 \end{statement}
 \begin{remark}
@@ -273,87 +274,12 @@ $(4+52k)b$ and gives residual at most $(45+271k)D$, using the max norm.
 In particular steps 5 and 6 give $K=10^7$ for all sums without Albert
 factors.
 
-\step{1}{8} The fixed Albert block satisfies step 1 with $k=H^3$,
-$H=10^{100000}$.
-\pf We use the radical splitting theorem for a finite-dimensional real
-Jordan algebra with separable quotient by its radical. Commutative
-Jordan algebras are standard algebras by Schafer, \emph{Standard algebras},
-pp.~203--204, equations (1)--(4). Theorem~4, equation~(52), pp.~215--216,
-gives a vector-space direct complement to the radical which is a subalgebra
-mapping isomorphically to the quotient. Substep~1 alone gives some finite
-$k$: on normalized cochains $F$ has a bounded inverse on a complement of
-its kernel, and $d$ has a bounded right inverse on that kernel, by finite
-dimension. Substeps~2--4 bound these inverses in Albert matrix coordinates
-to obtain the stated $k=H^3$.
-
-\step{2}{1} For the Albert algebra $J$, every normalized $Z$ with $F_Z=0$
-equals $dT$ with $Te=0$.
-\pf On $J+tJ$ give $x+tu,y+tv$ the product $xy+t(Z(x,y)+xv+uy)$.
-This is a real Jordan algebra by step 1. The coefficient on base inputs
-is $F_Z$, and the terms with an ideal input are directional derivatives
-of the exact identity. The square-zero ideal $tJ$ is the radical since
-the quotient is simple. To verify separability, extend scalars arbitrarily
-from $\R$. The three diagonal units $p_i$ have multipliers with distinct
-joint eigenvalue lists on the six diagonal and off-diagonal Peirce spaces.
-Polynomial projections thus put some nonzero component of any nonzero
-ideal in the ideal. Pair a nonzero off-diagonal entry with an entry in
-the same space to obtain a nonzero multiple of $p_i+p_j$: the polar form
-of the octonion norm has identity Gram matrix over the extension.
-Multiplication by $p_i$ isolates $p_i$. A nonzero diagonal component
-already supplies some $p_i$. Its products generate both incident
-off-diagonal spaces, their squares give the other diagonal units, and
-these generate the remaining space. This proves simplicity over each
-extension (also Garibaldi--Petersson--Racine, \emph{Albert algebras over
-$\mathbb Z$ and other rings}, Cor.~8.5, applied over the extended field).
-The splitting in step 8 now gives a section $x\mapsto x+tTx$.
-Its product law gives $Z=dT$, and $Z(e,e)=0$ gives $Te=0$.
-
-\step{2}{2} In Albert matrix coordinates, if $m$ bounds all coefficients
-of a bilinear tensor or a linear map, their norms are at most $27^3m$ and
-$27^2m$, respectively.
-\pf Use the three diagonal units and the eight standard octonions in each
-off-diagonal position, completed by conjugation. Each basis vector has
-JB norm one by squaring and the square norm axiom. Every coefficient of
-$x$ has modulus at most $\|x\|$. Indeed HOS 3.2.4 (spectral theorem)
-gives $\|x\|^2e-x^2\ge0$, and HOS 3.3.3 makes this element a square.
-The diagonal entries of a square are sums of squared row lengths, so
-$(x^2)_{ii}\le\|x\|^2$ for every row. The two tensor estimates follow
-by expansion in the basis. The signed-unit octonion table gives structure
-constants in $\tfrac12\mathbb Z$.
-
-\step{2}{3} The normalized kernel of the linearized identity is the
-kernel of an integer matrix $M$ with fewer than 11000 columns and entries
-of modulus at most 200. For normalized $B$, $\|MB\|_\infty\le54D$.
-\pf Index the coordinates of a symmetric bilinear map by an output and an
-unordered pair of inputs. Use rows giving four times the $t$-coefficients
-of $H_t$ in step 2 on basis inputs, and four times the unit equations
-$B(e,x)$ on basis inputs. The column count is $27^2\cdot28/2<11000$,
-and polarization identifies the kernel. Each word coefficient uses two
-exact products, giving integer entries after multiplication by four by
-substep 2. An elementary symmetric bilinear tensor has norm at most two
-by the coordinate bound. Six words with three possible insertions each
-give at most $4\cdot6\cdot3\cdot2\le200$ per entry, and the unit rows
-also satisfy this bound. Step 2 and substep 2 give $4\cdot13.5D=54D$ on
-the nonzero output rows for normalized $B$.
-
-\step{2}{4} The matrix bounds give $k=H^3$ on $J$ and $K=10^{300003}$
-on arbitrary sums.
-\pf For any integer matrix with the size and entry bounds of substep 3,
-a consistent system $Mx=y$ has a solution with maximum coefficient at
-most $H\|y\|_\infty$. Choose a maximal nonsingular minor of order $q$,
-set the other columns' coordinates to zero and solve its rows. These
-columns span the image and the chosen rows separate them. The determinant
-has modulus at least one, so the inverse row sums are at most
-$q!200^{q-1}<H$ by cofactors. Rank zero is immediate.
-Apply this to $y=MB$ and subtract the solution from $B$ to get
-$B_0\in\ker M$ with $\|B-B_0\|\le27^3\cdot54HD\le2\cdot10^6 HD$.
-Substep 1 gives a solution of $dT=-B_0$. The coordinate matrix of $2d$
-has $27^2$ columns and integer entries of modulus at most 200, by the
-three terms involving one exact product and the unit norm bound on
-elementary linear maps. The same minor estimate and substep 2 give
-$\|T\|\le2\cdot27^2H\|B_0\|$, with $Te=0$ since $B_0(e,e)=0$.
-Using $D\le6b$ from step 1 gives the asserted $k$ for both estimates.
-Step 7 with this $k$ gives the stated universal $K$.
+\step{1}{8} The Albert block satisfies step 1 with $k=10^3$,
+and arbitrary finite sums satisfy it with $K=10^7$.
+\pf Step~5 of \texttt{t2-albert-reset-structural} gives $Te=0$,
+$\|T\|\le122b$ and $\|B+dT\|\le818D$ for the normalized $B$ of step~1.
+Thus $k=10^4$ covers every summand by steps 5 and 6. Step~7 gives
+$\max\{4+52k,45+271k\}=2\,710\,045<10^7$.
 
 \step{1}{9} Let $W:J\to A$ be a bijection with $We=e_A$ and
 $\|W\|,\|W^{-1}\|\le2$. Transfer the whole target product by writing
@@ -438,3 +364,7 @@ from the same $J$ onto $A$. Summing the increments from step 10 gives
 $\|W-v\|\le1.01\cdot8K\cdot2b_0\le34K\delta$. Steps 5--8 supply the
 three choices of $K$, independent of all block sizes and multiplicities.
 \end{proof}
+\begin{remark}
+The integer linear system in Albert matrix coordinates gives an alternative,
+cruder bound $K=10^{300003}$ for arbitrary finite sums.
+\end{remark}

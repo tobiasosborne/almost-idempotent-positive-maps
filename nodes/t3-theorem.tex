@@ -17,7 +17,7 @@ $\Delta:J\to\BHsa$, $\Upsilon:\BHsa\to J$ satisfying
 \]
 For $\eta\le\eta_*$ the three errors are bounded by
 $C_{\rm loc}\sqrt\eta$, where $C_{\rm loc}=200000\sqrt{5+485R_B}$ and
-$R_B$ is the output coefficient in N2.
+$R_B=4096\cdot10^7$ is the output coefficient in N2.
 \end{statement}
 \begin{proof}
 \step{1}{1} Choose the small-defect interval. Let $\varepsilon_*$ and $R_B>0$
@@ -93,33 +93,11 @@ gives the claimed modulus on that interval as well.
 \end{proof}
 
 \begin{remark}[Size of the coefficient and the Albert summand]
-With the general N2 coefficient $R_B=4096\cdot10^{300003}$,
-$C_{\rm loc}\approx 9\cdot10^{150009}$. The bound $C_{\rm loc}\sqrt\eta$
-beats the scalar bound $2$ only for $\eta<4/C_{\rm loc}^2
-\approx5\cdot10^{-300020}$, subject also to $\eta\le\eta_*$.
-Almost all of this exponent comes from the Albert calculation in
-step $\langle1\rangle8$ of \texttt{t2-reset-bijective}. That lemma
-uses $K=10^{300003}$ for arbitrary sums and $K=10^7$ for sums of
-classical matrix, spin and scalar blocks.
-
-On the same interval one can take the smaller local coefficient
-$200000\sqrt{5+485R_{\rm sp}}\approx9\cdot10^{11}$, where
-$R_{\rm sp}=4096\cdot10^7$. First use the general $R_B$ in
-step $\langle1\rangle3$, including the test $485R_B\eta\le\delta_1$.
-This identifies the source $J$ of the final reset as special.
-Indeed, \texttt{t2-assembly} merges component models by direct sum and
-every reset preserves its source. Within a component, \texttt{t2-blocks}
-also resets smaller matrix corners during column extension. By
-\texttt{t2-links}(b), a component with at least four vertices has link
-dimension $1$, $2$ or $4$, so each such corner is classical. An Albert
-triple would be an entire component and hence a summand of $J$.
-
-It suffices to specialize the last reset alone. Its input $J\to R$ in
-\texttt{t2-assembly}, step $\langle1\rangle3$, already meets the general
-input radius $10^{-4}/(10^{300003})^2$, hence also $10^{-4}/(10^7)^2$.
-Applying \texttt{t2-reset-bijective} to that input with the now known
-source gives error $485R_{\rm sp}\eta$. Steps
-$\langle1\rangle4$--$\langle1\rangle5$ with this map give the smaller
-coefficient. The threshold $\eta_*$ still uses the general N2 construction
-and its error bound for Albert exclusion.
+The B-reset uses $K_{\max}=10^7$ for every finite sum, including those
+with Albert summands (\texttt{t2-reset-bijective}, step~8). Thus N2 gives
+$R_B=4096\cdot10^7$ already before Albert exclusion in step~$\langle1\rangle3$.
+With this coefficient, $C_{\rm loc}=200000\sqrt{5+485R_B}\approx8.91\cdot10^{11}$.
+The bound $C_{\rm loc}\sqrt\eta$ beats the scalar bound $2$ only for
+$\eta<4/C_{\rm loc}^2\approx5.03\cdot10^{-24}$, subject also to
+$\eta\le\eta_*$.
 \end{remark}

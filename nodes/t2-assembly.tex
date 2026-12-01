@@ -9,16 +9,16 @@ every finite-dimensional norm-only $\varepsilon$-JB-algebra with
 $0\le\varepsilon\le\varepsilon_*$ admits a dictionary
 $R_B\varepsilon$-isomorphism from a finite supremum direct sum of scalars,
 spin factors, classical Hermitian matrix algebras and $H_3(\Oc)$,
-where $R_B=4096\cdot10^{300003}$.
+where $R_B=4096\cdot10^7$.
 \end{statement}
 \begin{proof}
 \step{1}{1} Fix all tolerances before assembling.
 By \texttt{t2-reset-linf.tex}, C-reset has output coefficient
 $R_C=10^{311}$ and input radius $t_C=10^{-320}$. In
-\texttt{t2-reset-bijective.tex}, $K_{\max}=10^{300003}$ applies to every
+\texttt{t2-reset-bijective.tex}, $K_{\max}=10^7$ applies to every
 finite-dimensional exact source, so take $R_B=4096K_{\max}$ and
-$t_B=10^{-4}K_{\max}^{-2}=10^{-600010}$. For \texttt{t2-uniformity.tex} take
-$R=\max(R_C,R_B)$, $\tau=\min(1/4,t_C/2,t_B/2)$,
+$t_B=10^{-4}K_{\max}^{-2}=10^{-18}$. For \texttt{t2-uniformity.tex} take
+$R=\max(R_C,R_B)=10^{311}$, $\tau=\min(1/4,t_C/2,t_B/2)=5\cdot10^{-321}$,
 $b=1+192R$, $D=2\cdot10^{11}b$. Let $A_0$ denote the original
 target and $A$ its exactly unital, unit-norm-one normalization by
 \texttt{t2-class-unit}; write $h=20\varepsilon$ for the working defect.
