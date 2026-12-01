@@ -47,12 +47,17 @@ layer.
 | `ForMathlib/Topology/Matrix/OddFamily` | Mathlib | `Matrix.even_of_odd_nonsingular_family`, by the intermediate value theorem |
 | `Topology/MatrixPencil` | OddFamily | `leftPencil`, `det_leftPencil_ne_zero`, `even_finrank_of_nonsingular_bilinear` |
 | `ForMathlib/Analysis/Complex/Polynomial/UnitDiskFactor` | Mathlib | monic interior factor, divisibility, root multiset, degree, and multiplication of interior root multisets |
+| `ForMathlib/Analysis/Complex/Polynomial/UnitDiskRootsSq` | UnitDiskFactor | `card_unitDiskRoots_expand_two`, factoring over ℂ |
+| `ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity` | UnitDiskFactor | `continuousOn_unitDiskFactor_det` (open), interior multiplicities in a bounded-degree family |
 | `EK/SignSymbol` | Mathlib | polydisk symbols, entrywise equivariance and integral weight |
 | `EK/PolynomialLoop` | SignSymbol, UnitDiskFactor | polynomial families, compression to invariant vectors, `SignSymbol.exists_polynomialLoop` (open) |
 | `EK/ProjectionClutch` | SignSymbol | graded frames and disk projections, `DiskProjection.exists_symbol` (open) |
-| `EK/PolynomialIndex` | PolynomialLoop, ProjectionClutch | `twice_invariantZeros_sub` and `exists_cokernelProjection` (open), hence `exists_indexSymbol` |
+| `EK/CharacterCount` | PolynomialLoop, UnitDiskRootsSq, UnitDiskContinuity | invariant-sector determinant identity and `twice_invariantZeros_sub` |
+| `EK/PolynomialIndex` | CharacterCount, ProjectionClutch | `exists_cokernelProjection` (open), hence `exists_indexSymbol` |
 | `EK/Divisibility` | PolynomialIndex | `exists_half_weight`, then `pow_two_dvd_weight` by induction |
-| `Topology/DivisionDimensions` | MatrixPencil, Divisibility | complexification, elementary arithmetic, project signature |
+| `Topology/ComplexSymbol` | MatrixPencil, SignSymbol | `exists_symbol_of_nonsingular_bilinear`, via entrywise complexification |
+| `Topology/DimensionArithmetic` | Mathlib | `twice_succ_mem_of_pow_two_dvd`, elementary arithmetic |
+| `Topology/DivisionDimensions` | ComplexSymbol, DimensionArithmetic, Divisibility | project signature |
 
 ## Proof packets for the open interfaces
 
@@ -61,23 +66,22 @@ planning ranges for workers familiar with the relevant Mathlib areas. The larges
 risk is identifying the central graded fiber of the continuous cokernel. Establish
 the scalar- and diagonal-matrix cases before parallelizing the final assembly.
 
-1. **Polynomial approximation** (400–1,200 lines). Own `PolynomialLoop`.
+1. **Polynomial approximation** (400–1,200 lines). Own the proof of `SignSymbol.exists_polynomialLoop` in `EK/PolynomialLoop.lean`.
    Write the parameter as `(w,z)`. On `‖w‖ ≤ 1/2` evaluate the symbol at
    `(2w,z)` for `|z|=1`. On the outer collar use
    `(w/‖w‖, 2(1−‖w‖)z)`. These formulas agree on the seam and stay on the
    original polydisk boundary. The outermost loop is constant in `z`. Approximate
    uniformly by finite Laurent sums with continuous coefficients in `w`.
    A partition of unity in the parameter and density of trigonometric polynomials
-   suffice. For an approximation `L` to the flattened loop `F`, replace it by
-   `L(w,z)−L(w,1)+F(w,1)` **on the boundary via a collar correction**:
-   one can first subtract the constant term `F(w,1)` from the target loop, approximate
+   suffice. For the flattened loop `F`, first subtract the constant-in-`z` term
+   `F(w,1)` from the target loop, approximate
    the difference, and cut off the approximant near the boundary where that
    difference is uniformly small. Add back `F(w,1)`. Average with the signed
    antipodal transform to restore equivariance. Compactness gives a uniform
    invertibility tolerance. Multiplying by `z^(2h)` clears the negative powers
    and preserves both gradings. The resulting coefficient functions need only
    be continuous on the closed base disk.
-2. **Scalar interior factor** (300–1,000 lines). Under a uniform degree bound,
+2. **Scalar interior factor** (300–1,000 lines). Own `UnitDiskContinuity`. Under a uniform degree bound,
    coefficientwise continuity, and no zero on the unit circle, show that the
    interior-root count is locally constant and the monic interior factor is
    coefficientwise continuous. One approach uses the circle integrals of
@@ -87,8 +91,8 @@ the scalar- and diagonal-matrix cases before parallelizing the final assembly.
    account for degree loss. Continuity of unordered roots for monic polynomials
    follows by a uniform root bound, subsequences, and uniqueness of factorization.
    Individual continuous root labels can fail.
-3. **Central character count** (200–600 lines beyond packet 2). Own
-   `PolynomialIndex.twice_invariantZeros_sub`. Write `s_j,t_i ∈ {0,1}` for
+3. **Central character count** (200–600 lines beyond packet 2). The calculation lives in
+   `EK/CharacterCount.lean` as `EquivariantKTheory.PolynomialLoop.twice_invariantZeros_sub`. Write `s_j,t_i ∈ {0,1}` for
    negative-character indicators. At the center `P(-z)_{ij}=(-1)^(t_i+s_j)P(z)_{ij}`.
    Over `u=z²`, invariant column and row bases are `z^s_j e_j` and `z^t_i e_i`.
    The matrix `H` compiled with `invariantEntry` satisfies
@@ -109,7 +113,7 @@ the scalar- and diagonal-matrix cases before parallelizing the final assembly.
    Conclude its invariant interior dimension is `invariantZeros`. This handles
    repeated roots and singular leading coefficients.
 5. **Projection family and frames** (400–1,200 lines beyond packets 2 and 4).
-   Own `PolynomialIndex.exists_cokernelProjection`. In the fixed coefficient space
+   Own `exists_cokernelProjection` in `EK/PolynomialIndex.lean`. In the fixed coefficient space
    use the orthogonal projection onto the complement of the image of multiplication
    modulo `p`. The rank is constant. On the neighborhood of a nonzero maximal
    minor, independent columns `U` give the image projection
@@ -146,9 +150,10 @@ analysis trees and searched the full pin for theorem and construction names.
 | Homological foundations | `AlgebraicTopology/DoldKan/Equivalence.lean` has `CategoryTheory.Abelian.DoldKan.equivalence`; `AlgebraicTopology/EilenbergSteenrod.lean` has `TopPair.HomologyPretheory` and its excision and pair-sequence properties | Abstract excision properties require verification for a concrete theory |
 | Homotopy groups and cells | `Topology/Homotopy/HomotopyGroup.lean` has `HomotopyGroup.Pi` and `HomotopyGroup.pi1EquivFundamentalGroup`; `Topology/CWComplex/Classical/{Basic,Finite,Subcomplex}.lean` has `Topology.CWComplex` and relative skeleta | Search located no Hopf-invariant-one, Adams vector-field, or Borsuk–Ulam theorem closing this problem |
 | Real projective spaces | `LinearAlgebra/Projectivization/{Basic,Constructions}.lean`, `Topology/Algebra/Projectivization.lean` give `Projectivization`, `Projectivization.isQuotientMap_mk'`, `Projectivization.continuous_iff` | The quotient topology is ready. No pinned real projective-space mod-two cohomology presentation or complex K-ring calculation was located |
-| Bundles | `Topology/VectorBundle/{Basic,Constructions,FiniteDimensional,Hom}.lean` give `VectorBundle`, `VectorBundleCore`, `VectorBundle.pullback`, fiberwise products and Hom bundles; `Geometry/Manifold/VectorBundle/Tangent.lean` gives `TangentBundle` | Local trivializations are available. The symbol presentation avoids a general equivariant bundle category |
+| Bundles | `Topology/VectorBundle/{Basic,Constructions,FiniteDimensional,Hom}.lean` give `VectorBundle`, `VectorBundleCore`, `VectorBundle.pullback`, fiberwise products and Hom bundles; `Geometry/Manifold/IsManifold/Basic.lean` defines `TangentBundle`, with bundle instances in `Geometry/Manifold/VectorBundle/Tangent.lean` | Local trivializations are available. The symbol presentation avoids a general equivariant bundle category |
 | K-theory and index | `GroupTheory/MonoidLocalization/GrothendieckGroup.lean` gives `GrothendieckGroup.lift`; `Analysis/Normed/Operator/Fredholm/{Basic,Open}.lean` gives `ContinuousLinearMap.IsFredholm` and `ContinuousLinearMap.FredholmPackage` | No topological vector-bundle K-functor, equivariant Thom isomorphism, Bott periodicity or Atiyah–Bott–Shapiro isomorphism was found |
 | Clifford algebras | `LinearAlgebra/CliffordAlgebra/{Basic,Grading,Prod,EvenEquiv,SpinGroup}.lean`, including `CliffordAlgebra.ι_mul_ι_add_swap`, `CliffordAlgebra.prodEquiv`, `CliffordAlgebra.equivEven` | Useful for explicit examples. An arbitrary division multiplication supplies no anticommutation relations |
+| Root perturbation and contour integration | `Analysis/Normed/Field/Approximation.lean` has `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` for nearby fixed-degree monic polynomials; `MeasureTheory/Integral/CircleIntegral.lean` has `circleIntegral.integral_sub_inv_of_mem_ball`; `Topology/ContinuousMap/StoneWeierstrass.lean` has `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` | Root proximity alone does not count matching multiplicities. The contour formula gives their sum and accommodates a vanishing leading coefficient |
 | Matrix and polynomial index tools | `Topology/Instances/Matrix.lean` (`Continuous.matrix_det`); `Analysis/Normed/Module/Connected.lean` (`isConnected_compl_singleton_of_one_lt_rank`); `Analysis/Fourier/AddCircle.lean` (`fourierSubalgebra_closure_eq_top`); `Algebra/Polynomial/Roots.lean` (`roots_mul`, `roots_multiset_prod_X_sub_C`); `LinearAlgebra/FreeModule/PID.lean` (`Submodule.smithNormalForm`); `Analysis/InnerProductSpace/Projection/Basic.lean` (`Submodule.starProjection`) | These are direct inputs to the determinant and one-line index packets |
 
 ## Acceptance

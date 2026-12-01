@@ -7,6 +7,8 @@ module
 
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.SignSymbol
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.Algebra.Polynomial.Inductions
 
 /-!
 # Polynomial loops with monomial boundary values
@@ -49,17 +51,19 @@ open Polynomial
 /-- Compress an entry on invariant polynomial vectors, using the variable `u = z²`.
 The column basis contributes `z^a` and the row basis contributes `z^b`. -/
 noncomputable def invariantEntry (p : ℂ[X]) (a b : Bool) : ℂ[X] :=
-  ∑ l ∈ Finset.range (p.natDegree + 2),
-    monomial l ((p * X ^ a.toNat).coeff (2 * l + b.toNat))
+  let q := p * X ^ a.toNat
+  contract 2 (if b then q.divX else q)
+
+/-- The central matrix of the polynomial morphism on invariant polynomial vectors. -/
+noncomputable def PolynomialLoop.invariantMatrix {d k : ℕ} {s t : Fin k → Bool}
+    (P : PolynomialLoop d k s t) : Matrix (Fin k) (Fin k) ℂ[X] :=
+  fun i j => invariantEntry (P.entry 0 i j) (s j) (t i)
 
 /-- Number of determinant zeros of the invariant-sector matrix in the open unit disk,
 counted with algebraic multiplicity. -/
 noncomputable def PolynomialLoop.invariantZeros {d k : ℕ} {s t : Fin k → Bool}
-    (P : PolynomialLoop d k s t) : ℕ := by
-  classical
-  let M : Matrix (Fin k) (Fin k) ℂ[X] := fun i j =>
-    invariantEntry (P.entry 0 i j) (s j) (t i)
-  exact M.det.unitDiskRoots.card
+    (P : PolynomialLoop d k s t) : ℕ :=
+  P.invariantMatrix.det.unitDiskRoots.card
 
 /-- Flatten the last circle at the boundary, approximate uniformly by finite Fourier
 series and clear negative powers. -/

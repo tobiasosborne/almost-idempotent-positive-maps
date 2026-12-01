@@ -116,10 +116,15 @@ public import AlmostIdempotent.Inputs.EvenTangentField
 public import AlmostIdempotent.Inputs.QuaternionSpectrum
 public import AlmostIdempotent.ForMathlib.Topology.Matrix.OddFamily
 public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
+public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskContinuity
+public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskRootsSq
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.SignSymbol
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialLoop
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.CharacterCount
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.ProjectionClutch
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialIndex
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.Divisibility
 public import AlmostIdempotent.Topology.MatrixPencil
+public import AlmostIdempotent.Topology.ComplexSymbol
+public import AlmostIdempotent.Topology.DimensionArithmetic
 public import AlmostIdempotent.Topology.DivisionDimensions

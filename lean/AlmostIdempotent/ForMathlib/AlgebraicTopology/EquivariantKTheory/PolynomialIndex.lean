@@ -5,7 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialLoop
+public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.CharacterCount
 public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.ProjectionClutch
 
 /-!
@@ -23,11 +23,6 @@ cokernel has dimension `2 * k * shift`. Its invariant sector there has dimension
 namespace EquivariantKTheory.PolynomialLoop
 
 variable {d k : ℕ} {s t : Fin k → Bool} (P : PolynomialLoop (d + 1) k s t)
-
-/-- The change of variable on invariant polynomial vectors computes the central character. -/
-theorem twice_invariantZeros_sub :
-    2 * ((P.invariantZeros : ℤ) - k * P.shift) = signWeight s t := by
-  sorry
 
 /-- The interior cokernel has a continuous orthogonal projection in an ambient
 graded space. Its boundary frame is balanced and its central invariant sector
