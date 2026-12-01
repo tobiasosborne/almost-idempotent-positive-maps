@@ -122,6 +122,7 @@ public import AlmostIdempotent.Jordan.Polynomial.Cohn
 public import AlmostIdempotent.Jordan.Polynomial.Glennie
 public import AlmostIdempotent.Jordan.Hom
 public import AlmostIdempotent.Jordan.Quadratic
+public import AlmostIdempotent.Jordan.Frame.Orthogonal
 public import AlmostIdempotent.Jordan.Frame
 public import AlmostIdempotent.Jordan.OneGenerated
 public import AlmostIdempotent.Jordan.Spectral
