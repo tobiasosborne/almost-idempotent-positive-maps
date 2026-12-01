@@ -48,8 +48,9 @@ noncomputable def spectralIdempotent (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[�
 /-- The hermitian part `X ↦ ½ (X + X*)`, a real-linear map on `B(H)`. -/
 noncomputable def hermPart : (E →L[ℂ] E) →ₗ[ℝ] (E →L[ℂ] E) where
   toFun X := (2⁻¹ : ℝ) • (X + star X)
-  map_add' := sorry
-  map_smul' := sorry
+  map_add' X Y := by rw [star_add, add_add_add_comm, smul_add]
+  map_smul' c X := by
+    rw [RingHom.id_apply, star_smul, star_trivial, ← smul_add, smul_comm]
 
 /-- The spectral idempotent on hermitian elements: `X ↦ herm (P (herm X))`, a real-linear map on
 `B(H)` that agrees with `P` on `B(H)_sa` (see the module docstring) and has hermitian values. -/
@@ -67,7 +68,26 @@ noncomputable def rangeMul (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) :
   LinearMap.mk₂ ℝ
     (fun a b ↦ ⟨spectralIdempotentSA Φ ((2⁻¹ : ℝ) • ((a : E →L[ℂ] E) * b + (b : E →L[ℂ] E) * a)),
       LinearMap.mem_range_self _ _⟩)
-    sorry sorry sorry sorry
+    (by
+      intro a₁ a₂ b
+      apply Subtype.ext
+      simp only [Submodule.coe_add, add_mul, mul_add, smul_add, map_add]
+      abel)
+    (by
+      intro c a b
+      apply Subtype.ext
+      simp only [Submodule.coe_smul, smul_mul_assoc, mul_smul_comm, ← smul_add,
+        smul_comm (2⁻¹ : ℝ) c, map_smul])
+    (by
+      intro a b₁ b₂
+      apply Subtype.ext
+      simp only [Submodule.coe_add, add_mul, mul_add, smul_add, map_add]
+      abel)
+    (by
+      intro c a b
+      apply Subtype.ext
+      simp only [Submodule.coe_smul, smul_mul_assoc, mul_smul_comm, ← smul_add,
+        smul_comm (2⁻¹ : ℝ) c, map_smul])
 
 /-- The unit of the range algebra, `P 1` (which equals `1`). -/
 noncomputable def rangeOne (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) : rangeAlgebra Φ :=
