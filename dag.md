@@ -22,7 +22,7 @@ Nothing is proved unless its row says `accepted`.
 | t2-reset | [⟨1⟩4⟨2⟩4] error reset: δ-inclusion J→A (J exact JB, δ ≤ δ₀) improves to Cε-inclusion, C universal | — | open (high risk) | Astra ×3 explore |
 | t2-reset-local-fails | [⟨1⟩4⟨2⟩4] obstruction: there are δ_k-inclusions S_{2k} → H_{4^k}(ℂ), δ_k = π/k², at distance ≥ 1/k from every exact inclusion; so no reset with displacement O(δ), and the linearised (coboundary) right inverse has norm Θ(m) on S_m. Existence-only reset stays open | — | draft (review r1); explore/reset-linearise.md | Astra |
 | t2-frame | [⟨1⟩4⟨2⟩5] frame extension and coordinatisation (rank ≥ 3), block assembly | t2-peirce, t2-rank2, t2-reset | open (high risk) | Astra ×2 explore |
-| t2-bounded-dim | [⟨1⟩4 F2a] for dim J ≤ d, a modulus ω_d(ε)→0 (compactness); partial result | dictionary | open | — |
+| t2-bounded-dim | [⟨1⟩4 F2a] for dim J ≤ d, a modulus ω_d(ε)→0 (compactness); partial result | dictionary | draft (review r1) | Astra |
 | **N3** | | | | |
 | t3-signed-legs | [⟨1⟩5⟨2⟩1] from a δ-isomorphism v:J→R: D₀=v, U₀=v⁻¹P give U₀D₀=I, D₀U₀=P, product error O(δ) | n1-jordan, N2 | draft (review r1) | Astra |
 | t3-product-free | [⟨1⟩5⟨2⟩3] J JC, Δ,Υ positive unital, ‖ΥΔ−I‖ ≤ t ⇒ ‖Υ(Δx∘Δy)−x∘y‖ ≤ 4t | — | draft (review r1) | Astra |
@@ -31,4 +31,4 @@ Nothing is proved unless its row says `accepted`.
 | t3-repair-spin-enc | [⟨1⟩5⟨2⟩4] positive repair of the encoder for a spin-factor J | t3-signed-legs | draft (review r1) | Astra |
 | t3-repair-spin-dec | [⟨1⟩5⟨2⟩4] positive repair of the decoder for a spin-factor J | t3-signed-legs | draft (review r1); explore/repair-spin-decoder.md | Astra |
 | t3-repair-matrix | [⟨1⟩5⟨2⟩4] positive repair of both legs for matrix-factor J | t3-signed-legs | open (high risk) | Astra explore |
-| t3-bounded-dim | [⟨1⟩5 F3a] fixed dim J: positive repair by state nets, modulus independent of dim H; partial result | t3-signed-legs | open | — |
+| t3-bounded-dim | [⟨1⟩5 F3a] fixed dim J: positive repair by state nets, modulus independent of dim H; partial result | t3-signed-legs | draft (review r1) | Astra |

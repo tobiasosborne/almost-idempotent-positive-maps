@@ -1,0 +1,108 @@
+\nodehead{t2-bounded-dim}{Compactness in bounded dimension (partial result)}{draft}
+ {Dictionary entries for order-unit spaces and approximate JB-algebras;
+ HOS Lemma~1.2.5, Definition~3.1.4 and Propositions~3.1.6, 3.3.10}
+
+\begin{statement}
+For each positive integer $d$ there is a nondecreasing function
+$\omega_d:[0,\infty)\to[0,\infty)$ with $\omega_d(0)=0$ and
+$\lim_{t\downarrow0}\omega_d(t)=0$ such that every $\varepsilon$-JB-algebra
+$A$ of dimension at most $d$ admits an $\omega_d(\varepsilon)$-isomorphism
+$v:J\to A$ from a finite-dimensional JB-algebra with its canonical order.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For a sequence $A_n$ with $\dim A_n\le d$ and defects
+$\varepsilon_n\to0$, take a subsequence of constant dimension $m$.
+The case $m=0$, if admitted, has the identity as an exact model. For $m>0$
+choose coordinates on $V=\R^m$ as follows.
+
+\step{2}{1} Write $N_n$ for the norm in Auerbach coordinates. Then
+$\|x\|_\infty\le N_n(x)\le\|x\|_1$.
+\pf Choose a tuple maximizing the absolute determinant in the product of $m$
+unit balls. Its determinant is nonzero. Replacing the $i$th vector by a unit
+ball vector shows that its $i$th coordinate has absolute value at most one.
+The triangle inequality gives the other bound.
+
+\step{2}{2} After passage to a further subsequence the units $e_n$ converge
+to $e$, the product tensors $M_n$ converge to $M$, and the state spaces
+$S_n\subset V^*$ converge in Hausdorff distance to a nonempty compact set $S$.
+\pf By step $\langle2\rangle1$, the coordinates of $e_n$ have modulus at
+most one, and those of a product of two basis vectors have modulus at most
+$1+\varepsilon_n$. The states, meaning positive functionals taking the unit
+to one, have norm one, so $S_n$ is a closed subset of the fixed dual
+coordinate cube $[-1,1]^m$. These sets are nonempty by HOS Lemma~1.2.5.
+Use finite-dimensional compactness for the tensors and units, and compactness
+of the nonempty closed subsets of the cube in the Hausdorff metric for $S_n$.
+For the latter, finite nets of the cube give finite nets of its subsets, and
+a Hausdorff-Cauchy sequence converges to the set of its subsequential point limits.
+
+\step{1}{2} The limit cone $C=\{x:f(x)\ge0\text{ for every }f\in S\}$
+is closed and proper, with Archimedean order unit $e$ and order-unit norm
+$N(x)=\max_{f\in S}|f(x)|$.
+\pf Hausdorff convergence and $e_n\to e$ imply $f(e)=1$ for every $f\in S$.
+By HOS Lemma~1.2.5, $N_n(x)=\max_{f\in S_n}|f(x)|$ and the cone of $A_n$
+is determined by $S_n$. On each bounded set the maxima for $S_n$ converge
+uniformly to those for $S$, since evaluation at $x$ has Euclidean Lipschitz
+constant $\|x\|_2$ in the functional variable. The minima converge by the
+same estimate. Thus $\|x\|_\infty\le N(x)\le\|x\|_1$ and
+$C\cap(-C)=\{0\}$. This intersection of closed half-spaces defining $C$
+is a convex cone. The relations $-te\le x\le te$ are equivalent to $N(x)\le t$.
+They establish the order-unit assertion, and closedness gives the Archimedean
+property. Explicitly, if $x_n\ge_n0$ and $x_n\to x$, then $x\in C$ by
+convergence of the minima. Conversely, for $x\in C$, let
+$t_n=\max(0,-\min_{f\in S_n} f(x))$. Then $x+t_ne_n\ge_n0$ and $t_n\to0$.
+This identifies the cone itself in the limit.
+
+\step{1}{3} $J=(V,M,e,N)$ is a JB-algebra with canonical cone $C$.
+\pf Tensor convergence preserves commutativity, bilinearity and $M(e,x)=x$.
+If $x_n\to x$ and $y_n\to y$, then $M_n(x_n,y_n)\to M(x,y)$ and
+$N_n(x_n)\to N(x)$. Applying these facts to the product bound, lower square
+bound and Jordan defect gives, with juxtaposition for $M$,
+\[
+ N(xy)\le N(x)N(y),\qquad N(x^2)=N(x)^2,\qquad (x^2y)x=x^2(yx).
+\]
+The upper square bound is the product bound with $y=x$.
+Since $M_n(x,x)+\varepsilon_n N_n(x)^2e_n\ge_n0$, step $\langle1\rangle2$
+gives $x^2\in C$. Hence $0\le x^2\le x^2+y^2$ and the order-unit norm gives
+$N(x^2)\le N(x^2+y^2)$. These are the axioms of HOS Definition~3.1.4,
+with completeness from finite dimension. Equivalently, a contraction has
+$0\le x^2\le e$, the order criterion of HOS Proposition~3.1.6.
+
+\step{2}{1} The canonical ordering agrees with the limiting ordering.
+\pf By HOS Proposition~3.3.10 the canonical JB order also has order unit
+$e$ and order norm $N$. In any closed order-unit cone with these data, writing
+$r=N(x)$ gives $x\ge0$ if and only if $N(x-re)\le r$. Indeed $0\le x\le re$
+implies the norm bound, and the bound gives $x-re\ge-re$. Thus $N$ and $e$
+determine the cone. The argument of step $\langle1\rangle3$ applies verbatim
+to an individual zero-defect algebra. Conversely, HOS Definition~3.1.4
+and Proposition~3.3.10 give all four zero-defect axioms for a unital JB-algebra
+in its canonical order (scale the square of a contraction for square positivity).
+
+\step{1}{4} There are unital bijections $v_n:J\to A_n$ on this subsequence
+whose dictionary isomorphism errors tend to zero.
+\pf Fix $f\in S$ and put $v_n(x)=x+f(x)(e_n-e)$. Then $v_n(e)=e_n$,
+and $v_n\to I$ in operator norm on $V$, so $v_n$ is eventually invertible.
+On $N(x)\le1$, $N_n(v_nx)\to N(x)$ uniformly by step $\langle1\rangle2$.
+On the product of two such balls the coefficients of the bilinear difference
+$M_n(v_nx,v_ny)-v_nM(x,y)$ tend to zero, hence its $N_n$-norm tends uniformly
+to zero by step $\langle2\rangle1$. Homogeneity gives the dictionary bounds.
+
+\qedstep{1} \pf Let $b(A)$ be the infimum of the errors over unital bijections
+from exact JB models. These infima are uniformly finite for defects at most
+$t$: for $m>0$ take $\ell_\infty^m$ with coordinate product. Map its unit to
+$e_A$, and map the complement $\{x_1=0\}$ bijectively to any complement of
+$\R e_A$. Scaling that bijection by a sufficiently small positive scalar
+makes the whole map have norm at most two, since its scalar part
+$x\mapsto x_1e_A$ has norm one. The multiplicative error is at most
+$4(1+t)+2$, which also suffices for both norm inequalities.
+For $t>0$ put $\omega_d(t)=t+\sup_A b(A)$ over such $A$ of dimension at
+most $d$, so each $A$ admits a map within this bound even if its infimum
+is unattained. If the supremum failed to tend to zero, some sequence with
+defects tending to zero would have $b(A_n)$ bounded below by a positive
+constant, contradicting step $\langle1\rangle4$. At zero apply step
+$\langle1\rangle3$ to $A$ itself.
+\end{proof}
+\begin{remark}
+This compactness argument gives a qualitative modulus for fixed $d$.
+Its decay rate and uniformity as $d$ grows remain open here.
+\end{remark}

@@ -1,0 +1,125 @@
+\nodehead{t3-bounded-dim}{Positive factorization in bounded model dimension (partial result)}{draft}
+ {\texttt{t3-signed-legs}; dictionary factorization errors;
+ HOS Lemmas~1.2.5 and~1.2.6(ii), Proposition~3.3.10}
+
+\begin{statement}
+Let $H$ be a nonzero complex Hilbert space, $\Phi$ positive unital on $B(H)$,
+$\|\Phi^2-\Phi\|\le\eta<1/4$, and suppose the dictionary range admits a
+$\delta$-isomorphism $v:J\to(R,\bullet)$ from a JB-algebra of dimension
+$m\le d$. There are positive unital maps $\Delta:J\to B(H)_{sa}$ and
+$\Upsilon:B(H)_{sa}\to J$ with each of the three dictionary factorization
+errors at most $\omega'_d(\eta+\delta)$, where
+\[
+ C_d=1+24d+\tfrac32\,5^{d-1},\qquad
+ \omega'_d(s)=\min\{2,\ C_d(8s)^{1/d}\}.
+\]
+The estimate holds for arbitrary $\dim H$, including infinite dimension with
+the same spectral-idempotent definition. All map norms below are real
+order-unit operator norms.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Reduce to signed unital maps $D:J\to B(H)_{sa}$ and
+$T:B(H)_{sa}\to J$ with both norms at most $1+\xi$, where $\xi=8s$,
+$s=\eta+\delta\le1/16$.
+\pf For all $s$ choose states on $J$ and $B(H)_{sa}$ and multiply each by
+the target unit to obtain positive unital legs. All three errors are then
+at most two by contractivity of these maps, $\Phi$, and the two Jordan
+products. As $C_d(8s)^{1/d}\ge2$ for $s\ge1/16$, it suffices to obtain the
+power bound for small $s$. Take $D=v$, $T=v^{-1}P$ as in
+\texttt{t3-signed-legs}. Write $r=\frac32((1-4\eta)^{-1/2}-1)\le6\eta$,
+where rationalization gives the last bound for $\eta\le1/8$.
+The same spectral estimate holds in arbitrary dimension: the binomial
+series for the inverse square root in the dictionary converges in operator
+norm, and $\|2\Phi-I\|\le3$. Its argument commutes with $2\Phi-I$ and
+equals $(2\Phi-I)^2$, so the formula gives an idempotent preserving the unit
+and self-adjoint parts. Consequently
+\[
+ TD=I,\quad DT=P,\quad \|DT-\Phi\|_{sa}\le r,\quad
+ \|D\|\le1+\delta,\quad \|T\|\le(1+r)/(1-\delta).
+\]
+The excess in the last bound is at most $(6\eta+\delta)/(1-\delta)\le8s$.
+Also $T(Dx\circ Dy)-x\circ y=v^{-1}(v(x)\bullet v(y)-v(x\circ y))$
+has norm at most $\delta/(1-\delta)\le2s$ on the product of the unit balls.
+At $s=0$ the two maps are already positive: a unital contraction $L$ sends
+$0\le a\le1$ to a positive element by $\|2L(a)-1\|\le1$. Assume $s>0$ below.
+
+\step{1}{2} There exists a positive unital $\Delta$ with
+$a:=\|\Delta-D\|\le3d\xi$.
+\pf Use the canonical order on $J$ (HOS Proposition~3.3.10). Choose an
+Auerbach basis $(u_i,f_i)_{i=1}^m$ of $J$ and its dual: maximizing the
+absolute determinant of unit-ball vectors makes the coordinate functionals
+norm one by column replacement. By HOS Lemma~1.2.6(ii), each $f_i$ is a
+difference of positive functionals whose norms sum to one. Their sum $w_i$
+is a state, and $w_i(x)\ge |f_i(x)|$ for $x\ge0$. Their average $\tau$
+satisfies
+\[
+ m\tau(x)\ge\sum_i|f_i(x)|\ge\Big\|\sum_i f_i(x)u_i\Big\|=\|x\|
+ \qquad(x\ge0).
+\]
+For a positive contraction $x$, $\|D(2x-e)\|\le1+\xi$, hence
+$D(x)\ge-(\xi/2)1$. By scaling, $D(x)\ge-(\xi/2)\|x\|1$ for every
+$x\ge0$. With $c=m\xi/2$ take $\Delta=(D+c\tau(\cdot)1)/(1+c)$.
+It is positive and unital and $a\le c(2+\xi)/(1+c)\le3d\xi$.
+
+\step{1}{3} There exists a positive unital $\Upsilon$ with
+$b:=\|\Upsilon-T\|\le3(5^{d-1}/2+2d)\xi^{1/d}$.
+
+\step{2}{1} For $0<\theta\le1$ choose a $\theta$-net $F$ of states of $J$
+in dual norm with $|F|\le(1+4/\theta)^{m-1}$.
+\pf The states are in the affine hyperplane $g(e)=1$, within distance two
+of a fixed state. Around a maximal $\theta$-separated family take disjoint
+open balls of radius $\theta/2$ in that hyperplane. Comparing their
+$(m-1)$-dimensional volumes to the containing ball of radius $2+\theta/2$
+gives the bound. Maximality gives the net. For $m=1$ the state is unique.
+
+\step{2}{2} On $B(H)_{sa}$ there is a positive functional $h$ such that
+$gT+h\ge0$ for every state $g$ on $J$, and
+\[
+ h(1)\le |F|\xi/2+\theta m(1+\xi).
+\]
+\pf For each $q\in F$ split $qT=p_q-n_q$ into positive functionals with
+$\|p_q\|+\|n_q\|=\|qT\|$ by HOS Lemma~1.2.6(ii) on the real order-unit
+space $B(H)_{sa}$. A positive functional has norm its value at the unit.
+Since $(qT)(1)=1$ and $\|qT\|\le1+\xi$, this gives $n_q(1)\le\xi/2$.
+Likewise split each $f_iT$ as a difference of two positive functionals
+and denote their sum by $k_i$. Then $-k_i\le f_iT\le k_i$ and
+$k_i(1)=\|f_iT\|\le1+\xi$. Take
+\[
+ h=\sum_{q\in F}n_q+\theta\sum_{i=1}^m k_i.
+\]
+Given $g$, choose $q\in F$ within $\theta$. The coefficients in
+$g-q=\sum_i(g-q)(u_i)f_i$ have modulus at most $\theta$, so
+$(g-q)T\ge-\theta\sum_i k_i$. Also $qT\ge-n_q$, proving the claim
+and the mass bound. Only $|F|+m$ functionals on $B(H)_{sa}$ require splitting.
+
+\step{2}{3} Set $\theta=\xi^{1/d}$ and
+$\Upsilon=(T+h(\cdot)e)/(1+h(1))$.
+\pf For $X\ge0$, step $\langle2\rangle2$ gives $g(TX+h(X)e)\ge0$ for
+every state $g$. They determine the cone by HOS Lemma~1.2.5(i), so the map
+is positive, and the denominator makes it unital. As $\theta\le1$,
+$|F|\le (5/\theta)^{d-1}$, so step $\langle2\rangle2$ yields
+$h(1)\le(5^{d-1}/2+2d)\xi^{1/d}$. Finally
+$b\le(2+\xi)h(1)/(1+h(1))\le3h(1)$.
+
+\qedstep{1} \pf Both repaired maps are contractions by positivity and
+unitality. Subtract $DT$ and $TD$ in the two compositions, respectively:
+\[
+ \|\Delta\Upsilon-\Phi\|_{sa}\le b+2a+r,\qquad
+ \|\Upsilon\Delta-I\|\le b+2a .
+\]
+Here use $\Delta(\Upsilon-T)+(\Delta-D)T$ in the first estimate and
+$(\Upsilon-T)\Delta+T(\Delta-D)$ in the second. For unit-ball $x,y$,
+contractivity of the ambient product gives
+$\|\Delta x\circ\Delta y-Dx\circ Dy\|\le(1+\|D\|)a\le3a$ by bilinearity.
+Applying $\Upsilon-T$ to the repaired product and $T$ to this difference,
+then using step $\langle1\rangle1$, bounds the product error by $b+6a+2s$.
+Thus every error is at most $b+6a+6s\le C_d\xi^{1/d}$ by
+steps $\langle1\rangle2$ and $\langle1\rangle3$ and $\xi\le\xi^{1/d}$.
+Combining this with the bound two completes the claim.
+\end{proof}
+\begin{remark}
+The covering number comes entirely from the state space of the given Jordan
+model. The splittings on $B(H)_{sa}$ use its order-unit dual and require no
+matrix-size bound or normality assumption. The modulus depends on $d$.
+\end{remark}
