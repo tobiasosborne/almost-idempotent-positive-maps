@@ -60,6 +60,9 @@ public import AlmostIdempotent.Structure.Corners
 public import AlmostIdempotent.Structure.Grid
 public import AlmostIdempotent.Structure.GridRule
 public import AlmostIdempotent.Structure.InitialBlocks
+public import AlmostIdempotent.Structure.InitialBlocks.Atom
+public import AlmostIdempotent.Structure.InitialBlocks.ModelDimension
+public import AlmostIdempotent.Structure.InitialBlocks.PairProjection
 public import AlmostIdempotent.Structure.JordanRequirements
 public import AlmostIdempotent.Structure.Links
 public import AlmostIdempotent.Structure.LocalTable
