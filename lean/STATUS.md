@@ -7,6 +7,9 @@ declarations it reaches; this file is driven by its output. Snapshot: 2026-12-02
 
 **PHASE B DONE (2026-12-02):** `n3` is on the three standard axioms; every headline theorem is.
 The only `sorry`s left are five Track B / Adams statements that no headline theorem reaches.
+End-game check (12:35–12:48, main at 52dcdcc): CLEAN build of the project's files from an empty
+`lean/.lake/build` (Mathlib cache untouched; old build dir kept as `.lake/build.bak-20261202-123524`)
+with `scripts/clean-build.sh`, 7784 jobs, 777 s wall-clock at 10 threads, then CHECK PASSED.
 
 **PHASE A DONE (2026-12-02 11:40):** `n2` is on the three standard axioms; `n3` rests only on
 the three classical inputs in the table below; everything builds; CHECK PASSED (d2ef419).
