@@ -199,7 +199,7 @@
 		position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
 		cursor: ew-resize; touch-action: none;
 	}
-	.handle:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
+	.handle:focus { outline: 1px dashed var(--ink); outline-offset: 2px; }
 	.gallery {
 		display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3);
 		margin-top: var(--sp-5); border-top: var(--hair) solid var(--rule); padding-top: var(--sp-3);
