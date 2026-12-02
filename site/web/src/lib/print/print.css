@@ -283,12 +283,13 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-res sub { font-size: max(.7em, 8.8px); vertical-align: -.28em; line-height: 0; letter-spacing: .02em; }
 .pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .6em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .1em; }
 .pe-res .frac > span:first-child { border-bottom: .75px solid currentColor; padding: 0 .1em; }
+.pe-res .ff { font-family: var(--f-text); font-feature-settings: "frac"; }
 .pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .2em; margin: 0 -.05em; }
 .pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 3.5mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
 .pe-thm .rail .r { margin: 0 0 3.2mm; }
 .pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-text); margin-bottom: .6mm; }
 .pe-thm .rail .v { display: block; }
-.pe-thm .rail .num { font: 400 13px/1.35 var(--f-num); word-spacing: -.4em; }
+.pe-thm .rail .num { font: 400 13px/1.35 "Cutive Mono", "NSMath", "Commissioner", monospace; word-spacing: -.4em; }
 .pe-thm .rail .frac { font-size: .86em; }
 .pe-thm .rail .num sup { font-size: .8em; }
 .pe-thm .rail .r-app .v { font-size: 12.4px; }
@@ -306,3 +307,4 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-res-axioms { border-top: var(--hair) solid var(--ink); padding-top: 2.5mm; margin-top: 10mm; color: var(--ink); }
 .pe-res-axioms code { color: var(--green-text); }
 .pe-toc-res .t { font-weight: 600; }
+.pe-thm .rail .num .ff, .pe-thm .rail .hyp .ff { font-size: 1.25em; line-height: 1; }

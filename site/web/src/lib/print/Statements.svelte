@@ -33,7 +33,13 @@
 
 	// ── presentation only: fractions stacked (never inside an exponent), hypotheses on yellow ──
 	const FRAC = /(?<![\d−/·])(\d+|n)\/(\d+|n)(?![\d/])(?![^<]*<\/sup>)/g;
-	const frac = (h: string) => h.replace(FRAC, (_, a: string, b: string) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`);
+	const DIGSUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+	/** fractions of figures as the face's own diagonal fractions (the text stays "1/16", so it copies
+	    out as written); exponents of figures as the face's own superscript figures; ½ as its glyph */
+	const frac = (h: string) => h
+		.replace(FRAC, (m: string, a: string, b: string) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? `<span class="ff">${a}/${b}</span>` : m))
+		.replace(/<span class="frac"><span>1<\/span><span>2<\/span><\/span>/g, '½')
+		.replace(/<sup>(\d+)<\/sup>/g, (_, d: string) => [...d].map((c) => DIGSUP[+c]).join(''));
 	function present(h: string, hyp: string[]): string {
 		for (const s of hyp) {
 			const m = mathInline(s);
