@@ -229,7 +229,7 @@
 		.s3 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'fig' 'cap' 'prose' 'foot'; }
 		.presets, .toggle, .cols-fig { display: none; }
 		.read :global(p:nth-child(n + 2)) { display: none; }
-		.multiples .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+		.multiples .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
 		.multiples { display: block; grid-area: fig; }
 		.multiples .label { margin: var(--sp-3) 0 2px; }
 		.multiples .cols { break-inside: avoid; }

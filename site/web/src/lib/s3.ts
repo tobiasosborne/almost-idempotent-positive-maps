@@ -101,9 +101,10 @@ export function sentences(st: Section3State, xy: { a: Coeffs; b: Coeffs }): stri
 export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exact'; highlight: boolean };
 
 /** Small numbers (rounding residuals) in scientific notation; others fixed. */
-export function small(x: number): string {
+export function small(x: number, plain = false): string {
 	if (x === 0) return '0';
 	if (Math.abs(x) >= 1e-3) return x.toFixed(3);
+	if (plain) return x.toExponential(0).replace('-', '−');
 	const [m, e] = x.toExponential(0).split('e');
 	return `${m}·10${e.replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).replace('+', '')}`;
 }
