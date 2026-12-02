@@ -8,4 +8,3 @@ AlmostIdempotent/Inputs/Lieb.lean
 AlmostIdempotent/Inputs/PowersStormer.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Composition/Division.lean
-AlmostIdempotent/Structure/InitialBlocks/TriangleTable.lean

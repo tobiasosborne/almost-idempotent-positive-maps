@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.BlockTypes
+import AlmostIdempotent.Structure.InitialBlocks.FrameTests
 
 /-!
 # Reassembling the six entries of a triangle
@@ -27,15 +28,39 @@ variable (d : Diagonal m e h r)
 (t2-effective 3.1 and 5.2). -/
 private theorem triangleComponentTests (hm : d.Maximal) (S : Finset (Fin r)) (hc : Clique d S)
     (hs : S.card = 3) {i j : Fin r} (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j) :
-    let J := JBModel (matrixSpec (d.mixedDim {i} {j}) 3)
-    ∃ (G : J →ₗ[ℝ] A) (C : Fin 6 → Module.End ℝ J),
-      let w := (d.Q S).rangeRestrict.comp G
-      w 1 = d.unit S ∧ (∀ x, ∑ u, C u x = x) ∧
-      (∀ u x, ‖G (C u x)‖ ≤ 8 * ‖x‖) ∧
-      (∀ u x, ‖(w (C u x) : A) - G (C u x)‖ ≤ 8 * grid h * ‖x‖) ∧
-      (∀ u v x y, ‖m (G (C u x)) (G (C v y)) - G (C u x * C v y)‖ ≤
-        160 * triangle h * ‖x‖ * ‖y‖) ∧ ∀ x, ‖x‖ = 1 → 1 / 5000 ≤ ‖w x‖ := by
-  sorry
+    TriangleTests d S (JBModel (matrixSpec (d.mixedDim {i} {j}) 3)) := by
+  classical
+  have hex : ¬ S ⊆ {i, j} := fun H ↦ by
+    have := (Finset.card_le_card H).trans Finset.card_le_two
+    omega
+  obtain ⟨k, hk, hk'⟩ := Finset.not_subset.mp hex
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk'
+  let I : Fin 3 ↪ Fin r :=
+    ⟨![i, j, k], by
+      intro a b hab
+      fin_cases a <;> fin_cases b <;> simp_all⟩
+  have eqS : Finset.univ.biUnion (fun a ↦ ({I a} : Finset (Fin r))) = S := by
+    have heq : Finset.univ.biUnion (fun a ↦ ({I a} : Finset (Fin r))) = {i, j, k} := by
+      ext l
+      simp [Fin.exists_fin_succ]
+      rfl
+    rw [heq]
+    apply Finset.eq_of_subset_of_card_le _ (by simp [hs, hne, Ne.symm hk'.1, Ne.symm hk'.2])
+    intro a ha
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+    rcases ha with rfl | rfl | rfl <;> assumption
+  let n := d.mixedDim {i} {j}
+  have hn := triangleDimensions d hm S hc hs.ge hi hj hne
+  obtain ⟨_, h₁, h₂⟩ := triangleClosure d hm i j k hne (Ne.symm hk'.2) (Ne.symm hk'.1)
+    (hc i hi j hj) (hc j hj k hk)
+  obtain ⟨f, g, v, P, u, af, ag, av, hu, hl, hr, hP, near⟩ :=
+    existsUnitalTriangle d hm hne (Ne.symm hk'.2) (Ne.symm hk'.1) hn rfl h₁.symm (h₁.trans h₂).symm
+  let T : TriangleFrame d I n := ⟨f, g, v, af, ag, av, P, hP, near⟩
+  rw [← eqS]
+  let : Nontrivial Octonion := ⟨⟨0, 1, fun h ↦
+    zero_ne_one (α := ℝ) (congrArg (fun z : Octonion ↦ z.fst.re) h)⟩⟩
+  rcases classifiedTriangle P u hu hl hr hP with F | F | F | F
+  all_goals exact T.tests F.some hm
 
 /-- The diagonal and three Euclidean edge coordinates of the triangle, before the
 ambient product is replaced with the corner product (t2-effective 5.2).
