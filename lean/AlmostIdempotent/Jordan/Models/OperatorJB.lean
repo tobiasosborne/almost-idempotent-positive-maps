@@ -31,7 +31,8 @@ local notation "J" => selfAdjoint (E →L[ℂ] E)
 private theorem square_coe (x : J) : ((jordanMul x x : J) : B) = (x : B) ^ 2 := by
   rw [coe_jordanMul, ← two_smul ℝ, smul_smul, inv_mul_cancel₀ (by norm_num), one_smul, pow_two]
 
-local noncomputable instance : Mul J := ⟨jordanMul⟩
+/-- The symmetrized product on Hermitian operators. -/
+noncomputable local instance : Mul J := ⟨jordanMul⟩
 
 /-- The real JB-algebra of Hermitian operators with the operator norm. -/
 noncomputable scoped instance : UnitalJBAlgebra J := .ofLaws {

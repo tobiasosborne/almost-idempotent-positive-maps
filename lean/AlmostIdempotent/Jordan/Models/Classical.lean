@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Jordan.Special
-public import AlmostIdempotent.Jordan.Models.HermMat
+public import AlmostIdempotent.Jordan.Models.HermMat.Defs
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
 /-!

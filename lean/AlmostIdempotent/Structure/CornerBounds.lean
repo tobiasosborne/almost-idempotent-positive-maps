@@ -250,7 +250,7 @@ theorem cornerProjection (S : Finset (Fin r)) :
   · intro x
     rw [d.Q_eq_cluster S hs]
     exact ((peirceResolution (d.modifiedInput S hs)).2 2).2.2 x |>.1
-  · have hmove' : ‖rounded F - F‖ ≤ 200000 * (modFactor * h) := by
+  · have hmove' : ‖cornerRounded F - F‖ ≤ 200000 * (modFactor * h) := by
       calc
         _ ≤ _ := hmove
         _ ≤ 4 * (2 * 36 + 1) * (504 * (modFactor * h)) := by gcongr
@@ -267,12 +267,12 @@ theorem cornerProjection (S : Finset (Fin r)) :
       exact ((norm_sub_le ..).trans
         (add_le_add ((norm_add_le ..).trans (add_le_add hsum hsum)) hTU)).trans
         (by linarith [d.distortion_nonneg])
-    have hsum : ‖rounded F - (2 • U ^ 2 - U)‖ ≤ projectionComparison * t h := by
-      rw [← sub_add_sub_cancel (rounded F) F (2 • U ^ 2 - U)]
+    have hsum : ‖cornerRounded F - (2 • U ^ 2 - U)‖ ≤ projectionComparison * t h := by
+      rw [← sub_add_sub_cancel (cornerRounded F) F (2 • U ^ 2 - U)]
       exact (norm_add_le ..).trans ((add_le_add hmove' hcomp).trans htbig)
     intro x
     rw [hQ]
-    exact (ContinuousLinearMap.le_opNorm (rounded F - (2 • U ^ 2 - U)) x).trans
+    exact (ContinuousLinearMap.le_opNorm (cornerRounded F - (2 • U ^ 2 - U)) x).trans
       (mul_le_mul_of_nonneg_right hsum (norm_nonneg x))
 
 omit [NormedSpace ℝ A] [FiniteDimensional ℝ A] in
