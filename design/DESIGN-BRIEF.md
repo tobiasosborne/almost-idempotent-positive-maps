@@ -72,3 +72,4 @@ Worked example checked by hand against the first theorem: P = diag(1, 1, 0) on B
 - Of the first built sheet: "I think the ball should use a three.js 3d render (it *is* a ball),
   find a fitting shader"; "the older version had the wall-of-text problem. once the text
   stabilises use a gemini neon subagent to find the minimal content that carries everything." 
+- Of the magnified side view on sheet 1: "the pink from the side pic is flat and not interesting".
