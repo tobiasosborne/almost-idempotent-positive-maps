@@ -15,5 +15,4 @@ AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/ColumnCompression/Source.lean
 AlmostIdempotent/Structure/Composition/Division.lean
 AlmostIdempotent/Structure/InitialBlocks.lean
-AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/LocalTable.lean
