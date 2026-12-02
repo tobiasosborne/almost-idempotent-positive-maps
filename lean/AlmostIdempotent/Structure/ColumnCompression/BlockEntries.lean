@@ -8,6 +8,7 @@ module
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.BasisNorms
+public import AlmostIdempotent.Structure.ColumnCompression.UnitProducts
 public import AlmostIdempotent.Structure.ColumnCompression.Target
 
 /-!
@@ -194,5 +195,34 @@ theorem raw_framed_column_edge (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l)
   rw [AdaptedColumn.raw, rawColumnLinear_apply]
   change columnValue D.old (principalBlockLinear Y) _ _ _ _ _ _ _ = _
   simp [hb, hall, hz, ha, he, hezero, columnValue]
+
+omit [∀ n, HermMat.StandardCase K n] in
+/-- Conjugating a fixed coordinate diagonal gives the original anchor projection. -/
+theorem sandwich_diagonal_coordinate (F : Frame K n l) (j : Fin l) (a : Fin n)
+    (hj : ∀ i, F.matrix i j = if i = a then 1 else 0) :
+    sandwich F.matrix (diagonalEntry j) = diagonalEntry a := by
+  apply HermMat.ext
+  ext x y
+  change (F.matrix * (diagonalEntry (K := K) j).val * F.matrixᴴ) x y = _
+  rw [diagonalEntry_val, diagonalEntry_val, sandwich_single_apply]
+  by_cases hx : x = a <;> by_cases hy : y = a <;> simp [hx, hy, hj, single_apply] <;> grind
+
+omit [∀ n, HermMat.StandardCase K n] in
+/-- Compressing an embedded old diagonal recovers that diagonal. -/
+theorem principal_diagonal (i : Fin l) :
+    principalBlockLinear (diagonalEntry (K := K) i.castSucc) = diagonalEntry i := by
+  apply HermMat.ext
+  ext x y
+  change (diagonalEntry i.castSucc).val x.castSucc y.castSucc = _
+  simp [diagonalEntry_val, single_apply]
+
+omit [∀ n, HermMat.StandardCase K n] in
+/-- Compressing an embedded old edge recovers its oriented coefficient unchanged. -/
+theorem principal_edge (i j : Fin l) (v : K) :
+    principalBlockLinear (edgeEntry i.castSucc j.castSucc v) = edgeEntry i j v := by
+  apply HermMat.ext
+  ext x y
+  change (edgeEntry i.castSucc j.castSucc v).val x.castSucc y.castSucc = _
+  simp [edgeEntry, single_apply]
 
 end AlmostIdempotent.N2.ColumnCompression
