@@ -6,7 +6,7 @@ The exact projection P need not be positive, and sometimes no positive unital on
 
 ## Body
 
-Kitaev asked whether every almost-idempotent quantum channel is close to an exactly idempotent channel, with a bound independent of the dimension. The answer is no, even if the idempotent may be any positive unital map.
+Kitaev asked whether every almost-idempotent quantum channel is close to an exactly idempotent channel, with a bound independent of the dimension. The answer is no, as Tian and Li, Lin and Ragone showed in 2026, and it stays no even if the idempotent may be any positive unital map.
 
 For k ≥ 4, take m = 2k Pauli-type matrices that anticommute in pairs. With the identity they span a spin factor, which needs matrices of size 2ᵏ to be realised faithfully. Cut them down to a subspace one dimension smaller, n = 2ᵏ − 1. The resulting positive unital map Φ has defect at most 2/n, yet stays at distance at least 1/3 from every exactly idempotent positive unital map. What an exactly idempotent positive unital map E keeps is a Jordan algebra under the product E(a∘b), one that fits on the same space (Effros and Størmer, 1979); this spin factor does not fit.
 
@@ -21,7 +21,7 @@ How to read: near-black, Φ applied once; pink, Φ applied twice; green, exact p
 ## Readouts
 
 - `member`: `k = {k}: {m} anticommuting matrices on n = {n} dimensions, one short of {twoToK}.`
-- `simplex`: `A second family, of quantum channels on n − 1 dimensions with n ≥ 256, has defect at most 2/n and stays at distance at least 1/64 from every exactly idempotent positive unital map (proved). Tian (2026) independently found a similar family of channels, far from every idempotent channel.`
+- `simplex`: `A second family, of quantum channels on n − 1 dimensions with n ≥ 256, has defect at most 2/n and stays at distance at least 1/64 from every exactly idempotent positive unital map (proved). It is the simplex channel of Tian (2026) and of Li, Lin and Ragone (2026), who showed it far from every idempotent channel; here the idempotent may be any positive unital map.`
 
 ## Readout line
 

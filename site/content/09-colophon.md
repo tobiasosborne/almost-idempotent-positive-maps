@@ -8,7 +8,8 @@
 
 - A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434 (version 2). The completely positive case: Theorem 12.1 (the approximate C\*-algebra), Theorem 2.3 (closeness to a genuine C\*-algebra), Theorem 12.3 (the factorisation); Proposition 3.1 (the exact idempotent near an almost-idempotent element); the question about a nearby idempotent channel, section 1.2.
 - E. G. Effros and E. Størmer, *Positive projections and Jordan structure in operator algebras*, Mathematica Scandinavica 45 (1979), 127–138: the fixed points of a positive unital idempotent P form a Jordan algebra under the product P(a∘b), on a subspace of the same space. The formalisation proves the facts it needs directly.
-- C. Tian, *Almost-idempotent quantum channels need not be close to idempotent channels*, Zenodo, doi:10.5281/zenodo.22906336 (2026): the negative answer to Kitaev's question for completely positive idempotents.
+- C. Tian, *Almost-idempotent quantum channels need not be close to idempotent channels*, Zenodo, doi:10.5281/zenodo.22906336 (2026): the negative answer to Kitaev's question for completely positive idempotents, by the simplex channel that is this page's second family.
+- H.-E. Li, L. Lin and M. Ragone, *Quantum Markov State Models for Metastable Dynamics*, arXiv:2609.40214 (2026), Proposition C.4: the same channel, far from every completely positive idempotent.
 - H. Hanche-Olsen and E. Størmer, *Jordan Operator Algebras*: JB-algebras, spin factors and the finite-dimensional classification of Jordan, von Neumann and Wigner (1934).
 - P. M. Cohn, *On homomorphic images of special Jordan algebras*, Canadian Journal of Mathematics 6 (1954), Theorem 4.2, used for the third theorem and proved in the formalisation.
 - The commutative case, where Φ is a stochastic matrix and an exactly idempotent stochastic matrix within a constant times √η does exist: github.com/tobiasosborne/almost-idempotent-stochastic-maps.
