@@ -11,6 +11,8 @@ import AlmostIdempotent.Jordan.Models.Albert
 import AlmostIdempotent.Jordan.Models.MatrixReflections
 import AlmostIdempotent.Jordan.Products
 import AlmostIdempotent.Resets.DirectSum.ModelLaws
+import Mathlib.Analysis.Quaternion
+import AlmostIdempotent.Structure.JordanRequirements.Recognition
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.Convex.Hull
 public import AlmostIdempotent.Structure.ModelCoordinates
@@ -26,14 +28,6 @@ Statements use only canonical model operations. Zero model specifications are al
 namespace AlmostIdempotent.N2
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-
-/-- The linear entry map embeds every Hermitian block in a finite matrix space. -/
-private local instance {K : Type} [NonAssocRing K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    [FiniteDimensional ℝ K] (n : ℕ) : FiniteDimensional ℝ (HermMat K n) :=
-  FiniteDimensional.of_injective
-    ({ toFun := HermMat.val, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl } :
-      HermMat K n →ₗ[ℝ] (Fin n → Fin n → K))
-    HermMat.val_injective
 
 /-- The scalar and vector coordinates exhibit a spin factor as finite-dimensional. -/
 private local instance (n : ℕ) : FiniteDimensional ℝ (SpinFactor n) :=
@@ -76,7 +70,26 @@ theorem hurwitz {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       ∀ x y, f (m x y) = f x * f y) ∨
     (∃ f : V ≃ₗ[ℝ] Octonion, (∀ x, Quaternion.normSq (f x).fst + Quaternion.normSq (f x).snd =
       ‖x‖ ^ 2) ∧ ∀ x y, f (m x y) = f x * f y) := by
-  sorry
+  let C : Hurwitz.Composition V := ⟨m, e, he, hl, hr, hn⟩
+  let R := Hurwitz.realCopy C
+  by_cases hR : Function.Surjective R.f
+  · obtain ⟨f, hf, hm⟩ := R.coordinates (fun a h ↦ by simpa using h) hR
+    refine Or.inl ⟨f, fun x ↦ ?_, hm⟩
+    exact (sq_eq_sq₀ (abs_nonneg _) (norm_nonneg _)).mp ((sq_abs _).trans (hf x))
+  obtain ⟨i, hi, pi⟩ := R.exists_perp hR
+  let Z := R.double hi pi Hurwitz.complexCoords
+  by_cases hZ : Function.Surjective Z.f
+  · obtain ⟨f, hf, hm⟩ := Z.coordinates (fun _ ↦ Complex.normSq_eq_zero.mp) hZ
+    refine Or.inr (Or.inl ⟨f, fun x ↦ ?_, hm⟩)
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ((Complex.sq_norm _).trans (hf x))
+  obtain ⟨j, hj, pj⟩ := Z.exists_perp hZ
+  let H := Z.double hj pj Hurwitz.quaternionCoords
+  by_cases hH : Function.Surjective H.f
+  · exact Or.inr (Or.inr (Or.inl (H.coordinates (fun _ ↦ Quaternion.normSq_eq_zero.mp) hH)))
+  obtain ⟨l, hl', pl⟩ := H.exists_perp hH
+  let O := H.double hl' pl Hurwitz.octonionCoords
+  exact Or.inr (Or.inr (Or.inr (O.coordinates (fun _ ↦ Octonion.normSq_eq_zero.mp)
+    O.octonion_surjective)))
 
 /-- Simultaneous unitary diagonalization and JB norm of a single classical Hermitian matrix
 (t2-effective 5.3; HOS 3.3.10, Loring Cor. 2.6 for quaternions). -/
@@ -125,7 +138,8 @@ private theorem reflection_of_scalar_norm {K : Type} [NormedDivisionRing K] [Nor
   let : Nontrivial (HermMat K n) := ⟨⟨1, 0, hne⟩⟩
   have h := (HermMat.unitalJBLaws (𝕜 := K) (n := n)).norm_sq z
   rw [hz, RealJordanAlgebra.norm_jb_one] at h
-  refine ⟨z, hz, by nlinarith [norm_nonneg z], HermMat.val_injective ?_⟩
+  have hzNorm : ‖z‖ = 1 := (sq_eq_one_iff.mp h.symm).resolve_right (by linarith [norm_nonneg z])
+  refine ⟨z, hz, hzNorm, HermMat.val_injective ?_⟩
   have hs := symmProduct_quadratic z.val p.val
   change ((2 : ℝ) • (z * (z * p)) - (z * z) * p).val = _ at hs
   rw [hz, one_mul] at hs
@@ -139,7 +153,7 @@ theorem classicalReflections : ReflectionTest ℝ ∧ ReflectionTest ℂ ∧ Ref
     intro x
     exact (Complex.normSq_eq_conj_mul_self (z := x)).symm.trans
       (congrArg (fun t : ℝ ↦ (t : ℂ)) (Complex.normSq_eq_norm_sq x))
-  · apply reflection_of_scalar_norm
+  · refine reflection_of_scalar_norm (K := ℍ[ℝ]) ?_
     intro x
     simpa only [Quaternion.algebraMap_def, ← Quaternion.normSq_eq_norm_mul_self, sq]
       using Quaternion.star_mul_self x
@@ -158,9 +172,9 @@ private theorem rankOne_column {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] 
     RankOne (HermMat.conjugateDiagonal U (Pi.single i 1)) := by
   refine ⟨fun j ↦ U j i, ?_, fun a b ↦ ?_⟩
   · simpa [Matrix.mul_apply, Matrix.conjTranspose_apply] using congrFun (congrFun hU i) i
-  · change (U * Matrix.diagonal _ * U.conjTranspose) a b = _
-    simp [Matrix.mul_apply, Matrix.mul_diagonal, Pi.single_apply, Matrix.conjTranspose_apply,
-      apply_ite, mul_ite, ite_mul]
+  · simp only [HermMat.conjugateDiagonal, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Matrix.diagonal_apply, Pi.single_apply]
+    simp [apply_ite, ite_mul]
 
 /-- Diagonalize the idempotent and use any nonzero diagonal entry to cut out one column. -/
 private theorem compression_of_spectral {K : Type} [Ring K] [StarRing K] [Algebra ℝ K]
@@ -194,7 +208,7 @@ private theorem compression_of_spectral {K : Type} [Ring K] [StarRing K] [Algebr
       rw [he, HermMat.conjugateDiagonal_mul hu hv]
       congr 1
       funext j
-      by_cases hj : j = i <;> simp [d, hj, Pi.single_apply, hli]
+      by_cases hj : j = i <;> simp [d, hj, hli]
     obtain ⟨t, ht⟩ := hcorner p hcp
     have t_one : t = 1 := by
       have hdiag := congrArg (fun x : HermMat K n ↦
@@ -202,7 +216,8 @@ private theorem compression_of_spectral {K : Type} [Ring K] [StarRing K] [Algebr
       have hentry (b : Fin n → ℝ) :
           (U.conjTranspose * (HermMat.conjugateDiagonal U b).val * U) i i =
             algebraMap ℝ K (b i) := by
-        change (U.conjTranspose * (U * _ * U.conjTranspose) * U) i i = _
+        change (U.conjTranspose * (U * Matrix.diagonal (fun j ↦ algebraMap ℝ K (b j)) *
+          U.conjTranspose) * U) i i = _
         rw [← mul_assoc, ← mul_assoc, hv, one_mul, mul_assoc, hv, mul_one, Matrix.diagonal_apply_eq]
       change (U.conjTranspose * (HermMat.conjugateDiagonal U d).val * U) i i =
         (U.conjTranspose * (t • c.val) * U) i i at hdiag
