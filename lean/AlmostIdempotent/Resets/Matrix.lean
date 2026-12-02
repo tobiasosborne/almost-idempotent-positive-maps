@@ -59,7 +59,7 @@ theorem classicalEstimate (n : ℕ) :
   have hn' : 2 ≤ n := by omega
   obtain ⟨hc, hq⟩ := unitaryAverages n
   exact ⟨classicalEstimate_of_average (G := specialOrthogonalActions n) (orthogonalAverage n)
-      ((realSpectralDiagonal hn').invariantCorrection hn'),
+      ((realSpectralDiagonal (K := ℝ) hn').invariantCorrection hn'),
     classicalEstimate_of_average hc ((complexSpectralDiagonal n).invariantCorrection hn'),
     classicalEstimate_of_average hq ((quaternionSpectralDiagonal n).invariantCorrection hn')⟩
 
