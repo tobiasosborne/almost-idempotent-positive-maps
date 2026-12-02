@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 
 /-!
@@ -52,5 +53,31 @@ theorem le_mul_of_block_of_unit (p : Aˣ) {q s : A} (hp : 0 ≤ (p : A)) (hq : 0
   have hl : (p : A) * z * p = s := by simp [z, mul_assoc, hpu, u]
   have hr : (p : A) * (u * q) * p = p * q := by rw [hpu, hc.eq]
   rwa [hl, hr] at H'
+
+open Filter Topology
+
+/-- A positive block with commuting diagonal entries has off-diagonal entry bounded by
+the product of their positive square roots. The diagonal entries may be singular. -/
+theorem le_mul_of_block {p q s : A} (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s)
+    (hc : Commute p q) (h : ∀ x y : A, star x * s * y + star y * s * x ≤
+      star x * (p * p) * x + star y * (q * q) * y) : s ≤ p * q := by
+  have hlim : Tendsto (fun t : ℝ ↦ (p + t • (1 : A)) * q) (𝓝[>] 0) (𝓝 (p * q)) := by
+    have H : Continuous (fun t : ℝ ↦ (p + t • (1 : A)) * q) := by fun_prop
+    simpa using H.continuousWithinAt (x := 0) (s := Set.Ioi 0) |>.tendsto
+  apply ge_of_tendsto hlim
+  filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+  let d := t • (1 : A)
+  have hd : IsStrictlyPositive d := IsStrictlyPositive.smul ht isStrictlyPositive_one
+  have hu := IsStrictlyPositive.nonneg_add hp hd
+  have hpd : Commute p d := (Commute.one_right p).smul_right t
+  have hsq : p * p ≤ (p + d) * (p + d) := by
+    rw [add_mul, mul_add, mul_add]
+    exact (le_add_of_nonneg_right (hpd.mul_nonneg hp hd.nonneg)).trans
+      (le_add_of_nonneg_right (add_nonneg (hpd.symm.mul_nonneg hd.nonneg hp)
+        ((Commute.refl d).mul_nonneg hd.nonneg hd.nonneg)))
+  apply le_mul_of_block_of_unit hu.isUnit.unit hu.nonneg hq hs
+    (hc.add_left ((Commute.one_left q).smul_left t))
+  exact fun x y ↦ (h x y).trans
+    (add_le_add_left (star_left_conjugate_le_conjugate hsq x) _)
 
 end CStarAlgebra
