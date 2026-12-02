@@ -53,4 +53,14 @@ theorem oldFrame_sandwich (X : HermMat K n) (i j : Fin (n + 1)) :
       Matrix.submatrix_apply, Fin.castSucc_ne_last, fun i ↦ (Fin.castSucc_ne_last i).symm,
       mul_ite, ite_mul]
 
+/-- Compression to the single last coordinate extracts the last diagonal entry. -/
+theorem last_compress (X : HermMat K (n + 1)) (i j : Fin (n + 1)) :
+    let F : Frame K (n + 1) 1 := Frame.coordinates (fun _ ↦ Fin.last n)
+      (fun a b _ ↦ Subsingleton.elim a b)
+    (F.compress X).val i j = if i = Fin.last n ∧ j = Fin.last n then X.val i j else 0 := by
+  dsimp only
+  simp [Frame.compress, sandwich, Frame.coordinates, Matrix.mul_apply, Matrix.one_apply,
+    Matrix.submatrix_apply, mul_ite, ite_mul, eq_comm]
+  split_ifs <;> simp_all
+
 end AlmostIdempotent.N2.ColumnCompression
