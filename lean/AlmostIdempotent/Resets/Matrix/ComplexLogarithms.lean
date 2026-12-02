@@ -113,7 +113,7 @@ theorem complexDiagonalLog (hn : 2 ≤ n) (d : Fin n → ℂ) (hd : diagonal d �
 /-- Transport the diagonal logarithm of a normal complex unitary back to the original
 basis. A scalar unitary multiplying its exponential cancels in the conjugation. -/
 theorem complexBoundedMatrixLogs {n : ℕ} (hn : 2 ≤ n) :
-    BoundedMatrixLogs (matrixActions ℂ n) := by
+    BoundedMatrixLogs (matrixActionGroup ℂ n).carrier := by
   intro g hg
   obtain ⟨U, hU, hU', hg⟩ := hg
   have hu : U ∈ unitary _ := ⟨hU', hU⟩
