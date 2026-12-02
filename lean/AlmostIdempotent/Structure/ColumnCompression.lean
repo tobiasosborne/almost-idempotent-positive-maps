@@ -10,6 +10,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
+public import AlmostIdempotent.Structure.ColumnCompression.Seed
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
 
@@ -25,10 +26,52 @@ namespace AlmostIdempotent.N2
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
-open scoped Quaternion
+open scoped Matrix Quaternion
 
 variable [FiniteDimensional ℝ A] {m : Product A} {e : A} {h : ℝ} {r : ℕ}
 variable (d : Diagonal m e h r)
+
+section Parts
+
+variable {K : Type} [Ring K] [StarRing K]
+
+/-- Index the principal block, final diagonal and off-diagonal column. -/
+private def partIndex {n : ℕ} (i j : Fin (n + 1)) : Fin 3 :=
+  if i = Fin.last n ∧ j = Fin.last n then 1
+  else if i ≠ Fin.last n ∧ j ≠ Fin.last n then 0 else 2
+
+/-- An input restricted to one of the three parts of the column extension. -/
+private def part {n : ℕ} (X : HermMat K (n + 1)) (k : Fin 3) : HermMat K (n + 1) :=
+  ⟨fun i j ↦ if partIndex i j = k then X.val i j else 0, by
+    apply Matrix.ext
+    intro i j
+    change star (if partIndex j i = k then X.val j i else 0) = _
+    have hh : partIndex j i = partIndex i j := by
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;> simp [partIndex, hi, hj]
+    by_cases hk : partIndex i j = k <;> simp [hh, hk, X.isHermitian.apply]⟩
+
+/-- The underlying matrix of a sum is the sum of the underlying matrices. -/
+private theorem sum_val {ι : Type*} [Fintype ι] {n : ℕ} (f : ι → HermMat K n) :
+    (∑ i, f i).val = ∑ i, (f i).val := map_sum (HermMat.valAddHom K n) _ _
+
+/-- The three disjoint parts sum to the original input. -/
+private theorem sum_part {n : ℕ} (X : HermMat K (n + 1)) : ∑ k, part X k = X := by
+  apply HermMat.ext
+  ext i j
+  rw [sum_val, Matrix.sum_apply]
+  simp [part]
+
+variable [Algebra ℝ K] [StarModule ℝ K]
+
+/-- The sum of the nine products of parts is the full Jordan product. -/
+private theorem sum_part_mul {n : ℕ} (X Y : HermMat K (n + 1)) :
+    ∑ i, ∑ j, part X i * part Y j = X * Y := by
+  apply HermMat.ext
+  have hh (Z : HermMat K (n + 1)) : (∑ i, (part Z i).val) = Z.val := by rw [← sum_val, sum_part]
+  simp only [sum_val, HermMat.mul_val, ← Finset.smul_sum, Finset.sum_add_distrib,
+    ← Finset.mul_sum, ← Finset.sum_mul, hh]
+
+end Parts
 
 section Classical
 
@@ -38,6 +81,44 @@ attribute [local instance 2000] NormedAddCommGroup.toNorm
 variable {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
 variable [∀ n, HermMat.StandardCase K n] [Nontrivial K]
 
+omit [FiniteDimensional ℝ A] [Nontrivial K] in
+open ColumnCompression in
+/-- Expand an ambient product defect in the coordinates of the doubled source table. -/
+private theorem basisDefect {l k : ℕ} (B : ScalarBasis K k)
+    (L : HermMat K (l + 1) →ₗ[ℝ] A) (X Y : HermMat K (l + 1)) :
+    m (L X) (L Y) - L (X * Y) =
+      ∑ a, ∑ b, (B.coord X a * B.coord Y b) •
+        ((2⁻¹ : ℝ) • pairError m (L ∘ B.entry) a b) := by
+  classical
+  have hp (a b : Entry l k) : ((2⁻¹ : ℝ) • pairError m (L ∘ B.entry) a b) =
+      m (L (B.entry a)) (L (B.entry b)) - L (B.entry a * B.entry b) := by
+    have H := congrArg L (B.sum_entry ((2 : ℝ) • (B.entry a * B.entry b)))
+    simp only [map_sum, map_smul, B.coord_double] at H
+    rw [pairError, Function.comp_apply, Function.comp_apply]
+    change (2⁻¹ : ℝ) • ((2 : ℝ) • m (L (B.entry a)) (L (B.entry b)) -
+      ∑ z, tableCoeff a b z • L (B.entry z)) = _
+    rw [H, smul_sub, smul_smul, smul_smul]
+    norm_num
+  have hx : L X = ∑ a, B.coord X a • L (B.entry a) := by
+    simpa only [map_sum, map_smul] using (congrArg L (B.sum_entry X)).symm
+  have hy : L Y = ∑ b, B.coord Y b • L (B.entry b) := by
+    simpa only [map_sum, map_smul] using (congrArg L (B.sum_entry Y)).symm
+  have hmul : X * Y = ∑ a, ∑ b, (B.coord X a * B.coord Y b) • (B.entry a * B.entry b) := by
+    conv_lhs => rw [← B.sum_entry X, ← B.sum_entry Y]
+    simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, Finset.smul_sum,
+      smul_smul]
+    rw [Finset.sum_comm]
+    simp only [mul_comm]
+  have hLmul := congrArg L hmul
+  simp only [map_sum, map_smul] at hLmul
+  simp_rw [hp, smul_sub, Finset.sum_sub_distrib]
+  rw [hx, hy, hLmul]
+  simp only [map_sum, map_smul, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply,
+    Pi.smul_apply, Finset.smul_sum, smul_smul, sub_left_inj]
+  rw [Finset.sum_comm]
+  simp only [mul_comm]
+
+open ColumnCompression in
 /-- Unprojected representatives in the common source frame (effective 7.1, 7.2 and 7.4).
 The parameterized restoration bound allows the real first column entry to be changed only
 after its doubled product has been certified. -/
@@ -50,7 +131,44 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
       (∑ a, |u a|) ≤ 231 * ‖X‖ ∧ (∑ b, |v b|) ≤ 231 * ‖Y‖ ∧
       m (D.raw re X) (D.raw re Y) - D.raw re (X * Y) =
         ∑ a, ∑ b, (u a * v b) • ((2⁻¹ : ℝ) • pairError m G a b) := by
-  sorry
+  classical
+  obtain ⟨l, F, hl, hl', hanchors, hX, hY⟩ := localPresentation D.a D.b D.distinct X Y hxy
+  obtain ⟨k, ⟨B⟩⟩ := existsScalarBasis (inferInstance : HermMat.StandardCase K 0)
+  have hk : 0 < k ∧ k ≤ 4 := by
+    have H := B.size
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at H
+    omega
+  let L := (D.raw re).comp (sandwich F.withLast.matrix)
+  let G : Entry l k → A := L ∘ B.entry
+  let V := frameRepresentative m hl hk.1 D.link G
+  let X' := sandwich F.withLast.matrixᴴ X
+  let Y' := sandwich F.withLast.matrixᴴ Y
+  have hu : (∑ a, |B.coord X' a|) ≤ 231 * ‖X‖ :=
+    (B.sum_abs_coord_le hl' X').trans
+      (mul_le_mul_of_nonneg_left (F.withLast.norm_pull_le re hr X) (by norm_num))
+  have hv : (∑ b, |B.coord Y' b|) ≤ 231 * ‖Y‖ :=
+    (B.sum_abs_coord_le hl' Y').trans
+      (mul_le_mul_of_nonneg_left (F.withLast.norm_pull_le re hr Y) (by norm_num))
+  have hsum : m (D.raw re X) (D.raw re Y) - D.raw re (X * Y) =
+      ∑ a, ∑ b, (B.coord X' a * B.coord Y' b) • ((2⁻¹ : ℝ) • pairError m G a b) := by
+    simpa only [L, X', Y', LinearMap.comp_apply, F.withLast.sandwich_mul, hX, hY] using
+      basisDefect (m := m) B L X' Y'
+  have hexact : ∀ a b, ExactSeed a b → pairError m V a b = 0 :=
+    frameRepresentative_exact_seed m d.algebra.comm hl hk.1 hk.2 D.link G
+  have hbounds :
+      (∀ a, ‖V a‖ ≤ basisNorm) ∧
+      (∀ a, (a.val.2.1.val < l ∨ a.val.1.val = l ∨
+        (a.val.1.val = 0 ∧ a.val.2.2.val = 0)) → ‖V a‖ ≤ 2) ∧
+      (∀ a b, Seed a b →
+        ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
+         (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
+        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) ∧
+      (∀ b, ‖G b‖ ≤ basisNorm) ∧
+      ((∀ a b, ‖pairError m V a b‖ ≤ tableCost * grid h) →
+        ∀ b, ‖G b - V b‖ ≤ tableCost * grid h) := by
+    sorry
+  exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
+    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2.1, hbounds.2.2.2.2, hu, hv, hsum⟩
 
 /-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
 common support, the entries obey the relators of TableInput. After replay and restoration,
@@ -204,43 +322,6 @@ private theorem localEstimate (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re
       apply mul_le_mul_of_nonneg_right _ hs₀
       unfold localCost
       linarith
-
-/-- Index the principal block, final diagonal and off-diagonal column. -/
-private def partIndex {n : ℕ} (i j : Fin (n + 1)) : Fin 3 :=
-  if i = Fin.last n ∧ j = Fin.last n then 1
-  else if i ≠ Fin.last n ∧ j ≠ Fin.last n then 0 else 2
-
-/-- An input restricted to one of the three parts of the column extension. -/
-private def part {n : ℕ} (X : HermMat K (n + 1)) (k : Fin 3) : HermMat K (n + 1) :=
-  ⟨fun i j ↦ if partIndex i j = k then X.val i j else 0, by
-    apply Matrix.ext
-    intro i j
-    change star (if partIndex j i = k then X.val j i else 0) = _
-    have hh : partIndex j i = partIndex i j := by
-      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;> simp [partIndex, hi, hj]
-    by_cases hk : partIndex i j = k <;> simp [hh, hk, X.isHermitian.apply]⟩
-
-omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
-/-- The underlying matrix of a sum is the sum of the underlying matrices. -/
-private theorem sum_val {ι : Type*} [Fintype ι] {n : ℕ} (f : ι → HermMat K n) :
-    (∑ i, f i).val = ∑ i, (f i).val := map_sum (HermMat.valAddHom K n) _ _
-
-omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
-/-- The three disjoint parts sum to the original input. -/
-private theorem sum_part {n : ℕ} (X : HermMat K (n + 1)) : ∑ k, part X k = X := by
-  apply HermMat.ext
-  ext i j
-  rw [sum_val, Matrix.sum_apply]
-  simp [part]
-
-omit [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
-/-- The sum of the nine products of parts is the full Jordan product. -/
-private theorem sum_part_mul {n : ℕ} (X Y : HermMat K (n + 1)) :
-    ∑ i, ∑ j, part X i * part Y j = X * Y := by
-  apply HermMat.ext
-  have hh (Z : HermMat K (n + 1)) : (∑ i, (part Z i).val) = Z.val := by rw [← sum_val, sum_part]
-  simp only [sum_val, HermMat.mul_val, ← Finset.smul_sum, Finset.sum_add_distrib,
-    ← Finset.mul_sum, ← Finset.sum_mul, hh]
 
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
