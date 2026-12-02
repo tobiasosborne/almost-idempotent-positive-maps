@@ -95,10 +95,11 @@
 		</div>
 	</div>
 
+	<div class="caption">
+		{#each text.caption as para}<p>{@html para}</p>{/each}
+	</div>
+
 	<div class="prose">
-		<div class="caption">
-			{#each text.caption as para}<p>{@html para}</p>{/each}
-		</div>
 		<div class="section">
 			{#each text.body as para}<p>{@html para}</p>{/each}
 		</div>
@@ -129,7 +130,7 @@
 		display: grid;
 		grid-template-columns: 340px minmax(0, 1fr);
 		column-gap: var(--sp-6);
-		grid-template-areas: 'head head' 'text read' 'plate plate' 'prose prose' 'foot foot';
+		grid-template-areas: 'head head' 'text read' 'plate plate' 'cap cap' 'prose prose' 'foot foot';
 		align-content: start;
 	}
 	.head { grid-area: head; }
@@ -137,6 +138,7 @@
 	.read { grid-area: read; align-self: end; max-width: 64ch; }
 	.plate { grid-area: plate; }
 	.prose { grid-area: prose; }
+	.caption { grid-area: cap; }
 	.foot { grid-area: foot; }
 
 	.text h2 { margin: var(--sp-5) 0 var(--sp-2); }
@@ -168,10 +170,10 @@
 	.cap4 .d { font-family: var(--f-num); font-size: var(--fs-num); color: var(--green-text); }
 	.cap4 .nm { font-size: var(--fs-label); color: var(--muted-text); }
 
-	.caption { font-size: var(--fs-small); line-height: 1.45; }
-	.caption p { margin: 0 0 var(--sp-3); }
+	.caption { font-size: var(--fs-small); line-height: 1.45; max-width: none; }
+	.caption p { margin: var(--sp-4) 0 0; }
 
-	.prose { display: grid; grid-template-columns: 340px 1fr; column-gap: var(--sp-6); margin-top: var(--sp-5); border-top: var(--hair) solid var(--rule); padding-top: var(--sp-3); }
+	.prose { display: block; margin-top: var(--sp-5); border-top: var(--hair) solid var(--rule); padding-top: var(--sp-3); }
 	.prose p { margin: 0 0 var(--sp-3); break-inside: avoid; }
 	.prose .section { columns: 2; column-gap: var(--sp-6); }
 
@@ -184,12 +186,11 @@
 	.sw-reg :global(svg) { width: 100%; height: 100%; overflow: visible; }
 
 	@media screen and (max-width: 980px) {
-		.s4 { --s: 0.64; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'read' 'plate' 'prose' 'foot'; }
+		.s4 { --s: 0.64; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'read' 'plate' 'cap' 'prose' 'foot'; }
 		.read { margin-top: var(--sp-3); }
 		.row.grid, .row.flow { display: flex; flex-wrap: wrap; gap: var(--sp-3) 22px; align-items: flex-end; }
 		.rl { flex: 0 0 100%; padding-bottom: 0; flex-direction: row; gap: var(--sp-2); align-items: baseline; }
 		.spins { gap: var(--sp-3) 20px; }
-		.prose { grid-template-columns: minmax(0, 1fr); }
 		.prose .section { columns: 1; }
 		.colourbar { display: grid; gap: var(--sp-1); }
 		.colourbar .entry { white-space: normal; }
