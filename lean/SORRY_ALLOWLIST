@@ -8,8 +8,6 @@ AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
 AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Main.lean
-AlmostIdempotent/Resets/Albert.lean
-AlmostIdempotent/Resets/AlbertRotations.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/ColumnCompression/Source.lean
 AlmostIdempotent/Structure/Composition/Division.lean
