@@ -58,10 +58,12 @@ if (ALL && opt('cover')) die('--covers and --release print every cover; drop --c
 
 // ── 1. build the site ─────────────────────────────────────────────────────────────
 // A release prints "built from <commit>" on every page: that commit must be the whole source of the
-// PDF, so the tree must be clean (the PDF itself and the cover renders aside) and the site rebuilt.
+// PDF, so site/ and lean/ must be clean (the PDF itself aside) and the site rebuilt.
 if (flag('release')) {
 	if (flag('skip-build')) die('--release rebuilds the site (the slug must name the current commit); drop --skip-build');
-	const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: HERE, encoding: 'utf8' })
+	// only what the PDF is made from: site/ (words, figures, data, design) and lean/ (the recorded check)
+	const ROOT = path.resolve(HERE, '..', '..');
+	const dirty = execFileSync('git', ['status', '--porcelain', '--', 'site', 'lean'], { cwd: ROOT, encoding: 'utf8' })
 		.split('\n').filter((l) => l.trim() && !/site\/print\/twice-is-almost-once\.pdf$|design\/renders\/(pdf|critique-\d+)\//.test(l));
 	if (dirty.length) die(`--release needs a clean tree, so that "built from <commit>" is true; commit first:\n  ${dirty.join('\n  ')}`);
 }
