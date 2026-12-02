@@ -99,4 +99,41 @@ theorem Frame.norm_projection_le [∀ n, HermMat.StandardCase K n] (F : Frame K 
   have hn := mul_lt_mul_of_pos_left h (by linarith : 0 < ‖F.projection‖)
   nlinarith
 
+/-- A padded discarded matrix has zero Jordan product with every column supported on the
+initial frame, including a possible last diagonal component. -/
+theorem Frame.discard_product (F : Frame K n l) (y : HermMat K n) (hy : y.val * F.matrix = 0)
+    (Z : HermMat K (n + 1)) (hZ : principalBlockLinear Z = 0) (hv : F.Contains (columnVector Z)) :
+    sandwich (oldFrame K n).matrix y * Z = 0 := by
+  let Y := sandwich (oldFrame K n).matrix y
+  have he : Y.val * F.withLast.matrix = 0 := by
+    ext i j
+    induction i using Fin.lastCases <;> induction j using Fin.lastCases
+    all_goals try solve
+      | simp [Y, Matrix.mul_apply, Fin.sum_univ_castSucc, oldFrame_sandwich, Frame.withLast]
+    rename_i i j
+    simpa [Y, Matrix.mul_apply, Fin.sum_univ_castSucc, oldFrame_sandwich, Frame.withLast] using
+      congrFun (congrFun hy i) j
+  have hproj : Y.val * F.withLast.proj = 0 := by
+    rw [Frame.proj, ← Matrix.mul_assoc, he, Matrix.zero_mul]
+  have hfix := F.fix_blocks Z (by simp [hZ]) hv
+  apply jordan_annihilate
+  change Y.val * Z.val = 0
+  calc
+    _ = Y.val * (F.withLast.proj * Z.val * F.withLast.proj) := congrArg _ hfix.symm
+    _ = 0 := by rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hproj, zero_mul, zero_mul]
+
+/-- Every matrix fixed by the initial frame has zero product with the discarded difference. -/
+theorem Frame.discard_old (F : Frame K n l) (y : HermMat K n) (hy : y.val * F.matrix = 0)
+    (Z : HermMat K n) (hZ : F.proj * Z.val = Z.val) : y * Z = 0 := by
+  apply jordan_annihilate
+  calc
+    _ = y.val * (F.proj * Z.val) := congrArg _ hZ.symm
+    _ = 0 := by
+      rw [← Matrix.mul_assoc, Frame.proj, ← Matrix.mul_assoc, hy, Matrix.zero_mul, zero_mul]
+
+omit [Algebra ℝ K] [StarModule ℝ K] in
+/-- Each column of the initial frame is fixed by its orthogonal projection. -/
+theorem Frame.proj_idempotent (F : Frame K n l) : F.proj * F.proj = F.proj := by
+  simp [Frame.proj, Matrix.mul_assoc, ← Matrix.mul_assoc F.matrixᴴ F.matrix, F.orth]
+
 end AlmostIdempotent.N2.ColumnCompression
