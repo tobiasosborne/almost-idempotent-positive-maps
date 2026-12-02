@@ -85,3 +85,9 @@ test('exact idempotents are fixed: symmetrisation and dephasing', () => {
     assert.ok(it.converged && it.iterates.length === 1);
   }
 });
+
+test('a diverging orbit is not reported as converged: the transpose has eigenvalue −1', () => {
+  // −1 ↦ 3 + 2 = 5 ↦ −175 ↦ …: the orbit overflows, and ∞ <= tol·(1 + ∞) must not count as convergence.
+  const it = spectralIdempotentIteration(unitalQubitMap([[1, 0, 0], [0, -1, 0], [0, 0, 1]]));
+  assert.equal(it.converged, false);
+});

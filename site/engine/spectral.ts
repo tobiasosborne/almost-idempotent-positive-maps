@@ -40,8 +40,11 @@ export function spectralIdempotentIteration(phi: Superop, maxIter = 60, tol = 1e
   for (let k = 0; ; k++) {
     const res = superopFrobenius(subSuperop(composeSuperop(x, x), x));
     idempotencyResiduals.push(res);
+    // A diverging orbit overflows: then res and the norm of x are both infinite and `res <= tol·(1 + ‖x‖)`
+    // would hold as ∞ <= ∞. Divergence is never convergence, so finiteness is tested first.
+    if (!Number.isFinite(res)) return { P: x, iterates, idempotencyResiduals, converged: false };
     if (res <= tol * (1 + superopFrobenius(x))) return { P: x, iterates, idempotencyResiduals, converged: true };
-    if (k >= maxIter || !Number.isFinite(res)) return { P: x, iterates, idempotencyResiduals, converged: false };
+    if (k >= maxIter) return { P: x, iterates, idempotencyResiduals, converged: false };
     x = snapStep(x);
     iterates.push(x);
   }

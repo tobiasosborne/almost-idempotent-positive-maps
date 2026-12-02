@@ -43,6 +43,20 @@ fonts and their OFL licences are in `fonts/`. The reference screen is
 - Never use a mark colour for text: use the `-text` versions. They pass 4.5:1 on paper.
 
 ## 3. Forms
+- **3D objects.** An object that is three-dimensional is drawn in three dimensions (the owner:
+  "it *is* a ball"), and it is printed, not lit. Each solid is a flat transparent ink that
+  multiplies the paper and every ink beneath it, printed once per pixel (front faces only), with
+  no depth sorting, so overprints are commutative exactly as on the flat sheet. No shading of any
+  kind: no specular highlight, no Phong or PBR, no light-to-dark gradient, no glow, no environment
+  map, no wireframe or latitude and longitude lines. Form may come only from print means: a screen
+  (halftone dots or perforations) whose dot size or spacing encodes a computed quantity that the
+  caption states (on the ball: dot area = |z| of the surface), a flat silhouette, or a hairline
+  contour. Contours are computed analytically from the same matrices as the solids and drawn as
+  hairlines in the SVG overlay, never traced from pixels. Pink marks only where two impressions
+  disagree, obtained as a set difference, never by translucency. Inks are read from the tokens at
+  run time; shaders hold no colour. Rendering is on demand and deterministic: a given state, view
+  and t give the same image, nothing moves on its own. Every 3D figure has a 2D SVG equivalent,
+  shown without WebGL, while the 3D code loads, and in print, with its own caption.
 - **Large flat transparent forms, not meshes or wireframes.**
   - The ball is a flat cyan disc at `--a-cyan` coverage.
   - Once (Φ) is the ink outline of its image.
@@ -84,7 +98,8 @@ state must work as a still. In the film the second impression may be seen landin
 - No ticks or check marks anywhere: exactness is shown by registration and by green.
 - No huge name and no clunky display type.
 - No walls of text: at most about three short paragraphs beside a figure.
-- No AI-lab look, no gradients, no glow, no stock sphere plot, no decorative scatter.
+- No AI-lab look, no gradients, no glow, no stock sphere plot (lit, meshed or wireframe), no
+  decorative scatter.
 - No skeuomorphism (cards, paper texture, shadows, faux ledgers).
 - Legibility at 390 px: labels inside figures render at 12 px or more.
 - Every mark is a number: if it is not computed, it is not drawn.
