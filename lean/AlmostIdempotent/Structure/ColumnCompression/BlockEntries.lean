@@ -128,4 +128,13 @@ theorem old_block_mul (X Y : HermMat K (l + 1))
     simp [HermMat.mul_val, principalBlockLinear, Matrix.mul_apply, Fin.sum_univ_castSucc, hX, hY]
     rfl
 
+omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] in
+/-- A fixed anchor column in an orthonormal frame also fixes its coordinate row. -/
+theorem Frame.anchor_row (F : Frame K n l) (j : Fin l) (a : Fin n)
+    (hj : ∀ i, F.matrix i j = if i = a then 1 else 0) (v : Fin l) :
+    F.matrix a v = if v = j then 1 else 0 := by
+  have H := congrFun (congrFun F.orth j) v
+  simpa [Matrix.mul_apply, conjTranspose_apply, hj, apply_ite star, ite_mul,
+    Matrix.one_apply, eq_comm] using H
+
 end AlmostIdempotent.N2.ColumnCompression
