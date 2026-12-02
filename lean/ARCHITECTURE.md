@@ -67,8 +67,8 @@ faithfulness notes: `lean/STATEMENTS.md`.
    algebra `JBModel s` is a *reducible* iterated `Prod`/`Pi` of these, so its operations and its
    sup norm are Mathlib's product/`Pi` instances; no instance is declared on `JBModel s`.
 5. **Norms of the models.** `SpinFactor`: `|a| + ‖v‖`. `HermMat`: `jordanNorm`, the order-unit
-   norm for the cone of squares (`Jordan/Models/JordanNorm.lean`), gated by the `Prop` class
-   `HermMat.IsJBCase` (instances: ℝ, ℂ, ℍ[ℝ] any n; Octonion n = 3). The facts "this is a norm",
+   norm for the cone of squares (`Jordan/Models/JordanNorm.lean`), gated by the closed inductive
+   `Prop` class `HermMat.StandardCase` (cases: ℝ, ℂ, ℍ[ℝ] any n; Octonion n = 3). The facts "this is a norm",
    "= operator norm" (ℝ, ℂ), "= norm through the complex embedding" (ℍ) are theorems of the
    Jordan library.
 6. **Abstract JB-algebras.** For the exact theory (Peirce, frames, coordinatisation) the Jordan

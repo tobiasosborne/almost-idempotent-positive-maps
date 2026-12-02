@@ -3,8 +3,7 @@
 Updated by the orchestrator at every merge. "Proved" means kernel-checked with no `sorry` in the
 file and none in anything it imports; `#print axioms` (via `scripts/check.sh`) is the authority.
 Snapshot: 2026-12-01 evening, after the Codex quota ran out (all Astra/Sol workers stopped).
-423 Lean files, 56,180 lines; 25 files still contain `sorry` (24 real ones plus a stale word in a
-`Main.lean` docstring).
+423 Lean files, 56,180 lines; 24 files still contain `sorry`.
 
 ## Main theorems (`AlmostIdempotent/Main.lean`; the six original statements are signed off and FROZEN)
 
@@ -30,8 +29,6 @@ CHECK PASSED
   proved from the component laws and rests only on the hermitian-matrix norm laws
   (`Jordan/Models/HermMat.lean`, `Instances.lean`). Until it is sorry-free, N2/N3 in Lean say
   "close to / factors through `JBModel s`"; "genuine JB-algebra" is NOT certified.
-* `Main.lean`'s module docstring still says "All proofs here are `sorry`" (stale; left for the
-  advisor, since Main is frozen).
 
 ## Files still containing `sorry` on `main`, and the resume list
 
