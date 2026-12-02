@@ -38,24 +38,29 @@ noncomputable def lift (j : Fin n) : (Fin n → ℝ) →ₗ[ℝ] HermMat ℝ n :
   · intro u v
     apply HermMat.ext
     ext k l
-    simp [A, vecMulVec, add_mul, mul_add]
-    all_goals ring
+    simp only [A, vecMulVec]
+    simp
+    ring
   · intro t u
     apply HermMat.ext
     ext k l
-    simp [A, vecMulVec, mul_assoc]
-    all_goals ring
+    simp only [A, vecMulVec]
+    simp
+    ring
 
 /-- Rank-one matrix multiplication written with real scalar multiplication. -/
 private theorem outer_mulVec (u v w : Fin n → ℝ) :
     vecMulVec u v *ᵥ w = (v ⬝ᵥ w) • u := by
   ext j
-  simp [mulVec, dotProduct, vecMulVec, Finset.sum_mul, mul_comm, mul_left_comm]
+  simp only [mulVec, dotProduct, vecMulVec_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun i _ ↦ by ring
 
 /-- At the anchor the lift has its prescribed column. -/
 theorem lift_mulVec (j : Fin n) (u : Fin n → ℝ) :
     (lift j u).val *ᵥ Pi.single j 1 = u := by
-  simp [lift, sub_mulVec, add_mulVec, smul_mulVec, outer_mulVec]
+  change (vecMulVec u _ + vecMulVec _ u - u j • vecMulVec _ _) *ᵥ _ = u
+  rw [sub_mulVec, add_mulVec, smul_mulVec, outer_mulVec, outer_mulVec, outer_mulVec]
+  simp
 
 /-- The order-unit norm of the lift is at most three times the length of the column. -/
 theorem norm_lift_le (j : Fin n) (u : Fin n → ℝ) :
@@ -73,9 +78,15 @@ theorem norm_lift_le (j : Fin n) (u : Fin n → ℝ) :
   calc
     _ ≤ (|w j| * |u ⬝ᵥ w| + |u ⬝ᵥ w| * |w j|) + |u j| * (|w j| * |w j|) := by
       grw [abs_sub, abs_add_le]
-      simp only [abs_mul]
+      simp only [abs_mul, le_refl]
     _ ≤ _ := by
-      grw [hw, hu, hd]
-      ring_nf
+      have h0 := norm_nonneg (WithLp.toLp 2 w)
+      have h1 := norm_nonneg (WithLp.toLp 2 u)
+      have a1 : |w j| * |u ⬝ᵥ w| ≤ ‖WithLp.toLp 2 w‖ * (‖WithLp.toLp 2 u‖ * ‖WithLp.toLp 2 w‖) :=
+        mul_le_mul hw hd (abs_nonneg _) h0
+      have a3 : |u j| * (|w j| * |w j|) ≤
+          ‖WithLp.toLp 2 u‖ * (‖WithLp.toLp 2 w‖ * ‖WithLp.toLp 2 w‖) :=
+        mul_le_mul hu (mul_le_mul hw hw (abs_nonneg _) h0) (by positivity) h1
+      nlinarith [a1, a3]
 
 end AlmostIdempotent.Factorization.RealRepair

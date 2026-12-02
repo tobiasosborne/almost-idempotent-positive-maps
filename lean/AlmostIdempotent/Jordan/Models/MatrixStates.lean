@@ -49,7 +49,8 @@ theorem isSquare_iff_posSemidef (x : HermMat ℝ n) : IsSquare x ↔ x.val.PosSe
   · intro hx
     let d := diagonal (fun i ↦ Real.sqrt (x.isHermitian.eigenvalues i))
     let g := Unitary.conjStarAlgAut ℝ _ x.isHermitian.eigenvectorUnitary
-    have hd : IsSelfAdjoint d := (isHermitian_diagonal_iff.mpr fun _ ↦ IsSelfAdjoint.all _).isSelfAdjoint
+    have hd : IsSelfAdjoint d :=
+      (isHermitian_diagonal_iff.mpr fun _ ↦ IsSelfAdjoint.all _).isSelfAdjoint
     refine ⟨⟨g d, hd.map g⟩, HermMat.ext ?_⟩
     rw [square_val]
     change x.val = g d * g d
