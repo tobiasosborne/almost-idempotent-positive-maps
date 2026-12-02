@@ -73,6 +73,40 @@
 		}
 	}
 
+	// A label raised to the type floor can grow into the registration cross that ends its row (sheet
+	// 2's defects). It is moved left, clear of the cross, never onto another mark of its figure.
+	function clearCrosses(root) {
+		for (const svg of root.querySelectorAll('.pagedjs_page svg')) {
+			const crosses = [...svg.querySelectorAll('g.regcross')].map((g) => g.getBoundingClientRect());
+			if (!crosses.length) continue;
+			const vb = svg.viewBox.baseVal;
+			const k = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1;
+			const marks = [...svg.querySelectorAll('line, path, circle, rect')].filter((m) => !m.closest('g.regcross, text'));
+			// the shift each clashing label needs; a column of labels (same x) moves together, so it stays flush
+			const need = new Map(), clash = new Set();
+			const texts = [...svg.querySelectorAll('text')];
+			for (const t of texts) {
+				const r = t.getBoundingClientRect();
+				const c = crosses.find((q) => q.top < r.bottom && q.bottom > r.top && q.left < r.right + 2 && q.right > r.left);
+				if (!c) continue;
+				clash.add(t);
+				const x = t.getAttribute('x');
+				need.set(x, Math.max(need.get(x) ?? 0, r.right + 2.5 - c.left));
+			}
+			const blockedBy = (t, d) => {
+				const r = t.getBoundingClientRect(), nl = r.left - d;
+				return marks.some((m) => { const b = m.getBoundingClientRect(); return b.width < 400 && b.top < r.bottom && b.bottom > r.top && b.right > nl - 1.5 && b.left < r.left; });
+			};
+			for (const [x, d] of need) {
+				const col = texts.filter((t) => t.getAttribute('x') === x);
+				const stuck = col.find((t) => clash.has(t) && blockedBy(t, d));
+				if (stuck) { diag.warnings.push(`p. ${svg.closest('.pagedjs_page')?.dataset.pageNumber}: label “${stuck.textContent}” touches a registration cross and has no room to move`); continue; }
+				// the rest of the column follows, where it has room (a label that clears its cross anyway may stay)
+				for (const t of col) if (clash.has(t) || !blockedBy(t, d)) t.setAttribute('transform', `translate(${(-d / k).toFixed(2)} 0)`);
+			}
+		}
+	}
+
 	// Superscript characters that none of the edition's faces has (⁻ ᵀ ᵏ) would print in a system
 	// fallback font. A run of superscript characters containing one is set instead as a raised,
 	// smaller run of the ordinary characters (− T k and the digits), in the edition's own faces.
@@ -375,6 +409,7 @@
 			await document.fonts.ready;
 			await Promise.all([...document.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
 			labelFloor(document);
+			clearCrosses(document);
 			audit();
 			return {
 				pages: flow.total,

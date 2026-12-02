@@ -78,6 +78,8 @@
 .pe pre, .pe code { font-family: "PE Code", "NSMathPre", "Commissioner", monospace; }
 .pe sub.pe-inf { font-size: max(80%, 8.8px); line-height: 0; vertical-align: -.2em; }
 .pe .sheet .foot { break-inside: avoid; }
+/* a foot left with only its slug (the key moved up, the slug is furniture) prints nothing and takes no room */
+.pe .sheet > .foot:not(:has(> :not(.slug))) { display: none; }
 .pe .colourbar { font-size: 9.4px; gap: 2px var(--sp-4); }
 .pe .colourbar .entry { white-space: normal; }
 .pe .colourbar .sw { width: 18px; height: 9px; }
@@ -134,8 +136,16 @@
 /* 4 · the plate of Jordan algebras: a page of its own */
 .pe .pe-s4 .sheet .plate { break-before: page; margin-top: 0; }
 .pe .pe-s4 .sheet .caption, .pe .pe-s4 .sheet > .pe-key { break-before: avoid; break-inside: avoid; }
-.pe .pe-s4 .sheet { --s: .52; }
-.pe .pe-s4 .sheet .plate { --c: 23px !important; }
+/* the plate fills its page: one column, the octonions a row of their own under the three series,
+   their 3×3 in the n = 3 column (the screen's side column does not fit the text block) */
+.pe .pe-s4 .sheet { --s: .62; }
+.pe .pe-s4 .sheet .plate { --c: 26px !important; grid-template-columns: minmax(0, 1fr) !important; }
+.pe .pe-s4 .sheet .plate .apart {
+	display: grid; grid-template-columns: 84px calc(1 * var(--c)) calc(2 * var(--c)) calc(3 * var(--c)); column-gap: 9px; align-items: end;
+	border-left: 0; border-top: var(--hair) solid var(--ink); padding: 2.5mm 0 2mm; margin: 0; justify-content: start;
+}
+.pe .pe-s4 .sheet .plate .apart .rl { grid-column: 1; grid-row: 1; align-self: end; padding-bottom: 1.9em; }
+.pe .pe-s4 .sheet .plate .apart .mem { grid-column: 4; grid-row: 1; }
 .pe .pe-s4 .sheet .plate .row { padding: 2.5mm 0 2mm; }
 .pe .pe-s4 .sheet .plate .row.grid { grid-template-columns: 84px calc(1 * var(--c)) calc(2 * var(--c)) calc(3 * var(--c)) calc(4 * var(--c)) calc(5 * var(--c)); column-gap: 9px; }
 .pe .pe-s4 .sheet .plate .row.flow { grid-template-columns: 84px minmax(0, 1fr); column-gap: 9px; }
@@ -145,8 +155,10 @@
 .pe .pe-s4 .sheet .plate .cap4 .nm { font-size: 9px; }
 
 /* 5 · the named states of the cut */
-.pe .pe-s5 .sheet .multiples .mu + .mu { margin-top: var(--sp-5); }
-.pe .pe-s5 .sheet .multiples .mu:nth-child(2) { break-before: page; }
+/* two matrices to a row, at half the measure: wide enough that the entries, at the type floor, keep to their cells */
+.pe .pe-s5 .sheet .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6mm 8mm !important; }
+.pe .pe-s5 .sheet .multiples .mu { break-inside: avoid; }
+.pe .pe-s5 .sheet .multiples .mu .label { break-after: avoid; }
 
 /* 6 · the ruler of 1,111 decades on a page of its own (the narrow form, 50 decades a row) */
 .pe .pe-s6 .sheet .ruler { break-before: page; break-after: page; }
