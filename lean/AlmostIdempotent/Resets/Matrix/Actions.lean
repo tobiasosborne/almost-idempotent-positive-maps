@@ -27,12 +27,29 @@ open Matrix
 
 namespace AlmostIdempotent.N2
 
-/-- Conjugations by unitary matrices, including orthogonals in the real case
-(t2-reset-bijective 3–4). -/
-def matrixActions (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
-    (n : ℕ) [HermMat.StandardCase K n] : Set (HermMat K n ≃ₗ[ℝ] HermMat K n) :=
-  {g | ∃ U : Matrix (Fin n) (Fin n) K, U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧
-    ∀ x, (g x).val = U * x.val * U.conjTranspose}
+/-- Unitary conjugations form a subgroup of the real-linear automorphisms. -/
+def matrixActionGroup (K : Type) [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
+    (n : ℕ) [HermMat.StandardCase K n] : Subgroup (HermMat K n ≃ₗ[ℝ] HermMat K n) where
+  carrier := {g | ∃ U : Matrix (Fin n) (Fin n) K,
+    U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧
+      ∀ x, (g x).val = U * x.val * U.conjTranspose}
+  one_mem' := ⟨1, by simp, by simp, by simp⟩
+  mul_mem' := by
+    rintro g h ⟨U, hU, hU', hg⟩ ⟨V, hV, hV', hh⟩
+    refine ⟨U * V, ?_, ?_, fun x ↦ ?_⟩
+    · rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc V, hV, one_mul, hU]
+    · rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc U.conjTranspose, hU',
+        one_mul, hV']
+    · change (g (h x)).val = _
+      rw [hg, hh, Matrix.conjTranspose_mul]
+      simp only [Matrix.mul_assoc]
+  inv_mem' := by
+    rintro g ⟨U, hU, hU', hg⟩
+    refine ⟨U.conjTranspose, by simpa using hU', by simpa using hU, fun x ↦ ?_⟩
+    obtain ⟨z, rfl⟩ := g.surjective x
+    change (g.symm (g z)).val = _
+    rw [g.symm_apply_apply, hg, Matrix.conjTranspose_conjTranspose, ← Matrix.mul_assoc,
+      ← Matrix.mul_assoc, hU', one_mul, Matrix.mul_assoc, hU', mul_one]
 
 /-- The real group appearing in the averaging statement. -/
 def specialOrthogonalActions (n : ℕ) : Set (HermMat ℝ n ≃ₗ[ℝ] HermMat ℝ n) :=
