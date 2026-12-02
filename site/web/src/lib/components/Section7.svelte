@@ -45,7 +45,7 @@
 </script>
 
 <section class="sheet s7" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks eta={r.defectHermitian.value} symbol="defect on hermitian inputs" />
+	<RegMarks eta={r.defectHermitian.value} symbol="hermitian defect" />
 	<header class="head">
 		<SheetHead name={s1label('sheetName')} of={s1label('sheetOf', { n: String(n), N: String(N) })} />
 		<Readout items={readoutLine(r)} />

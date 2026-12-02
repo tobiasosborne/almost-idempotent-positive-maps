@@ -6,15 +6,13 @@ A positive map may reverse the order of a product. The product that survives is 
 
 ## Body
 
-For completely positive maps, Kitaev worked with the ordinary matrix product. For a map that is only positive, the general tool is Kadison's inequality, Φ(a)² ≤ Φ(a²) for every hermitian a. It controls squares, not products of two different observables.
+For completely positive maps, Kitaev worked with the ordinary matrix product. For a map that is only positive, the general tool is Kadison's inequality, Φ(a)² ≤ Φ(a²) for every hermitian a, which controls squares but not products of two different matrices. The transpose shows why: it is positive, and it turns ab into bᵀaᵀ, the product in the opposite order.
 
-The transpose shows why. It is positive, and it turns ab into bᵀaᵀ, the product in the opposite order. The symmetrised product a∘b = (ab + ba)/2 does not care about order, and it turns hermitian matrices into hermitian matrices. Its rules are commutativity, a∘b = b∘a, and the Jordan identity ((a∘a)∘b)∘a = (a∘a)∘(b∘a), a weak form of associativity. A real space of hermitian matrices closed under ∘ is a Jordan algebra.
-
-The matrices kept by P in the qubit example, a·1 + xX + yY, form one: X∘Y = 0 and X∘X = Y∘Y = 1 stay inside, while XY = iZ leaves.
+The Jordan product is commutative and satisfies the Jordan identity ((a∘a)∘b)∘a = (a∘a)∘(b∘a), a weak form of associativity. A real space of hermitian matrices closed under ∘ is a Jordan algebra. In the qubit example the matrices P keeps, t·1 + xX + yY, form one: X∘Y = 0 stays inside, while XY = iZ leaves.
 
 ## Caption
 
-The 2×2 matrix ab printed twice, entry by entry: ab outlined in black, ba = (ab)† in pink. Each cell is the complex plane around its cross at 0. Green where the two agree, centred on a∘b; pink where they do not, as wide as the commutator ab − ba. Holes are 0.1 apart.
+The 2×2 matrix ab printed twice, entry by entry: ab outlined in black, ba = (ab)† in pink, each cell the complex plane around its cross at 0. Green is where the two agree, centred on a∘b; the pink is as wide as the commutator ab − ba. Holes are 0.1 apart.
 
 ## Key
 

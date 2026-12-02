@@ -2,15 +2,13 @@
 
 ## Lead
 
-Three theorems and a lower bound, each with an explicit constant that does not depend on the dimension. The first applies at moderate η; the other two only at values of η so small that their constants are not yet useful.
+Three theorems and a lower bound, each with an explicit constant that does not depend on the dimension. The first applies at moderate η; the other two only at values of η far too small to be of practical use.
 
 ## Body
 
-The true error of the worked example is 0, since the matrices P keeps form an exact Jordan algebra.
+Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated; the constants and thresholds are honest bounds, far from the best possible.
 
-Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated. The constants are honest bounds, far from the best possible, and of no use yet for any computation.
-
-The lower bound shows that the third theorem has the right rate: no factorisation has errors smaller than an eighth of the defect.
+The lower bound shows that the third theorem has the right rate: however Φ is factored through a Jordan algebra by positive unital maps, one of the two errors is at least η/8.
 
 ## Statements
 
@@ -33,7 +31,7 @@ where C = 3·10⁶⁹·(5 + 485·4096·10⁷), about 6·10⁸². Positive means:
 
 ## Caption
 
-A ruler in powers of ten, one hole per decade, {holes} holes, from 485 at the top left down to 10⁻¹¹⁰⁸ at the bottom right. Yellow marks where each theorem applies: the first from 1/16 down, almost the whole ruler; the second and the third only at the end of the last row. The black ring is the reader's η; pink rings are the bounds at that η.
+A ruler in powers of ten, one hole per decade: {holes} holes, from 485 at the top left down to 10⁻¹¹⁰⁸ at the bottom right. Yellow marks where each theorem applies: the first along almost the whole ruler, the second and the third only at the end of the last row. The black ring is the reader's η; pink rings are the bounds at that η.
 
 ## Key
 
@@ -41,8 +39,8 @@ How to read: near-black, the ruler, the reader's η, and all text; yellow, where
 
 ## Readouts
 
-- `first`: `Here the first theorem's bounds are below 1: they say something.`
-- `firstVacuous`: `Here the first theorem applies, but 485η is above 1, so its bound says nothing. It bites only below η = 1/485.`
+- `first`: `Here the first theorem applies and 485η is below 1: its bound says something.`
+- `firstVacuous`: `Here the first theorem applies, but 485η is at least 1, so its bound says nothing. It bites only below η = 1/485.`
 - `firstOut`: `Above η = 1/16 the first theorem does not apply.`
 
 ## Readout line

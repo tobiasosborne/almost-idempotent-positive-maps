@@ -34,7 +34,7 @@ The script downloads the pinned version of Mathlib, Lean's mathematics library, 
 
 and otherwise a line beginning `NOT VERIFIED:` that says what failed. Every file of this project is checked by Lean's kernel on your machine; beyond that, what is trusted is Lean's small core, these three axioms and Mathlib, whose prebuilt files are downloaded from Mathlib's official build rather than rechecked.
 
-We ran this in fresh clones on 2 December 2026, on a laptop with 12 cores and 30 GB of memory that already had Lean installed: about 1 minute of download and 15 to 20 minutes of building, after which the clone took 8.5 GB of disk, plus 0.46 GB of downloaded Mathlib files in Mathlib's cache folder (by default `~/.cache/mathlib`). The Lean and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`. The project's own gate, `lean/scripts/check.sh`, applies the same checks on the project's machine set-up.
+This was run in fresh clones on 2 December 2026, on a laptop with 12 cores and 30 GB of memory that already had Lean installed: about 1 minute of download and 15 to 20 minutes of building, after which the clone took 8.5 GB of disk, plus 0.46 GB of downloaded Mathlib files in Mathlib's cache folder (by default `~/.cache/mathlib`). The Lean and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`. The project's own gate, `lean/scripts/check.sh`, applies the same checks on the project's machine set-up.
 
 ## Design
 

@@ -10,21 +10,21 @@ An AI model that had not written the formal statements compared them with the in
 
 ## Body
 
-A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. We used Lean 4 with its library Mathlib. The classical theorems used were proved in Lean, not assumed.
+A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. This one is Lean 4, with its library Mathlib. The classical theorems used were proved in Lean, not assumed.
 
 Not formalised: that the first theorem's rate η cannot be improved (proved on paper only); that the second counterexample family is entanglement breaking, meaning that on half of an entangled pair it leaves an unentangled state (not needed); Adams's theorem on vector fields on spheres (not used).
 
 ## Caption
 
-The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie to its left; the {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
+The proof map: the {lemmas} lemmas of the written proof, each joined to the lemmas it uses, which lie to its left. The {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
 
 ## Caption tall
 
-The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie above it; the {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list, joined to the lemmas Main.lean cites for them. Dead ends lie in the quieter columns.
+The proof map: the {lemmas} lemmas of the written proof, each joined to the lemmas it uses, which lie above it. The {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list and joined to the lemmas Main.lean cites for them.
 
 ## Key
 
-How to read: square, ink and green in register, a theorem proved in Lean from the three axioms; disc, ink and green in register, a lemma named by a Lean docstring or the formalisation's architecture table, so part of it, not necessarily all, is formalised; ink ring alone, proved on paper and reviewed, named by no Lean file; thin ring, not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps.
+How to read: square, a theorem proved in Lean from the three axioms; disc, a lemma named by a Lean docstring or the formalisation's architecture table, so part of it, not necessarily all, is formalised; ink ring alone, proved on paper and reviewed, named by no Lean file; thin ring, not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps.
 
 ## Labels
 

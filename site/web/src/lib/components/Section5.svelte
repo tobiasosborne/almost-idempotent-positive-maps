@@ -236,7 +236,7 @@
 	.pad { width: 240px; cursor: grab; touch-action: none; }
 	.presets { margin: 0 0 var(--sp-4); }
 	.read :global(p) { margin: 0 0 var(--sp-2); }
-	.prose .section { columns: 2; column-gap: var(--sp-6); }
+	.prose .section { columns: auto; }
 	.multiples { display: none; }
 	@media screen and (max-width: 980px) {
 		.s5 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'fig' 'prose' 'foot'; }

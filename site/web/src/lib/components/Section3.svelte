@@ -220,7 +220,7 @@
 	.toggle[aria-pressed='true'] circle { fill: var(--paper); }
 	.toggle:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
 	.read { margin: 0; }
-	.prose .section { columns: 2; column-gap: var(--sp-6); }
+	.prose .section { columns: auto; }
 	.multiples { display: none; }
 	@media screen and (max-width: 980px) {
 		.s3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'fig' 'prose' 'foot'; }
