@@ -49,4 +49,45 @@ theorem sum_table_eq (B : ScalarBasis K k) (L : HermMat K (l + 1) →ₗ[ℝ] A)
   simp_rw [he]
   simpa only [map_sum, map_smul, B.coord_double] using H
 
+variable [FiniteDimensional ℝ A] {m : Product A} {e : A} {h : ℝ} {r : ℕ} {d : Diagonal m e h r}
+variable [∀ n, HermMat.StandardCase K n] (D : AdaptedColumn d K)
+
+attribute [local instance 2000] NormedAddCommGroup.toNorm
+
+/-- Two old entries have their prescribed ambient product residual in every source frame. -/
+theorem old_pair (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (F : Frame K D.n l) (B : ScalarBasis K k)
+    (V : Entry l k → A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then (D.link : A) else D.raw re (sandwich F.withLast.matrix (B.entry u)))
+    (a b : Entry l k) (ha : a.val.2.1.val < l) (hb : b.val.2.1.val < l) :
+    ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h := by
+  let L := (D.raw re).comp (sandwich F.withLast.matrix)
+  let old := (sandwich F.matrix).comp (principalBlockLinear (K := K) (n := l))
+  obtain ⟨hlast, hp⟩ := old_block_mul _ _ (B.old_last a ha) (B.old_last b hb)
+  have he (X : HermMat K (l + 1)) (hX : ∀ i, X.val i (Fin.last l) = 0) :
+      L X = D.old (old X) := by
+    change D.raw re (sandwich _ X) = _
+    rw [raw_framed_block D re F _ (fun i ↦ hX i.castSucc), hX, map_zero, zero_smul, add_zero]
+    rfl
+  have ev (u : Entry l k) (hu : u.val.2.1.val < l) : V u = D.old (old (B.entry u)) := by
+    rw [hv, ite_eq_right (by rintro ⟨_, h, _⟩; omega)]
+    exact he _ (B.old_last u hu)
+  have hn (u : Entry l k) : ‖old (B.entry u)‖ ≤ 1 := by
+    have hc : ‖principalBlockLinear (B.entry u)‖ ≤ ‖B.entry u‖ :=
+      norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective _)
+    exact (F.norm_sandwich_le re hr _).trans (hc.trans (B.norm_entry_le u))
+  have hs := sum_table_eq B L V (D.link : A) hv a b (by
+    intro u _ hu _
+    rw [← B.coord_double, ScalarBasis.coord, HermMat.smul_val, Matrix.smul_apply]
+    rw [show u.val.2.1 = Fin.last l from Fin.ext hu, hlast, smul_zero, map_zero, map_zero])
+  have hmul : old (B.entry a * B.entry b) = old (B.entry a) * old (B.entry b) := by
+    change sandwich F.matrix (principalBlockLinear _) = _
+    rw [hp, F.sandwich_mul]
+    rfl
+  rw [pairError, hs, ev a ha, ev b hb, he _ hlast, hmul, ← smul_sub, norm_smul]
+  have hs₀ := (anchorBounds d).nonneg
+  grw [D.old_product, hn, hn]
+  norm_num [relatorBound]
+  linarith [(anchorBounds d).nonneg]
+
 end AlmostIdempotent.N2.ColumnCompression
