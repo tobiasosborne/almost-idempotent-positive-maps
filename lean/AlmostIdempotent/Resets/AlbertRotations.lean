@@ -13,6 +13,12 @@ public import AlmostIdempotent.Resets.AlbertRotations.Flow
 # Bounded generation of the Albert automorphism group (t2-albert-reset-structural 1–4)
 
 The factors are ordered exponentials of individual inner derivations.
+
+## Implementation notes
+
+Transport the frame first, then lift pairs of hyperplane reflections on the first
+edge and correct the common sign on the remaining edges. Diagonalization uses the
+first variation of a weighted trace at its maximum on the compact orbit.
 -/
 
 @[expose] public section
@@ -38,6 +44,21 @@ noncomputable def Rotation.equiv (m : Product Albert) (r : Rotation) : Albert �
   let := albertFinite
   albertFlowEquiv (LinearMap.toContinuousLinearMap (m r.a * m r.b - m r.b * m r.a)) r.angle
 
+/-- The rotation exponential can be computed with the canonical continuous product. -/
+theorem Rotation.equiv_apply (m : Product Albert) (hm : ∀ a b, m a b = a * b) (r : Rotation)
+    (x : Albert) : r.equiv m x = NormedSpace.exp (r.angle • (albertProduct r.a * albertProduct r.b -
+      albertProduct r.b * albertProduct r.a)) x := by
+  let := albertFinite
+  have e : LinearMap.toContinuousLinearMap (m r.a * m r.b - m r.b * m r.a) =
+      albertProduct r.a * albertProduct r.b - albertProduct r.b * albertProduct r.a := by
+    ext z : 1
+    change m r.a (m r.b z) - m r.b (m r.a z) =
+      albertProduct r.a (albertProduct r.b z) - albertProduct r.b (albertProduct r.a z)
+    simp only [hm, albertProduct_apply]
+  change NormedSpace.exp (r.angle • LinearMap.toContinuousLinearMap
+    (m r.a * m r.b - m r.b * m r.a)) x = _
+  rw [e]
+
 /-- Each commutator exponential preserves the Jordan product. -/
 theorem Rotation.equiv_mul (m : Product Albert) (hm : ∀ x y, m x y = x * y) (r : Rotation)
     (x y : Albert) : r.equiv m (x * y) = r.equiv m x * r.equiv m y := by
@@ -53,6 +74,13 @@ theorem Rotation.equiv_mul (m : Product Albert) (hm : ∀ x y, m x y = x * y) (r
 private def HasRotationWord (m : Product Albert) (g : Albert ≃ₗ[ℝ] Albert) (c : ℝ) :=
   ∃ L : List Rotation, (L.map (fun r ↦ |r.angle| * ‖r.a‖ * ‖r.b‖)).sum ≤ c ∧
     ∀ x, (L.map (Rotation.op m)).prod x = g x
+
+/-- One elementary rotation realizes its own linear equivalence at its declared cost. -/
+private theorem HasRotationWord.single (m : Product Albert) (r : Rotation) {c : ℝ}
+    (hc : |r.angle| * ‖r.a‖ * ‖r.b‖ ≤ c) : HasRotationWord m (r.equiv m) c := by
+  refine ⟨[r], by simpa using hc, fun x ↦ ?_⟩
+  change (r.op m * 1) x = r.equiv m x
+  simpa only [mul_one] using (show r.op m x = r.equiv m x from rfl)
 
 /-- Concatenation of words composes their actions and adds their costs. -/
 private theorem HasRotationWord.trans {m : Product Albert} {f g : Albert ≃ₗ[ℝ] Albert} {c d : ℝ}

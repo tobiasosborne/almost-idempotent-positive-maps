@@ -34,7 +34,6 @@ AlmostIdempotent/Inputs/McCrimmon.lean
 AlmostIdempotent/Jordan/Models/HermMat.lean
 AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Main.lean
-AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
 AlmostIdempotent/Resets/Averaging.lean
 AlmostIdempotent/Resets/Bijective.lean
