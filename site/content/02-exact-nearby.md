@@ -2,45 +2,41 @@
 
 ## Lead
 
-Close to an almost-idempotent map lies an exactly idempotent one, P. It is built from Φ by a formula that moves each eigenvalue near 1 exactly to 1 and each eigenvalue near 0 exactly to 0.
+Near an almost-idempotent map lies an exact idempotent P, built by snapping each eigenvalue near 1 to 1 and each near 0 to 0.
 
 ## Body
 
-An exactly idempotent map has no eigenvalues other than 0 and 1. An almost-idempotent map has eigenvalues close to them. In the worked example, Φ has eigenvalue 1 on the identity and on the Pauli matrices X and Y, and a small eigenvalue δ on Z.
+An exact idempotent has eigenvalues only at 0 and 1; an almost-idempotent map has them nearby. Kitaev's power-series formula P = ½[I + (2Φ − I)(I − 4(Φ − Φ²))^(−1/2)] works whenever η < 1/4.
 
-The formula, taken from Kitaev's paper, is P = ½[I + (2Φ − I)(I − 4(Φ − Φ²))^(−1/2)], with the inverse square root expanded as a power series. It works whenever η is below 1/4. In the worked example, P keeps 1, X and Y and sends Z to 0: it flattens the ball exactly onto the disc.
-
-The first theorem says that P differs from Φ by at most 4η on hermitian matrices whenever η ≤ 1/16.
-
-P is exactly idempotent but need not be positive.
+Whenever η ≤ 1/16, the first theorem gives ‖P − Φ‖ ≤ 4η on hermitian matrices. P is exactly idempotent, but need not be positive (see *slanted eigenvectors*).
 
 ## Caption
 
-Each row applies x ↦ 3x² − 2x³ to the row above, starting from Φ. On the line, black rings are the eigenvalues of that impression and pink bars their distance from 0 or 1; on the ruler, one hole per decade, the pink ring is the farthest of them. The last row, in green, is P: exactly on 0 and 1, its registration cross in register.
+Each row applies x ↦ 3x² − 2x³ to the row above. Pink bars measure distance from 0 or 1; the green last row is exact P.
 
 ## Key
 
-How to read: near-black, Φ, each impression, and all text; pink, what still separates an impression from P, and every error; green, exact: P; cyan, the ball before the map; yellow, where the first theorem applies; the offset between the black and pink registration marks is the defect of the impression in that row.
+How to read: near-black, Φ, each step and text; pink, distance to P and errors; green, exact P; cyan, initial ball; yellow, first theorem applies; offset crosses show each row's defect.
 
 ## Readouts
 
-- `aboveThreshold`: `η = {eta} is above 1/16. P still exists, because η is below 1/4, but the first theorem makes no claim about its distance from Φ.`
-- `formulaFails`: `An eigenvalue is ½, as close to 1 as to 0: η = {eta}, and the formula is undefined.`
-- `quarter`: `η = {eta} is not below 1/4, where the formula is not claimed to work; the iteration still finds an exact P, at distance {dist} from Φ.`
-- `phiNotPositive`: `Φ is not positive at these eigenvalues, so no theorem on this page applies to it. P exists and differs from Φ by {dist}.`
-- `pNotPositive`: `P is exactly idempotent but not positive: it sends part of the ball outside itself, by {by}.`
+- `aboveThreshold`: `η = {eta} > 1/16: P exists (η < 1/4), but the first theorem makes no distance claim.`
+- `formulaFails`: `An eigenvalue is ½ (η = {eta}): midway between 0 and 1, so the formula is undefined.`
+- `quarter`: `η = {eta} ≥ 1/4: outside the series's guaranteed range, though the iteration still finds exact P at distance {dist}.`
+- `phiNotPositive`: `Φ is not positive here, so no theorem applies; P still exists at distance {dist}.`
+- `pNotPositive`: `P is exact but not positive: it pushes part of the ball outside by {by}.`
 
 ## Readout line
 
 - `eta`: `η = ‖Φ² − Φ‖`
-- `range`: `range of the theorem, η ≤ 1/16`
+- `range`: `theorem range, η ≤ 1/16`
 - `inside`: `inside`
 - `outside`: `outside`
-- `dist`: `‖Φ − P‖ on hermitian inputs, at most 4η`
+- `dist`: `‖Φ − P‖ (hermitian), ≤ 4η`
 - `undefined`: `no P`
-- `steps`: `steps of 3x² − 2x³ to P`
-- `series`: `series and iteration differ by`
-- `notSummed`: `series not summed`
+- `steps`: `steps of 3x² − 2x³`
+- `series`: `series vs iteration`
+- `notSummed`: `not summed`
 - `phiPos`: `Φ positive`
 - `pPos`: `P positive`
 - `yes`: `yes`
@@ -48,17 +44,17 @@ How to read: near-black, Φ, each impression, and all text; pink, what still sep
 
 ## Labels
 
-- `linTitle`: `eigenvalues, on a line from 0 to 1`
+- `linTitle`: `eigenvalues, 0 to 1`
 - `decTitle`: `farthest eigenvalue from 0 or 1, one hole per decade`
 - `defectTitle`: `defect`
 - `rowPhi`: `Φ`
 - `rowP`: `P`
 - `gap`: `… {n} more steps …`
-- `noLimit`: `no limit: an eigenvalue ½ stays at ½`
-- `snapTitle`: `the snap: each row is one more impression`
-- `dragHint`: `Drag a black ring in the first row to move an eigenvalue of Φ.`
+- `noLimit`: `no limit: ½ stays at ½`
+- `snapTitle`: `the snap: one step per row`
+- `dragHint`: `Drag a top-row ring to move an eigenvalue of Φ.`
 - `eigenName`: `eigenvalue {i} of Φ`
-- `galleryCaption`: `Seven maps from the side, x across and z up: cyan is the ball, the black outline its image under Φ, green its image under P, pink between the two; green rings mark where P leaves the ball. The pressed one follows the rings above. Press one to set it.`
+- `galleryCaption`: `Seven maps, side view (x across, z up); green rings mark where P leaves the ball. Press one to load; the active one tracks above.`
 - `presetWorked`: `the worked example`
 - `presetPlane`: `three eigenvalues off 0 and 1`
 - `presetLine`: `near complete dephasing`

@@ -2,85 +2,83 @@
 
 ## Lead
 
-A map is idempotent when applying it twice gives the same as applying it once. The map here comes close: the second application changes almost nothing.
+A map is idempotent when applying it twice equals applying it once; here the second step changes almost nothing.
 
 ## Body
 
-A qubit state is a point (x, y, z) in a ball, its Bloch vector. The map Φ keeps x and y and multiplies z by a number δ between 0 and 1: it presses the ball towards the disc z = 0.
+A qubit state is a Bloch vector (x, y, z) along Pauli matrices X, Y, Z; Φ scales z by δ. Positive maps send positive matrices (hermitian, A† = A, eigenvalues ≥ 0) to positive ones — here keeping the ball inside itself; unital maps fix the identity.
 
-It is positive: it sends positive matrices (hermitian, no negative eigenvalues) to positive matrices; here, it keeps the ball inside itself. It is unital: it leaves the identity matrix unchanged. It is not completely positive: applied to one half of an entangled pair, it can produce something that is not a state, so it is not a quantum channel.
-
-Applied twice, Φ multiplies z by δ². The defect η is the largest change the second application makes to any matrix of norm at most 1, the norm being the largest singular value. Here η = δ(1 − δ); in the worked example, δ = 0.06 and η = 0.0564.
+For δ < 1, Φ fails positivity on half of an entangled pair: not completely positive (not a quantum channel). The defect η = ‖Φ² − Φ‖ is the largest difference between Φ² and Φ on matrices of norm (largest singular value) ≤ 1; here η = δ(1 − δ).
 
 ## Caption
 
-The ball of qubit states. Cyan is the ball before the map; the near-black outline is the ball after Φ once, pressed to height δ; the pink hairline is the ball after Φ twice, pressed to height δ². Pink fills only where once and twice disagree, green is the exact idempotent P, and the corner marks are offset by η.
+The Bloch ball: cyan before Φ, near-black after Φ, pink where Φ and Φ² disagree, green for exact P.
 
 ## Key
 
-How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies.
+How to read: near-black, Φ once and text; pink, Φ² and errors; green, exact P; cyan, initial ball; pink over cyan, error inside the ball; yellow, first theorem applies.
 
 ## Readouts
 
-- `delta`: `δ = {delta}. Once, the ball is pressed to height {delta}. Twice, to {delta2}.`
+- `delta`: `δ = {delta}: height {delta} once, {delta2} twice.`
 - `defect`: `Defect η = δ(1 − δ) = {eta}.`
-- `point`: `The point ({x}, {y}, {z}) goes to ({x1}, {y1}, {z1}) after one application and to ({x2}, {y2}, {z2}) after two. The second application moves it by {gap}.`
-- `inRange`: `η = {eta} is at most 1/16: the first theorem applies.`
-- `outOfRange`: `η is above 1/16: the first theorem says nothing about this map.`
-- `presetWorked`: `The worked example: δ = 0.06, η = 0.0564. Positive, unital, not completely positive.`
-- `presetSymmetrisation`: `Symmetrisation, X ↦ (X + Xᵀ)/2, flattens the ball onto the plane y = 0 and is exactly idempotent. What it keeps are the real symmetric matrices.`
-- `presetTranspose`: `The transpose, X ↦ Xᵀ, reflects the ball in the plane y = 0. It is not almost idempotent: applied twice it gives back the identity, so η = 2, and nothing on this page applies to it.`
-- `exactFlat`: `The exact idempotent P nearby flattens the ball onto the disc z = 0.`
-- `exactIdentity`: `The exact idempotent P nearby is the identity: it leaves the ball as it is.`
-- `exactNoClaim`: `P still exists, because η is below 1/4, but the first theorem makes no claim about its distance from Φ.`
-- `exactUndefined`: `At δ = {delta}, η = 1/4: the eigenvalue δ is as close to 1 as to 0, and P is not defined.`
-- `exactItself`: `Here Φ is itself idempotent: the two impressions register exactly, and P = Φ.`
-- `jordanWeak`: `The theorem also says that what P keeps multiplies like a Jordan algebra up to 485η = {bound}. At this η that says nothing. The true error, computed, is {err}.`
-- `jordanBites`: `The theorem also says that what P keeps multiplies like a Jordan algebra up to 485η = {bound}. The true error, computed, is {err}.`
+- `point`: `({x}, {y}, {z}) → ({x1}, {y1}, {z1}) once, ({x2}, {y2}, {z2}) twice; step {gap}.`
+- `inRange`: `η = {eta} ≤ 1/16: the first theorem applies.`
+- `outOfRange`: `η > 1/16: the first theorem makes no claim.`
+- `presetWorked`: `Worked example: δ = 0.06, η = 0.0564; positive, unital, not completely positive.`
+- `presetSymmetrisation`: `Symmetrisation, X ↦ (X + Xᵀ)/2, projects onto y = 0: exact (η = 0), keeping real symmetric matrices.`
+- `presetTranspose`: `Transpose, X ↦ Xᵀ, reflects in y = 0. Not idempotent: applied twice it is the identity, so η = 2 and nothing here applies.`
+- `exactFlat`: `Nearby exact P flattens the ball to z = 0.`
+- `exactIdentity`: `Nearby exact P is the identity.`
+- `exactNoClaim`: `P exists (η < 1/4), but the first theorem makes no distance claim above 1/16.`
+- `exactUndefined`: `At δ = {delta}, η = 1/4: the eigenvalue sits midway between 0 and 1, so P is undefined.`
+- `exactItself`: `Φ is already idempotent (η = 0): both impressions register and P = Φ.`
+- `jordanWeak`: `First theorem's algebra bound (sheet 3): 485η = {bound} — says nothing at this η; true error {err}.`
+- `jordanBites`: `First theorem's algebra bound (sheet 3): 485η = {bound}; true error {err}.`
 
 ## Readout line
 
-- `delta`: `Φ multiplies (x, y, z) by`
+- `delta`: `Φ scales (x, y, z) by`
 - `delta2`: `twice, by`
 - `eta`: `η = ‖Φ² − Φ‖`
-- `range`: `range of the theorem, η ≤ 1/16`
+- `range`: `theorem range, η ≤ 1/16`
 - `inside`: `inside`
 - `outside`: `outside`
-- `dist`: `‖Φ − P‖, at most 4η`
+- `dist`: `‖Φ − P‖ (hermitian), ≤ 4η`
 - `undefined`: `no P`
 - `bound`: `bound 485η`
 - `rangeError`: `error of what P keeps`
-- `cp`: `completely positive (Choi test)`
+- `cp`: `completely positive`
 - `yes`: `yes`
 - `no`: `no`
 
 ## Labels
 
 - `stripLabel`: `δ, how hard the ball is pressed`
-- `stripKey`: `yellow: η ≤ 1/16, the theorem applies`
+- `stripKey`: `yellow: η ≤ 1/16, theorem applies`
 - `presets`: `Presets`
 - `presetWorkedName`: `the worked example`
 - `presetPName`: `P itself, δ = 0`
 - `presetIdentityName`: `the identity, δ = 1`
 - `presetSymName`: `symmetrisation`
 - `presetTransposeName`: `the transpose`
-- `otherMaps`: `Other maps, not on the strip:`
-- `trueTitle`: `the ball, from the side, to scale`
+- `otherMaps`: `Other maps:`
+- `trueTitle`: `the ball, side view, to scale`
 - `ballTitle`: `the ball, to scale`
-- `ballCaptionPerforation`: `Holes in the cyan are {step} apart in x and y, punched through the ball along z, so they lie flat where the surface faces up. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
-- `ballCaptionHalftone`: `Each cyan dot covers the fraction |z| of its cell: the height of the ball's surface there. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
-- `ballCaptionLattice`: `The dots sit on the surface, about 0.1 apart along circles of latitude; each covers the fraction |z| of its patch, the height there. Pink dots are the same dots after Φ twice. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
-- `ballCaptionRows`: `The dots sit on the surface in rows at heights 0.1 apart, 0.1 apart along each row. Pink dots are the same dots after Φ twice. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
-- `ballCaptionFlat`: `Flat transparent inks; the outlines are computed, not traced. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
-- `ballCaptionSide`: `Seen from the side, x across and {axis} up. Holes in the cyan are {step} apart; the thin cyan frame, where drawn, is the window shown at right.`
+- `ballCaptionPerforation`: `Cyan holes {step} apart in x, y, punched along z. Drag ball to turn, ring to move point.`
+- `ballCaptionHalftone`: `Each cyan dot covers |z| of its cell (surface height). Drag ball to turn, ring to move point.`
+- `ballCaptionLattice`: `Surface dots ~0.1 apart on latitude circles, area |z|; pink dots after Φ². Drag ball or point.`
+- `ballCaptionRows`: `Surface dots 0.1 apart (height and spacing); pink after Φ². Drag ball or point.`
+- `ballCaptionFlat`: `Flat transparent inks; outlines computed, not traced. Drag ball to turn, ring to move point.`
+- `ballCaptionSide`: `Side view, x across, {axis} up. Cyan holes {step} apart; thin cyan frame is the window at right.`
 - `ballLabel`: `The ball, in three dimensions. Arrow keys turn it; Shift with arrow keys moves the point.`
-- `trueCaptionNoWindow`: `Holes in the cyan are {step} apart. Drag to move the point.`
-- `trueCaption`: `Holes in the cyan are {step} apart. The thin cyan frame is the window shown at right. Drag to move the point.`
-- `magTitle`: `from the side, x across and {axis} up, heights ×{K}`
-- `magTitleTrue`: `from the side, x across and {axis} up, to scale`
-- `magCaption`: `Heights stretched {K} times, widths not. The cyan hairline is the part of the ball inside the window. Holes in the pink are {step} apart across and {pitch} apart in height.`
-- `magCaptionTrue`: `Drawn to scale. Holes in the pink are {step} apart.`
-- `sixCaption`: `Six values of δ, from the side, all at heights ×{K}. Holes are {step} apart across and {pitch} apart in height. Press one to set δ.`
+- `trueCaptionNoWindow`: `Cyan holes {step} apart. Drag to move the point.`
+- `trueCaption`: `Cyan holes {step} apart; thin cyan frame is the window at right. Drag to move the point.`
+- `magTitle`: `side view, x across, {axis} up, heights ×{K}`
+- `magTitleTrue`: `side view, x across, {axis} up, to scale`
+- `magCaption`: `Heights ×{K}, widths to scale; pink holes {step} across, {pitch} high.`
+- `magCaptionTrue`: `To scale. Pink holes {step} apart.`
+- `sixCaption`: `Six δ, heights ×{K}; holes {step} × {pitch}. Press to set δ.`
 - `figBall`: `the ball`
 - `figPoint`: `a point`
 - `figPDisc`: `P: the disc`
