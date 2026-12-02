@@ -6,6 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Ambient.Defs
+public import AlmostIdempotent.ForMathlib.Analysis.CStarAlgebra.PositiveBlock
+public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.HilbertSchmidt
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.TraceDual
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
@@ -22,6 +24,34 @@ Use the homogeneous two-summand form of convexity, without normalizing the densi
 namespace AlmostIdempotent.Inputs
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+
+local notation "B" => (E →L[ℂ] E)
+
+/-- The Hilbert–Schmidt operator sending `x` to `√a * x * √a` is superadditive in `a`. -/
+private theorem sqrt_actions_add_le {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℂ E)
+    (a b : B) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    let L := fun r : B ↦ e.leftMul (CFC.sqrt r)
+    let R := fun r : B ↦ e.rightMul (CFC.sqrt r)
+    L a * R a + L b * R b ≤ L (a + b) * R (a + b) := by
+  let L := fun r : B ↦ e.leftMul (CFC.sqrt r)
+  let R := fun r : B ↦ e.rightMul (CFC.sqrt r)
+  have hl (r : B) : 0 ≤ L r := e.leftMul_nonneg (CFC.sqrt_nonneg r)
+  have hr (r : B) : 0 ≤ R r := e.rightMul_nonneg (CFC.sqrt_nonneg r)
+  have hc (r : B) : Commute (L r) (R r) := e.commute_leftMul_rightMul _ _
+  apply CStarAlgebra.le_mul_of_block (hl _) (hr _)
+    (add_nonneg ((hc a).mul_nonneg (hl a) (hr a)) ((hc b).mul_nonneg (hl b) (hr b))) (hc _)
+  intro x y
+  have gram (r : B) := CStarAlgebra.gram_block_le (hl r).isSelfAdjoint (hr r).isSelfAdjoint
+    (hc r) x y
+  have hll (r : B) (h : 0 ≤ r) : L r * L r = e.leftMul r := by
+    rw [← e.leftMul_mul, CFC.sqrt_mul_sqrt_self _ h]
+  have hrr (r : B) (h : 0 ≤ r) : R r * R r = e.rightMul r := by
+    rw [← e.rightMul_mul, CFC.sqrt_mul_sqrt_self _ h]
+  change _ ≤ star x * (L (a + b) * L (a + b)) * x + star y * (R (a + b) * R (a + b)) * y
+  have H := add_le_add (gram a) (gram b)
+  rw [hll a ha, hll b hb, hrr a ha, hrr b hb] at H
+  rw [hll _ (add_nonneg ha hb), hrr _ (add_nonneg ha hb), e.leftMul_add, e.rightMul_add]
+  convert H using 1 <;> simp only [mul_add, add_mul] <;> abel
 
 /-- Lieb, *Convex trace functions and the Wigner–Yanase–Dyson conjecture* (1973),
 Theorem 1 with exponents one half, in its skew-information formulation. -/
