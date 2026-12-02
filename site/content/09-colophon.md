@@ -22,13 +22,19 @@ The formal statements are in `lean/AlmostIdempotent/Main.lean`; `lean/STATEMENTS
 
 ## Checking the proofs yourself
 
-The repository's instruction is
+You need elan, the Lean installer (github.com/leanprover/elan), together with `git` and `curl`. Then:
 
-    cd lean && scripts/check.sh
+    git clone https://github.com/tobiasosborne/almost-idempotent-positive-maps.git
+    cd almost-idempotent-positive-maps
+    lean/scripts/verify.sh
 
-The script builds the development with Lean's build tool, Lake; fails if any file contains an unproved statement (`sorry`), declares a new axiom, or uses `native_decide`; and then runs `scripts/PrintAxioms.lean`, which prints the axioms each main theorem depends on. For every main theorem the printed list should be `propext`, `Classical.choice`, `Quot.sound` and nothing else. Nothing is taken on trust except Lean's small core and these three axioms.
+The script downloads the pinned version of Mathlib, Lean's mathematics library, with its prebuilt files (`lake exe cache get`); builds the whole development with Lean's build tool, Lake (`lake build`); and runs `scripts/PrintAxioms.lean`, which prints the axioms each of the eight main theorems depends on. It fails if any file contains an unproved statement (`sorry`), declares a new axiom, or uses `native_decide`, and it fails unless every main theorem is listed as depending on `propext`, `Classical.choice`, `Quot.sound` and nothing else. If everything passes, its last line is
 
-As written, the script expects the project's own machine set-up (`scripts/setup-worktree.sh`: a shared copy of Mathlib and a resource limit for the build). The Lean and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`.
+    VERIFIED: all 8 main theorems built and checked by Lean; each depends only on propext, Classical.choice, Quot.sound.
+
+and otherwise a line beginning `NOT VERIFIED:` that says what failed. Every file of this project is checked by Lean's kernel on your machine; beyond that, what is trusted is Lean's small core, these three axioms and Mathlib, whose prebuilt files are downloaded from Mathlib's official build rather than rechecked.
+
+We ran this in fresh clones on 2 December 2026, on a laptop with 12 cores and 30 GB of memory that already had Lean installed: about 1 minute of download and 15 to 20 minutes of building, after which the clone took 8.5 GB of disk, plus 0.46 GB of downloaded Mathlib files in Mathlib's cache folder (by default `~/.cache/mathlib`). The Lean and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`. The project's own gate, `lean/scripts/check.sh`, applies the same checks on the project's machine set-up.
 
 ## Design
 
