@@ -115,4 +115,46 @@ theorem Frame.enlargeByImage [∀ m, HermMat.StandardCase K m] (F : Frame K n l)
   rw [HermMat.sub_val, Matrix.sub_mul, G.compress_val, Matrix.mul_assoc, fixF,
     Matrix.mul_assoc, show G.proj * (X.val * F.matrix) = _ from fixX, sub_self]
 
+/-- Old rows of the last column of a source matrix. -/
+def columnVector (X : HermMat K (n + 1)) (i : Fin n) : K := X.val i.castSucc (Fin.last n)
+
+/-- A frame fixes the enlarged source matrix whenever it fixes the old principal
+block on the left and contains the last-column vector. -/
+theorem Frame.fix_blocks (F : Frame K n l) (X : HermMat K (n + 1))
+    (hx : F.proj * (principalBlockLinear X).val = (principalBlockLinear X).val)
+    (hv : F.Contains (columnVector X)) :
+    F.withLast.proj * X.val * F.withLast.proj = X.val := by
+  change F.proj * X.val.submatrix Fin.castSucc Fin.castSucc =
+    X.val.submatrix Fin.castSucc Fin.castSucc at hx
+  have H : F.withLast.proj * X.val = X.val := by
+    ext i j
+    induction i using Fin.lastCases with
+    | last => simp [Matrix.mul_apply, Fin.sum_univ_castSucc, Frame.withLast_proj]
+    | cast i =>
+      induction j using Fin.lastCases with
+      | last =>
+        simpa [Frame.withLast_proj, Matrix.mul_apply, Fin.sum_univ_castSucc, Frame.Contains,
+          Matrix.mulVec, dotProduct, columnVector] using congrFun hv i
+      | cast j =>
+        simpa [Frame.withLast_proj, Matrix.mul_apply, Fin.sum_univ_castSucc,
+          Matrix.submatrix_apply] using congrFun (congrFun hx i) j
+  rw [H]
+  have Ha := congrArg conjTranspose H
+  simpa only [conjTranspose_mul, X.isHermitian.eq, F.withLast.hermitian.eq] using Ha
+
+omit [Algebra ℝ K] [StarModule ℝ K] in
+/-- Two matrices fixed by the same enlarged support give a local test for the original
+two anchors. -/
+theorem Frame.localPair (F : Frame K n l) (hl : 3 ≤ l) (hu : l ≤ 10) (a b : Fin n)
+    (ha : F.Contains (Pi.single a 1)) (hb : F.Contains (Pi.single b 1)) (X Y : HermMat K (n + 1))
+    (hx : F.withLast.proj * X.val * F.withLast.proj = X.val)
+    (hy : F.withLast.proj * Y.val * F.withLast.proj = Y.val) : LocalPair a b X Y := by
+  refine ⟨l, F.matrix, hl, hu, F.orth, (F.coordinate_iff a).mp ha, (F.coordinate_iff b).mp hb, ?_⟩
+  let Q : Matrix (Fin (n + 1)) (Fin (n + 1)) K := fun i j ↦
+    Fin.lastCases (Fin.lastCases 1 (fun _ ↦ 0) j)
+      (fun a ↦ Fin.lastCases 0 (F.proj a) j) i
+  have hQ : F.withLast.proj = Q := funext fun i ↦ funext (F.withLast_proj i)
+  rw [hQ] at hx hy
+  exact ⟨hx, hy⟩
+
 end AlmostIdempotent.N2.ColumnCompression
