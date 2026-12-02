@@ -6,9 +6,9 @@
 	 */
 	import {
 		DEFAULT_POINT, DEFAULT_VIEW, SCREENS, WORKED_DELTA, ball3d, ballFigure,
-		chooseStretch, fmt, keyFor, magnifiedFigure, ROW_STYLE, modelOf, press, sixStates, stripFigure, toSvg
+		chooseStretch, keyFor, modelOf, stripFigure
 	} from '../../../../core/index.ts';
-	import type { BlochPt3, RowStyle, Section1State, View } from '../../../../core/index.ts';
+	import type { BlochPt3, Section1State, View } from '../../../../core/index.ts';
 	import { SYMMETRISATION_T, TRANSPOSE_T } from '../../../../engine/index.ts';
 	import { onMount } from 'svelte';
 	import { figureWords, keyEntries, label, pointLine, readoutLine, sentences, steps, text } from '../s1.ts';
@@ -34,20 +34,17 @@
 	const st: Section1State = $derived(preset ? { delta: NaN, point, T: PRESET_T[preset], axis: 1 } : { delta, point });
 	const p = $derived(modelOf(st));
 	const K = $derived(preset ? 1 : chooseStretch(delta));
-	let rowStyle: RowStyle = $state(ROW_STYLE);
-	const stK = $derived({ ...st, stretch: K, rows: rowStyle });
-	const side = $derived(ballFigure(stK, 1, figureWords.ball));
-	const mag = $derived(magnifiedFigure(stK, 1, figureWords.mag));
+	// the flat drawing of the ball from the side: only the fallback where WebGL is missing, and in print
+	const side = $derived(ballFigure({ ...st, stretch: K }, 1, figureWords.ball));
 	const strip = $derived(stripFigure(preset ? null : delta));
 	const words3d = {
 		point: label('figPoint'), pDisc: label('figPDisc'), pAll: label('figPAll'), pOther: label('figPOther'),
 		axes: ['x', 'y', 'z'] as [string, string, string]
 	};
 	const scene = $derived(ball3d(p, point, view, SCREENS[screenKind], 1, words3d));
-	const six = $derived(sixStates(1, rowStyle));
-	// the key: inks printed by the overlay and the side figures, plus those of the 3D solids
+	// the key: inks printed by the overlay and the strip, plus those of the 3D solids
 	const present = $derived.by(() => {
-		const k = keyFor([scene.overlay, mag, strip, ...six.map((s) => s.list)]);
+		const k = keyFor([scene.overlay, strip]);
 		for (const s of scene.solids) if (s.use !== 'mask') k.add(s.ink);
 		if (scene.solids.some((s) => s.ink === 'pink' && s.use !== 'mask')) k.add('pink-over-cyan');
 		return k;
@@ -64,8 +61,6 @@
 		{ name: label('presetTransposeName'), id: 'transpose' }
 	];
 	const axisName = $derived(preset ? 'y' : 'z');
-	const magTitle = $derived(K > 1 ? label('magTitle', { K: String(K), axis: axisName }) : label('magTitleTrue', { axis: axisName }));
-	const magCaption = $derived(K > 1 ? label('magCaption', { K: String(K), step: steps.across, pitch: steps.height(K) }) : label('magCaptionTrue', { step: steps.across }));
 	let ball3dReady = $state(false);
 	const sideCaption = $derived(label('ballCaptionSide', { step: steps.across, axis: axisName }));
 	const CAPTION_KEY = { perforation: 'ballCaptionPerforation', halftone: 'ballCaptionHalftone', lattice: 'ballCaptionLattice', rows: 'ballCaptionRows', flat: 'ballCaptionFlat' } as const;
@@ -84,8 +79,6 @@
 		if (v.length === 2 && v.every(Number.isFinite)) view = { azimuth: v[0], elevation: v[1] };
 		const sc = h.get('screen');
 		if (sc && sc in SCREENS) screenKind = sc as keyof typeof SCREENS;
-		const rs = h.get('rows');
-		if (rs === 'dots' || rs === 'chords' || rs === 'discs' || rs === 'strokes') rowStyle = rs;
 	});
 </script>
 
@@ -120,28 +113,8 @@
 			<p class="cap side-only" hidden={ball3dReady}>{sideCaption}</p>
 		</figcaption>
 		<Ball3D bind:ready={ball3dReady} {scene} {point} fallback={side} label={label('ballLabel')} setView={(v) => (view = v)} setPoint={(q) => (point = q)} />
-	</figure>
-
-	<figure class="fig mag">
-		<figcaption>
-			<h3 class="label">{magTitle}</h3>
-			<p class="cap">{magCaption}</p>
-		</figcaption>
-		{@html toSvg(mag)}
 		<p class="pointline" aria-live="polite">{@html pointLine(p, point)}</p>
 	</figure>
-
-
-	<div class="six" role="group" aria-label={label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}>
-		<p class="sixcap">{label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}</p>
-		{#each six as s (s.delta)}
-			{@const q = press(s.delta)}
-			<button type="button" class="st" aria-label={`δ ${fmt(s.delta, 3)}, η ${fmt(q.eta, 4)}`} aria-pressed={!preset && Math.abs(s.delta - delta) < 1e-12} onclick={() => setDelta(s.delta)}>
-				{@html toSvg(s.list, { decorative: true })}
-				<span class="n6">δ {fmt(s.delta, 3)}<br />{#if q.inside}<i></i>{/if}η {fmt(q.eta, 4)}</span>
-			</button>
-		{/each}
-	</div>
 
 	<div class="prose">
 		<h2 class="label">1 · {text.heading}</h2>

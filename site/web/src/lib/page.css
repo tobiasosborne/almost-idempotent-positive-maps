@@ -21,10 +21,10 @@ main{display:block}
 .reg-note{position:absolute;left:8px;top:52px;margin:0;max-width:calc(100% - 16px);font:var(--fs-label)/1.2 var(--f-num);color:var(--muted-text);pointer-events:none}
 
 /* sheet 1 */
-.s1{display:grid;grid-template-columns:340px 1fr 1fr;column-gap:var(--sp-6);
-  grid-template-areas:"head head head" "text true mag" "text six six" "text cap cap" "text prose prose" "foot foot foot";align-content:start}
-.s1 .head{grid-area:head} .s1 .text{grid-area:text} .s1 .true{grid-area:true} .s1 .mag{grid-area:mag}
-.s1 .caption{grid-area:cap} .s1 .six{grid-area:six} .s1 .prose{grid-area:prose} .s1 .foot{grid-area:foot}
+.s1{display:grid;grid-template-columns:340px minmax(0,1.25fr) minmax(0,1fr);column-gap:var(--sp-6);
+  grid-template-areas:"head head head" "text true prose" "foot foot foot";align-content:start}
+.s1 .head{grid-area:head} .s1 .text{grid-area:text} .s1 .true{grid-area:true}
+.s1 .prose{grid-area:prose;columns:1;border-top:0;padding-top:0;margin-top:var(--sp-4)} .s1 .foot{grid-area:foot}
 
 .s1 h1{margin:var(--sp-5) 0 var(--sp-3)}
 .claim{margin:0 0 var(--sp-4);max-width:30ch}
@@ -81,7 +81,8 @@ main{display:block}
 
 @media screen and (max-width:980px){
   .sheet{padding:72px 16px 64px}
-  .s1{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "text" "true" "mag" "six" "cap" "prose" "foot"}
+  .s1{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "text" "true" "prose" "foot"}
+  .s1 .prose{border-top:var(--hair) solid var(--rule);padding-top:var(--sp-3);margin-top:var(--sp-5)}
   .six{grid-template-columns:repeat(3,1fr);row-gap:var(--sp-4)}
   .fig svg .fig-label{font-size:16px}
   .readout{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2) var(--sp-3)}
@@ -100,7 +101,7 @@ main{display:block}
   .sheet:first-child{break-before:auto}
   .sheet + .sheet{border-top:0}
   .reg.tl,.reg.bl{left:0} .reg.tr,.reg.br{right:0;clip-path:inset(-60px 0 -60px -4000px)} .reg-note{left:0}
-  .s1{grid-template-columns:1fr 1fr;grid-template-areas:"head head" "text text" "six six" "true mag" "cap cap" "prose prose" "foot foot";column-gap:var(--sp-4)}
+  .s1{grid-template-columns:1fr 1fr;grid-template-areas:"head head" "text true" "prose prose" "foot foot";column-gap:var(--sp-4)}
   .control,.presets,.drag:focus-visible{outline:none}
   .control{display:none}
   .six{grid-template-columns:repeat(6,1fr)}

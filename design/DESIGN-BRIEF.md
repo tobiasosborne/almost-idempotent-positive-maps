@@ -74,3 +74,4 @@ Worked example checked by hand against the first theorem: P = diag(1, 1, 0) on B
   stabilises use a gemini neon subagent to find the minimal content that carries everything." 
 - Of the magnified side view on sheet 1: "the pink from the side pic is flat and not interesting".
 - Of the PDF: "the pdf edition should definitely feature the human readable versions of the main results". Of the film sound: "i like how the audio comes in phase in the video as the registration marks get closer. could you make the backing track more sci fi synth, and less annoying scratchy noises for the builds".
+- Of the side view after two redraws: "honestly, the side view is not working for me; the slider already gives you all the info. please remove the side view altogether." Removed, with the six small side pictures.
