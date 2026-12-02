@@ -5,7 +5,6 @@ AlmostIdempotent/Factorization/CycleDecoder.lean
 AlmostIdempotent/Factorization/CycleEncoder.lean
 AlmostIdempotent/Factorization/CycleMoments.lean
 AlmostIdempotent/Factorization/CycleReadout.lean
-AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/RectangularLift.lean
 AlmostIdempotent/Factorization/RepairSums.lean
@@ -31,7 +30,6 @@ AlmostIdempotent/Jordan/OneGenerated.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
-AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/SideResult/Geometry.lean
 AlmostIdempotent/SideResult/SpinConstruction.lean
