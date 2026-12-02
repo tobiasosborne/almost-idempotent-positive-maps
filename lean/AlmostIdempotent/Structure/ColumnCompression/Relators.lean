@@ -76,4 +76,37 @@ theorem incident_edge_pair (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (F :
     show B.element b.val.2.2 = v from rfl, he, hvb, hv a, ite_eq_left ha, d.algebra.comm]
   exact sub_self _
 
+/-- The extension takes the source endpoint diagonals and real link to the prescribed
+old anchor, last atom and normalized mixed vector. -/
+theorem incident_values (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (F : Frame K D.n l) (B : ScalarBasis K k) (p : Fin l) (hp : p.val = 0)
+    (hf : ∀ t, F.matrix t p = if t = D.a then 1 else 0)
+    (V : Entry l k → A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then (D.link : A) else D.raw re (sandwich F.withLast.matrix (B.entry u))) :
+    B.extend V (diagonalEntry p.castSucc) = D.old (diagonalEntry D.a) ∧
+    B.extend V (diagonalEntry (Fin.last l)) = d.p {D.j} ∧
+    B.extend V (edgeEntry p.castSucc (Fin.last l) 1) = D.link := by
+  let L := (D.raw re).comp (sandwich F.withLast.matrix)
+  have he (X : HermMat K (l + 1)) (hX : X.val 0 (Fin.last l) = 0) :=
+    B.extend_agree V L D.link hv X hX
+  have hn : (0 : Fin (l + 1)) ≠ Fin.last l := by
+    have := p.isLt
+    intro e
+    have heq : (0 : ℕ) = l := congrArg Fin.val e
+    omega
+  have hk : 0 < k := by have H := B.size; simp at H; omega
+  let u := columnEntry 0 (by omega : 0 < l) (⟨0, hk⟩ : Fin k)
+  have hu : u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0 := ⟨rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_⟩
+  · have hz (x : Fin (l + 1)) : (diagonalEntry (K := K) p.castSucc).val x (Fin.last l) = 0 := by
+      simp [diagonalEntry_val, Fin.castSucc_ne_last]
+    rw [he _ (hz 0)]
+    change D.raw re (sandwich _ _) = _
+    rw [raw_framed_block D re F _ (fun i ↦ hz i.castSucc), hz, map_zero, zero_smul, add_zero,
+      principal_diagonal, sandwich_diagonal_coordinate F p D.a hf]
+  · rw [he _ (by simp [diagonalEntry_val, hn.symm])]
+    exact raw_framed_last D re hr F
+  · rw [← B.link_entry p hp u hu, B.extend_entry, hv, ite_eq_left hu]
+
 end AlmostIdempotent.N2.ColumnCompression
