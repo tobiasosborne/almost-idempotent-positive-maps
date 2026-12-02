@@ -41,68 +41,66 @@ theorem firstEdge_norm {u : EuclideanSpace ℝ (Fin 8)} (hu : ‖u‖ = 1) : ‖
   refine (albertPair_norm 0 1 (by decide) _ ?_).2
   rw [← octEuclidean_norm, octEuclidean.apply_symm_apply, hu, one_pow]
 
+/-- The first edge in octonion coordinates. -/
+theorem firstEdge_def (x : EuclideanSpace ℝ (Fin 8)) :
+    firstEdge x = albertEdge 0 1 (octEuclidean.symm x) := rfl
+
+/-- Two first-edge multipliers multiply to their Euclidean pairing times the pair unit. -/
+theorem firstEdge_mul (x y : EuclideanSpace ℝ (Fin 8)) :
+    firstEdge x * firstEdge y = ⟪x, y⟫_ℝ • (albertAtom 0 + albertAtom 1) := by
+  rw [firstEdge_def, firstEdge_def, albertEdge_mul_same _ _ (by decide), ← octEuclidean_inner,
+    LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
+
 /-- Every plane rotation on the first edge is induced by a single inner exponential
-fixing the entire diagonal. -/
+fixing the entire diagonal. The generator `E` is the commutator of the multipliers of the
+two orthonormal edge vectors (t2-albert-reset-structural 3.1). -/
 theorem firstEdge_lift (A : EuclideanSpace ℝ (Fin 8) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 8))
     {u v : EuclideanSpace ℝ (Fin 8)} {t : ℝ} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (huv : ⟪u, v⟫_ℝ = 0) (Au : A u = Real.cos t • u - Real.sin t • v)
     (Av : A v = Real.sin t • u + Real.cos t • v)
-    (Az : ∀ z, ⟪u, z⟫_ℝ = 0 → ⟪v, z⟫_ℝ = 0 → A z = z) :
-    let a := firstEdge u
-    let b := firstEdge v
-    let E := albertProduct a * albertProduct b - albertProduct b * albertProduct a
+    (Az : ∀ z, ⟪u, z⟫_ℝ = 0 → ⟪v, z⟫_ℝ = 0 → A z = z) (E : Albert →L[ℝ] Albert)
+    (hE : ∀ y, E y = firstEdge u * (firstEdge v * y) - firstEdge v * (firstEdge u * y)) :
     (∀ d, exp (t • E) (albertDiag d) = albertDiag d) ∧
       ∀ x, exp (t • E) (firstEdge x) = firstEdge (A x) := by
-  intro a b E
-  let s := albertAtom 0 + albertAtom 1
-  let f := exp (t • E)
   have ds (d : Diag 3) (z : EuclideanSpace ℝ (Fin 8)) :
-      firstEdge z * albertDiag d = ((d 0 + d 1) / 2) • firstEdge z :=
-    (mul_comm _ _).trans (albertDiag_mul_edge _ _ _ _)
-  have ps (z : EuclideanSpace ℝ (Fin 8)) : firstEdge z * s = firstEdge z := by
-    simp only [s, mul_add, albertAtom, ds]
+      firstEdge z * albertDiag d = ((d 0 + d 1) / 2) • firstEdge z := by
+    rw [mul_comm, firstEdge_def, albertDiag_mul_edge]
+  have ps (z : EuclideanSpace ℝ (Fin 8)) :
+      firstEdge z * (albertAtom 0 + albertAtom 1) = firstEdge z := by
+    rw [mul_add, albertAtom, albertAtom, ds, ds, ← add_smul]
     norm_num
-    <;> module
-  have prod (x y : EuclideanSpace ℝ (Fin 8)) : firstEdge x * firstEdge y = ⟪x, y⟫_ℝ • s := by
-    change albertEdge 0 1 _ * albertEdge 0 1 _ = _
-    rw [albertEdge_mul_same _ _ (by decide), ← octEuclidean_inner, octEuclidean.apply_symm_apply,
-      octEuclidean.apply_symm_apply]
   have ez (x : EuclideanSpace ℝ (Fin 8)) :
-      E (firstEdge x) = ⟪v, x⟫_ℝ • a - ⟪u, x⟫_ℝ • b := by
-    change firstEdge u * (firstEdge v * firstEdge x) -
-      firstEdge v * (firstEdge u * firstEdge x) = _
-    rw [prod, prod, mul_smul_comm, mul_smul_comm, ps, ps]
+      E (firstEdge x) = ⟪v, x⟫_ℝ • firstEdge u - ⟪u, x⟫_ℝ • firstEdge v := by
+    rw [hE, firstEdge_mul, firstEdge_mul, mul_smul_comm, mul_smul_comm, ps, ps]
   have uu : ⟪u, u⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, hu, one_pow]
   have vv : ⟪v, v⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, hv, one_pow]
   have vu : ⟪v, u⟫_ℝ = 0 := (real_inner_comm _ _).trans huv
-  have ea : E a = -b := by simpa [uu, vu] using ez u
-  have eb : E b = a := by simpa [vv, huv] using ez v
-  have fa : f a = firstEdge (A u) := by
+  have ea : E (firstEdge u) = -firstEdge v := by rw [ez, uu, vu, zero_smul, one_smul, zero_sub]
+  have eb : E (firstEdge v) = firstEdge u := by rw [ez, vv, huv, one_smul, zero_smul, sub_zero]
+  have fa : exp (t • E) (firstEdge u) = firstEdge (A u) := by
     rw [Au, map_sub, map_smul, map_smul]
-    simpa [f, sub_eq_add_neg] using albertFlow_plane E a (-b) ea (by rw [map_neg, eb]) t
-  have fb : f b = firstEdge (A v) := by
+    simpa [sub_eq_add_neg] using
+      albertFlow_plane E _ _ ea (by rw [map_neg, eb]) t
+  have fb : exp (t • E) (firstEdge v) = firstEdge (A v) := by
     rw [Av, map_add, map_smul, map_smul]
-    simpa [f, add_comm] using albertFlow_plane E b a eb ea t
+    simpa [add_comm] using albertFlow_plane E _ _ eb ea t
   constructor
   · intro d
     apply albertFlow_fixed
-    change firstEdge u * (firstEdge v * albertDiag d) -
-      firstEdge v * (firstEdge u * albertDiag d) = 0
-    rw [ds, ds, mul_smul_comm, mul_smul_comm, mul_comm (firstEdge v), sub_self]
+    rw [hE, ds, ds, mul_smul_comm, mul_smul_comm, mul_comm (firstEdge v), sub_self]
   · intro x
-    let l := ⟪u, x⟫_ℝ
-    let k := ⟪v, x⟫_ℝ
-    let z := x - l • u - k • v
-    have uz : ⟪u, z⟫_ℝ = 0 := by simp [z, l, inner_sub_right, real_inner_smul_right, uu, huv]
-    have vz : ⟪v, z⟫_ℝ = 0 := by simp [z, k, inner_sub_right, real_inner_smul_right, vv, vu]
-    have hz : E (firstEdge z) = 0 := by simp [ez, uz, vz]
-    have fz : f (firstEdge z) = firstEdge (A z) :=
-      (albertFlow_fixed E hz t).trans (congrArg firstEdge (Az z uz vz).symm)
-    have decomp : x = z + l • u + k • v := by dsimp [z]; abel
-    change f (firstEdge x) = firstEdge (A x)
+    have uz : ⟪u, x - ⟪u, x⟫_ℝ • u - ⟪v, x⟫_ℝ • v⟫_ℝ = 0 := by
+      simp [inner_sub_right, real_inner_smul_right, hu, huv]
+    have vz : ⟪v, x - ⟪u, x⟫_ℝ • u - ⟪v, x⟫_ℝ • v⟫_ℝ = 0 := by
+      simp [inner_sub_right, real_inner_smul_right, hv, vu]
+    have hz : E (firstEdge (x - ⟪u, x⟫_ℝ • u - ⟪v, x⟫_ℝ • v)) = 0 := by
+      rw [ez, uz, vz, zero_smul, zero_smul, sub_zero]
+    have fz := (albertFlow_fixed E hz t).trans
+      (congrArg firstEdge (Az _ uz vz).symm)
+    have decomp : x = (x - ⟪u, x⟫_ℝ • u - ⟪v, x⟫_ℝ • v) + ⟪u, x⟫_ℝ • u + ⟪v, x⟫_ℝ • v := by
+      abel
     rw [decomp]
-    simp only [map_add, map_smul, fz, show f (firstEdge u) = _ from fa,
-      show f (firstEdge v) = _ from fb]
+    simp only [map_add, map_smul, fz, fa, fb]
 
 /-- Lifting all positive-determinant transformations and excluding octonion conjugation
 forces every frame stabilizer to act on the first edge with determinant one. -/

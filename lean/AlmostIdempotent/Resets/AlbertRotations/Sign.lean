@@ -23,91 +23,116 @@ namespace AlmostIdempotent.N2
 
 open NormedSpace
 
-/-- The full turn fixes the frame and the first edge, and negates the other two edges. -/
-theorem albertFullTurn :
-    let p := albertAtom 0
-    let q := albertAtom 1
-    let h := p - q
-    let w := albertEdge 0 1 1
-    let E := albertProduct h * albertProduct w - albertProduct w * albertProduct h
-    let f := exp ((2 * Real.pi) • E)
-    (∀ i, f (albertAtom i) = albertAtom i) ∧ (∀ c, f (albertEdge 0 1 c) = albertEdge 0 1 c) ∧
-      (∀ c, f (albertEdge 1 2 c) = -albertEdge 1 2 c) ∧
-      ∀ c, f (albertEdge 0 2 c) = -albertEdge 0 2 c := by
-  intro p q h w E f
-  let s := p + q
-  have gen (x : Albert) : E x = h * (w * x) - w * (h * x) := rfl
+/-- The full turn of the first principal pair fixes the frame and the first edge, and negates
+the other two edges (t2-albert-reset-structural 3.4). The generator `E` is the commutator of
+the multipliers of `albertAtom 0 - albertAtom 1` and `albertEdge 0 1 1`. -/
+theorem albertFullTurn (E : Albert →L[ℝ] Albert)
+    (hE : ∀ x, E x = (albertAtom 0 - albertAtom 1) * (albertEdge 0 1 1 * x) -
+      albertEdge 0 1 1 * ((albertAtom 0 - albertAtom 1) * x)) :
+    (∀ i, exp ((2 * Real.pi) • E) (albertAtom i) = albertAtom i) ∧
+      (∀ c, exp ((2 * Real.pi) • E) (albertEdge 0 1 c) = albertEdge 0 1 c) ∧
+      (∀ c, exp ((2 * Real.pi) • E) (albertEdge 1 2 c) = -albertEdge 1 2 c) ∧
+      ∀ c, exp ((2 * Real.pi) • E) (albertEdge 0 2 c) = -albertEdge 0 2 c := by
   have pm (k i j : Fin 3) (c : Octonion) : albertAtom k * albertEdge i j c =
       (((Pi.single k 1 : Diag 3) i + (Pi.single k 1 : Diag 3) j) / 2) • albertEdge i j c :=
     albertDiag_mul_edge _ _ _ _
-  have hs : h * s = h := by simp [h, s, p, q, sub_mul, mul_add, albertAtom_mul]
-  have hh : h * h = s := by simp [h, s, p, q, sub_mul, mul_sub, albertAtom_mul]
-  have sw : s * w = w := by
-    simp [s, p, q, w, add_mul, pm]
-    <;> module
-  have h₀₁ (c : Octonion) : h * albertEdge 0 1 c = 0 := by
-    norm_num [h, p, q, sub_mul, pm]
-  have h₀₂ (c : Octonion) : h * albertEdge 0 2 c = (2⁻¹ : ℝ) • albertEdge 0 2 c := by
-    norm_num [h, p, q, sub_mul, pm]
-  have h₁₂ (c : Octonion) : h * albertEdge 1 2 c = -(2⁻¹ : ℝ) • albertEdge 1 2 c := by
-    norm_num [h, p, q, sub_mul, pm]
-  have w₀₁ (c : Octonion) : w * albertEdge 0 1 c = octPair 1 c • s :=
+  have h₀₁ (c : Octonion) : (albertAtom 0 - albertAtom 1) * albertEdge 0 1 c = 0 := by
+    rw [sub_mul, pm, pm, ← sub_smul]
+    norm_num
+  have h₀₂ (c : Octonion) : (albertAtom 0 - albertAtom 1) * albertEdge 0 2 c =
+      (2⁻¹ : ℝ) • albertEdge 0 2 c := by
+    rw [sub_mul, pm, pm, ← sub_smul]
+    norm_num
+  have h₁₂ (c : Octonion) : (albertAtom 0 - albertAtom 1) * albertEdge 1 2 c =
+      (-2⁻¹ : ℝ) • albertEdge 1 2 c := by
+    rw [sub_mul, pm, pm, ← sub_smul]
+    norm_num
+  have s₀₁ (c : Octonion) : (albertAtom 0 + albertAtom 1) * albertEdge 0 1 c =
+      albertEdge 0 1 c := by
+    rw [add_mul, pm, pm, ← add_smul]
+    norm_num
+  have hs : (albertAtom 0 - albertAtom 1) * (albertAtom 0 + albertAtom 1) =
+      albertAtom 0 - albertAtom 1 := by
+    simp only [sub_mul, mul_add, albertAtom_mul]
+    simp [sub_eq_add_neg]
+  have hh : (albertAtom 0 - albertAtom 1) * (albertAtom 0 - albertAtom 1) =
+      albertAtom 0 + albertAtom 1 := by
+    simp only [sub_mul, mul_sub, albertAtom_mul]
+    simp
+  have h₂ : (albertAtom 0 - albertAtom 1) * albertAtom 2 = 0 := by
+    simp only [sub_mul, albertAtom_mul]
+    simp
+  have w₂ : albertEdge 0 1 1 * albertAtom 2 = 0 := by
+    rw [mul_comm, pm]
+    norm_num
+  have w₀₁ (c : Octonion) : albertEdge 0 1 1 * albertEdge 0 1 c =
+      octPair 1 c • (albertAtom 0 + albertAtom 1) :=
     albertEdge_mul_same 0 1 (by decide) 1 c
-  have w₁₂ (c : Octonion) : w * albertEdge 1 2 c = (2⁻¹ : ℝ) • albertEdge 0 2 c := by
-    simpa [w] using albertEdge_pair 0 1 2 (by decide) (by decide) (by decide) 1 c
-  have w₀₂ (c : Octonion) : w * albertEdge 0 2 c = (2⁻¹ : ℝ) • albertEdge 1 2 c := by
-    have swap : w = albertEdge 1 0 1 := by apply HermMat.ext; simp [w, albertEdge, add_comm]
+  have w₁₂ (c : Octonion) : albertEdge 0 1 1 * albertEdge 1 2 c =
+      (2⁻¹ : ℝ) • albertEdge 0 2 c := by
+    simpa using albertEdge_pair 0 1 2 (by decide) (by decide) (by decide) 1 c
+  have w₀₂ (c : Octonion) : albertEdge 0 1 1 * albertEdge 0 2 c =
+      (2⁻¹ : ℝ) • albertEdge 1 2 c := by
+    have swap : albertEdge 0 1 1 = albertEdge 1 0 1 := by
+      apply HermMat.ext; simp [albertEdge, add_comm]
     rw [swap, albertEdge_pair 1 0 2 (by decide) (by decide) (by decide), one_mul]
-  have E₀₁ (c : Octonion) : E (albertEdge 0 1 c) = octPair 1 c • h := by
-    rw [gen, w₀₁, h₀₁, mul_zero, sub_zero, mul_smul_comm, hs]
-  have Ew : E w = h := by simpa [w, octPair] using E₀₁ 1
-  have Eh : E h = -w := by rw [gen, mul_comm w h, h₀₁, mul_zero, hh, mul_comm w s, sw, zero_sub]
-  have Es : E s = 0 := by rw [gen, mul_comm w s, sw, hs, mul_comm w h, sub_self]
+  have E₀₁ (c : Octonion) :
+      E (albertEdge 0 1 c) = octPair 1 c • (albertAtom 0 - albertAtom 1) := by
+    rw [hE, w₀₁, h₀₁, mul_zero, sub_zero, mul_smul_comm, hs]
+  have Ew : E (albertEdge 0 1 1) = albertAtom 0 - albertAtom 1 := by
+    rw [E₀₁]
+    simp [octPair]
+  have Eh : E (albertAtom 0 - albertAtom 1) = -albertEdge 0 1 1 := by
+    rw [hE, mul_comm (albertEdge 0 1 1) (albertAtom 0 - albertAtom 1), h₀₁, mul_zero, hh,
+      mul_comm (albertEdge 0 1 1), s₀₁, zero_sub]
+  have Es : E (albertAtom 0 + albertAtom 1) = 0 := by
+    rw [hE, mul_comm (albertEdge 0 1 1) (albertAtom 0 + albertAtom 1), s₀₁, hs,
+      mul_comm (albertEdge 0 1 1) (albertAtom 0 - albertAtom 1), sub_self]
+  have E₂ : E (albertAtom 2) = 0 := by rw [hE, w₂, h₂, mul_zero, mul_zero, sub_zero]
   have E₁₂ (c : Octonion) : E (albertEdge 1 2 c) = (2⁻¹ : ℝ) • albertEdge 0 2 c := by
-    rw [gen, w₁₂, mul_smul_comm, h₀₂, h₁₂, mul_smul_comm, w₁₂]
+    rw [hE, w₁₂, mul_smul_comm, h₀₂, h₁₂, mul_smul_comm, w₁₂]
     module
-  have E₀₂ (c : Octonion) : E (albertEdge 0 2 c) = -(2⁻¹ : ℝ) • albertEdge 1 2 c := by
-    rw [gen, w₀₂, mul_smul_comm, h₁₂, h₀₂, mul_smul_comm, w₀₂]
+  have E₀₂ (c : Octonion) : E (albertEdge 0 2 c) = (-2⁻¹ : ℝ) • albertEdge 1 2 c := by
+    rw [hE, w₀₂, mul_smul_comm, h₁₂, h₀₂, mul_smul_comm, w₀₂]
     module
-  have fw : f w = w := by
-    simpa [f] using albertFlow_plane E w h Ew Eh (2 * Real.pi)
-  have fp : f p = p := by
-    have hc : (1 : Octonion).normSq = 1 := by simp [Octonion.normSq]
-    have z := albertPairFlow 0 1 (by decide) 1 hc (2 * Real.pi)
-    change f p = (2⁻¹ : ℝ) • (p + q + (Real.cos (2 * Real.pi) • h -
-      Real.sin (2 * Real.pi) • w)) at z
-    rw [z]
-    simp only [Real.cos_two_pi, Real.sin_two_pi, one_smul, zero_smul, sub_zero, h]
-    module
-  have fq : f q = q := by
-    have z : f (p + q) = p + q := albertFlow_fixed E Es (2 * Real.pi)
-    rw [map_add, fp] at z
-    exact add_left_cancel z
-  have half (c : Octonion) : f (albertEdge 1 2 c) = -albertEdge 1 2 c ∧
-      f (albertEdge 0 2 c) = -albertEdge 0 2 c := by
-    let u := albertEdge 1 2 c
-    let v := albertEdge 0 2 c
-    have hu : ((2 : ℝ) • E) u = v := by
-      change (2 : ℝ) • E (albertEdge 1 2 c) = _
-      rw [E₁₂]; module
-    have hv : ((2 : ℝ) • E) v = -u := by
-      change (2 : ℝ) • E (albertEdge 0 2 c) = _
-      rw [E₀₂]; module
-    have hnu : ((2 : ℝ) • E) (-u) = -v := by rw [map_neg, hu]
+  have fw : exp ((2 * Real.pi) • E) (albertEdge 0 1 1) = albertEdge 0 1 1 := by
+    simpa using albertFlow_plane E _ _ Ew Eh (2 * Real.pi)
+  have fh : exp ((2 * Real.pi) • E) (albertAtom 0 - albertAtom 1) =
+      albertAtom 0 - albertAtom 1 := by
+    have Ew' : E (-albertEdge 0 1 1) = -(albertAtom 0 - albertAtom 1) := by rw [map_neg, Ew]
+    simpa using albertFlow_plane E _ _ Eh Ew' (2 * Real.pi)
+  have fs := albertFlow_fixed E Es (2 * Real.pi)
+  have half (c : Octonion) : exp ((2 * Real.pi) • E) (albertEdge 1 2 c) = -albertEdge 1 2 c ∧
+      exp ((2 * Real.pi) • E) (albertEdge 0 2 c) = -albertEdge 0 2 c := by
+    have hu : ((2 : ℝ) • E) (albertEdge 1 2 c) = albertEdge 0 2 c := by
+      rw [smul_apply, E₁₂, smul_smul]
+      norm_num
+    have hv : ((2 : ℝ) • E) (albertEdge 0 2 c) = -albertEdge 1 2 c := by
+      rw [smul_apply, E₀₂, smul_smul]
+      norm_num
+    have hnu : ((2 : ℝ) • E) (-albertEdge 1 2 c) = -albertEdge 0 2 c := by rw [map_neg, hu]
+    have turn : (2 * Real.pi) • E = Real.pi • ((2 : ℝ) • E) := by
+      rw [smul_smul, mul_comm]
+    rw [turn]
     constructor
-    · simpa [f, smul_smul, mul_comm Real.pi 2] using albertFlow_plane _ u v hu hv Real.pi
-    · simpa [f, smul_smul, mul_comm Real.pi 2] using albertFlow_plane _ v (-u) hv hnu Real.pi
-  refine ⟨?_, ?_, fun c ↦ (half c).1, fun c ↦ (half c).2⟩
-  · intro i
-    fin_cases i
-    · exact fp
-    · exact fq
-    · exact albertPair_fixed 0 1 2 (by decide) (by decide) 1 (2 * Real.pi)
-  · intro c
-    let z := albertEdge 0 1 c
-    have hz : E (z - octPair 1 c • w) = 0 := by
-      rw [map_sub, map_smul, Ew, show E z = octPair 1 c • h from E₀₁ c, sub_self]
-    have zz : f (z - octPair 1 c • w) = z - octPair 1 c • w := albertFlow_fixed E hz _
+    · simpa using albertFlow_plane _ _ _ hu hv Real.pi
+    · simpa using albertFlow_plane _ _ _ hv hnu Real.pi
+  refine ⟨fun i ↦ ?_, fun c ↦ ?_, fun c ↦ (half c).1, fun c ↦ (half c).2⟩
+  · fin_cases i
+    · have d : albertAtom 0 = (2⁻¹ : ℝ) • ((albertAtom 0 + albertAtom 1) +
+          (albertAtom 0 - albertAtom 1)) := by module
+      change exp ((2 * Real.pi) • E) (albertAtom 0) = albertAtom 0
+      conv_lhs => rw [d]
+      rw [map_smul, map_add, fs, fh, ← d]
+    · have d : albertAtom 1 = (2⁻¹ : ℝ) • ((albertAtom 0 + albertAtom 1) -
+          (albertAtom 0 - albertAtom 1)) := by module
+      change exp ((2 * Real.pi) • E) (albertAtom 1) = albertAtom 1
+      conv_lhs => rw [d]
+      rw [map_smul, map_sub, fs, fh, ← d]
+    · exact albertFlow_fixed E E₂ _
+  · have hz : E (albertEdge 0 1 c - octPair 1 c • albertEdge 0 1 1) = 0 := by
+      rw [map_sub, map_smul, Ew, E₀₁, sub_self]
+    have zz := albertFlow_fixed E hz (2 * Real.pi)
     rw [map_sub, map_smul, fw] at zz
     exact sub_left_inj.mp zz
 
