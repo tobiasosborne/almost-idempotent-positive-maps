@@ -63,4 +63,36 @@ theorem last_compress (X : HermMat K (n + 1)) (i j : Fin (n + 1)) :
     Matrix.submatrix_apply, mul_ite, ite_mul, eq_comm]
   split_ifs <;> simp_all
 
+omit [Algebra ℝ K] [StarModule ℝ K] in
+/-- Containment of a coordinate vector expressed on the corresponding projection column. -/
+theorem Frame.coordinate_iff (F : Frame K n l) (a : Fin n) :
+    F.Contains (Pi.single a 1) ↔ ∀ i, F.proj i a = if i = a then 1 else 0 := by
+  simp [Frame.Contains, funext_iff, Pi.single_apply, eq_comm]
+
+/-- A frame of rank three through five contains the two anchors and any two columns. -/
+theorem movingFrame [∀ m, HermMat.StandardCase K m] (hn : 3 ≤ n)
+    (a b : Fin n) (hab : a ≠ b) (v w : Fin n → K) :
+    ∃ (l : ℕ) (F : Frame K n l), 3 ≤ l ∧ l ≤ 5 ∧
+      F.Contains (Pi.single a 1) ∧ F.Contains (Pi.single b 1) ∧ F.Contains v ∧ F.Contains w := by
+  have hc : ({a, b} : Finset (Fin n)).card < (Finset.univ : Finset (Fin n)).card := by
+    simp [Finset.card_pair hab]
+    omega
+  obtain ⟨c, _, hc⟩ := Finset.exists_mem_notMem_of_card_lt_card hc
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hc
+  let f : Fin 3 → Fin n := ![a, b, c]
+  have hi : Function.Injective f := by
+    intro i j h
+    fin_cases i <;> fin_cases j <;> simp_all [f, Ne.symm hab, Ne.symm hc.1, Ne.symm hc.2]
+  let F : Frame K n 3 := Frame.coordinates f hi
+  have hold (i : Fin 3) : F.Contains (Pi.single (f i) 1) := by
+    have H := F.contains_mulVec (Pi.single i 1)
+    rw [Matrix.mulVec_single_one] at H
+    convert H using 1
+    ext x
+    simp [F, Frame.coordinates, Matrix.col, Matrix.submatrix_apply, Matrix.one_apply,
+      Pi.single_apply]
+  obtain ⟨l, G, hl, hh, _, hG, hx, _⟩ := F.extend [v, w]
+  exact ⟨l, G, hl, by simpa using hh, hG _ (hold 0), hG _ (hold 1),
+    hx _ (by simp), hx _ (by simp)⟩
+
 end AlmostIdempotent.N2.ColumnCompression
