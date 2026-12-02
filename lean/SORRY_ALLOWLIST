@@ -10,8 +10,6 @@ AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/HancheOlsenStormer.lean
 AlmostIdempotent/Inputs/McCrimmon.lean
-AlmostIdempotent/Jordan/Models/HermMat.lean
-AlmostIdempotent/Jordan/Models/Instances.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
