@@ -29,6 +29,8 @@
 
 	let { study = 'holes' as Study, label = '', done = $bindable(true), back = false }: { study?: Study; label?: string; done?: boolean; back?: boolean } = $props();
 	const n = (x: number) => x.toLocaleString('en-GB');
+	// the ball is a WebGL still: the page waits for it
+	if (study === 'ball' && !back) done = false;
 
 	const W = 189, H = 246; // mm
 	const MM = 96 / 25.4; // px per mm
@@ -100,11 +102,11 @@
 			<path d="M{fx0} {fy0}h{fx1 - fx0}v{fieldH}h{-(fx1 - fx0)}Z{holePath}" fill-rule="evenodd" style="fill:var(--green);fill-opacity:.9;mix-blend-mode:multiply" />
 		</svg>
 	{:else if study === 'decls'}
-		<div class="pe-cover-names" aria-hidden="true">
+		<div class="pe-cover-names pe-allow-small" aria-hidden="true">
 			{#each cover.files as f (f.file)}{#each f.decls as n}{#if f.file === 'Main.lean' && MAIN.has(n)}<b>{n}</b>{:else}<span>{n}</span>{/if} {/each}{/each}
 		</div>
 	{:else if study === 'map' && map}
-		<div class="pe-cover-map" aria-hidden="true">{@html toSvg(map, { decorative: true })}</div>
+		<div class="pe-cover-mapart" aria-hidden="true">{@html toSvg(map, { decorative: true })}</div>
 	{:else if study === 'ball'}
 		<div class="pe-cover-sphere" aria-hidden="true"><PrintBall bare px={4600} place="cover" bind:done /></div>
 	{:else if study === 'twice'}
@@ -123,11 +125,11 @@
 				<text x={RX + workedRow.once + 9.5} y={workedRow.y + 1.1} class="pe-ramp-label">{l1('presetWorkedName')}: δ = {WORKED_DELTA}, η = {workedRow.eta.toFixed(4)}</text>
 			{/if}
 		</svg>
-		<p class="pe-ramp-note">Each row one map of the family Φ = diag(1, 1, δ) on Bloch vectors, δ from 0 (top) to 1 (bottom), 1 = 150 mm. Ink: Φ once, the ball's height kept, δ. Pink, printed just below: Φ twice, δ². The pink falls short by η = δ − δ². Yellow: η ≤ 1/16, the first theorem applies. Green: η = 0, exactly idempotent.</p>
+		<p class="pe-ramp-note">Each row is one map Φ = diag(1, 1, δ) on Bloch vectors, δ from 0 (top) to 1 (bottom), 1 = 150 mm. Ink: Φ once, δ. Pink, just below: Φ twice, δ². Yellow: η ≤ 1/16. Green: η = 0.</p>
 	{/if}
 
 	{#if back}
-	<p class="pe-back-fact">The Lean development, one paper hole for every 20 non-blank lines of each file: {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines, {n(cover.totals.decls)} theorems and lemmas. The counting rules are in the colophon.</p>
+	<p class="pe-back-fact" class:on-names={study === 'decls'}>{#if study === 'decls'}The Lean development by name, every theorem and lemma in the order of the files, the eight theorems of Main.lean on green:{:else}The Lean development, one paper hole for every {PER} non-blank lines of each file:{/if} {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines, {n(cover.totals.decls)} theorems and lemmas. The counting rules are in the colophon.</p>
 	{:else}
 	<div class="pe-cover-title" class:twice={twiceTitle} style="--off:{off}mm">
 		<h1>{front.title}{#if twiceTitle}<span class="imp2" aria-hidden="true">{front.title}</span>{/if}</h1>

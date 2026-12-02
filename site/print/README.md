@@ -14,6 +14,8 @@ This writes `out/twice-is-almost-once.pdf`, `out/report.json` and, with `--proof
 | flag | effect |
 |---|---|
 | `--proof` | render pages and `out/proof/contact-sheet.png` (needs poppler and ImageMagick) |
+| `--cover <study>` | print with that cover (`decls`, `holes`, `map`, `ball`, `twice`) instead of the edition's own (`EDITION.cover`) |
+| `--covers` | print the edition five times, once with each cover, to `out/edition/`, with a small picture of each cover and `edition.json` |
 | `--release` | also copy the PDF to `site/print/twice-is-almost-once.pdf`, the committed copy. Refuses a dirty tree (the PDF and the cover renders aside) and `--skip-build`: every page says "built from <commit>", so commit the source first, then build, then commit the PDF alone |
 | `--skip-build` | reuse `site/web/build` instead of running `npm run build` |
 | `--strict` | fail on any warning |
@@ -64,3 +66,7 @@ With `--proof`, the build measures the ink on every rendered page (the share of 
 | `tools/build-cover-data.ts` | counts for the cover, from `lean/` |
 | `site/web/src/routes/print/` | the print route (and `/print/covers`) |
 | `site/web/src/lib/print/` | covers, front matter, statements, appendix, ball still, print stylesheet |
+
+## Five covers
+
+The edition is printed with five covers, each made of the project's own data (`Cover.svelte`). The print route takes the cover from its address (`/print/?cover=map`), and the inside cover says what that cover shows. `--release` prints all five, keeps the edition's own (`EDITION.cover`, the ball) as the committed `twice-is-almost-once.pdf`, and copies the five to `site/web/static/edition/`, which is not committed. The page (`Edition.svelte`) reads `static/edition/edition.json` at build time and deals one of the five at random on each visit; in a fresh clone, before a release build, it offers no PDF.

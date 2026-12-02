@@ -92,7 +92,7 @@
 .pe-slugsrc { height: 0; overflow: hidden; }
 .pe-reg-zero { display: none; }
 .pe-leanfact { margin-top: 4mm !important; }
-.pe-covernote { margin: 160mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
+.pe-covernote { margin: 140mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
 .pe-half-title { margin: 52mm 0 7mm; font-size: 26px; }
 .pe-half-title { width: 70mm; }
 .pe-sub { font-size: var(--fs-claim); line-height: 1.4; max-width: 96mm; margin: 0 0 14mm; }
@@ -206,6 +206,8 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover { width: 189mm; height: 245mm; overflow: hidden; background: var(--paper); }
 .pe-cover.pe-back { break-before: left; }
 .pe-back-fact { position: absolute; left: 13mm; top: 34mm; width: 110mm; margin: 0; font-size: 12px; line-height: 1.45; }
+/* over the names: on its own paper, as the title is on the front */
+.pe-back-fact.on-names { top: auto; bottom: 22mm; width: 98mm; padding: 5mm 6mm; background: var(--paper); }
 .pe-cover .pe-cover-art { position: absolute; left: 0; top: 0; width: 189mm; height: 245mm; }
 .pe-cover .pe-reg { position: absolute; }
 .pe-cover .pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; }
@@ -224,12 +226,13 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover-slug { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8mm; padding: .6mm 2mm; background: var(--paper); white-space: nowrap; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
 /* decls: every theorem and lemma name, as running type */
 .pe-cover-names { position: absolute; left: 13mm; right: 13mm; top: 13mm; bottom: 15mm; overflow: hidden;
-	font: 400 4.3px/1.18 var(--f-num); color: var(--ink); text-align: justify; hyphens: none; word-break: break-all; }
+	font: 400 4.3px/1.18 var(--f-num); font-family: "Cutive Mono", "PE Code", monospace; color: var(--ink); text-align: justify; hyphens: none; word-break: break-all; }
 .pe-cover-decls .pe-cover-title { background: var(--paper); padding: 5mm 6mm 5mm 6mm; left: 13mm; top: auto; bottom: 22mm; width: 86mm; }
 .pe-cover-names b { font-weight: 400; background: var(--green); mix-blend-mode: multiply; }
 /* map: the lemma graph, tall form, as large as the sheet allows */
-.pe-cover-map { position: absolute; left: 84mm; right: 13mm; top: 17mm; bottom: 17mm; }
-.pe-cover-map svg { width: 100%; height: 100%; }
+/* (the section itself is .pe-cover-map: the art has its own name) */
+.pe-cover-mapart { position: absolute; left: 84mm; right: 13mm; top: 17mm; bottom: 17mm; }
+.pe-cover-mapart svg { width: 100%; height: 100%; }
 
 /* ── appendix ──────────────────────────────────────────────────────────────────────────────── */
 .pe-app { break-before: page; }

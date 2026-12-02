@@ -16,3 +16,15 @@ A map is idempotent if doing it twice is the same as doing it once. This page is
 
 The completely positive case, for quantum channels, is due to Alexei Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434 (Theorems 2.3, 12.1 and 12.3 there). Here the maps are only positive.
 
+## Edition
+
+- `title`: `The PDF edition`
+- `facts`: `{pages} pages, 189 × 246 mm, with the exact statements at the front. It is printed with {n} covers, and this page deals one at random.`
+- `dealt`: `This time, cover {k} of {n}: {name}.`
+- `get`: `Download the PDF with this cover ({mb} MB)`
+- `again`: `Deal another`
+- `decls`: `every theorem and lemma of the Lean development, by name`
+- `holes`: `the Lean development as a perforated form`
+- `map`: `the proof map`
+- `ball`: `the ball of the first sheet`
+- `twice`: `once against twice, for every δ from 0 to 1`

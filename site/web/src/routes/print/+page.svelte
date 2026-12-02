@@ -14,7 +14,7 @@
 	import PrintBall from '../../lib/print/PrintBall.svelte';
 	import Appendix from '../../lib/print/Appendix.svelte';
 	import Statements from '../../lib/print/Statements.svelte';
-	import { EDITION } from '../../lib/print/edition.ts';
+	import { EDITION, backOf, isStudy, type Study } from '../../lib/print/edition.ts';
 
 	const N = sections.length;
 	const found = import.meta.glob('../../lib/components/Section*.svelte', { eager: true, import: 'default' }) as Record<
@@ -29,7 +29,17 @@
 
 	let ballDone = $state(false);
 	let coverDone = $state(true);
+	/** the cover of this copy: the edition's own, or the one named in the address (?cover=map) */
+	let cover = $state<Study>(EDITION.cover);
 	onMount(async () => {
+		const asked = new URLSearchParams(location.search).get('cover');
+		if (isStudy(asked) && asked !== cover) {
+			cover = asked;
+			await tick();
+			// the cover just replaced may have been waiting for its still of the ball
+			if (asked !== 'ball') coverDone = true;
+		}
+		document.documentElement.dataset.cover = cover;
 		await tick();
 		await document.fonts.ready;
 		// wait for the halftone still of the ball (or its failure, which leaves the vector view)
@@ -50,8 +60,8 @@
 	data-trim-w={EDITION.trim.w}
 	data-trim-h={EDITION.trim.h}
 >
-	<Cover study={EDITION.cover} label={front.title} bind:done={coverDone} />
-	<FrontMatter statements={EDITION.statements} />
+	{#key cover}<Cover study={cover} label={front.title} bind:done={coverDone} />{/key}
+	<FrontMatter statements={EDITION.statements} {cover} />
 	{#if EDITION.statements === 'front'}<Statements />{/if}
 	{#each sections as d (d.file)}
 		{@const n = docNumber(d)}
@@ -63,5 +73,5 @@
 		{#if n === 6 && EDITION.statements === 'after6'}<Statements />{/if}
 	{/each}
 	<Appendix />
-	<Cover study={EDITION.back} back />
+	{#key cover}<Cover study={backOf(cover)} back />{/key}
 </div>

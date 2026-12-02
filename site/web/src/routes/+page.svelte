@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import EmptySheet from '#lib/components/EmptySheet.svelte';
+	import Edition from '#lib/components/Edition.svelte';
 	import { docNumber, front, sections } from '#lib/content.ts';
 	import { label } from '#lib/s1.ts';
 	const N = sections.length;
@@ -36,3 +37,4 @@
 		{/if}
 	{/each}
 </main>
+<Edition />
