@@ -521,9 +521,9 @@ entanglement breaking). The dotted lemma is used only by a step that a later lem
 Everything rests on Kadison's inequality $\Phi(a)^2\le\Phi(a^2)$ for hermitian $a$, which holds
 for every positive unital map (Lemma~\ref{node:n1-spectral}, step $\langle1\rangle1$). Kitaev's
 spectral formula turns $\Phi$ into an exact idempotent $P$ within $4\eta$ of $\Phi$ on hermitian
-operators. The product bound then follows from the bound on $P-\Phi$, and Kadison's inequality
-for $\Phi$ gives the norm of a square and the positivity of squares, each up to a multiple of
-$\eta$ (Lemma~\ref{node:n1-spectral}).
+operators. The product bound then follows from $\norm\Phi_{sa}\le1$ and the bound on $P-\Phi$, the
+positivity of squares from the positivity of $\Phi$, and the norm of a square from Kadison's
+inequality for $\Phi$, each up to a multiple of $\eta$ (Lemma~\ref{node:n1-spectral}).
 
 For the Jordan identity the naive estimate loses a square root. For
 $r,s$ in the range $R$ of $P$ the \emph{hole} $h=r\circ s-P(r\circ s)$ measures how far the
@@ -672,7 +672,7 @@ constant $1/64$ is not claimed to be sharp.
 This part proves the second theorem. Its objects are abstract: a finite-dimensional real normed
 space with a commutative product, satisfying the norm rules and the Jordan identity of a
 JB-algebra up to a defect, with an element that is a unit up to the defect.
-The approximate JB-algebras of the Results division form the \emph{norm-only} class of the Preliminaries. Lemma~\ref{node:t2-class-unit} shows that the ordered class, to which the algebras of the first theorem belong, lies in it with the same defect, and that the unit can be made exact at a cost of a constant factor in the defect. From then on only the norm-only class is used.
+The approximate JB-algebras of the Results division form the \emph{norm-only} class of the Preliminaries. Lemma~\ref{node:t2-class-unit} shows that every nonzero algebra of the ordered class, to which the algebras of the first theorem belong, lies in it with the same defect, and that the unit can be made exact at a cost of a constant factor in the defect. From then on only the norm-only class is used.
 
 The lemmas come in four groups.
 \begin{enumerate}[label=(\roman*)]
@@ -848,7 +848,8 @@ kernel.
 
 \section{What the formalisation found}
 Formalising a step is a strict reading of it. Three things on the written side changed as a
-result, and two interfaces inside the formalisation had to be corrected. None changed a theorem
+result of the formalisation and of the audit of its statements, and two interfaces inside the
+formalisation had to be corrected. None changed a theorem
 or a threshold.
 \begin{itemize}
 \item An earlier version of Lemma~\ref{node:t2-effective} used Adams's theorem on vector fields on
@@ -932,8 +933,8 @@ research note with partial arguments, not a proof.
   would like to correct an approximate embedding of a spin factor by a change proportional to its
   error. That is impossible: there are unital $\delta_k$-inclusions of the spin factor with $2k$
   generators into complex hermitian matrices, with $\delta_k=\pi/k^2$, at distance at least
-  $1/(2k)$ and at most $\pi/k$ from every exact unital inclusion, so of order $\sqrt{\delta_k}$ and
-  not $\delta_k$. This is why the second theorem resets only inclusions of $\ell_\infty^n$ and
+  $1/(2k)$ from every exact unital inclusion and at most $\pi/k$ from the nearest one, so of order
+  $\sqrt{\delta_k}$ and not $\delta_k$. This is why the second theorem resets only inclusions of $\ell_\infty^n$ and
   bijections, and never uses that a corrected map is close to the old one.
 \item \emph{Resets for one kind of block at a time} (planned, dropped). Separate resets for spin factors, for matrix blocks, for the Albert algebra and for direct sums
   were planned, and the one for spin factors explored in a research note; all were dropped when

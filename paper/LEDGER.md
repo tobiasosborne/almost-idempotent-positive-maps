@@ -24,7 +24,7 @@ arXiv:2405.02434v2 (`refs/kitaev-2405.02434/approximate_algebras.tex`); `ES` Eff
 the corrections of 2 December 2026 follow `scratch/paper-check-A.md`, `-B.md`, `-C.md` (cited as
 `check-A` etc.; git-ignored).
 
-Brought in step with the text at commit `af2c616` (2 December 2026), after the corrections of
+Brought in step with the text at commit `af2c616` (2 December 2026; four sentences corrected since, their rows re-quoted), after the corrections of
 commits a9abb06 and 6bc6910.
 
 ## Title page and abstract
@@ -160,7 +160,7 @@ commits a9abb06 and 6bc6910.
 | Caption: marks; square = main statement is a Lean theorem (for s-simplex without entanglement breaking) | `paper/route.tex`; STATEMENTS Difference 8 | project record |
 | Dotted lemma used only by a step later replaced | `t2-blocks` ⟨1⟩1⟨2⟩3; `t2-effective` ⟨1⟩5⟨2⟩2 ("This replaces the second, bounded-dimensional compactness argument") | project record |
 | Kadison's inequality for every positive unital map; P within 4η | `n1-spectral` statement and ⟨1⟩1 | proved on paper only (first theorem itself machine-checked) |
-| "The product bound then follows from the bound on P−Φ, and Kadison's inequality for Φ gives the norm of a square and the positivity of squares" | `n1-spectral` ⟨1⟩6 (‖P‖_sa ≤ 1 + r), ⟨1⟩7 (first bound from positivity of Φ, second from Kadison), QED | proved on paper only (see the list of problems: positivity of squares uses positivity of Φ, not Kadison) |
+| "The product bound then follows from ‖Φ‖_sa ≤ 1 and the bound on P−Φ, the positivity of squares from the positivity of Φ, and the norm of a square from Kadison's inequality for Φ" | `n1-spectral` ⟨1⟩6 (‖P‖_sa ≤ 1 + r), ⟨1⟩7 (first bound from positivity of Φ, second from Kadison), QED | proved on paper only |
 | "A hole need not be small in norm, even when η = 0." | example of check-A W1, verified here: E(X) = diag(X₁₁, X₂₂, (X₁₁+X₂₂)/2) on M₃ is positive, unital and idempotent; r = diag(1,−1,0) ∈ Ran E; h = r² − E(r²) = diag(0,0,−1), ‖h‖ = 1 | our reading |
 | Kadison controls holes in the seminorms ω(h²)^{1/2}, ω = ρ∘Φ, only by a multiple of √η | `n1-holes` L18–19 (s_ω, ω = ρΦ), L94 (s_ω(h) ≤ 12√η); in operator norm only ‖h‖ ≤ 9/4 (L95) | proved on paper only |
 | n1-weighted-kadison weights Kadison by a state, giving an estimate fed back into itself; n1-holes: P(b∘h) of order η for contractions b, and P(h∘k) too | `n1-weighted-kadison` statement; `n1-holes` statement (78η, 140η, 165η) | proved on paper only (first theorem machine-checked) |
@@ -185,7 +185,7 @@ commits a9abb06 and 6bc6910.
 | Side part: ES Lemma 1.2, Thm 1.4; Tian/LLR compared with unital completely positive idempotents; "not aware" | `s-corner` header and remark; T Thm 1.1; LLR Prop. C.4; search scope | from the literature; project record |
 | Side part: entanglement breaking proved on paper, not in Lean | STATEMENTS Difference 8 | project record |
 | "The families show that the first and third theorems cannot be strengthened to… close to an exactly idempotent positive unital map, uniformly in the dimension" | `side_spin`, `side_simplex` (competitors positive unital) | machine-checked |
-| Second part: objects (commutative product, norm rules and Jordan identity up to a defect, approximate unit) = Results definition = norm-only class; ordered ⊂ norm-only with same ε; unit exact at a constant-factor cost (20ε) | D§"norm-only ε-JB-algebra"; `t2-class-unit` statement (nonzero ordered algebras, same ε; 20ε) | proved on paper only (`N2.forgetOrder` machine-checked) |
+| Second part: objects (commutative product, norm rules and Jordan identity up to a defect, approximate unit) = Results definition = norm-only class; nonzero ordered ⊂ norm-only with same ε; unit exact at a constant-factor cost (20ε) | D§"norm-only ε-JB-algebra"; `t2-class-unit` statement (nonzero ordered algebras, same ε; 20ε) | proved on paper only (`N2.forgetOrder` machine-checked) |
 | t2-bounded-dim used only at t2-blocks ⟨1⟩1⟨2⟩3, replaced at t2-effective ⟨1⟩5⟨2⟩2; printed because the qualitative proof uses it | the two nodes (read in full at those steps) | project record |
 | Lemmas t2-uniformity–t2-assembly use a norm ultraproduct (uniformity principle) | `t2-uniformity` (U); `t2-links` uses (U2), (U3) | project record |
 | t2-effective replaces every use of the uniformity principle | `t2-effective` line 31 | project record |
@@ -241,7 +241,7 @@ commits a9abb06 and 6bc6910.
 | Distance to exact idempotents vs dimension "not known to us" | no lemma addresses it (`dag.md`) | project record |
 | A direct proof of the linear rate not known to us | no lemma addresses it (`dag.md`) | project record |
 | Second version of the plan for the second theorem | `dag.md` ("off path (v2…)") | project record |
-| No displacement linear in the error: unital δ_k-inclusions S_{2k} → H_{4^k}(C), δ_k = π/k², distance D_k to exact unital inclusions with 1/(2k) ≤ D_k ≤ π/k, so of order √δ_k | `t2-reset-local-fails` statement (L10–17); `dag.md` row t2-reset-local-fails (accepted) | proved on paper only (see the list of problems: "at most π/k from every" should be "from the nearest") |
+| No displacement linear in the error: unital δ_k-inclusions S_{2k} → H_{4^k}(C), δ_k = π/k², distance D_k to exact unital inclusions with 1/(2k) ≤ D_k ≤ π/k, so of order √δ_k | `t2-reset-local-fails` statement (L10–17); `dag.md` row t2-reset-local-fails (accepted) | proved on paper only |
 | "This is why the second theorem resets only inclusions of ℓ∞ⁿ and bijections, and never uses that a corrected map is close to the old one" | `plan/plan.tex` Rule R (2)–(3) (L88–94) | project record |
 | Per-block resets planned, the spin one explored in a research note, all dropped | `dag.md` rows t2-reset-spin/-matrix/-albert/-sums; `explore/reset-averaging.md` §3 (bijective spin reset, 41000ε; "Research draft, pending review") | project record |
 | Reset into an exact operator algebra: obstruction (defect 4(m−1)/m², distance 1) | `dag.md` row t2-reset-BK (draft) | project record (draft, not reviewed) |
