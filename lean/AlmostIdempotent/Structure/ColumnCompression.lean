@@ -11,7 +11,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
 public import AlmostIdempotent.Structure.ColumnCompression.Relators
-public import AlmostIdempotent.Structure.ColumnCompression.MovingFrame
+public import AlmostIdempotent.Structure.ColumnCompression.DiscardProjection
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
@@ -412,6 +412,37 @@ private theorem local_nonold (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1))
     movingFrame D.rank_ge D.a D.b D.distinct (columnVector X) (columnVector Y)
   exact F.localPair hl (by omega) _ _ ha hb X Y
     (F.fix_blocks X (by simp [hX]) hv) (F.fix_blocks Y (by simp [hY]) hw)
+
+open ColumnCompression in
+/-- The enlarged corner product of the discarded old input with the non-old part
+costs at most the step 6.2 allowance on the source unit balls. -/
+private theorem discarded_product (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    {l : ℕ} (F : Frame K D.n l) (y : HermMat K D.n) (Z : HermMat K (D.n + 1))
+    (hy : ‖y‖ ≤ 2) (hZ : ‖Z‖ ≤ 1) (h₀ : principalBlockLinear Z = 0)
+    (hyF : y.val * F.matrix = 0) (ha : F.Contains (Pi.single D.a 1))
+    (hb : F.Contains (Pi.single D.b 1)) (hv : F.Contains (columnVector Z)) :
+    ‖d.diamond _ (D.map re (sandwich (oldFrame K D.n).matrix y)) (D.map re Z)‖ ≤
+      6 * 10 ^ 18 * grid h := by
+  let U := D.map re (sandwich (oldFrame K D.n).matrix y)
+  let W := D.map re Z
+  let Y := D.old y
+  let G := D.raw re Z
+  obtain ⟨px, nx⟩ := project_padded D re y
+  change ‖(U : A) - Y‖ ≤ _ at px
+  change ‖U‖ ≤ _ at nx
+  obtain ⟨pz, _, _, nz, _, _⟩ := localProjectionErrors d re hr D Z 0 (by simp)
+  change ‖(W : A) - G‖ ≤ _ at pz
+  change ‖W‖ ≤ _ at nz
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hY := D.old_le y
+  change ‖Y‖ ≤ _ at hY
+  have hraw := discard_raw D re hr F y Z hy hZ h₀ hyF ha hb hv
+  change ‖m Y G‖ ≤ _ at hraw
+  change ‖(d.diamond _ U W : A)‖ ≤ _
+  grw [norm_le_norm_sub_add _ (m Y G), corner_change D U W Y G, H.corner, px, nx, pz, nz,
+    hY, hraw, hy, hZ]
+  linarith
 
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
