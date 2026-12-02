@@ -112,4 +112,20 @@ theorem raw_framed_last (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (F : Frame K D.
   rw [raw_framed_block D re F X hc, hp]
   simp [X, diagonalEntry, hr]
 
+omit [∀ n, HermMat.StandardCase K n] in
+/-- Multiplication of two matrices supported on the old block keeps the same support and
+multiplies their old compressions. -/
+theorem old_block_mul (X Y : HermMat K (l + 1))
+    (hX : ∀ i, X.val i (Fin.last l) = 0) (hY : ∀ i, Y.val i (Fin.last l) = 0) :
+    (∀ i, (X * Y).val i (Fin.last l) = 0) ∧
+    principalBlockLinear (X * Y) = principalBlockLinear X * principalBlockLinear Y := by
+  constructor
+  · intro i
+    simp [HermMat.mul_val, Matrix.mul_apply, hY, hX]
+  · apply HermMat.ext
+    ext i j
+    change (X * Y).val i.castSucc j.castSucc = _
+    simp [HermMat.mul_val, principalBlockLinear, Matrix.mul_apply, Fin.sum_univ_castSucc, hX, hY]
+    rfl
+
 end AlmostIdempotent.N2.ColumnCompression
