@@ -92,7 +92,7 @@ private theorem aligned_reflection (v w : Fin n → K)
       one_smul]
     exact add_sub_cancel_left _ _
   refine ⟨z, hz, ?_⟩
-  change z.val * vecMulVec v (star v) * z.val = _
+  change z.val * vecMulVec v (star v) * z.val = vecMulVec w (star w)
   have hrow : star v ᵥ* z.val = star w := by
     simpa only [star_mulVec, z.isHermitian.eq] using congrArg star hzv
   rw [mul_vecMulVec, vecMulVec_mul, hzv, hrow]
