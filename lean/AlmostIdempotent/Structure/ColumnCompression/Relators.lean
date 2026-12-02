@@ -136,4 +136,97 @@ theorem old_new_pair (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1
   norm_num [relatorBound]
   linarith
 
+/-- Primitive local table entries satisfy twice the relator budget. Nonincident old
+entries against the link are the separate commutator seeds. -/
+theorem primitive_relators (D : AdaptedColumn d K) (hm : d.Maximal)
+    (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (F : Frame K D.n l) (B : ScalarBasis K k)
+    (p : Fin l) (hp : p.val = 0) (hf : ∀ t, F.matrix t p = if t = D.a then 1 else 0)
+    (V : Entry l k → A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then (D.link : A) else D.raw re (sandwich F.withLast.matrix (B.entry u)))
+    (hexact : ∀ a b, ExactSeed a b → pairError m V a b = 0)
+    (a b : Entry l k) (hab : Seed a b)
+    (haway : ¬ ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
+      (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l))) :
+    ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h := by
+  let E := B.extend V
+  let P := diagonalEntry (K := K) p.castSucc
+  let Q := diagonalEntry (K := K) (Fin.last l)
+  let T := edgeEntry (K := K) p.castSucc (Fin.last l) 1
+  let IsLink (u : Entry l k) := u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+  let IsOld (u : Entry l k) := u.val.2.1.val < l ∨ u.val.1.val = l
+  let C := 2 * relatorBound * grid h
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hC : 0 ≤ C := mul_nonneg (by norm_num [relatorBound]) hs
+  obtain ⟨hP, hQ, hT⟩ := incident_values D re hr F B p hp hf V hv
+  change E P = _ at hP
+  change E Q = _ at hQ
+  change E T = _ at hT
+  have halved (z w : A) (hz : ‖z - (1 / 2 : ℝ) • w‖ ≤ relatorBound * grid h) :
+      ‖(2 : ℝ) • z - w‖ ≤ C := by
+    have he : (2 : ℝ) • z - w = (2 : ℝ) • (z - (1 / 2 : ℝ) • w) := by
+      rw [smul_sub, smul_smul]
+      norm_num
+    rw [he, norm_smul]
+    norm_num
+    dsimp [C]
+    linarith
+  have swap (u v : Entry l k) : pairError m V u v = pairError m V v u := by
+    rw [B.pair_eq, B.pair_eq, d.algebra.comm (V u), mul_comm (B.entry u)]
+  have pair (u v : Entry l k) : pairError m V u v =
+      (2 : ℝ) • m (E (B.entry u)) (E (B.entry v)) - E ((2 : ℝ) • (B.entry u * B.entry v)) := by
+    simp [B.pair_eq, E, B.extend_entry]
+  have same (u v : Entry l k) (hu : IsOld u) (hv' : IsOld v) : ‖pairError m V u v‖ ≤ C := by
+    rcases hu with hu | hu <;> rcases hv' with hv' | hv'
+    · exact old_pair D re hr F B V hv u v hu hv'
+    · exact old_new_pair D re hr F B V hv u v hu hv'
+    · rw [swap]
+      exact old_new_pair D re hr F B V hv v u hv' hu
+    · rw [pair, B.last_entry u hu, B.last_entry v hv', diagonalEntry_sq, map_smul]
+      change ‖(2 : ℝ) • m (E Q) (E Q) - (2 : ℝ) • E Q‖ ≤ _
+      rw [hQ, ← smul_sub, norm_smul]
+      grw [d.residual_le, H.diagonal]
+      norm_num [C, relatorBound]
+      linarith
+  have atLink (u v : Entry l k) (hu : IsLink u) (hv' : IsOld v ∨ IsLink v)
+      (h0 : v.val.2.1.val < l → v.val.1.val = 0) : ‖pairError m V u v‖ ≤ C := by
+    have eT : B.entry u = T := B.link_entry p hp u hu
+    rcases hv' with (ho | hq) | ht
+    · let i : Fin l := ⟨v.val.2.1.val, ho⟩
+      have h₁ : v.val.1 = p.castSucc := Fin.ext ((h0 ho).trans hp.symm)
+      have h₂ : v.val.2.1 = i.castSucc := Fin.ext rfl
+      by_cases hip : i = p
+      · have eP : B.entry v = P := by simp [ScalarBasis.entry, h₁, h₂, hip, P]
+        rw [pair, eT, eP, (double_incident_diagonal (K := K) p.castSucc (Fin.last l)
+          (Fin.castSucc_ne_last _)).1, hT, hP, d.algebra.comm]
+        exact halved _ _ D.link_half.1
+      · have hedge : B.entry v = edgeEntry p.castSucc i.castSucc (B.element v.val.2.2) := by
+          simp [ScalarBasis.entry, h₁, h₂, Ne.symm hip]
+        rw [incident_edge_pair D re F B p i hp hip hf V hv u v hu hedge ho, norm_zero]
+        exact hC
+    · rw [pair, eT, B.last_entry v hq, (double_incident_diagonal (K := K) p.castSucc (Fin.last l)
+        (Fin.castSucc_ne_last _)).2, hT, hQ, d.algebra.comm]
+      apply halved
+      exact D.link_half.2.trans (by unfold relatorBound; linarith)
+    · rw [pair, eT, B.link_entry p hp v ht, real_edge_sq _ _ (Fin.castSucc_ne_last _),
+        map_smul, map_add, hP, hQ, hT, ← smul_sub, norm_smul]
+      norm_num
+      dsimp [C]
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (D.link_square hm) zero_le_two
+  change (IsOld a ∧ IsOld b) ∨ (IsLink a ∧ (IsOld b ∨ IsLink b)) ∨
+    (IsLink b ∧ IsOld a) ∨ ExactSeed a b at hab
+  rcases hab with ⟨ha, hb⟩ | ⟨ha, hb⟩ | ⟨hb, ha⟩ | h
+  · exact same a b ha hb
+  · exact atLink a b ha hb (fun ho ↦ by
+      by_contra hn
+      exact haway (Or.inr ⟨ho, hn, ha.1, ha.2.1⟩))
+  · rw [swap]
+    exact atLink b a hb (Or.inl ha) (fun ho ↦ by
+      by_contra hn
+      exact haway (Or.inl ⟨ho, hn, hb.1, hb.2.1⟩))
+  · rw [hexact _ _ h, norm_zero]
+    exact hC
+
 end AlmostIdempotent.N2.ColumnCompression
