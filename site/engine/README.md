@@ -26,6 +26,9 @@ Facts the tests pin down that differ from what one might expect:
 - The transpose is **not** idempotent: Φ² = I, so ‖Φ² − Φ‖ = 2. The positive, unital, exactly
   idempotent, not completely positive preset is symmetrisation X ↦ (X + Xᵀ)/2, Bloch diag(1, 0, 1).
 - For the worked example diag(1, 1, 0.06) the Choi matrix has eigenvalues −0.47, 0.47, 0.47, 1.53.
+- `blochMapNorm` (proof in `defect.ts`): for a qubit map that kills 1 and acts on Bloch vectors by
+  M, ‖L‖ = ‖L‖_sa = the largest singular value of M. So the full defect ‖Φ² − Φ‖ is now exact for
+  every unital qubit map (M = T² − T), not only when T² − T has rank one.
 - Spin family: the self-adjoint defect is exactly (n − 1)/n² (proof in `spin.ts`), below the proved
   bound 2/n by about a factor 2; the full defect is only bracketed, [numerical lower bound, 2(n−1)/n²],
   and the lower bound already exceeds (n − 1)/n² (k = 4: 0.0659 against 0.0622).

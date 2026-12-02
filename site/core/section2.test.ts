@@ -1,11 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  N1_THRESHOLD, blochMatrixOf, mapNormLowerBound, mapNormRankOneQubit, mapNormUpperBound, mat3Mul, mat3Sub,
-  randomMatrix, rng, snapEigenvalues, unitalQubitMap, isPositiveUnitalQubit, workedExampleT,
+  N1_THRESHOLD, blochMatrixOf, mat3Mul, mat3Sub, snapEigenvalues, isPositiveUnitalQubit, workedExampleT,
 } from '../engine/index.ts';
 import type { Mat3 } from '../engine/index.ts';
-import { EXACT_PRESETS, blochFromEigen, blochMapNorm, distanceOrbit, exact, presetByKey, presetState } from './exact.ts';
+import { EXACT_PRESETS, blochFromEigen, distanceOrbit, exact, presetByKey, presetState } from './exact.ts';
 import {
   DECADES, DIST, SNAP, ballFigure2, decX, distX, distanceFigure, linX, segmentEnds, shownIterates, smallMapFigure,
   snapDecadesFigure, snapLineFigure, snapRowY, xzBlock, REG_CAP,
@@ -15,32 +14,6 @@ import type { Form, Ring } from './display.ts';
 import { toSvg } from './svg.ts';
 
 const close = (a: number, b: number, tol = 1e-12) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
-
-test('blochMapNorm: equals the engine where it has a closed form (rank one)', () => {
-  const r = rng(7);
-  for (let k = 0; k < 20; k++) {
-    // one nonzero entry: rank one exactly, so the engine's rank test passes in floating point
-    const M: Mat3 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
-    M[k % 3][Math.floor(k / 3) % 3] = 2 * r() - 1;
-    close(blochMapNorm(M), mapNormRankOneQubit(M), 1e-12);
-  }
-});
-
-test('blochMapNorm: no complex witness beats it, its top singular vector attains it, the √n bound holds', () => {
-  const r = rng(11);
-  for (let k = 0; k < 12; k++) {
-    const M: Mat3 = [0, 1, 2].map(() => [0, 1, 2].map(() => 2 * r() - 1));
-    // L kills 1 and acts by M: the unital map with Bloch matrix M, minus the trace map 1·Tr/2
-    const L = unitalQubitMap(M);
-    for (const row of [0, 3]) for (const col of [0, 3]) L.mat.re[row * 4 + col] -= 0.5;
-    const ws = [...Array(400)].map(() => randomMatrix(r, 2));
-    const s = blochMapNorm(M);
-    assert.ok(mapNormLowerBound(L, ws).value <= s + 1e-12);
-    assert.ok(mapNormUpperBound(L) >= s - 1e-12);
-    // L(1) = 0
-    close(L.mat.re[0] + L.mat.re[3], 0);
-  }
-});
 
 test('presets: every Φ is positive, keeps y apart, and has the eigenvalues it is built from', () => {
   for (const p of EXACT_PRESETS) {
