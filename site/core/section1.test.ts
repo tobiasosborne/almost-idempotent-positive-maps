@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { defectNormUnitalQubit, workedExampleT, N1_THRESHOLD, WORKED_DELTA } from '../engine/index.ts';
-import { chooseStretch, press, thresholdDeltas } from './press.ts';
+import { chooseStretch, press, qubitModel, thresholdDeltas } from './press.ts';
+import { SYMMETRISATION_T, TRANSPOSE_T, IDENTITY_T, DEPHASING_T } from '../engine/index.ts';
 import {
   BALL_BOX, DEFAULT_POINT, HOLE_STEP, MAG_BOX, STRIP_STEP, ballFigure, magnifiedFigure, sixDeltas, sixStates,
   sixStretch, stripFigure, stripX,
@@ -186,3 +187,20 @@ test('registration geometry matches the tokens', () => {
 
 // keep the type import used
 export type _L = DisplayList;
+
+test('complete positivity comes from the Choi test, per map', () => {
+  assert.equal(press(0.06).cp, false);
+  assert.equal(press(0).cp, false);
+  assert.equal(press(1).cp, true); // the identity
+  assert.equal(qubitModel(IDENTITY_T).cp, true);
+  assert.equal(qubitModel(DEPHASING_T).cp, true);
+  const sym = qubitModel(SYMMETRISATION_T), tr = qubitModel(TRANSPOSE_T);
+  assert.equal(sym.cp, false);
+  assert.equal(tr.cp, false);
+  close(sym.eta, 0, 0);
+  close(sym.distP!, 0, 0);
+  assert.ok(sym.rangeError! < 1e-12);
+  close(tr.eta, 2, 1e-12);
+  assert.ok(!tr.inside);
+  assert.equal(tr.TP, null); // the iteration diverges on the eigenvalue −1: no P
+});

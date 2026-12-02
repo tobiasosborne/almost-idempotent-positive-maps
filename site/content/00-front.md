@@ -1,5 +1,9 @@
 # Twice is almost once
 
+## Lead
+
+If applying a positive unital map twice comes close enough to applying it once, then a map nearby gives exactly the same result twice as once. That nearby map need not be positive.
+
 ## Subtitle
 
 Maps on matrices that are almost idempotent, and the Jordan algebras they nearly keep.

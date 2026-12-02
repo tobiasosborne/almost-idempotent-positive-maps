@@ -14,6 +14,7 @@ export const label = (key: string, values?: Record<string, string>) => fillText(
 
 export const text = {
 	title: front.title,
+	plain: front.prose['Lead'] ?? [],
 	subtitle: front.prose['Subtitle'] ?? [],
 	opening: front.prose['Opening'] ?? [],
 	credit: front.prose['Credit'] ?? [],
@@ -48,31 +49,35 @@ export function keyEntries(): { lead: string; entries: KeyEntry[] } {
 	return { lead, entries };
 }
 
-/** The live sentences under the strip (HTML), in reading order. */
-export function sentences(p: Press, point: BlochPt): string[] {
-	const R = (k: string, v: Record<string, string>) => fill(tpl('Readouts', k), v);
+/**
+ * The live sentences beside the figure (HTML): at most three, and none that repeats a number the
+ * readout line already prints, except the 485η sentence, whose caveat is the point.
+ */
+export function sentences(p: Press): string[] {
+	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
 	const out: string[] = [];
-	const eta = num(fmt(p.eta, 4), 'err');
-	out.push(R('delta', { delta: num(fmt(p.delta, 3)), delta2: num(fmt(p.T2[2][2], 4), 'err') }));
-	out.push(R('defect', { eta }));
-	out.push(R(p.inside ? 'inRange' : 'outOfRange', { eta }));
-	const dist = p.distP === null ? '' : num(fmt(p.distP, 3));
-	const fourEta = num(fmt(p.bound4, 4));
-	if (p.TP === null) out.push(R('exactUndefined', { delta: num(fmt(p.delta, 3)) }));
-	else if (p.distP === 0) out.push(R('exactItself', {}));
-	else if (!p.inside) out.push(R('exactNoClaim', { dist }));
-	else out.push(R(p.TP[2][2] === 0 ? 'exactFlat' : 'exactIdentity', { dist, fourEta }));
+	if (p.TP === null) {
+		out.push(R('outOfRange'), R('exactUndefined', { delta: num(fmt(p.delta, 3)) }));
+		return out;
+	}
+	if (p.distP === 0) out.push(R('exactItself'));
+	else if (!p.inside) out.push(R('outOfRange'), R('exactNoClaim'));
+	else out.push(R(p.TP[2][2] === 0 ? 'exactFlat' : 'exactIdentity'));
 	if (p.inside && p.rangeError !== null) {
 		out.push(R(p.bound485 >= 1 ? 'jordanWeak' : 'jordanBites', { bound: num(fmt(p.bound485, 2)), err: num(fmt(p.rangeError, 4), 'exact') }));
 	}
-	const [x, , z] = [point[0], 0, point[1]];
+	return out;
+}
+
+/** Where the point goes, for the line under the magnified view (HTML). */
+export function pointLine(p: Press, point: BlochPt): string {
+	const [x, z] = point;
 	const once = applyT(p.T, [x, 0, z]), twice = applyT(p.T2, [x, 0, z]);
-	out.push(R('point', {
+	return fill(tpl('Readouts', 'point'), {
 		x: num(fmt(x, 2)), y: num('0'), z: num(fmt(z, 2)),
 		z1: num(fmt(once[2], 3)), z2: num(fmt(twice[2], 4), 'err'),
 		gap: num(fmt(Math.abs(once[2] - twice[2]), 4), 'err')
-	}));
-	return out;
+	});
 }
 
 export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exact'; highlight: boolean };
@@ -90,7 +95,8 @@ export function readoutLine(p: Press): ReadoutItem[] {
 		{ name: L('range'), value: L(p.inside ? 'inside' : 'outside'), tone: '', highlight: p.inside },
 		{ name: L('dist'), value: dist, tone: '', highlight: false },
 		{ name: L('bound'), value: fmt(p.bound485, 2), tone: '', highlight: false },
-		{ name: L('rangeError'), value: p.rangeError === null ? L('undefined') : fmt(p.rangeError, 4), tone: 'exact', highlight: false }
+		{ name: L('rangeError'), value: p.rangeError === null ? L('undefined') : fmt(p.rangeError, 4), tone: 'exact', highlight: false },
+		{ name: L('cp'), value: L(p.cp ? 'yes' : 'no'), tone: '', highlight: false }
 	];
 }
 

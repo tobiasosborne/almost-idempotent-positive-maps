@@ -5,7 +5,7 @@
  */
 import {
   N1_CONST, N1_P_DISTANCE, N1_THRESHOLD,
-  blochMatrixOf, defectNormUnitalQubit, jordan, jordanIdentityDefect, mapNormRankOneQubit,
+  blochMatrixOf, defectNormUnitalQubit, isCompletelyPositive, jordan, jordanIdentityDefect, mapNormRankOneQubit,
   mat3Mul, mat3Sub, rangeBasis, rangeResidual, spectralIdempotentIteration, unitalQubitMap,
   workedExampleT, WORKED_DELTA,
 } from '../engine/index.ts';
@@ -14,7 +14,10 @@ import type { Mat3 } from '../engine/index.ts';
 export { WORKED_DELTA, N1_THRESHOLD, N1_CONST, N1_P_DISTANCE };
 
 export type Press = {
+  /** δ for the family diag(1, 1, δ); NaN for a map given by its Bloch matrix alone. */
   delta: number;
+  /** Completely positive, by the engine's Choi test (`isCompletelyPositive`). */
+  cp: boolean;
   /** Bloch matrices of Φ and Φ². */
   T: Mat3;
   T2: Mat3;
@@ -45,22 +48,41 @@ export function applyT(T: Mat3, v: [number, number, number]): [number, number, n
   return [0, 1, 2].map((i) => T[i][0] * v[0] + T[i][1] * v[1] + T[i][2] * v[2]) as [number, number, number];
 }
 
-const cache = new Map<number, Press>();
+const cache = new Map<string, Press>();
 
 /** Everything section 1 prints about Φ at this δ, from the engine. Memoised by δ. */
 export function press(delta: number): Press {
-  const hit = cache.get(delta);
+  return qubitModel(workedExampleT(delta), delta);
+}
+
+/**
+ * Everything section 1 prints about the unital qubit map with Bloch matrix T, from the engine.
+ * The defect and ‖Φ − P‖ use the engine's exact closed form, which needs T² − T (and T − P) of rank
+ * at most one; for other T they are NaN and null, and nothing claims a value.
+ */
+export function qubitModel(T: Mat3, delta = NaN): Press {
+  const key = JSON.stringify(T) + '|' + delta;
+  const hit = cache.get(key);
   if (hit) return hit;
-  const T = workedExampleT(delta);
   const T2 = mat3Mul(T, T);
-  const eta = defectNormUnitalQubit(T);
+  let eta = NaN;
+  try { eta = defectNormUnitalQubit(T); } catch { /* no closed form for this T */ }
   const phi = unitalQubitMap(T);
+  const cp = isCompletelyPositive(phi);
   const snap = spectralIdempotentIteration(phi);
   let TP: Mat3 | null = null, distP: number | null = null, rangeError: number | null = null;
-  if (snap.converged) {
-    TP = blochMatrixOf(snap.P);
+  // The engine's iteration can report convergence while diverging (the transpose: an eigenvalue −1
+  // grows to 1e193 and the relative stopping test passes). P is accepted only under the dictionary's
+  // condition η < 1/4, with a finite limit that is idempotent on Bloch vectors.
+  const cand = snap.converged ? blochMatrixOf(snap.P) : null;
+  const idem = (M: Mat3) => M.every((r) => r.every(Number.isFinite)) &&
+    mat3Sub(mat3Mul(M, M), M).every((r) => r.every((x) => Math.abs(x) < 1e-9));
+  if (cand && eta < 0.25 && idem(cand)) {
+    TP = cand;
     const D = mat3Sub(T, TP);
-    distP = D.every((r) => r.every((x) => Math.abs(x) < 1e-15)) ? 0 : mapNormRankOneQubit(D);
+    try {
+      distP = D.every((r) => r.every((x) => Math.abs(x) < 1e-15)) ? 0 : mapNormRankOneQubit(D);
+    } catch { distP = null; }
     const basis = rangeBasis(snap.P);
     let e = 0;
     for (const a of basis) for (const b of basis) {
@@ -69,11 +91,11 @@ export function press(delta: number): Press {
     rangeError = e;
   }
   const out: Press = {
-    delta, T, T2, eta, inside: eta <= N1_THRESHOLD, TP, distP,
+    delta, cp, T, T2, eta, inside: eta <= N1_THRESHOLD, TP, distP,
     bound4: N1_P_DISTANCE * eta, bound485: N1_CONST * eta, rangeError,
   };
   if (cache.size > 2000) cache.clear();
-  cache.set(delta, out);
+  cache.set(key, out);
   return out;
 }
 

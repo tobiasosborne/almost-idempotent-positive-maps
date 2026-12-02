@@ -14,7 +14,7 @@ Applied twice, Φ multiplies z by δ². The defect η is the largest change the 
 
 ## Caption
 
-The ball of qubit states, seen side on, with the z axis pointing up. Cyan is the ball before the map. The near-black outline is the ball after Φ once, pressed to height δ; the pink hairline is the ball after Φ twice, pressed to height δ². Pink is printed only where once and twice disagree. Green is the exact idempotent P nearby. Drag a point: at right, with heights stretched, its image after one application is the near-black ring, after two the pink ring, after P the green ring; the distance between the two impressions is what the second application changes. The registration marks in the corners are offset by η.
+The ball of qubit states. Cyan is the ball before the map; the near-black outline is the ball after Φ once, pressed to height δ; the pink hairline is the ball after Φ twice, pressed to height δ². Pink fills only where once and twice disagree, green is the exact idempotent P, and the corner marks are offset by η.
 
 ## Key
 
@@ -26,13 +26,13 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `defect`: `Defect η = δ(1 − δ) = {eta}.`
 - `point`: `The point ({x}, {y}, {z}) goes to ({x}, {y}, {z1}) after one application and to ({x}, {y}, {z2}) after two. The second application moves it by {gap}.`
 - `inRange`: `η = {eta} is at most 1/16: the first theorem applies.`
-- `outOfRange`: `η = {eta} is above 1/16: the first theorem says nothing about this map.`
+- `outOfRange`: `η is above 1/16: the first theorem says nothing about this map.`
 - `presetWorked`: `The worked example: δ = 0.06, η = 0.0564. Positive, unital, not completely positive.`
-- `presetSymmetrisation`: `Symmetrisation, X ↦ (X + Xᵀ)/2, flattens the ball onto the plane y = 0. It is positive and unital, not completely positive, and exactly idempotent: η = 0. What it keeps are the real symmetric matrices.`
-- `presetTranspose`: `The transpose, X ↦ Xᵀ, reflects the ball in the plane y = 0. It is positive and unital and not completely positive. It is not almost idempotent: applied twice it gives back the identity, so η = 2, and nothing on this page applies to it.`
-- `exactFlat`: `The exact idempotent P nearby flattens the ball onto the disc z = 0. Φ and P differ by {dist}; the first theorem allows 4η = {fourEta}.`
-- `exactIdentity`: `The exact idempotent P nearby is the identity: it leaves the ball as it is. Φ and P differ by {dist}; the first theorem allows 4η = {fourEta}.`
-- `exactNoClaim`: `P still exists, because η is below 1/4, and differs from Φ by {dist}; but the first theorem makes no claim about that distance.`
+- `presetSymmetrisation`: `Symmetrisation, X ↦ (X + Xᵀ)/2, flattens the ball onto the plane y = 0 and is exactly idempotent. What it keeps are the real symmetric matrices.`
+- `presetTranspose`: `The transpose, X ↦ Xᵀ, reflects the ball in the plane y = 0. It is not almost idempotent: applied twice it gives back the identity, so η = 2, and nothing on this page applies to it.`
+- `exactFlat`: `The exact idempotent P nearby flattens the ball onto the disc z = 0.`
+- `exactIdentity`: `The exact idempotent P nearby is the identity: it leaves the ball as it is.`
+- `exactNoClaim`: `P still exists, because η is below 1/4, but the first theorem makes no claim about its distance from Φ.`
 - `exactUndefined`: `At δ = {delta}, η = 1/4: the eigenvalue δ is as close to 1 as to 0, and P is not defined.`
 - `exactItself`: `Here Φ is itself idempotent: the two impressions register exactly, and P = Φ.`
 - `jordanWeak`: `The theorem also says that what P keeps multiplies like a Jordan algebra up to 485η = {bound}. At this η that says nothing. The true error, computed, is {err}.`
@@ -50,6 +50,9 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `undefined`: `no P`
 - `bound`: `bound 485η`
 - `rangeError`: `error of what P keeps`
+- `cp`: `completely positive (Choi test)`
+- `yes`: `yes`
+- `no`: `no`
 
 ## Labels
 

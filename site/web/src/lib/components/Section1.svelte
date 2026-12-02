@@ -9,7 +9,7 @@
 	} from '../../../../core/index.ts';
 	import type { BlochPt } from '../../../../core/index.ts';
 	import { onMount } from 'svelte';
-	import { figureWords, keyEntries, label, readoutLine, sentences, steps, text } from '../s1.ts';
+	import { figureWords, keyEntries, label, pointLine, readoutLine, sentences, steps, text } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
 	import SheetHead from './SheetHead.svelte';
 	import Readout from './Readout.svelte';
@@ -80,12 +80,12 @@
 
 	<div class="text">
 		<h1 class="title">{text.title}</h1>
-		{#each text.subtitle as para}<p class="claim">{@html para}</p>{/each}
+		{#each text.plain as para}<p class="claim">{@html para}</p>{/each}
 		<div class="control">
 			<Strip {delta} set={(d) => (delta = d)} label={label('stripLabel')} keyText={label('stripKey')} {presets} />
 		</div>
 		<div class="read" aria-live="polite">
-			{#each sentences(p, point) as s}<p>{@html s}</p>{/each}
+			{#each sentences(p) as s}<p>{@html s}</p>{/each}
 		</div>
 	</div>
 
@@ -119,6 +119,7 @@
 			<p class="cap">{magCaption}</p>
 		</figcaption>
 		{@html toSvg(mag)}
+		<p class="pointline" aria-live="polite">{@html pointLine(p, point)}</p>
 	</figure>
 
 	<div class="caption">
@@ -137,19 +138,13 @@
 	</div>
 
 	<div class="prose">
-		<div class="front">
-			{#each text.opening as para}<p>{@html para}</p>{/each}
-			{#each text.credit as para}<p class="small">{@html para}</p>{/each}
-		</div>
-		<div class="section">
-			<h2 class="label">1 · {text.heading}</h2>
-			{#each text.lead as para}<p class="lead">{@html para}</p>{/each}
-			{#each text.body as para}<p>{@html para}</p>{/each}
-		</div>
+		<h2 class="label">1 · {text.heading}</h2>
+		{#each text.body as para}<p>{@html para}</p>{/each}
 	</div>
 
 	<footer class="foot">
 		<ColourBar entries={key.entries} {present} eta={p.eta} />
+		{#each text.credit as para}<p class="credit">{@html para}</p>{/each}
 		<Slug />
 	</footer>
 </section>
