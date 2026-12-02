@@ -40,7 +40,7 @@ CHECK PASSED
 * **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract`; `jbModel_laws` (every `JBModel s`
   satisfies the unital JB laws, so N2/N3 certify a genuine JB-algebra); `n3_lower_bound` (model
   version); `side_spin` (2026-12-02).
-* **Not yet:** `n2` (2 leaves, both Phase A, ColumnCompression), `n3` (7 leaves: the same 2, 2 Phase A in RealRepair,
+* **Not yet:** `n2` (2 leaves, both Phase A, ColumnCompression), `n3` (5 leaves: the same 2,
   3 classical inputs).
 
 ## Open leaves (`scripts/SorryLeaves.lean`, 2026-12-02 10:20) and the resume list
@@ -50,7 +50,7 @@ CHECK PASSED
 | ~~`N2.triangleComponentTests`~~ | — | Phase A | — | PROVED 2026-12-02 (constants 160 and 1/5000 close as stated), merged |
 | `N2.localFrame` table bounds (private, `Structure/ColumnCompression`) | n2, n3 | Phase A (t2-effective 7.1–7.4) | `t3/prove-column-helpers` | Astra worker running; `exact_seed` already supplied |
 | `N2.movingPair` (private, `Structure/ColumnCompression`) | n2, n3 | Phase A (t2-effective 6.2, 7.5; `localCost + 10^19`) | `t3/prove-column-helpers` | same worker |
-| `Factorization.singletonPolynomial`, `realAnchorReadout` (private, `Factorization/RealRepair`) | n3 | Phase A (N3 real repair) | `t3/prove-real-repair-lemmas` + `wip/` (old base, never built) | Opus worker running |
+| ~~`Factorization.singletonPolynomial`, `realAnchorReadout`~~ | — | Phase A | — | PROVED 2026-12-02 (constants close: 2736, 205200 ≤ 206000, 344, 3096), merged |
 | `Inputs.cohn_reversal` | n3 | classical | — | Phase B |
 | `Inputs.lieb_skewInformation_add` | n3 | classical | — | Phase B |
 | `Inputs.powersStormer_sqrt_sub` | n3 | classical | — | Phase B |
