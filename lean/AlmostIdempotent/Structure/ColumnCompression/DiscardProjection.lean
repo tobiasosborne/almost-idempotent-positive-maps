@@ -66,4 +66,35 @@ theorem corner_change (D : AdaptedColumn d K) (U W : d.B (insert D.j D.S)) (y z 
   change _ ≤ cornerD * h * ‖U‖ * ‖W‖ + 2 * ‖(U : A) - y‖ * ‖(W : A)‖ + _
   linarith
 
+/-- Old-old products use the ambient defect of the original inclusion and the projection
+error on the two old inputs and their old source product. -/
+theorem padded_product_bound (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ)
+    (x y : HermMat K D.n) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
+    let pad := sandwich (oldFrame K D.n).matrix
+    ‖d.diamond _ (D.map re (pad x)) (D.map re (pad y)) - D.map re (pad x * pad y)‖ ≤
+      100 * grid h := by
+  let pad := sandwich (oldFrame K D.n).matrix
+  let w := (D.map re).comp pad
+  have he : pad x * pad y = pad (x * y) := ((oldFrame K D.n).sandwich_mul x y).symm
+  obtain ⟨px, nx⟩ := project_padded D re x
+  obtain ⟨py, ny⟩ := project_padded D re y
+  obtain ⟨pp, _⟩ := project_padded D re (x * y)
+  change ‖(w x : A) - D.old x‖ ≤ _ at px
+  change ‖(w y : A) - D.old y‖ ≤ _ at py
+  change ‖(w (x * y) : A) - D.old (x * y)‖ ≤ _ at pp
+  change ‖w x‖ ≤ _ at nx
+  change ‖w y‖ ≤ _ at ny
+  have hp := (HermMat.unitalJBLaws (𝕜 := K) (n := D.n)).norm_mul_le x y
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hC := corner_change D (w x) (w y) (D.old x) (D.old y)
+  change ‖(d.diamond _ (w x) (w y) : A) - (D.map re (pad x * pad y) : A)‖ ≤ _
+  rw [he, norm_sub_rev]
+  change ‖(w (x * y) : A) - (d.diamond _ (w x) (w y) : A)‖ ≤ _
+  grw [norm_sub_le_norm_sub_add_norm_sub _ (D.old (x * y)), pp,
+    norm_sub_le_norm_sub_add_norm_sub (D.old (x * y)) (m (D.old x) (D.old y)),
+    norm_sub_rev (D.old (x * y)), D.old_product, norm_sub_rev (m (D.old x) (D.old y)), hC,
+    H.corner, px, py, nx, ny, D.old_le, hp, hx, hy]
+  linarith
+
 end AlmostIdempotent.N2.ColumnCompression
