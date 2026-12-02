@@ -1,0 +1,356 @@
+% The paper: the complete written proofs, as a book beside the edition "Twice is almost once".
+% Build: ./build.sh  (LuaLaTeX through latexmk). Class: proofsheet.cls. Proofs: ../nodes/*.tex,
+% read unchanged. Status of every lemma: route.tex (from dag.md and lean/).
+\documentclass{proofsheet}
+\input{route}
+\loadnodemacros{../nodes/macros}
+\makeatletter
+\newcommand\nodefile[1]{\input{../nodes/#1}}
+% the dictionary's body, read from ../dictionary.tex between \maketitle and \end{document};
+% its first paragraph (about the repository) is skipped
+\newcommand\dictionarybody{\directlua{
+  local f = io.open("../dictionary.tex"); local s = f:read("*a"); f:close()
+  local a = s:find("\string\\section", 1, true)
+  local b = s:find("\string\\end{document}", 1, true)
+  local body = s:sub(a, b - 1)
+  body = body:gsub("node \string\\texttt", "\string\\texttt")
+  for line in (body .. "\string\n"):gmatch("(.-)\string\n") do tex.print(line) end}}
+\makeatother
+\shorttitle{Almost-idempotent positive maps and Jordan algebras}
+
+\begin{document}%\typeout{PSDIM textheight=\the\textheight\space topmargin=\the\topmargin\space headsep=\the\headsep\space footskip=\the\footskip\space voffset=\the\voffset\space paperheight=\the\paperheight}
+
+% ------------------------------------------------------------------ title page
+\makeatletter\thispagestyle{bare}\makeatother
+\vspace*{52mm}
+{\fontsize{15}{18.5}\selectfont\makeatletter\ps@titleface\makeatother
+ ALMOST-IDEMPOTENT\\POSITIVE MAPS AND\\JORDAN ALGEBRAS\par}
+\vskip 7mm
+\parbox{110mm}{\raggedright\fontsize{11}{15}\selectfont The complete proofs: three theorems, a
+lower bound and an obstruction, for positive maps on matrices that are almost idempotent.}\par
+\vskip 12mm
+\noindent\rule{96mm}{0.35pt}\par\vskip 3mm
+\begin{minipage}{96mm}\small
+A map is idempotent if applying it twice is the same as applying it once. This volume proves,
+in full, what remains of the theorems on almost-idempotent quantum channels when complete
+positivity is dropped: the product that survives is a Jordan product, and every constant is
+independent of the dimension. It is the companion of the edition \emph{Twice is almost once},
+which states the results for a general reader.
+\end{minipage}
+\vfill
+\begin{minipage}{96mm}\railsize\color{muted}
+\pslabel{Authorship}\par\vskip2pt
+An AI model that had not written the formal statements compared them with the informal ones.
+The written proofs were produced and reviewed by AI models. AI models also wrote the formal
+proofs of the eight theorems, and Lean checked those. No human mathematician has checked
+either yet.
+\end{minipage}
+\clearpage
+
+% ------------------------------------------------------------------ abstract
+\makeatletter\thispagestyle{bare}\makeatother
+\vspace*{20mm}
+\noindent\pslabel{Abstract}\par\vskip 4mm
+\begin{minipage}{\textwidth}
+\fontsize{10}{14.4}\selectfont\raggedright
+Let $\Phi$ be a positive unital linear map on the operators on a finite-dimensional complex
+Hilbert space, with $\norm{\Phi^2-\Phi}\le\eta$. We prove the analogues for such maps of
+Kitaev's theorems on almost-idempotent quantum channels, with every constant independent of
+the dimension. First, if $\eta\le1/16$, an exactly idempotent map $P$ lies within $4\eta$ of
+$\Phi$ on hermitian operators, and the hermitian part of its range, with the product
+$P(a\circ b)$, satisfies each axiom of a JB-algebra up to $485\eta$; the linear rate cannot be
+improved. Second, every finite-dimensional normed algebra that satisfies the JB-algebra axioms up
+to $\varepsilon\le10^{-1105}$ is $C\varepsilon$-isomorphic to a genuine JB-algebra, with
+$C=4096\cdot10^{7}$. Third, if $\eta\le10^{-1108}$, $\Phi$ factors through a finite-dimensional
+JB-algebra without exceptional summand by positive unital maps, with all three factorization
+errors at most $C'\eta$; this rate is optimal, since for any such factorization one of the
+errors is at least $\norm{\Phi^2-\Phi}/8$. Unlike in the commutative case, $\Phi$ need not be
+close to any positive unital idempotent: two explicit families with defect tending to zero stay
+at distance at least $1/3$ and $1/64$ from all of them, the second even completely positive.
+The statements of all of these results except the optimality of the first rate are formalised
+in Lean~4 with Mathlib and checked from the three standard axioms.
+\end{minipage}
+\par\vskip 3mm
+{\railsize\color{muted}Draft abstract; to be checked against the results in the second phase.}
+\clearpage
+
+% ------------------------------------------------------------------ contents
+\makeatletter\def\ps@division{Contents}\makeatother
+\vspace*{6mm}
+\noindent\pslabel{Contents}\par\vskip 3mm
+\tableofcontents
+\vskip 8mm
+\noindent\pslabel{How to read the marks}\par\vskip 3mm
+{\small\markkey\par}
+\vskip 2mm
+{\railsize\color{muted}\begin{minipage}{\textwidth}
+A ring means the lemma's proof was reviewed on paper and accepted. A green disc in it means a
+Lean module of the formalisation names the lemma as its blueprint; that does not by itself mean
+every step of the lemma is formalised. A green square means the statement is one of the eight
+theorems of the file \texttt{Main.lean}, checked by the Lean kernel; the name is given in green.
+Yellow lies under the hypothesis that says where a theorem applies. The registration crosses at
+the corners of each page are printed twice, in ink and in pink; in this volume they register
+exactly.
+\end{minipage}}
+\clearpage
+
+% ------------------------------------------------------------------ 1 introduction
+\division{Introduction}{What is proved, and why it is not Kitaev's theorem with words changed}
+\begin{placeholder}[introduction, about four pages]
+Outline (see the phase-one report): the question; Kitaev's three theorems for channels; what
+fails without complete positivity (no Schwarz inequality, no Stinespring dilation; only
+Kadison's inequality); the Jordan product as the product that survives; the three results and
+the lower bound, in words; the obstruction to rounding; the size of the constants and why they
+are stated anyway; the formalisation and what it checks; how the volume is organised.
+\end{placeholder}
+
+% ------------------------------------------------------------------ 2 results
+\division{Results}{The exact statements, as checked in Lean}
+\begin{placeholder}[lead paragraph]
+One paragraph: these are the statements proved in the later divisions; each names the Lean
+theorem that checks it and the lemmas that prove it on paper.
+\end{placeholder}
+
+\section{Setting}
+$H$ is a finite-dimensional complex Hilbert space and $B(H)$ the operators on it, with the
+operator norm $\norm X$; $B(H)_{sa}$ denotes the hermitian operators. A linear map $\Phi$ on
+$B(H)$ is \emph{positive} if it sends positive semidefinite operators to positive semidefinite
+operators, and \emph{unital} if $\Phi(1)=1$. The norm of a linear map $L$ is
+$\norm L=\max\{\norm{L(X)}:\norm X\le1\}$; $\norm L_{sa}$ is the same maximum over hermitian $X$
+only. Throughout, $\Phi$ is positive, unital and $\norm{\Phi^2-\Phi}\le\eta$. No constant below
+depends on the dimension of $H$.
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\eta\le1/16$}}}%
+  \railitem{Constants}{\railvalue{\psnum{485}}\\ the error allowed in each rule; \psnum{4} in $\norm{P-\Phi}_{sa}\le4\eta$}%
+  \railitem{Checked in Lean}{\leanname{n1}\\ \marksquare\ statement checked by the Lean kernel}%
+  \railitem{Not checked in Lean}{that the rate $\eta$ cannot be improved: proved on paper only
+    (\texttt{n1-sharp})}%
+  \railitem{Proved in}{\texttt{n1-spectral}, \texttt{n1-jordan}}}
+\begin{headline}{thm:first}{First theorem}{approximate Jordan algebra}
+Suppose \hl{$\eta\le1/16$}. Let
+\[
+  P=\tfrac12\bigl[I+(2\Phi-I)\bigl(I-4(\Phi-\Phi^2)\bigr)^{-1/2}\bigr],
+\]
+the inverse square root defined by its binomial series. Then $P^2=P$, $P(1)=1$, $P$ sends
+hermitian operators to hermitian operators, and $\norm{P-\Phi}_{sa}\le4\eta$. Let
+$R=P(B(H)_{sa})$, with the product $a\bullet b=P(a\circ b)$, where $a\circ b=\frac12(ab+ba)$,
+the unit $1$, and the order and norm of $B(H)_{sa}$. Then, with $\varepsilon=485\eta$, for all
+$x,y\in R$:
+\begin{align*}
+  \norm{x\bullet y}&\le(1+\varepsilon)\norm x\norm y,\\
+  \norm{x\bullet x}&\ge(1-\varepsilon)\norm x^2,\\
+  x\bullet x&\ge-\varepsilon\norm x^2\,1,\\
+  \norm{((x\bullet x)\bullet y)\bullet x-(x\bullet x)\bullet(y\bullet x)}&\le\varepsilon\norm x^3\norm y.
+\end{align*}
+With $\varepsilon=0$ these are the rules of a JB-algebra. The order $\eta$ cannot be improved:
+explicit positive unital maps violate each rule by an amount proportional to $\eta$.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\varepsilon\le10^{-1105}$}}}%
+  \railitem{Constant}{\railvalue{$C=4096\cdot10^{7}$}}%
+  \railitem{Checked in Lean}{\leanname{n2}\\ \marksquare\ statement checked by the Lean kernel}%
+  \railitem{Proved in}{\texttt{t2-class-unit} to \texttt{t2-effective}}}
+\begin{headline}{thm:second}{Second theorem}{structure}
+Call $A$ an \emph{approximate JB-algebra with defect $\varepsilon$} if it is a finite-dimensional
+real normed space with a commutative bilinear product and an element $e$ such that, for all
+$x,y\in A$,
+\begin{align*}
+  \norm{xy}&\le(1+\varepsilon)\norm x\norm y,\\
+  \norm{x^2}&\ge(1-\varepsilon)\norm x^2,\\
+  \norm{x^2}&\le\norm{x^2+y^2}+\varepsilon(\norm x^2+\norm y^2),\\
+  \norm{(x^2y)x-x^2(yx)}&\le\varepsilon\norm x^3\norm y,\\
+  \norm{ex-x}&\le\varepsilon\norm x,\\
+  \bigl|\norm e-1\bigr|&\le\varepsilon.
+\end{align*}
+Every nonzero algebra $R$ of the first theorem is one, with the same $\varepsilon$. If
+\hl{$0\le\varepsilon\le10^{-1105}$}, there are a genuine JB-algebra $J$, a finite direct sum of
+spin factors, of hermitian matrices over $\R$, $\C$ and $\Hq$, and of the exceptional algebra
+$H_3(\Oc)$, and a linear bijection $v:J\to A$ with $v(1)=e$ and, for all $x,y\in J$,
+\begin{gather*}
+  (1-C\varepsilon)\norm x\le\norm{v(x)}\le(1+C\varepsilon)\norm x,\qquad
+  \norm{v(x)v(y)-v(xy)}\le C\varepsilon\norm x\norm y,\\
+  \text{where } C=4096\cdot10^{7}.
+\end{gather*}
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{\railvalue{\hl{$\eta\le10^{-1108}$}}}%
+  \railitem{Constant}{\railvalue{$C\approx6\cdot10^{82}$}\\ $3\cdot10^{69}(5+485\cdot4096\cdot10^{7})$}%
+  \railitem{Checked in Lean}{\leanname{n3}\\ \marksquare\ statement checked by the Lean kernel}%
+  \railitem{Proved in}{\texttt{t3-signed-legs} to \texttt{t3-albert-effective}}}
+\begin{headline}{thm:third}{Third theorem}{factorisation}
+Suppose \hl{$\eta\le10^{-1108}$}. There are a genuine JB-algebra $J$ with no exceptional summand
+and positive unital real-linear maps $\Delta:J\to B(H)_{sa}$ (an encoder) and
+$\Upsilon:B(H)_{sa}\to J$ (a decoder) such that, for all hermitian $X$ and all $x,y\in J$,
+\begin{align*}
+  \norm{\Delta(\Upsilon(X))-\Phi(X)}&\le C\eta\norm X,\\
+  \norm{\Upsilon(\Delta(x))-x}&\le C\eta\norm x,\\
+  \norm{\Upsilon(\Delta(x)\circ\Delta(y))-x\circ y}&\le C\eta\norm x\norm y,
+\end{align*}
+where $C=3\cdot10^{69}(5+485\cdot4096\cdot10^{7})$. Positive means: $\Delta$ sends squares in $J$
+to positive operators, and $\Upsilon$ sends positive operators to squares in $J$.
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{every positive unital $\Phi$; no condition on $\eta$}%
+  \railitem{Constant}{\railvalue{$1/8$}}%
+  \railitem{Checked in Lean}{\leanname{n3\_lower\_bound\_abstract}; for the model algebras also
+    \leanname{n3\_lower\_bound}\\ \marksquare\ statement checked by the Lean kernel}%
+  \railitem{Proved in}{\texttt{t3-linear-general}, part (b)}}
+\begin{headline}{thm:lower}{Lower bound}{the third theorem's rate is optimal}
+For every positive unital $\Phi$, every finite-dimensional unital JB-algebra $J$ and all positive
+unital real-linear $\Delta,\Upsilon$ as above,
+\[
+  \max\bigl\{\norm{\Delta\Upsilon-\Phi}_{sa},\ \norm{\Upsilon\Delta-I}\bigr\}\ge\tfrac18\norm{\Phi^2-\Phi}.
+\]
+\end{headline}
+
+\headlinerail{%
+  \railitem{Applies}{the families given, for every $k\ge4$ and every $n\ge256$}%
+  \railitem{Constants}{\railvalue{$2/n$, $1/3$;\enspace $2/n$, $1/64$}\\ defect, distance: (a); (b)}%
+  \railitem{Checked in Lean}{\leanname{side\_spin}, \leanname{side\_simplex}\\ \marksquare\ statement checked by the Lean kernel}%
+  \railitem{Not checked in Lean}{that the second family is entanglement breaking}%
+  \railitem{Proved in}{\texttt{s-corner}, \texttt{s-spin}, \texttt{s-simplex}}}
+\begin{headline}{thm:side}{Side result}{no exact idempotent nearby}
+\begin{enumerate}[label=(\alph*)]
+\item For every $k\ge4$, with $n=2^k-1$, there is a positive unital map $\Phi$ on $M_n=B(\C^n)$
+  with $\norm{\Phi^2-\Phi}\le2/n$ such that $\norm{\Phi-E}_{sa}\ge1/3$ for every positive unital
+  map $E$ on $M_n$ with $E^2=E$.
+\item For every $n\ge256$ there is a unital completely positive, entanglement-breaking map
+  $\Psi$ on $M_{n-1}$ with $\norm{\Psi^2-\Psi}_{\rm cb}\le2/n$ such that
+  $\norm{\Psi-E}_{sa}\ge1/64$ for every positive unital map $E$ on $M_{n-1}$ with $E^2=E$.
+\end{enumerate}
+\end{headline}
+
+% ------------------------------------------------------------------ 3 related work
+\division{Related work}{Kitaev's theorems, Jordan structure from positive projections, and
+stability}
+\begin{placeholder}[related work, two to three pages, after the three prior-art reports]
+See the outline in the phase-one report. Not to be written before the reports
+\texttt{scratch/novelty-A.md}, \texttt{-B.md} and \texttt{-C.md} are all in.
+\end{placeholder}
+
+% ------------------------------------------------------------------ 4 overview
+\division{How the proof goes}{The route through the lemmas, and why each step is needed}
+\begin{placeholder}[overview, about three pages, with a figure of the route]
+First theorem: Kadison's inequality, the spectral idempotent, the weighted Kadison estimate, the
+holes, the projected Jordan identity. Second theorem: exact unit, a first idempotent, Peirce
+decomposition, the two resets, corners and links, blocks, binary assembly, explicit thresholds.
+Third theorem: signed legs from the second theorem, positive repair by blocks, the three-cycle
+decoder at the linear rate, exclusion of the exceptional algebra. Side result: the corner of a
+positive idempotent, and two families. A figure: the route as drawn in the edition's proof map.
+\end{placeholder}
+
+% ------------------------------------------------------------------ 5 preliminaries
+\division{Preliminaries}{Every notation and definition, each stated once}
+\begin{placeholder}[one paragraph]
+A sentence on conventions, then the definitions below, which are the project's dictionary read
+in place (the text is not retyped).
+\end{placeholder}
+\dictionarybody
+
+% ------------------------------------------------------------------ 6 first theorem
+\division{The first theorem}{An almost-idempotent positive map nearly keeps a Jordan algebra}
+\begin{placeholder}[part introduction, half a page]
+What the five lemmas do and in which order.
+\end{placeholder}
+\nodefile{n1-spectral}
+\nodefile{n1-weighted-kadison}
+\nodefile{n1-holes}
+\nodefile{n1-jordan}
+\nodefile{n1-sharp}
+
+% ------------------------------------------------------------------ 7 side result
+\division{The side result}{No exact positive idempotent nearby}
+\begin{placeholder}[part introduction, half a page]\end{placeholder}
+\nodefile{s-corner}
+\nodefile{s-spin}
+\nodefile{s-simplex}
+
+% ------------------------------------------------------------------ 8 second theorem
+\division{The second theorem}{Approximate JB-algebras are close to genuine ones}
+\begin{placeholder}[part introduction, one page]\end{placeholder}
+\nodefile{t2-class-unit}
+\nodefile{t2-idempotent}
+\nodefile{t2-peirce}
+\nodefile{t2-rank2}
+\nodefile{t2-bounded-dim}
+\nodefile{t2-reset-linf}
+\nodefile{t2-reset-bijective}
+\nodefile{t2-albert-reset-structural}
+\nodefile{t2-uniformity}
+\nodefile{t2-links}
+\nodefile{t2-blocks}
+\nodefile{t2-assembly}
+\nodefile{t2-effective}
+\nodefile{t2-approx-hurwitz}
+
+% ------------------------------------------------------------------ 9 third theorem
+\division{The third theorem}{Factorisation through a JB-algebra at the linear rate}
+\begin{placeholder}[part introduction, one page]\end{placeholder}
+\nodefile{t3-signed-legs}
+\nodefile{t3-product-free}
+\nodefile{t3-no-albert}
+\nodefile{t3-repair-matrix}
+\nodefile{t3-repair-sums}
+\nodefile{t3-theorem}
+\nodefile{t3-linear-general}
+\nodefile{t3-albert-effective}
+
+% ------------------------------------------------------------------ 10 formalisation
+\division{The formalisation}{What Lean checks, and how its statements differ}
+\begin{placeholder}[about three pages]
+The eight theorems of \texttt{Main.lean} and the output of \texttt{\#print axioms}; the modelling
+choices (map norms written pointwise; the model algebras; positivity on $J$ through squares);
+Differences 1--8 of \texttt{lean/STATEMENTS.md} with what each means for the reader; the
+classical inputs proved inside the formalisation (Cohn, Lieb, Powers--St{\o}rmer and others);
+what the formalisation found on the paper side; what is not formalised (the optimality of the
+first rate; entanglement breaking of the second family); how to check it.
+\end{placeholder}
+
+% ------------------------------------------------------------------ 11 open problems
+\division{Open problems and what failed}{Routes that were tried and dropped, and what is open}
+\begin{placeholder}[two pages]
+Open: whether the thresholds and constants can be brought to sensible sizes; the true constant in
+the first theorem. Tried and dropped, each in a sentence with its outcome: local resets (false,
+with the recorded example); resets for spin, matrix and Albert blocks one at a time (subsumed);
+simultaneous Peirce decomposition; the coarse route; the Petz-type decoder (works for one spin
+factor); searches for counterexamples to the second and third theorems (none found) and for a
+lower bound forcing $\sqrt\eta$ (none found); a second write-up of the linear construction.
+\end{placeholder}
+
+% ------------------------------------------------------------------ references
+\begin{thebibliography}{HOS84}
+\bibitem[Kit24]{kitaev} A.~Kitaev, \emph{Almost-idempotent quantum channels and approximate
+  C*-algebras}, arXiv:2405.02434v2.
+  \citedfor{Proposition 3.1 (the spectral idempotent); Proposition 4.1 (exact unit). Local copy:
+  refs/kitaev-2405.02434.}
+\bibitem[HOS84]{hos} H.~Hanche-Olsen, E.~St{\o}rmer, \emph{Jordan Operator Algebras}, Pitman,
+  1984.
+  \citedfor{2.2.6, 2.6.2--5, 2.7.8, 2.8.1, 2.8.5, 2.8.9--20, 2.9.6, 2.9.8, 3.1.3--4, 3.2.4,
+  3.3.3, 3.3.6, 3.3.10. Local copy: refs/hos.}
+\bibitem[ES79]{es} E.~G.~Effros, E.~St{\o}rmer, \emph{Positive projections and Jordan structure
+  in operator algebras}, Math.\ Scand.\ 45 (1979).
+  \citedfor{Lemma 1.2(2)--(3), Theorem 1.4(1). Local copy: refs/effros-stormer-1979.}
+\bibitem[Coh54]{cohn} P.~M.~Cohn, \emph{On homomorphic images of special Jordan algebras},
+  Canad.\ J.\ Math.\ 6 (1954), 253--264.
+  \citedfor{Theorem 4.2 (p.~259), Scholium 4.3. Local copy: refs/cohn-1954.}
+\bibitem[McC04]{mccrimmon} K.~McCrimmon, \emph{A Taste of Jordan Algebras}, Springer, 2004.
+  \citedfor{Definition B.5.2 (p.~469), Theorem B.5.3 (p.~470), \S B.5.2 (pp.~471--473). Local
+  copy: refs/mccrimmon-taste.}
+\bibitem[Lor11]{loring} T.~A.~Loring, \emph{Factorization of matrices of quaternions},
+  arXiv:1107.0500v2.
+  \citedfor{Corollary 2.6. Local copy: refs/loring-1107.0500.}
+\bibitem[Tia26]{tian} C.~Tian, \emph{Almost-idempotent quantum channels need not be close to
+  idempotent channels}, Zenodo 10.5281/zenodo.22906336, 2026.
+  \citedfor{Theorem 1.1. Local copy: refs/tian-zenodo-22906336.}
+\bibitem[Ada62]{adams} J.~F.~Adams, \emph{Vector fields on spheres}, Ann.\ of Math.\ (2) 75
+  (1962), 603--632.
+  \citedfor{Theorem 1.1, in a remark only (not used). Local copy: refs/adams-1962.}
+\end{thebibliography}
+{\railsize\color{muted}Phase one: the theorem numbers above are those the lemmas cite; each is
+to be checked against the local copy in the second phase, and the related-work sources added.}
+
+\end{document}

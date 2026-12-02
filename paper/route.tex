@@ -1,0 +1,43 @@
+% The final route: every node that appears among the proofs, with how it is known.
+% \routelemma{node id}{kind}{Lean modules naming it as blueprint}{Main.lean theorem}
+%   kind = both  : accepted in dag.md (reviewed on paper) and named by a Lean module
+%   kind = paper : accepted in dag.md, named by no Lean module (or only in passing)
+% Sources: dag.md (status), lean/ARCHITECTURE.md and a search of lean/AlmostIdempotent for the
+% node id (modules), lean/AlmostIdempotent/Main.lean and lean/STATEMENTS.md (theorems).
+% A module "naming" a node means it cites the node as its blueprint; it does not by itself mean
+% that every step of the node is formalised. Only the Main.lean theorems are claimed as checked.
+%
+% First theorem
+\routelemma{n1-spectral}{both}{Ambient/Kadison, N1/SpectralIdempotent; its conclusions are part of n1, with $4\eta$ and $485\eta$ in place of the sharper constants}{}
+\routelemma{n1-weighted-kadison}{both}{N1/WeightedKadison, N1/States}{}
+\routelemma{n1-holes}{both}{N1/Holes, N1/HoleMultipliers, N1/HoleSquares}{}
+\routelemma{n1-jordan}{both}{N1/JordanDefect, N1/Theorem}{n1}
+\routelemma{n1-sharp}{paper}{}{}
+% Side result
+\routelemma{s-corner}{both}{SideResult/Corner}{}
+\routelemma{s-spin}{both}{SideResult/SpinConstruction, SideResult/Geometry}{side\_spin}
+\routelemma{s-simplex}{both}{SideResult/SimplexConstruction, SideResult/Geometry}{side\_simplex (without entanglement breaking)}
+% Second theorem
+\routelemma{t2-class-unit}{both}{Approx/ClassUnit}{}
+\routelemma{t2-idempotent}{both}{Approx/FirstIdempotent}{}
+\routelemma{t2-peirce}{both}{Approx/Peirce, Approx/Compression}{}
+\routelemma{t2-rank2}{both}{Approx/RankTwo}{}
+\routelemma{t2-bounded-dim}{paper}{}{}
+\routelemma{t2-reset-linf}{both}{Resets/Coordinate, Resets/CoordinateAverage}{}
+\routelemma{t2-reset-bijective}{both}{Resets/Bijective, Resets/Averaging, Resets/DirectSum}{}
+\routelemma{t2-albert-reset-structural}{both}{Resets/Albert, Resets/AlbertRotations}{}
+\routelemma{t2-uniformity}{both}{Structure/Corners, Structure/CornerBounds, Structure/Maximal}{}
+\routelemma{t2-links}{both}{Structure/Links}{}
+\routelemma{t2-blocks}{both}{Structure/BlockTypes, Structure/Components, Structure/ColumnFormula}{}
+\routelemma{t2-assembly}{both}{Structure/Assembly, Structure/ModelCoordinates}{}
+\routelemma{t2-effective}{both}{Structure/Anchor, Structure/Certificates, Structure/Assembly}{n2}
+\routelemma{t2-approx-hurwitz}{both}{Structure/ApproxHurwitz}{}
+% Third theorem
+\routelemma{t3-signed-legs}{both}{Factorization/SignedLegs}{}
+\routelemma{t3-product-free}{both}{Factorization/ProductRecovery, Jordan/PositiveMap}{}
+\routelemma{t3-no-albert}{both}{Factorization/AlbertExclusion}{}
+\routelemma{t3-repair-matrix}{both}{Factorization/QuadraticTransfer}{}
+\routelemma{t3-repair-sums}{both}{Factorization/RepairSums, Factorization/RealRepair}{}
+\routelemma{t3-theorem}{paper}{}{}
+\routelemma{t3-linear-general}{both}{Factorization/CycleEncoder, Factorization/CycleDecoder}{n3; n3\_lower\_bound\_abstract}
+\routelemma{t3-albert-effective}{both}{Factorization/AlbertTransfer, Factorization/AlbertExclusion}{}
