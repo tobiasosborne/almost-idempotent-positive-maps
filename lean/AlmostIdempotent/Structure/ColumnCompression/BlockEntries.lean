@@ -49,4 +49,24 @@ theorem Frame.sandwich_blocks (F : Frame K n l) (X : HermMat K (l + 1)) :
     simp [sandwich, Frame.withLast, Matrix.mul_apply, Fin.sum_univ_castSucc, conjTranspose_apply]
   · simp [sandwich, Frame.withLast, Matrix.mul_apply, Fin.sum_univ_castSucc, conjTranspose_apply]
 
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+variable {m : Product A} {e : A} {h : ℝ} {r : ℕ} {d : Diagonal m e h r}
+variable [∀ n, HermMat.StandardCase K n] (D : AdaptedColumn d K)
+
+/-- A block-diagonal source matrix evaluates at its prescribed old and new representatives. -/
+theorem raw_framed_block (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l) (X : HermMat K (l + 1))
+    (hc : ∀ i : Fin l, X.val i.castSucc (Fin.last l) = 0) :
+    D.raw re (sandwich F.withLast.matrix X) =
+      D.old (sandwich F.matrix (principalBlockLinear X)) +
+        re (X.val (Fin.last l) (Fin.last l)) • d.p {D.j} := by
+  obtain ⟨hp, hcol, hlast⟩ := F.sandwich_blocks X
+  simp only [hc, mul_zero, Finset.sum_const_zero] at hcol
+  have hz (a b : Fin D.n) : edgeEntry a b (0 : K) = 0 := by
+    apply HermMat.ext
+    simp [edgeEntry]
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change columnValue D.old (principalBlockLinear _) _ _ _ _ _ _ _ = _
+  simp only [hp, hcol, hz, Finset.sum_const_zero, hlast, columnValue, map_zero,
+    LinearMap.zero_apply, smul_zero, add_zero]
+
 end AlmostIdempotent.N2.ColumnCompression
