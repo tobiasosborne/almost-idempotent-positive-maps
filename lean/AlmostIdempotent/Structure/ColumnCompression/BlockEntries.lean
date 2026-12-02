@@ -137,4 +137,16 @@ theorem Frame.anchor_row (F : Frame K n l) (j : Fin l) (a : Fin n)
   simpa [Matrix.mul_apply, conjTranspose_apply, hj, apply_ite star, ite_mul,
     Matrix.one_apply, eq_comm] using H
 
+omit [Algebra ℝ K] [StarModule ℝ K] [∀ n, HermMat.StandardCase K n] in
+/-- Each oriented single entry conjugates to a product of two frame coefficients. -/
+theorem sandwich_single_apply (U : Matrix (Fin n) (Fin l) K)
+    (i j : Fin l) (v : K) (x y : Fin n) :
+    (U * single i j v * Uᴴ) x y = U x i * v * star (U y j) := by
+  have he (t : Fin l) : (U * single i j v) x t = if t = j then U x i * v else 0 := by
+    by_cases ht : t = j
+    · subst t
+      simp
+    · simp [ht, mul_single_apply_of_ne _ _ _ _ _ ht]
+  simp [Matrix.mul_apply, he, ite_mul, conjTranspose_apply]
+
 end AlmostIdempotent.N2.ColumnCompression
