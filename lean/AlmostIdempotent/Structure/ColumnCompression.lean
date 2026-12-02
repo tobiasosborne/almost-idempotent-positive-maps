@@ -15,6 +15,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.DiscardProjection
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
+import Mathlib.Analysis.Normed.Module.Normalize
 
 /-!
 # Moving compressions and the whole-column bound (t2-effective 6.2, 7.5)
@@ -523,7 +524,30 @@ private theorem movingPair (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
     (X Y : HermMat K (D.n + 1)) (i j : Fin 3) :
     ‖d.diamond _ (D.map re (part X i)) (D.map re (part Y j)) -
       D.map re (part X i * part Y j)‖ ≤ (localCost + 10 ^ 19) * grid h * ‖X‖ * ‖Y‖ := by
-  sorry
+  -- Maximality enters through the supplied local tests. The reduction also applies at small rank.
+  have _ := hm
+  have _ := hn
+  let unit (Z : HermMat K (D.n + 1)) := NormedSpace.normalize Z
+  have nunit (Z : HermMat K (D.n + 1)) : ‖unit Z‖ ≤ 1 := by
+    by_cases hz : Z = 0
+    · simp [unit, hz]
+    · exact (NormedSpace.norm_normalize hz).le
+  have splitPart (Z : HermMat K (D.n + 1)) (k : Fin 3) :
+      part Z k = ‖Z‖ • part (unit Z) k := by
+    conv_lhs => rw [← NormedSpace.norm_smul_normalize Z]
+    apply HermMat.ext
+    ext a b
+    change (if partIndex a b = k then ‖Z‖ • (unit Z).val a b else 0) =
+      ‖Z‖ • (if partIndex a b = k then (unit Z).val a b else 0)
+    split <;> simp
+  have H := moving_unit d D re hr hl (unit X) (unit Y) (nunit X) (nunit Y) i j
+  rw [splitPart X i, splitPart Y j, smul_mul_assoc, mul_smul_comm]
+  simp only [map_smul, LinearMap.smul_apply]
+  rw [smul_comm ‖Y‖ ‖X‖]
+  simp only [← smul_sub, norm_smul,
+    Real.norm_of_nonneg (norm_nonneg _)]
+  grw [H]
+  exact le_of_eq (by ring)
 
 /-- Large-rank moving compression estimate (effective 6.2). Compress to the span of the two
 anchors and the column vectors, then enlarge by its image under the old test matrix.
