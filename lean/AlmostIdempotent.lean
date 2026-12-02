@@ -9,6 +9,15 @@ public import AlmostIdempotent.Constants
 public import AlmostIdempotent.N1.Defs
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
+public import AlmostIdempotent.Jordan.Models.MatrixStates
+public import AlmostIdempotent.Factorization.RealRepair.Column
+public import AlmostIdempotent.Factorization.RealRepair.Compression
+public import AlmostIdempotent.Factorization.RealRepair.Anchor
+public import AlmostIdempotent.Factorization.RealRepair.Interpolation
+public import AlmostIdempotent.Factorization.RealRepair.Bernoulli
+public import AlmostIdempotent.Factorization.RealRepair.Lift
+public import AlmostIdempotent.Factorization.RealRepair.Mask
+public import AlmostIdempotent.Factorization.RealRepair.Singleton
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Analysis.Convex.Sign
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance

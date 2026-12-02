@@ -8,6 +8,8 @@ module
 public import AlmostIdempotent.Factorization.Coordinates
 public import AlmostIdempotent.Factorization.SingletonInterpolation
 public import AlmostIdempotent.Factorization.QuadraticTransfer
+public import AlmostIdempotent.Factorization.RealRepair.Anchor
+public import AlmostIdempotent.Factorization.RealRepair.Interpolation
 
 /-!
 # Real singleton interpolation and the anchored real decoder
@@ -38,7 +40,7 @@ theorem Small.rho_nonneg (h : Small v η δ) : 0 ≤ rho η := by
   exact mul_nonneg (by norm_num) (sub_nonneg.mpr ((one_le_inv₀ hpos).2 hle))
 
 /-- The nonnegative spectral error is part of the small repair budget. -/
-theorem Small.budget_bounds (h : Small v η δ) :
+theorem Small.repairBudgetBounds (h : Small v η δ) :
     0 ≤ budget η δ ∧ rho η ≤ budget η δ ∧ budget η δ ≤ 1 / 2 := by
   have hη := h.eta_nonneg
   have hδ := h.delta_nonneg
@@ -60,8 +62,7 @@ private theorem singletonPolynomial (h : Small v η δ) (p : Signed v) (i : Fin 
       ∀ x, ∃ a : Fin 6 → SA E, a 0 = 0 ∧ a 1 = D x - p.D (realInsert i x) ∧
         ∀ j : Fin 6, ‖∑ k : Fin 6, (((j : ℝ) / 5) ^ (k : ℕ)) • a k‖ ≤
           2736 * budget η δ * ‖x‖ := by
-  -- Requires the signed-permutation covariance and degree-five subset expansion in ⟨2⟩1–2.
-  sorry
+  exact RealRepair.singleton_polynomial h p i hi
 
 /-- The real symmetric lift of a column, tested at one anchor before the final
 precomposition with Φ, gives a positive readout on the whole model. -/
@@ -70,8 +71,7 @@ private theorem realAnchorReadout (h : Small v η δ) (p : Signed v) (i : Fin s.
     ∃ W : SA E →ₗ[ℝ] HermMat ℝ (s.real.get i), DecPos W ∧
       (∀ X, ‖W X‖ ≤ 36 * ‖X‖) ∧
       Close (3096 * budget η δ) (fun y ↦ W (p.D y)) (realGet i) := by
-  -- Requires the quadratic-form readout and the operator-norm test for HermMat ℝ n in ⟨2⟩4.
-  sorry
+  exact RealRepair.anchored h p i ⟨0, hi⟩
 
 /-- Real singleton interpolation and the anchored real decoder, t3-repair-sums ⟨1⟩9, real block. -/
 theorem realEncoder (h : Small v η δ) (p : Signed v)
@@ -98,13 +98,13 @@ theorem realEncoder (h : Small v η δ) (p : Signed v)
   calc
     _ = 205200 * budget η δ * ‖x‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (by norm_num) h.budget_bounds.1) (norm_nonneg x)
+      (mul_le_mul_of_nonneg_right (by norm_num) h.repairBudgetBounds.1) (norm_nonneg x)
 
 /-- Real singleton interpolation and the anchored real decoder, t3-repair-sums ⟨1⟩9, real block. -/
 theorem realDecoder (h : Small v η δ) (p : Signed v)
     (i : Fin s.real.length) :
     LocalDecoder h.data p (realGet i) (realDecodeConst * budget η δ) := by
-  obtain ⟨hs, hr, ht⟩ := h.budget_bounds
+  obtain ⟨hs, hr, ht⟩ := h.repairBudgetBounds
   by_cases hi : s.real.get i = 0
   · have := realBlock_trivial i hi
     refine ⟨0, fun _ _ ↦ ⟨0, Subsingleton.elim _ _⟩, ?_⟩
