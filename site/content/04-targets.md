@@ -2,19 +2,17 @@
 
 ## Lead
 
-The theorems end in a genuine Jordan algebra, and in finite dimensions there are only a few kinds. All but one can be realised inside ordinary hermitian matrices.
+The theorems end in a genuine Jordan algebra. In finite dimensions, every one is a block-diagonal direct sum of the five kinds below.
 
 ## Body
 
-A JB-algebra is a Jordan algebra with a norm that behaves like the operator norm: ‖a∘b‖ ≤ ‖a‖‖b‖, ‖a∘a‖ = ‖a‖², and ‖a∘a‖ ≤ ‖a∘a + b∘b‖.
+A *JB-algebra* is a Jordan algebra with a norm obeying ‖a∘b‖ ≤ ‖a‖‖b‖, ‖a∘a‖ = ‖a‖² and ‖a∘a‖ ≤ ‖a∘a + b∘b‖. Spin factors are spanned by the identity and m anticommuting Pauli-type matrices.
 
-Every finite-dimensional JB-algebra is a direct sum, that is a block-diagonal combination, of pieces of these kinds: hermitian n×n matrices with real, complex or quaternion entries (n = 1 gives the real numbers); spin factors, spanned by the identity and m anticommuting Pauli-type matrices; and one exceptional algebra, the hermitian 3×3 matrices with octonion entries, of dimension 27. The exceptional algebra cannot be realised by hermitian matrices of any size with the symmetrised product.
-
-This classification, due to Jordan, von Neumann and Wigner (1934), was not assumed in the formalisation: it comes out as the zero-error case of the second theorem.
+The lone exceptional algebra — 3×3 octonion hermitian matrices, dimension 27 — cannot be realised by hermitian matrices of any size under ∘; all the other kinds can. This classification (Jordan, von Neumann and Wigner, 1934) was not assumed in the machine-checked proof: it comes out as the zero-error case of the second theorem.
 
 ## Caption
 
-One square per entry of a hermitian matrix, one green stroke per real number needed to write it: one on the diagonal; one, two, four or eight above it, for real, complex, quaternion or octonion entries. Below the diagonal an entry is the conjugate of its mirror image and carries none, so the strokes count the dimension. A spin factor is the identity beside its m generators, one stroke each. Press any algebra to read its count.
+One square per entry, one green stroke per real parameter: one on the diagonal, k above, none below (fixed by conjugation), so strokes count the dimension. Spin factors show the identity beside m generators. Press any algebra to read its count.
 
 ## Key
 
