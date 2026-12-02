@@ -39,15 +39,15 @@ private theorem toLaws (A : Type*) [UnitalJBAlgebra A] : Laws A where
 private theorem Laws.prod {A B : Type*} [NormedAddCommGroup A] [NormedAddCommGroup B]
     [NormedSpace ℝ A] [NormedSpace ℝ B] [Mul A] [Mul B] [One A] [One B]
     (hA : Laws A) (hB : Laws B) : Laws (A × B) := by
-  letI : UnitalJBAlgebra A := ofLaws hA
-  letI : UnitalJBAlgebra B := ofLaws hB
+  let : UnitalJBAlgebra A := ofLaws hA
+  let : UnitalJBAlgebra B := ofLaws hB
   exact @toLaws (A × B) (UnitalJBAlgebra.prod A B)
 
 /-- The unital JB laws pass to a finite dependent supremum product. -/
 private theorem Laws.pi {ι : Type*} [Fintype ι] {A : ι → Type*}
     [∀ i, NormedAddCommGroup (A i)] [∀ i, NormedSpace ℝ (A i)]
     [∀ i, Mul (A i)] [∀ i, One (A i)] (h : ∀ i, Laws (A i)) : Laws (∀ i, A i) := by
-  letI : ∀ i, UnitalJBAlgebra (A i) := fun i ↦ ofLaws (h i)
+  let : ∀ i, UnitalJBAlgebra (A i) := fun i ↦ ofLaws (h i)
   exact @toLaws (∀ i, A i) (UnitalJBAlgebra.pi A)
 
 end UnitalJBAlgebra

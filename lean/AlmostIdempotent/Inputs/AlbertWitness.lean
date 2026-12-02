@@ -15,7 +15,8 @@ import Mathlib.Tactic.NormNum
 ## Implementation notes
 
 Carry out the Cayley–Dickson calculation over the rationals. Coercion of the two quaternion
-components commutes with the symmetrized matrix product. Each intermediate quadratic representation has a small rational matrix certificate.
+components commutes with the symmetrized matrix product. Each intermediate quadratic
+representation has a small rational matrix certificate.
 -/
 
 @[expose] public section

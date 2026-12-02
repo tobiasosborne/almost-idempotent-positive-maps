@@ -135,7 +135,7 @@ private local instance : IsFormallyReal C where
 
 /-- The concrete Jordan subspace is finite-dimensional over the reals. -/
 private local instance : FiniteDimensional ℝ C := by
-  letI : FiniteDimensional ℝ (selfAdjoint (E →L[ℂ] E)) :=
+  let : FiniteDimensional ℝ (selfAdjoint (E →L[ℂ] E)) :=
     FiniteDimensional.of_injective (selfAdjoint.submodule ℝ (E →L[ℂ] E)).subtype
       Subtype.val_injective
   infer_instance
@@ -209,7 +209,8 @@ private theorem pair_of_no_three (h₂ : ¬ HasThree C) (hd : 2 < Module.finrank
   · have hu : F.point 0 = 1 := by simpa using F.sum_eq_one
     have h := (minimal_iff_scalar_corner (F.idem 0)).mp (F.minimal 0)
     have hdim := finrank_le_one (R := ℝ) (F.point 0) fun x ↦ by
-      obtain ⟨t, ht⟩ := h.2 x (mem_peirceOneSpace.mpr (by rw [hu]; exact Std.LawfulLeftIdentity.left_id x))
+      obtain ⟨t, ht⟩ := h.2 x
+        (mem_peirceOneSpace.mpr (by rw [hu]; exact Std.LawfulLeftIdentity.left_id x))
       exact ⟨t, ht.symm⟩
     omega
   · exact ⟨F.point 0, F.point 1, F.minimal _, F.minimal _, by simpa [Fin.sum_univ_two] using
@@ -222,7 +223,7 @@ theorem twoMinimalOfNoThree (C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))) (h
     (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C) (h₂ : ¬ HasThree C)
     (hd : 2 < Module.finrank ℝ C) :
     SimpleIn C ∧ ∃ p q, MinimalIn C p ∧ MinimalIn C q ∧ p + q = 1 := by
-  letI : ClosedUnderJordan C := ⟨h₁, hm⟩
+  let : ClosedUnderJordan C := ⟨h₁, hm⟩
   obtain ⟨p,q,hp,hq,hs⟩ := pair_of_no_three h₂ hd
   refine ⟨?_, p.val, q.val, (minimal_equiv _).mpr hp, (minimal_equiv _).mpr hq,
     congrArg Subtype.val hs⟩
@@ -253,12 +254,12 @@ theorem twoMinimalOfNoThree (C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))) (h
 /-- HOS Theorem 2.9.8, `refs/hos/hos-book.pdf`, specialized to a concrete simple algebra
 with two minimal projections summing to its unit. -/
 theorem spinOfTwoMinimal (C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))) (h₁ : 1 ∈ C)
-    (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C) (hs : SimpleIn C)
+    (hm : ∀ x ∈ C, ∀ y ∈ C, jordanMul x y ∈ C) (_hs : SimpleIn C)
     (hp : ∃ p q, MinimalIn C p ∧ MinimalIn C q ∧ p + q = 1)
     {m : ℕ} (hd : Module.finrank ℝ C = m + 1) :
     ∃ j : SpinFactor m ≃ₗ[ℝ] C, ((j 1 : C) : selfAdjoint (E →L[ℂ] E)) = 1 ∧
       ∀ a b, ((j (a * b) : C) : selfAdjoint (E →L[ℂ] E)) = jordanMul (j a) (j b) := by
-  letI : ClosedUnderJordan C := ⟨h₁, hm⟩
+  let : ClosedUnderJordan C := ⟨h₁, hm⟩
   obtain ⟨p, q, hp, hq, he⟩ := hp
   let p' : C := ⟨p, hp.1⟩
   let q' : C := ⟨q, hq.1⟩
