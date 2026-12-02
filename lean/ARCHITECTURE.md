@@ -36,8 +36,12 @@ faithfulness notes: `lean/STATEMENTS.md`.
   costs ~30 s and ~4 GB.
 * **Gate.** `scripts/check.sh` builds everything, fails on any forbidden construct (`axiom`,
   `native_decide`, `unsafe`, `implemented_by`, `@[extern]`, `sorry`/`admit` outside
-  `lean/SORRY_ALLOWLIST`, unjustified `maxHeartbeats`) and prints `#print axioms` of the main
-  theorems (`scripts/PrintAxioms.lean`). The orchestrator runs it before every merge to `main`.
+  `lean/SORRY_ALLOWLIST`, unjustified `maxHeartbeats`), prints `#print axioms` of the eight main
+  theorems (`scripts/PrintAxioms.lean`) and tests that list: it fails unless all eight are
+  reported and each depends on at most `propext`, `Classical.choice`, `Quot.sound`. The
+  orchestrator runs it before every merge to `main`. The checks live in `scripts/checks-lib.sh`
+  and are shared with `scripts/verify.sh`, the portable version for a fresh clone (plain `lake`,
+  no shared Mathlib, no slice; see `README.md`).
 
 ## 2. Central design decisions
 
