@@ -45,4 +45,35 @@ theorem ScalarBasis.link_entry (B : ScalarBasis K k) (p : Fin l) (hp : p.val = 0
     rfl
   simp [ScalarBasis.entry, ha, hb, hc, Fin.castSucc_ne_last]
 
+/-- An old edge from the first anchor has exactly its defining product with the link. -/
+theorem incident_edge_pair (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l)
+    (B : ScalarBasis K k) (p i : Fin l) (hp : p.val = 0) (hi : i ≠ p)
+    (hf : ∀ t, F.matrix t p = if t = D.a then 1 else 0)
+    (V : Entry l k → A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then (D.link : A) else D.raw re (sandwich F.withLast.matrix (B.entry u)))
+    (a b : Entry l k) (ha : a.val.1.val = 0 ∧ a.val.2.1.val = l ∧ a.val.2.2.val = 0)
+    (hb : B.entry b = edgeEntry p.castSucc i.castSucc (B.element b.val.2.2))
+    (ho : b.val.2.1.val < l) : pairError m V a b = 0 := by
+  let L := (D.raw re).comp (sandwich F.withLast.matrix)
+  let v := B.element b.val.2.2
+  have hn : i.castSucc ≠ (0 : Fin (l + 1)) := by
+    intro he
+    apply hi
+    exact Fin.ext ((congrArg Fin.val he).trans hp.symm)
+  have he : B.extend V (edgeEntry i.castSucc (Fin.last l) (star v)) =
+      (2 : ℝ) • m (D.old (sandwich F.matrix (edgeEntry p i v))) D.link := by
+    rw [B.extend_agree V L D.link hv]
+    · change D.raw re (sandwich _ _) = _
+      rw [raw_framed_column_edge D re F p i hi hf, edgeEntry_reverse]
+    · simp [edgeEntry, hn, Fin.castSucc_ne_last]
+  have hvb : V b = D.old (sandwich F.matrix (edgeEntry p i v)) := by
+    rw [hv, ite_eq_right (by rintro ⟨_, hx, _⟩; omega),
+      raw_framed_block D re F _ (fun j ↦ B.old_last b ho j.castSucc),
+      B.old_last b ho, map_zero, zero_smul, add_zero, hb, principal_edge]
+  rw [B.pair_eq, B.link_entry p hp a ha, hb, double_incident_edge _ _ _ (Fin.castSucc_ne_last _)
+    ((Fin.castSucc_injective _).ne hi.symm) (Fin.castSucc_ne_last i).symm,
+    show B.element b.val.2.2 = v from rfl, he, hvb, hv a, ite_eq_left ha, d.algebra.comm]
+  exact sub_self _
+
 end AlmostIdempotent.N2.ColumnCompression
