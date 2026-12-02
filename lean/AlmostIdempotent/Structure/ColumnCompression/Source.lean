@@ -5,7 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
-public import AlmostIdempotent.Structure.ColumnCompression.Map
+public import AlmostIdempotent.Structure.ColumnCompression.Coordinates
 
 /-!
 # Transfer of classical model tests
@@ -66,6 +66,53 @@ theorem columnCoefficientNorms (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) {n : ℕ
     ‖∑ b ∈ Finset.univ.erase i, edgeEntry b i (X.val b.castSucc last)‖ ≤ 10 * ‖X‖ ∧
     ‖edgeEntry j i (X.val i.castSucc last)‖ ≤ 10 * ‖X‖ ∧
     ‖edgeEntry (K := K) i j 1‖ ≤ 1 ∧ |re (X.val last last)| ≤ 3 * ‖X‖ := by
-  sorry
+  classical
+  let last := Fin.last n
+  let f (k : Fin n) := Equiv.swap i.castSucc last k.castSucc
+  have fi : f i = last := Equiv.swap_apply_left ..
+  have fk {k : Fin n} (hk : k ≠ i) : f k = k.castSucc :=
+    Equiv.swap_apply_of_ne_of_ne ((Fin.castSucc_injective n).ne hk) (Fin.castSucc_ne_last _)
+  have hf : Function.Injective f := (Equiv.swap _ _).injective.comp (Fin.castSucc_injective n)
+  let g (k : Fin n) := Equiv.swap i.castSucc j.castSucc (f k)
+  have hg : Function.Injective g := (Equiv.swap _ _).injective.comp hf
+  have gi : g i = last := by
+    rw [g, fi, Equiv.swap_apply_of_ne_of_ne] <;> exact (Fin.castSucc_ne_last _).symm
+  have gj : g j = i.castSucc := by rw [g, fk hij.symm, Equiv.swap_apply_right]
+  let Z := ColumnCompression.across i (ColumnCompression.restrict X f)
+  let W := ColumnCompression.across i (ColumnCompression.across j (ColumnCompression.restrict X g))
+  have hz : (∑ b ∈ Finset.univ.erase i, edgeEntry b i (X.val b.castSucc last)) = Z := by
+    apply HermMat.ext
+    have hs (T : Finset (Fin n)) (F : Fin n → HermMat K n) : (∑ k ∈ T, F k).val =
+        ∑ k ∈ T, (F k).val := map_sum (HermMat.valAddHom K n) F T
+    rw [hs]
+    ext a b
+    rw [Matrix.sum_apply]
+    by_cases ha : a = i <;> by_cases hb : b = i <;>
+      simp_all [Z, ColumnCompression.across, ColumnCompression.restrict, edgeEntry,
+        Matrix.single_apply, Matrix.conjTranspose_apply, Finset.sum_add_distrib,
+        Matrix.submatrix_apply, apply_ite star, X.isHermitian.apply]
+  have hw : edgeEntry j i (X.val i.castSucc last) = W := by
+    apply HermMat.ext
+    ext a b
+    by_cases ha : a = i <;> by_cases hb : b = i <;> by_cases hc : a = j <;> by_cases hd : b = j <;>
+      simp_all [W, ColumnCompression.across, ColumnCompression.restrict, edgeEntry,
+        Matrix.single_apply, Matrix.conjTranspose_apply, apply_ite star, X.isHermitian.apply]
+  have ho : ‖principalBlockLinear X‖ ≤ ‖X‖ :=
+    ColumnCompression.norm_restrict_le re hr X Fin.castSucc (Fin.castSucc_injective n)
+  have hZ : ‖Z‖ ≤ ‖X‖ := (ColumnCompression.norm_across_le re hr i _).trans
+    (ColumnCompression.norm_restrict_le re hr X f hf)
+  have hW : ‖W‖ ≤ ‖X‖ := (ColumnCompression.norm_across_le re hr i _).trans
+    ((ColumnCompression.norm_across_le re hr j _).trans (ColumnCompression.norm_restrict_le re hr X g hg))
+  have hμ := (ColumnCompression.norm_le_iff_quadratic re hr X (norm_nonneg X)).1 le_rfl
+    (Pi.single last 1)
+  have hμ' : |re (X.val last last)| ≤ ‖X‖ := by
+    simpa [ColumnCompression.quadratic, ColumnCompression.mass, dotProduct, Matrix.mulVec_single_one,
+      Pi.single_apply, hr] using hμ
+  dsimp only
+  change _ ∧ ‖∑ b ∈ Finset.univ.erase i, edgeEntry b i (X.val b.castSucc last)‖ ≤ _ ∧
+    ‖edgeEntry j i (X.val i.castSucc last)‖ ≤ _ ∧ _ ∧ _
+  rw [hz, hw]
+  exact ⟨by linarith [norm_nonneg X], by linarith [norm_nonneg X], by linarith [norm_nonneg X],
+    ColumnCompression.norm_real_edge_le i j hij, by linarith [norm_nonneg X]⟩
 
 end AlmostIdempotent.N2

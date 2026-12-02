@@ -8,7 +8,10 @@ module
 public import AlmostIdempotent.Structure.ColumnFormula
 public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
+public import AlmostIdempotent.Structure.ColumnCompression.Presentation
+public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
 public import AlmostIdempotent.Structure.ColumnCompression.Source
+public import AlmostIdempotent.Structure.ColumnCompression.Target
 
 /-!
 # Moving compressions and the whole-column bound (t2-effective 6.2, 7.5)
