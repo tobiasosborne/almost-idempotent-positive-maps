@@ -11,7 +11,7 @@
 #                                                    scripts/lake.sh env lean Foo.lean
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-SLOTS="${AIPM_SLOTS:-3}"
+SLOTS="${AIPM_SLOTS:-5}"
 SLOTDIR="$HOME/.cache/aipm-lean/slots"
 mkdir -p "$SLOTDIR"
 

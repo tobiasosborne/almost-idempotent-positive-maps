@@ -17,10 +17,10 @@ faithfulness notes: `lean/STATEMENTS.md`.
   `lean/.lake/packages -> ~/.cache/aipm-lean/packages-v4.36.0`. Each checkout keeps its own
   `lean/.lake/build` for the project's own files, so builds in different checkouts never share
   a build directory.
-* **Resource cap (hard).** The project may use at most 6 of 12 cores and 15 GB of 30 GB RAM in
-  total. Every `lake`/`lean` process runs in the systemd user slice `aipm-lean.slice`
-  (`lean/infra/aipm-lean.slice`: `CPUQuota=600%`, `MemoryHigh=14G`, `MemoryMax=15G`,
-  `MemorySwapMax=1G`), enforced by the kernel. On top, `scripts/lake.sh` admits at most 3
+* **Resource cap (hard).** The project may use all 12 cores (user ruling, 2026-12-01; previously 6)
+  and at most 24 GB of 30 GB RAM (80%, user ruling 2026-12-01; previously 15 GB) in total. Every `lake`/`lean` process runs in the systemd user slice `aipm-lean.slice`
+  (`lean/infra/aipm-lean.slice`: `CPUQuota=1200%`, `MemoryHigh=23G`, `MemoryMax=24G`,
+  `MemorySwapMax=1G`), enforced by the kernel. On top, `scripts/lake.sh` admits at most 5
   concurrent invocations (flock slots in `~/.cache/aipm-lean/slots`, `AIPM_SLOTS` to change; `AIPM_LOWPRI=1` restricts a build to the last slot at low CPU weight; `AIPM_ORCH=1`, used by `check.sh`, takes one reserved extra slot for pre-merge checks) with
   `LEAN_NUM_THREADS=2` each; others queue ("all build slots busy, waiting..."). Agents are not
   capped; only builds are. Write while you wait for a slot.
@@ -67,8 +67,8 @@ faithfulness notes: `lean/STATEMENTS.md`.
    algebra `JBModel s` is a *reducible* iterated `Prod`/`Pi` of these, so its operations and its
    sup norm are Mathlib's product/`Pi` instances; no instance is declared on `JBModel s`.
 5. **Norms of the models.** `SpinFactor`: `|a| + ‖v‖`. `HermMat`: `jordanNorm`, the order-unit
-   norm for the cone of squares (`Jordan/Models/JordanNorm.lean`), gated by the `Prop` class
-   `HermMat.IsJBCase` (instances: ℝ, ℂ, ℍ[ℝ] any n; Octonion n = 3). The facts "this is a norm",
+   norm for the cone of squares (`Jordan/Models/JordanNorm.lean`), gated by the closed inductive
+   `Prop` class `HermMat.StandardCase` (cases: ℝ, ℂ, ℍ[ℝ] any n; Octonion n = 3). The facts "this is a norm",
    "= operator norm" (ℝ, ℂ), "= norm through the complex embedding" (ℍ) are theorems of the
    Jordan library.
 6. **Abstract JB-algebras.** For the exact theory (Peirce, frames, coordinatisation) the Jordan
