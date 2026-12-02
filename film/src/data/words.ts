@@ -74,7 +74,7 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
     "beat": "The exact pen never comes down, over the counterexample family (spin family, k = 4, 5, 6).",
     "lines": [
       "η → 0",
-      "no exact positive unital idempotent within 1/3"
+      "no exact positive unital idempotent closer than 1/3"
     ]
   },
   {

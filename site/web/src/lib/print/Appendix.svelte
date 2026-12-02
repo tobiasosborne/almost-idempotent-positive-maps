@@ -57,14 +57,14 @@
 	const constants = [
 		{ v: '1/16', ok: N1_THRESHOLD === 1 / 16, what: 'the first theorem assumes η ≤ 1/16', lean: 'n1Threshold', sum: 'N1' },
 		{ v: String(N1_P_DISTANCE), ok: true, what: 'the first theorem: ‖P − Φ‖ₛₐ ≤ 4η (a literal 4 in the Lean statement of n1)', lean: 'AlmostIdempotent.n1', sum: 'N1' },
-		{ v: String(N1_CONST), ok: true, what: 'the first theorem: the range of P is a 485η-JB-algebra', lean: 'n1Const', sum: 'N1' },
+		{ v: String(N1_CONST), ok: true, what: 'the first theorem: ε = 485η, the error allowed in each rule of R = P(B(H)ₛₐ)', lean: 'n1Const', sum: 'N1' },
 		{ v: sci(N2_THRESHOLD), ok: true, what: 'the second theorem assumes ε ≤ 10⁻¹¹⁰⁵', lean: 'n2Threshold', sum: 'N2' },
 		{ v: '4096·10<sup>7</sup>', ok: N2_CONST === 4096e7, what: 'the second theorem: C = 4096·10⁷', lean: 'resetConstB', sum: 'N2' },
 		{ v: sci(N3_THRESHOLD), ok: true, what: 'the third theorem assumes η ≤ 10⁻¹¹⁰⁸', lean: 'n3Threshold', sum: 'N3' },
 		{ v: sci(N3_CONST), ok: true, what: 'the third theorem: C = 3·10⁶⁹·(5 + 485·4096·10⁷), about 6·10⁸²', lean: 'n3Const', sum: 'N3' },
 		{ v: `1/${N3_LOWER_CONST}`, ok: true, what: 'the lower bound: the larger of ‖ΔΥ − Φ‖ₛₐ and ‖ΥΔ − I‖ is at least ‖Φ² − Φ‖/8', lean: 'n3LowerConst, n3_lower_bound', sum: 'N3' },
 		{ v: '1/3', ok: SIDE_SPIN_DISTANCE === 1 / 3, what: 'first counterexample family: distance at least 1/3 to every positive unital idempotent, with defect at most 2/n, n = 2ᵏ − 1, k ≥ 4', lean: 'side_spin', sum: 'Side result' },
-		{ v: '1/64', ok: SIDE_SIMPLEX_DISTANCE === 1 / 64, what: 'second counterexample family: distance at least 1/64, with cb defect at most 2/n, n ≥ 256', lean: 'side_simplex', sum: 'Side result' }
+		{ v: '1/64', ok: SIDE_SIMPLEX_DISTANCE === 1 / 64, what: 'second counterexample family: distance at least 1/64 to every positive unital idempotent, with defect at most 2/n even when the map acts on part of a larger system, n ≥ 256', lean: 'side_simplex', sum: 'Side result' }
 	];
 	if (constants.some((c) => !c.ok)) throw new Error('print appendix: a constant differs from site/engine/constants.ts');
 
@@ -138,7 +138,7 @@
 				<p>{n(counts.leanFiles.value)} Lean files. {counts.leanFiles.rule}</p>
 				<p>{n(counts.leanLines.nonBlank.value)} non-blank lines. {counts.leanLines.nonBlank.rule}</p>
 				<p>{n(counts.declarations.total)} declarations ({n(counts.declarations.theorem)} by theorem, {n(counts.declarations.lemma)} by lemma). {counts.declarations.rule}</p>
-				<p>{n(counts.nodesByStatus.total)} lemmas of the written proof, {n(counts.nodesByStatus.counts.accepted)} of them accepted. {counts.nodesByStatus.rule}</p>
+				<p>{n(counts.nodesByStatus.total)} rows in the lemma table of the written proof, {n(counts.nodesByStatus.counts.accepted)} of them accepted. {counts.nodesByStatus.rule}</p>
 			</div>
 			<div>
 				<h4>Sources</h4>

@@ -32,7 +32,7 @@ How to read: near-black, Φ, each impression, and all text; pink, what still sep
 - `range`: `range of the theorem, η ≤ 1/16`
 - `inside`: `inside`
 - `outside`: `outside`
-- `dist`: `‖Φ − P‖ on hermitian inputs, at most 4η`
+- `dist`: `‖Φ − P‖ on hermitian inputs; at most 4η when η ≤ 1/16`
 - `undefined`: `no P`
 - `steps`: `steps of 3x² − 2x³ to P`
 - `series`: `series and iteration differ by`

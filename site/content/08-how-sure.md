@@ -12,15 +12,15 @@ An AI model that had not written the formal statements compared them with the in
 
 A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. This one is Lean 4, with its library Mathlib. The classical theorems used were proved in Lean, not assumed.
 
-Not formalised: that the first theorem's rate η cannot be improved (proved on paper only); that the second counterexample family is entanglement breaking, meaning that on half of an entangled pair it leaves an unentangled state (not needed); Adams's theorem on vector fields on spheres (not used).
+Not formalised: that the first theorem's rate η cannot be improved (proved on paper only); that the second counterexample family is entanglement breaking, meaning that applied to half of any entangled pair it leaves an unentangled state (not needed); Adams's theorem on vector fields on spheres (not used).
 
 ## Caption
 
-The proof map: the {lemmas} lemmas of the written proof, each joined to the lemmas it uses, which lie to its left. The {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
+The proof map: the {lemmas} rows of the written proof's lemma table, searches and dropped routes included, each joined to the rows it uses, which lie to its left. The {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
 
 ## Caption tall
 
-The proof map: the {lemmas} lemmas of the written proof, each joined to the lemmas it uses, which lie above it. The {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list and joined to the lemmas Main.lean cites for them.
+The proof map: the {lemmas} rows of the written proof's lemma table, searches and dropped routes included, each joined to the rows it uses, which lie above it. The {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list and joined to the lemmas Main.lean cites for them.
 
 ## Key
 
@@ -38,7 +38,7 @@ How to read: square, a theorem proved in Lean from the three axioms; disc, a lem
 - `n2`: `second theorem`
 - `n3`: `third theorem`
 - `n3LowerBound`: `lower bound`
-- `n3LowerBoundAbstract`: `lower bound, any JB-algebra`
+- `n3LowerBoundAbstract`: `lower bound, any finite-dimensional JB-algebra`
 - `sideSpin`: `first counterexample family`
 - `sideSimplex`: `second counterexample family`
 - `jbModelLaws`: `the model algebras are JB-algebras`

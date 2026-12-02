@@ -6,9 +6,17 @@ Three theorems and a lower bound, each with an explicit constant that does not d
 
 ## Body
 
-Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated; the constants and thresholds are honest bounds, far from the best possible.
+Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated; the large constants and the tiny thresholds are what the proof gives, with no attempt to make them sharp.
 
-The lower bound shows that the third theorem has the right rate: however Φ is factored through a Jordan algebra by positive unital maps, one of the two errors is at least ‖Φ² − Φ‖/8.
+The lower bound shows that the third theorem has the right rate: however Φ is factored through a finite-dimensional JB-algebra by positive unital maps Δ and Υ, one of the two errors ‖ΔΥ − Φ‖ₛₐ and ‖ΥΔ − I‖ is at least ‖Φ² − Φ‖/8.
+
+## In words
+
+If η ≤ 1/16, an exactly idempotent map P lies within 4η of Φ on hermitian matrices, and what P keeps obeys each rule of a JB-algebra up to an error of 485η.
+
+A product that obeys the rules of a JB-algebra up to a small enough error ε comes from a genuine JB-algebra, with norms and products changed by at most Cε.
+
+For small enough η, Φ is within Cη of a decoder into a genuine JB-algebra followed by an encoder back into the hermitian matrices; decoding after encoding changes nothing, and the pair respects the Jordan product, each up to Cη.
 
 ## Statements
 

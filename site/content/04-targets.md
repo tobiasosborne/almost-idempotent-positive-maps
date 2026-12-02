@@ -2,7 +2,7 @@
 
 ## Lead
 
-The theorems end in a genuine Jordan algebra, and in finite dimensions there are only a few kinds. All but one can be realised inside ordinary hermitian matrices.
+The second and third theorems end in a genuine JB-algebra, a Jordan algebra with a norm like the matrix norm, and in finite dimensions there are only a few kinds. All but one can be realised inside ordinary hermitian matrices.
 
 ## Body
 

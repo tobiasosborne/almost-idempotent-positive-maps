@@ -2,7 +2,7 @@
 
 ## Lead
 
-A map is idempotent when applying it twice gives the same as applying it once. The map here comes close: the second application changes almost nothing.
+A map is idempotent when applying it twice gives the same as applying it once. The map here comes close when δ is small: the second application then changes almost nothing.
 
 ## Body
 
@@ -46,7 +46,7 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `range`: `range of the theorem, η ≤ 1/16`
 - `inside`: `inside`
 - `outside`: `outside`
-- `dist`: `‖Φ − P‖ on hermitian inputs, at most 4η`
+- `dist`: `‖Φ − P‖ on hermitian inputs; at most 4η when η ≤ 1/16`
 - `undefined`: `no P`
 - `bound`: `bound 485η`
 - `rangeError`: `error of what P keeps`

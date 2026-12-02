@@ -92,18 +92,20 @@
 	const [k3, a3] = found(c3, /where C = ([^,]+), about ([^.]+)\./, 'C');
 	const [k4] = found(c4, /at least ‖Φ\^2 − Φ‖\/(\d+)/, 'its constant');
 
+	const words6 = doc(6).prose['In words'] ?? [];
+	if (words6.length !== 3) throw new Error('print statements: 06-theorems.md must give three sentences under "In words"');
 	const theorems: Panel[] = [
 		panel('1', c1, [h1], {
 			applies: m(h1), constant: { v: [m(k1)], what: m(`ε = ${k1}η`) + ': the error allowed in each rule' },
-			lean: [leanRef('n1')], note: 'Not checked in Lean: that the order η cannot be improved.', words: lead(2)
+			lean: [leanRef('n1')], note: 'Not checked in Lean: that the order η cannot be improved.', words: words6[0]
 		}),
 		panel('2', c2, ['0 ≤ ' + h2.replace(/\^([−\d]+)/, (_, x: string) => [...x].map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(ch)]).join(''))], {
 			applies: m(h2), constant: { v: [m(k2)], what: 'C: norms and products are distorted by at most ' + m('Cε') },
-			lean: [leanRef('n2')], words: lead(4)
+			lean: [leanRef('n2')], words: words6[1]
 		}),
 		panel('3', c3, [h3.replace(/\^([−\d]+)/, (_, x: string) => [...x].map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(ch)]).join(''))], {
 			applies: m(h3), constant: { v: m(k3).split('·(').map((x, i, all) => (i < all.length - 1 ? x + '·' : '(' + x)).concat(m('≈ ' + a3)), what: 'C: each of the three errors is at most ' + m('Cη') },
-			lean: [leanRef('n3')]
+			lean: [leanRef('n3')], words: words6[2]
 		}),
 		panel('4', c4, ['with no condition on η'], {
 			applies: 'no condition on η', constant: { v: [m(`1/${k4}`)], what: 'the larger of the two errors is at least ' + m(`‖Φ^2 − Φ‖/${k4}`) },
@@ -141,7 +143,7 @@
 				{ kind: 'text', html: [prose(every)] }
 			],
 			rail: {
-				applies: m('k ≥ 4'), constant: { v: [m('1/3')], what: 'the distance from Φ to every exactly idempotent positive unital map' },
+				applies: m('k ≥ 4'), constant: { v: [m('1/3')], what: 'the distance from Φ to every exactly idempotent positive unital map is at least ' + m('1/3') },
 				lean: [leanRef('side_spin')]
 			}
 		},
@@ -153,7 +155,7 @@
 				{ kind: 'text', html: [prose(every + ' The supremum is over all k, id<sub>k</sub> acting on k × k matrices.')] }
 			],
 			rail: {
-				applies: m('n ≥ 256'), constant: { v: [m('1/64')], what: 'the distance from Ψ to every exactly idempotent positive unital map' },
+				applies: m('n ≥ 256'), constant: { v: [m('1/64')], what: 'the distance from Ψ to every exactly idempotent positive unital map is at least ' + m('1/64') },
 				lean: [leanRef('side_simplex')]
 			}
 		}
@@ -192,7 +194,7 @@
 <section class="pe-res" data-pe-page="results" data-pe-head={l6('plateTitle')} id="results" data-pe-outline={l6('plateTitle')}>
 	<div class="pe-res-page pe-res-open">
 		<h2 class="pe-res-title">{l6('plateTitle')}</h2>
-		<p class="pe-res-note">These are the results as checked in Lean, each named in green beside it; yellow marks where each applies.</p>
+		<p class="pe-res-note">These are the results as checked in Lean, each named in green beside it, except the one sentence marked beside the first theorem as not checked; yellow marks where each applies.</p>
 		<article class="pe-setting">
 			<h3>{setting.head.replace(/\.$/, '')}</h3>
 			{#each setting.parts as part}{#if part.kind === 'text'}<p>{@html prose(part.html)}</p>{/if}{/each}
