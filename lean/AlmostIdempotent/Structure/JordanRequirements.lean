@@ -15,7 +15,8 @@ import Mathlib.Analysis.Quaternion
 import AlmostIdempotent.Structure.JordanRequirements.Recognition
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.Convex.Hull
-public import AlmostIdempotent.Structure.ModelCoordinates
+public import AlmostIdempotent.Structure.ModelSpecs
+import AlmostIdempotent.Structure.ModelCoordinates
 
 /-!
 # Exact source results used by the effective chain
@@ -233,6 +234,12 @@ theorem classicalCompression :
     CompressionTest ℝ ∧ CompressionTest ℂ ∧ CompressionTest ℍ[ℝ] := by
   exact ⟨compression_of_spectral classicalSpectral.1,
     compression_of_spectral classicalSpectral.2.1, compression_of_spectral classicalSpectral.2.2⟩
+
+/-- Exact change of model presentation, including its unit and norm (dictionary §2;
+t2-effective 4.3, 5). -/
+def SameModel (J K : Type*) [NormedAddCommGroup J] [NormedSpace ℝ J] [One J] [Mul J]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [One K] [Mul K] : Prop :=
+  ∃ f : J ≃ₗᵢ[ℝ] K, f 1 = 1 ∧ ∀ x y, f (x * y) = f x * f y
 
 /-- Coordinate identifications for initial scalar and spin factors (HOS §2.9;
 t2-effective 5.1). -/

@@ -8,7 +8,6 @@ module
 public import AlmostIdempotent.Structure.ModelSpecs
 import AlmostIdempotent.Jordan.JBOrder
 import AlmostIdempotent.Jordan.Models.Instances
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Coordinate identifications of the canonical JB models
@@ -23,13 +22,12 @@ matrix coefficients across index equalities for concatenated lists.
 
 set_option backward.isDefEq.respectTransparency false
 
-namespace AlmostIdempotent.N2
+namespace AlmostIdempotent.N2.ModelCoordinates
 
 open scoped Quaternion
 
-/-- Exact change of model presentation, including its unit and norm (dictionary §2;
-t2-effective 4.3, 5). -/
-def SameModel (J K : Type*) [NormedAddCommGroup J] [NormedSpace ℝ J] [One J] [Mul J]
+/-- Isometric, unital multiplication-preserving coordinates between two presentations. -/
+def IsoModel (J K : Type*) [NormedAddCommGroup J] [NormedSpace ℝ J] [One J] [Mul J]
     [NormedAddCommGroup K] [NormedSpace ℝ K] [One K] [Mul K] : Prop :=
   ∃ f : J ≃ₗᵢ[ℝ] K, f 1 = 1 ∧ ∀ x y, f (x * y) = f x * f y
 
@@ -40,18 +38,18 @@ variable {J K L : Type*} [NormedAddCommGroup J] [NormedSpace ℝ J] [One J] [Mul
   [NormedAddCommGroup L] [NormedSpace ℝ L] [One L] [Mul L]
 
 /-- Compose two coordinate identifications. -/
-private theorem SameModel.comp (f : SameModel J K) (g : SameModel K L) : SameModel J L := by
+private theorem IsoModel.comp (f : IsoModel J K) (g : IsoModel K L) : IsoModel J L := by
   obtain ⟨f, hf, hm⟩ := f
   obtain ⟨g, hg, hn⟩ := g
   exact ⟨f.trans g, by simp [hf, hg], fun x y ↦ by simp [hm, hn]⟩
 
 /-- Reverse a coordinate identification. -/
-private theorem SameModel.rev (h : SameModel J K) : SameModel K J := by
+private theorem IsoModel.rev (h : IsoModel J K) : IsoModel K J := by
   obtain ⟨f, hu, hm⟩ := h
   exact ⟨f.symm, f.injective (by simpa using hu.symm), fun x y ↦ f.injective (by simp [hm])⟩
 
 /-- Discard a trivial family on the left of a product. -/
-private theorem discardLeft [Subsingleton J] : SameModel (J × K) K := by
+private theorem discardLeft [Subsingleton J] : IsoModel (J × K) K := by
   let : Unique J := uniqueOfSubsingleton 0
   let f : (J × K) ≃ₗᵢ[ℝ] K :=
     { LinearEquiv.uniqueProd with
@@ -61,7 +59,7 @@ private theorem discardLeft [Subsingleton J] : SameModel (J × K) K := by
   exact ⟨f, rfl, fun _ _ ↦ rfl⟩
 
 /-- Discard a trivial family on the right of a product. -/
-private theorem discardRight [Subsingleton K] : SameModel (J × K) J := by
+private theorem discardRight [Subsingleton K] : IsoModel (J × K) J := by
   let : Unique K := uniqueOfSubsingleton 0
   let f : (J × K) ≃ₗᵢ[ℝ] J :=
     { LinearEquiv.prodUnique with
@@ -73,7 +71,7 @@ private theorem discardRight [Subsingleton K] : SameModel (J × K) J := by
 /-- Evaluation on a singleton is a unital isometric Jordan isomorphism. -/
 private theorem evalUnique {ι : Type*} [Unique ι] [Fintype ι]
     (X : ι → Type*) [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℝ (X i)]
-    [∀ i, One (X i)] [∀ i, Mul (X i)] : SameModel (∀ i, X i) (X default) := by
+    [∀ i, One (X i)] [∀ i, Mul (X i)] : IsoModel (∀ i, X i) (X default) := by
   let f : (∀ i, X i) ≃ₗᵢ[ℝ] X default :=
     { LinearEquiv.piUnique ℝ X with
       norm_map' := fun x ↦ by
@@ -83,7 +81,7 @@ private theorem evalUnique {ι : Type*} [Unique ι] [Fintype ι]
   exact ⟨f, rfl, fun _ _ ↦ rfl⟩
 
 /-- The scalar is the unique entry of a one-by-one real matrix. -/
-private theorem scalarMatrix : SameModel ℝ (HermMat ℝ 1) := by
+private theorem scalarMatrix : IsoModel ℝ (HermMat ℝ 1) := by
   let f : ℝ ≃ₗᵢ[ℝ] HermMat ℝ 1 :=
     { toFun := fun t ↦ t • 1
       invFun := fun x ↦ x.val 0 0
@@ -112,8 +110,8 @@ end Presentations
 
 /-- Coordinate identifications for initial scalar and spin factors (HOS §2.9;
 t2-effective 5.1). -/
-theorem ModelCoordinates.scalar_spin (k : ℕ) :
-    SameModel ℝ (JBModel scalarSpec) ∧ SameModel (SpinFactor (1 + k)) (JBModel (spinSpec k)) := by
+theorem scalar_spin (k : ℕ) :
+    IsoModel ℝ (JBModel scalarSpec) ∧ IsoModel (SpinFactor (1 + k)) (JBModel (spinSpec k)) := by
   rw [show scalarSpec = ⟨[], [1], [], [], 0⟩ from rfl]
   dsimp only [JBModel, spinSpec, List.length_nil, List.length_cons]
   constructor
@@ -124,11 +122,11 @@ theorem ModelCoordinates.scalar_spin (k : ℕ) :
       (evalUnique (fun i : Fin 1 ↦ SpinFactor ([1 + k].get i)))).rev
 
 /-- Classical and exceptional single-block presentations (dictionary §2; t2-effective 5–6). -/
-theorem ModelCoordinates.single_blocks (n : ℕ) :
-    SameModel (HermMat ℝ n) (JBModel (matrixSpec 1 n)) ∧
-    SameModel (HermMat ℂ n) (JBModel (matrixSpec 2 n)) ∧
-    SameModel (HermMat ℍ[ℝ] n) (JBModel (matrixSpec 4 n)) ∧
-    SameModel Albert (JBModel (matrixSpec 8 3)) := by
+theorem single_blocks (n : ℕ) :
+    IsoModel (HermMat ℝ n) (JBModel (matrixSpec 1 n)) ∧
+    IsoModel (HermMat ℂ n) (JBModel (matrixSpec 2 n)) ∧
+    IsoModel (HermMat ℍ[ℝ] n) (JBModel (matrixSpec 4 n)) ∧
+    IsoModel Albert (JBModel (matrixSpec 8 3)) := by
   rw [show matrixSpec 1 n = ⟨[], [n], [], [], 0⟩ from rfl,
     show matrixSpec 2 n = ⟨[], [], [n], [], 0⟩ from rfl,
     show matrixSpec 4 n = ⟨[], [], [], [n], 0⟩ from rfl,
@@ -152,11 +150,11 @@ variable {J K L M : Type*} [NormedAddCommGroup J] [NormedSpace ℝ J] [One J] [M
   [NormedAddCommGroup M] [NormedSpace ℝ M] [One M] [Mul M]
 
 /-- Identity coordinates. -/
-private theorem reflModel : SameModel J J := ⟨.refl _ _, rfl, fun _ _ ↦ rfl⟩
+private theorem reflModel : IsoModel J J := ⟨.refl _ _, rfl, fun _ _ ↦ rfl⟩
 
 /-- Coordinate identifications may be applied to both factors of a product. -/
-private theorem SameModel.pair (a : SameModel J K) (b : SameModel L M) :
-    SameModel (J × L) (K × M) := by
+private theorem IsoModel.pair (a : IsoModel J K) (b : IsoModel L M) :
+    IsoModel (J × L) (K × M) := by
   obtain ⟨f, hf, hm⟩ := a
   obtain ⟨g, hg, hn⟩ := b
   let e : (J × L) ≃ₗᵢ[ℝ] (K × M) :=
@@ -167,7 +165,7 @@ private theorem SameModel.pair (a : SameModel J K) (b : SameModel L M) :
   exact ⟨e, Prod.ext hf hg, fun x y ↦ Prod.ext (hm _ _) (hn _ _)⟩
 
 /-- Regroup pairs by factor type. -/
-private theorem interchange : SameModel ((J × K) × (L × M)) ((J × L) × (K × M)) := by
+private theorem interchange : IsoModel ((J × K) × (L × M)) ((J × L) × (K × M)) := by
   let e : ((J × K) × (L × M)) ≃ₗᵢ[ℝ] ((J × L) × (K × M)) :=
     { LinearEquiv.prodProdProdComm ℝ _ _ _ _ with
       norm_map' := fun x ↦ by
@@ -176,14 +174,14 @@ private theorem interchange : SameModel ((J × K) × (L × M)) ((J × L) × (K �
   exact ⟨e, rfl, fun _ _ ↦ rfl⟩
 
 /-- Associating a triple of factors preserves products and the unit. -/
-private theorem associate : SameModel ((J × K) × L) (J × K × L) :=
+private theorem associate : IsoModel ((J × K) × L) (J × K × L) :=
   ⟨LinearIsometryEquiv.prodAssoc ℝ _ _ _, rfl, fun _ _ ↦ rfl⟩
 
 /-- Split the first coordinate off a dependent tuple. -/
 private theorem headTail {n : ℕ} (X : Fin (n + 1) → Type*)
     [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℝ (X i)]
     [∀ i, One (X i)] [∀ i, Mul (X i)] :
-    SameModel (∀ i, X i) (X 0 × ((i : Fin n) → X i.succ)) := by
+    IsoModel (∀ i, X i) (X 0 × ((i : Fin n) → X i.succ)) := by
   let e : (∀ i, X i) ≃ₗᵢ[ℝ] (X 0 × ((i : Fin n) → X i.succ)) :=
     { (Fin.consEquiv X).symm with
       map_add' := fun _ _ ↦ rfl
@@ -201,7 +199,7 @@ private theorem headTail {n : ℕ} (X : Fin (n + 1) → Type*)
 /-- A list-indexed product splits at an append, including either empty list. -/
 private theorem appendFamily (X : ℕ → Type*) [∀ n, NormedAddCommGroup (X n)]
     [∀ n, NormedSpace ℝ (X n)] [∀ n, One (X n)] [∀ n, Mul (X n)] (a b : List ℕ) :
-    SameModel (((i : Fin a.length) → X (a.get i)) × ((i : Fin b.length) → X (b.get i)))
+    IsoModel (((i : Fin a.length) → X (a.get i)) × ((i : Fin b.length) → X (b.get i)))
       ((i : Fin (a ++ b).length) → X ((a ++ b).get i)) := by
   induction a with
   | nil =>
@@ -213,7 +211,7 @@ private theorem appendFamily (X : ℕ → Type*) [∀ n, NormedAddCommGroup (X n
         (headTail (fun i : Fin ((a ++ b).length + 1) ↦ X ((k :: (a ++ b)).get i))).rev))
 
 /-- The constant family of Albert summands splits at the sum of its ranks. -/
-private theorem appendConstant (m n : ℕ) : SameModel ((Fin m → J) × (Fin n → J))
+private theorem appendConstant (m n : ℕ) : IsoModel ((Fin m → J) × (Fin n → J))
     (Fin (m + n) → J) := by
   induction m with
   | zero => rw [Nat.zero_add]; exact discardLeft
@@ -226,12 +224,12 @@ end Regroup
 
 /-- Regroup the two collections of summands with their supremum norm
 (dictionary §2; t2-assembly 2). -/
-theorem ModelCoordinates.join (a b : ModelSpec) :
-    SameModel (JBModel a × JBModel b) (JBModel (joinSpec a b)) := by
+theorem join (a b : ModelSpec) :
+    IsoModel (JBModel a × JBModel b) (JBModel (joinSpec a b)) := by
   exact interchange.comp ((appendFamily SpinFactor a.spin b.spin).pair <|
     interchange.comp ((appendFamily (HermMat ℝ) a.real b.real).pair <|
       interchange.comp ((appendFamily (HermMat ℂ) a.complex b.complex).pair <|
         interchange.comp ((appendFamily (HermMat ℍ[ℝ]) a.quaternion b.quaternion).pair
           (appendConstant a.albert b.albert)))))
 
-end AlmostIdempotent.N2
+end AlmostIdempotent.N2.ModelCoordinates
