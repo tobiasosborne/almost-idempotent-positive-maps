@@ -104,6 +104,12 @@ public import AlmostIdempotent.Factorization.SingletonInterpolation
 public import AlmostIdempotent.Factorization.StateRepair
 public import AlmostIdempotent.Factorization.TracePairing
 public import AlmostIdempotent.Factorization.TraceRepair
+public import AlmostIdempotent.Factorization.TraceRepair.BlockDuality
+public import AlmostIdempotent.Factorization.TraceRepair.MatrixDual
+public import AlmostIdempotent.Factorization.TraceRepair.Readout
+public import AlmostIdempotent.Factorization.TraceRepair.Shift
+public import AlmostIdempotent.Factorization.TraceRepair.SmallMatrix
+public import AlmostIdempotent.Factorization.TraceRepair.SpinDual
 public import AlmostIdempotent.Factorization.Theorem
 public import AlmostIdempotent.SideResult.Corner
 public import AlmostIdempotent.SideResult.Geometry

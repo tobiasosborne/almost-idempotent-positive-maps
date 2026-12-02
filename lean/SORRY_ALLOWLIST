@@ -26,7 +26,6 @@ AlmostIdempotent/Factorization/SignedLegs.lean
 AlmostIdempotent/Factorization/SingletonInterpolation.lean
 AlmostIdempotent/Factorization/StateRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
-AlmostIdempotent/Factorization/TraceRepair.lean
 AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/EvenTangentField.lean
