@@ -50,7 +50,8 @@
 	data-trim-h={EDITION.trim.h}
 >
 	<Cover study={EDITION.cover} label={front.title} />
-	<FrontMatter />
+	<FrontMatter statements={EDITION.statements} />
+	{#if EDITION.statements === 'front'}<Statements />{/if}
 	{#each sections as d (d.file)}
 		{@const n = docNumber(d)}
 		{@const Sheet = sheet.get(n)}
@@ -58,7 +59,7 @@
 			{#if n === 1}<PrintBall bind:done={ballDone} />{/if}
 			{#if Sheet}<Sheet {n} {N} />{/if}
 		</div>
-		{#if n === 6}<Statements />{/if}
+		{#if n === 6 && EDITION.statements === 'after6'}<Statements />{/if}
 	{/each}
 	<Appendix />
 </div>

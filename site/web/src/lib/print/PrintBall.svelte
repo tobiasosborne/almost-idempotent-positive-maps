@@ -1,26 +1,29 @@
 <script lang="ts">
 	/**
-	 * print: the ball of sheet 1 in three dimensions, for print. The solids (the halftone screen,
-	 * whose dot area is |z| of the surface) are a still of the same three.js renderer the page uses,
-	 * at print resolution; the contours, rings and labels are the same SVG overlay, kept vector and
-	 * laid over the still. Without WebGL the figure is left out and the sheet's own vector side view
-	 * carries the ball alone.
+	 * print: the ball of sheet 1 in three dimensions, at the worked example. The solids (the surface
+	 * dots of the `rows` screen: cyan on the surface, pink the same dots after Φ twice) are a still of
+	 * the same three.js renderer the page uses, at print resolution; the outline of the once-image,
+	 * P in green, the rings and the labels are the same SVG overlay, kept vector and laid over the still.
+	 *
+	 * `px`: pixels across the still (the build reports its resolution at the printed size).
+	 * `bare`: no caption, no point line, no labels (the cover); `place`: where paginate.js puts it.
+	 * Without WebGL the figure is left out (and the build warns).
 	 */
 	import { onMount } from 'svelte';
 	import { DEFAULT_POINT, DEFAULT_VIEW, SCREENS, WORKED_DELTA, ball3d, modelOf, toSvg } from '../../../../core/index.ts';
-	import { label } from '../s1.ts';
+	import { label, pointLine } from '../s1.ts';
 
-	let { done = $bindable(false) }: { done?: boolean } = $props();
+	let { done = $bindable(false), px = 3200, bare = false, place = 's1-ball' }: { done?: boolean; px?: number; bare?: boolean; place?: string } = $props();
 	const words = {
 		point: label('figPoint'), pDisc: label('figPDisc'), pAll: label('figPAll'), pOther: label('figPOther'),
 		axes: ['x', 'y', 'z'] as [string, string, string]
 	};
 	const p = modelOf({ delta: WORKED_DELTA, point: DEFAULT_POINT });
-	const scene = ball3d(p, DEFAULT_POINT, DEFAULT_VIEW, SCREENS.halftone, 1, words);
-	/** Pixels across the still: the figure prints about 120 mm wide, so this is about 600 dpi. */
-	const PX = 2800;
+	const scene = ball3d(p, DEFAULT_POINT, DEFAULT_VIEW, SCREENS.rows, 1, words);
+	/** the overlay without its words, for the cover */
+	const overlay = bare ? { ...scene.overlay, items: scene.overlay.items.filter((i) => i.kind !== 'text') } : scene.overlay;
 	let src = $state('');
-	let host: HTMLDivElement | undefined = $state();
+	let host: HTMLElement | undefined = $state();
 
 	onMount(async () => {
 		try {
@@ -30,7 +33,7 @@
 			document.body.appendChild(canvas);
 			const r = m.createBallRenderer(canvas);
 			if (r && host) {
-				const blob = await r.stillCanvas(scene, m.readInks(host), PX);
+				const blob = await r.stillCanvas(scene, m.readInks(host), px);
 				// printed onto the paper here (multiply), so the PDF needs no blend over a raster
 				const bmp = await createImageBitmap(blob);
 				const out = document.createElement('canvas');
@@ -51,13 +54,16 @@
 	});
 </script>
 
-<figure class="pe-ball" class:empty={!src} bind:this={host} data-pe-place="s1-ball">
-	<figcaption>
-		<h3 class="label">{label('ballTitle')}</h3>
-		<p class="cap">{label('ballCaptionHalftone', { step: '0.1' })}</p>
-	</figcaption>
+<figure class="pe-ball" class:empty={!src} class:bare bind:this={host} data-pe-place={place} data-px={px}>
+	{#if !bare}
+		<figcaption>
+			<h3 class="label">{label('ballTitle')}</h3>
+			<p class="cap">{label('ballCaptionRows', { step: '0.1' })}</p>
+		</figcaption>
+	{/if}
 	<div class="pe-ball-art" style="aspect-ratio:{scene.box.width}/{scene.box.height}">
 		{#if src}<img {src} alt="" />{/if}
-		{@html toSvg(scene.overlay)}
+		{@html toSvg(overlay)}
 	</div>
+	{#if !bare}<p class="pointline">{@html pointLine(p, DEFAULT_POINT)}</p>{/if}
 </figure>

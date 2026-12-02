@@ -1,27 +1,27 @@
 <script lang="ts">
 	/**
-	 * print: the results, stated exactly — the heart of the edition, two spreads of their own after
-	 * sheet 6.
+	 * print: the results, stated exactly — the heart of the edition. Six pages: the setting; one page
+	 * for each theorem; the lower bound; the side result with its two families.
 	 *
 	 * The setting, the three theorems and the lower bound are the `## Statements` block of
-	 * site/content/06-theorems.md, verbatim, through site/core/plate.ts (the same clauses sheet 6 sets
-	 * and its test reads back character for character). This component only adds presentation:
-	 * stacked fractions, a yellow ground under the hypothesis that says where a theorem applies, and a
-	 * rail that repeats, from the same text, where it applies and its constant, with its Lean name.
+	 * site/content/06-theorems.md, verbatim, through site/core/plate.ts (the clauses sheet 6 sets and
+	 * its test reads back character for character). Only presentation is added: displayed lines in
+	 * one maths face (Noto Sans Math) with stacked fractions, hypotheses on yellow, and a rail that
+	 * repeats from the same text where the result applies and its constant, with its Lean name.
 	 *
-	 * The side result is not in that block. Its two families are set from site/content/07-one-short.md
-	 * (the paragraph of the body that states the first family, the readout that states the second),
-	 * with displayed lines that restate the Lean statements `side_spin` and `side_simplex`
-	 * (site/data/lean-excerpts.json) in the notation of the setting; the page says so, and a guard
-	 * below fails the build if those Lean statements stop saying what the displayed lines say.
+	 * The side result is not in that block. Each family is stated as its Lean statement says
+	 * (`side_spin`, `side_simplex` in site/data/lean-excerpts.json), in the notation of the setting;
+	 * a guard below fails the build if those statements stop saying so. Their sentences "in words"
+	 * are the page's own (site/content/07-one-short.md).
 	 */
-	import { docNumber, sections, template } from '#lib/content.ts';
+	import { docNumber, sections } from '#lib/content.ts';
 	import { clauses, label as l6 } from '../s6.ts';
 	import { axioms, label as l8 } from '../s8.ts';
 	import { THEOREMS } from '../../../../core/section8.ts';
 	import { mathInline } from '../../../../core/plate.ts';
 	import { SIDE_SIMPLEX_DISTANCE, SIDE_SPIN_DISTANCE } from '../../../../engine/constants.ts';
 
+	type Clause = (typeof clauses)[number];
 	const doc = (k: number) => sections.find((d) => docNumber(d) === k)!;
 	const lead = (k: number) => (doc(k).prose['Lead'] ?? [])[0] ?? '';
 	const th = (short: string) => {
@@ -29,100 +29,90 @@
 		if (!t) throw new Error(`print statements: no Lean theorem ${short}`);
 		return t;
 	};
-	const file = (t: { file: string }) => t.file.replace(/^lean\//, '');
+	const leanRef = (short: string) => {
+		const t = th(short);
+		return { short, where: `${t.file.replace(/^lean\//, '')}, lines ${t.firstLine}–${t.lastLine}` };
+	};
 
-	// ── presentation only: fractions stacked (never inside an exponent), hypotheses on yellow ──
+	// ── presentation ──
 	const FRAC = /(?<![\d−/·])(\d+|n)\/(\d+|n)(?![\d/])(?![^<]*<\/sup>)/g;
 	const DIGSUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-	/** fractions of figures as the face's own diagonal fractions (the text stays "1/16", so it copies
-	    out as written); exponents of figures as the face's own superscript figures; ½ as its glyph */
-	const frac = (h: string) => h
+	const stack = (a: string, b: string) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+	/** running text (Commissioner): its own diagonal fractions and superscript figures, so it copies out as written */
+	const prose = (h: string) => h
 		.replace(FRAC, (m: string, a: string, b: string) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? `<span class="ff">${a}/${b}</span>` : m))
 		.replace(/<span class="frac"><span>1<\/span><span>2<\/span><\/span>/g, '½')
 		.replace(/<sup>(\d+)<\/sup>/g, (_, d: string) => [...d].map((c) => DIGSUP[+c]).join(''));
-	function present(h: string, hyp: string[]): string {
+	/** displayed mathematics (one maths face): stacked fractions, raised exponents */
+	const disp = (h: string) => h.replace(FRAC, (_m: string, a: string, b: string) => stack(a, b));
+	const mark = (h: string, hyp: string[]) => {
 		for (const s of hyp) {
 			const m = mathInline(s);
 			if (h.includes(m)) h = h.replace(m, `<span class="hyp">${m}</span>`);
 		}
-		return frac(h);
-	}
+		return h;
+	};
 	const plainOf = (h: string) => h.replace(/<[^>]+>/g, '');
-	/** the text of a clause, as plain text (markup undone except super/subscripts) */
-	const clauseText = (c: (typeof clauses)[number]) =>
-		c.parts.map((p) => (p.kind === 'text' ? p.html : p.lines.join(' '))).join(' ');
-	const find = (c: (typeof clauses)[number], re: RegExp) => plainOf(clauseText(c).replace(/<sup[^>]*>([^<]*)<\/sup>/g, '^$1')).match(re)?.[1];
-	/** a rail value, set from text found in the clause (super/subscripts restored) */
-	const SUP = '⁻⁰¹²³⁴⁵⁶⁷⁸⁹', PLAIN = '−0123456789';
-	function toSup(x: string): string {
-		return [...x].map((ch) => SUP[PLAIN.indexOf(ch)] ?? ch).join('');
+	const textOf = (c: Clause) => plainOf(c.parts.map((p) => (p.kind === 'text' ? p.html : p.lines.join(' '))).join(' ').replace(/<sup[^>]*>([^<]*)<\/sup>/g, '^$1'));
+	/** a value found in a clause's text, set as displayed mathematics */
+	const m = (s: string) => disp(mathInline(s.replace(/\^([−0-9]+)/g, (_: string, x: string) => [...x].map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(ch)]).join(''))));
+	function found(c: Clause, re: RegExp, what: string): string[] {
+		const r = textOf(c).match(re);
+		if (!r) throw new Error(`print statements: the ${c.head} clause no longer states ${what}`);
+		return r.slice(1);
 	}
-	function rail(s: string | undefined): string {
-		if (!s) return '';
-		const h = frac(mathInline(s.replace(/\^([−0-9]+)/g, (_m: string, x: string) => toSup(x))));
-		// a long constant breaks once, before its bracket
-		return plainOf(h).length > 16 ? h.replace('·(', '·<br>(') : h;
-	}
+	/** a display line too long for the measure breaks after " and " and before ", where" (no character changes) */
+	const breakLong = (l: string) => (plainOf(l).length < 58 ? [l] : l.replace(/ and (?=‖)/, ' and\u0000').replace(/, where /, ',\u0000where ').split('\u0000'));
 
-	type Panel = {
-		id: string; name: string; sub: string; html: { kind: 'text' | 'display'; html: string[] }[];
-		applies: string; constant: string; constLabel: string; lean: { short: string; lines: string }[]; notFormal?: string; words?: string;
-	};
+	type Part = { kind: 'text' | 'display'; html: string[] };
+	type Rail = { applies: string; constant: { v: string[]; what: string }; lean: { short: string; where: string }[]; note?: string; words?: string };
+	type Panel = { no: string; id: string; name: string; sub: string; parts: Part[]; rail: Rail };
 	const head = (h: string) => {
-		const m = h.replace(/\.$/, '').match(/^(.*?)\s*\((.*)\)$/);
-		return m ? { name: m[1], sub: m[2] } : { name: h.replace(/\.$/, ''), sub: '' };
+		const r = h.replace(/\.$/, '').match(/^(.*?)\s*\((.*)\)$/);
+		return r ? { name: r[1], sub: r[2] } : { name: h.replace(/\.$/, ''), sub: '' };
 	};
-	const leanRef = (short: string) => {
-		const t = th(short);
-		return { short, lines: `${file(t)}, lines ${t.firstLine}–${t.lastLine}` };
-	};
-
 	const byHead = (s: string) => {
 		const c = clauses.find((c) => c.head.startsWith(s));
 		if (!c) throw new Error(`print statements: the Statements block has no clause “${s}…”`);
 		return c;
 	};
+	const parts = (c: Clause, hyp: string[]): Part[] =>
+		c.parts.map((p) => (p.kind === 'text'
+			? { kind: 'text', html: [prose(mark(p.html, hyp))] }
+			: { kind: 'display', html: p.lines.flatMap(breakLong).map((x) => disp(mark(x, hyp))) }));
+	const panel = (no: string, c: Clause, hyp: string[], rail: Rail): Panel => ({ no, id: c.head, ...head(c.head), parts: parts(c, hyp), rail });
+
 	const setting = byHead('Setting');
-
-	/** a display line too long for the column breaks after " and " and before ", where" (no character changes) */
-	function breakLong(l: string): string[] {
-		if (plainOf(l).length < 60) return [l];
-		return l.replace(/ and (?=‖)/, ' and\u0000').replace(/, where /, ',\u0000where ').split('\u0000');
-	}
-
-	function panel(c: (typeof clauses)[number], o: Omit<Panel, 'name' | 'sub' | 'html'>, hyp: string[]): Panel {
-		const { name, sub } = head(c.head);
-		return {
-			...o, name, sub,
-			html: c.parts.map((p) => (p.kind === 'text' ? { kind: 'text', html: [present(p.html, hyp)] } : { kind: 'display', html: p.lines.flatMap(breakLong).map((x) => present(x, hyp)) }))
-		};
-	}
-
 	const c1 = byHead('First theorem'), c2 = byHead('Second theorem'), c3 = byHead('Third theorem'), c4 = byHead('Lower bound');
+	const [h1] = found(c1, /Suppose (η ≤ \d+\/\d+)/, 'its hypothesis');
+	const [k1] = found(c1, /with ε = (\d+)η/, 'ε');
+	const [h2] = found(c2, /If 0 ≤ (ε ≤ 10\^[−\d]+)/, 'its hypothesis');
+	const [k2] = found(c2, /where C = ([\d·^]+)/, 'C');
+	const [h3] = found(c3, /Suppose (η ≤ 10\^[−\d]+)/, 'its hypothesis');
+	const [k3, a3] = found(c3, /where C = ([^,]+), about ([^.]+)\./, 'C');
+	const [k4] = found(c4, /at least ‖Φ\^2 − Φ‖\/(\d+)/, 'its constant');
+
 	const theorems: Panel[] = [
-		panel(c1, {
-			id: 'n1', applies: rail(find(c1, /Suppose (η ≤ [\d/]+)/)), constLabel: 'constant', constant: rail(find(c1, /with (ε = \d+η)/)),
-			lean: [leanRef('n1')], notFormal: 'Not checked in Lean: that the order η cannot be improved.', words: lead(2)
-		}, ['η ≤ 1/16']),
-		panel(c2, {
-			id: 'n2', applies: rail(find(c2, /If 0 ≤ (ε ≤ 10\^[−\d]+)/)), constLabel: 'constant', constant: rail(find(c2, /where (C = [\d·^]+)/)),
+		panel('1', c1, [h1], {
+			applies: m(h1), constant: { v: [m(k1)], what: m(`ε = ${k1}η`) + ': the error allowed in each rule' },
+			lean: [leanRef('n1')], note: 'Not checked in Lean: that the order η cannot be improved.', words: lead(2)
+		}),
+		panel('2', c2, ['0 ≤ ' + h2.replace(/\^([−\d]+)/, (_, x: string) => [...x].map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(ch)]).join(''))], {
+			applies: m(h2), constant: { v: [m(k2)], what: 'C: norms and products are distorted by at most ' + m('Cε') },
 			lean: [leanRef('n2')], words: lead(4)
-		}, ['0 ≤ ε ≤ 10⁻¹¹⁰⁵']),
-		panel(c3, {
-			id: 'n3', applies: rail(find(c3, /Suppose (η ≤ 10\^[−\d]+)/)), constLabel: 'constant', constant: rail(find(c3, /where (C = [^,]+),/)),
+		}),
+		panel('3', c3, [h3.replace(/\^([−\d]+)/, (_, x: string) => [...x].map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(ch)]).join(''))], {
+			applies: m(h3), constant: { v: m(k3).split('·(').map((x, i, all) => (i < all.length - 1 ? x + '·' : '(' + x)).concat(m('≈ ' + a3)), what: 'C: each of the three errors is at most ' + m('Cη') },
 			lean: [leanRef('n3')]
-		}, ['η ≤ 10⁻¹¹⁰⁸']),
-		panel(c4, {
-			id: 'lower', applies: 'no condition on η', constLabel: 'at least', constant: rail(find(c4, /at least (‖Φ\^2 − Φ‖\/8)/)),
+		}),
+		panel('4', c4, ['with no condition on η'], {
+			applies: 'no condition on η', constant: { v: [m(`1/${k4}`)], what: 'the larger of the two errors is at least ' + m(`‖Φ^2 − Φ‖/${k4}`) },
 			lean: [leanRef('n3_lower_bound'), leanRef('n3_lower_bound_abstract')],
 			words: (doc(6).prose['Body'] ?? []).find((p) => p.startsWith('The lower bound')) ?? ''
-		}, ['with no condition on η'])
+		})
 	];
 
-	// ── the side result (site/content/07-one-short.md, and the Lean statements) ──
-	const d7 = doc(7);
-	const spinPara = (d7.prose['Body'] ?? []).find((p) => p.includes('1/3')) ?? '';
-	const simplexLine = template(d7, 'Readouts', 'simplex');
+	// ── the side result, as the Lean statements say it ──
 	const spin = th('side_spin').text, simplex = th('side_simplex').text;
 	const guard: [string, boolean][] = [
 		['side_spin: k ≥ 4', spin.includes('(hk : 4 ≤ k)')],
@@ -141,83 +131,86 @@
 	const broken = guard.filter(([, ok]) => !ok).map(([w]) => w);
 	if (broken.length) throw new Error(`print statements: the Lean side results no longer say ${broken.join('; ')}`);
 
-	const m = (s: string) => frac(mathInline(s));
-	const sides = [
+	const every = 'for every positive unital map E on B(H) with E² = E.';
+	const sides: Panel[] = [
 		{
-			id: 'side_spin', name: l8('sideSpin'), html: frac(spinPara),
-			hyp: m('k ≥ 4'),
-			display: [m('dim H = n = 2ᵏ − 1, Φ positive and unital,'), m('‖Φ² − Φ‖ ≤ 2/n,'), m('‖Φ − E‖ₛₐ ≥ 1/3 for every positive unital E with E² = E.')],
-			constant: m('1/3'), lean: leanRef('side_spin')
+			no: '5a', id: 'side_spin', name: l8('sideSpin'), sub: '',
+			parts: [
+				{ kind: 'text', html: [prose(`For every <span class="hyp">k ≥ 4</span>, with n = 2ᵏ − 1, there is a positive unital map Φ on B(H), dim H = n, such that`)] },
+				{ kind: 'display', html: [m('‖Φ² − Φ‖ ≤ 2/n') + ' and', m('‖Φ − E‖ₛₐ ≥ 1/3')] },
+				{ kind: 'text', html: [prose(every)] }
+			],
+			rail: {
+				applies: m('k ≥ 4'), constant: { v: [m('1/3')], what: 'the distance from Φ to every exactly idempotent positive unital map' },
+				lean: [leanRef('side_spin')]
+			}
 		},
 		{
-			id: 'side_simplex', name: l8('sideSimplex'), html: frac(simplexLine),
-			hyp: m('n ≥ 256'),
-			display: [m('dim H = n − 1, Ψ unital and completely positive,'), m('sup<k> ‖id<k> ⊗ (Ψ² − Ψ)‖ ≤ 2/n,').replace(/&lt;k&gt;/g, '<sub>k</sub>'), m('‖Ψ − E‖ₛₐ ≥ 1/64 for every positive unital E with E² = E.')],
-			constant: m('1/64'), lean: leanRef('side_simplex')
+			no: '5b', id: 'side_simplex', name: l8('sideSimplex'), sub: '',
+			parts: [
+				{ kind: 'text', html: [prose(`For every <span class="hyp">n ≥ 256</span> there is a unital completely positive map (a quantum channel) Ψ on B(H), dim H = n − 1, such that`)] },
+				{ kind: 'display', html: [m('sup<k> ‖id<k> ⊗ (Ψ² − Ψ)‖ ≤ 2/n').replace(/&lt;k&gt;/g, '<sub>k</sub>') + ' and', m('‖Ψ − E‖ₛₐ ≥ 1/64')] },
+				{ kind: 'text', html: [prose(every + ' The supremum is over all k, id<sub>k</sub> acting on k × k matrices.')] }
+			],
+			rail: {
+				applies: m('n ≥ 256'), constant: { v: [m('1/64')], what: 'the distance from Ψ to every exactly idempotent positive unital map' },
+				lean: [leanRef('side_simplex')]
+			}
 		}
 	];
 	const axiomNames = axioms.map((a) => a.name);
 </script>
 
-{#snippet thm(p: Panel, no: number)}
-	<article class="pe-thm" id="res-{p.id}">
+{#snippet railOf(r: Rail)}
+	<aside class="rail">
+		<div class="r r-app"><span class="k">applies</span><span class="v"><span class="hyp m">{@html r.applies}</span></span></div>
+		<div class="r r-const"><span class="k">constant</span>{#each r.constant.v as v}<span class="v m big">{@html v}</span>{/each}<span class="what">{@html r.constant.what}</span></div>
+		<div class="r r-lean"><span class="k">checked in Lean</span>{#each r.lean as x}<span class="v"><code>{x.short}</code><span class="ln">{x.where}</span></span>{/each}
+			{#if r.note}<span class="nf">{r.note}</span>{/if}</div>
+		{#if r.words}<div class="r r-words"><span class="k">in words</span><span class="v">{@html r.words}</span></div>{/if}
+	</aside>
+{/snippet}
+
+{#snippet thm(p: Panel, cls = '')}
+	<article class="pe-thm {cls}">
 		<header class="pe-thm-head">
-			<span class="no">{no}</span>
+			<span class="no">{p.no}</span>
 			<h3>{p.name}</h3>
 			{#if p.sub}<span class="sub">{p.sub}</span>{/if}
 		</header>
 		<div class="pe-thm-body">
 			<div class="formal">
-				{#each p.html as part}
+				{#each p.parts as part}
 					{#if part.kind === 'text'}<p>{@html part.html[0]}</p>{:else}<div class="disp">{#each part.html as l}<div>{@html l}</div>{/each}</div>{/if}
 				{/each}
 			</div>
-			<aside class="rail">
-				<div class="r r-app"><span class="k">applies</span><span class="v"><span class="hyp">{@html p.applies}</span></span></div>
-				<div class="r r-const"><span class="k">{p.constLabel}</span><span class="v num">{@html p.constant}</span></div>
-				<div class="r r-lean"><span class="k">Lean</span>{#each p.lean as x}<span class="v"><code>{x.short}</code> <span class="ln">{x.lines}</span></span>{/each}
-					{#if p.notFormal}<span class="nf">{p.notFormal}</span>{/if}</div>
-				{#if p.words}<div class="r r-words"><span class="k">in words</span><span class="v">{@html p.words}</span></div>{/if}
-			</aside>
+			{@render railOf(p.rail)}
 		</div>
 	</article>
 {/snippet}
 
 <section class="pe-res" data-pe-page="results" data-pe-head={l6('plateTitle')} id="results" data-pe-outline={l6('plateTitle')}>
-	<div class="pe-res-page pe-res-1">
-		<header class="pe-res-open">
-			<h2 class="pe-h">{l6('plateTitle')}</h2>
-			<p class="pe-res-note">{l6('plateNote')}, as the page states them (<code>site/content/06-theorems.md</code>, the block checked character for character against the Lean statements), and the two counterexample families of the side result. Yellow: where a result applies. Green: the Lean theorem that checks it.</p>
-		</header>
-		<article class="pe-thm pe-setting">
-			<header class="pe-thm-head"><h3>{setting.head.replace(/\.$/, '')}</h3></header>
-			{#each setting.parts as part}{#if part.kind === 'text'}<p>{@html frac(part.html)}</p>{/if}{/each}
+	<div class="pe-res-page pe-res-open">
+		<h2 class="pe-res-title">{l6('plateTitle')}</h2>
+		<p class="pe-res-note">These are the results as checked in Lean, each named in green beside it; yellow marks where each applies.</p>
+		<article class="pe-setting">
+			<h3>{setting.head.replace(/\.$/, '')}</h3>
+			{#each setting.parts as part}{#if part.kind === 'text'}<p>{@html prose(part.html)}</p>{/if}{/each}
 		</article>
-		{@render thm(theorems[0], 1)}
+		<ol class="pe-res-list">
+			{#each theorems as t}<li><span class="no">{t.no}</span>{t.name}{#if t.sub}<span class="sub">&nbsp;({t.sub})</span>{/if}</li>{/each}
+			<li><span class="no">5</span>{l8('bandSide')}: {l8('sideSpin')}, {l8('sideSimplex')}</li>
+		</ol>
 	</div>
-	<div class="pe-res-page pe-res-2">{@render thm(theorems[1], 2)}</div>
-	<div class="pe-res-page pe-res-3">{@render thm(theorems[2], 3)}{@render thm(theorems[3], 4)}
-		<p class="pe-res-axioms">Each Lean theorem named on these pages depends on three axioms only: {#each axiomNames as a, i}<code>{a}</code>{i < axiomNames.length - 2 ? ', ' : i === axiomNames.length - 2 ? ' and ' : ''}{/each}, the standard axioms built into Lean. The statements verbatim, and the recorded output of <code>#print axioms</code>, are in the appendix.</p>
+	<div class="pe-res-page">{@render thm(theorems[0])}</div>
+	<div class="pe-res-page">{@render thm(theorems[1])}</div>
+	<div class="pe-res-page">{@render thm(theorems[2])}{@render thm(theorems[3], 'pe-lower')}
+		<p class="pe-res-axioms">Each Lean theorem named on these pages depends on three axioms only: {#each axiomNames as a, i}<code>{a}</code>{i < axiomNames.length - 2 ? ', ' : i === axiomNames.length - 2 ? ' and ' : ''}{/each}, the standard axioms built into Lean. The Lean statements verbatim, and the recorded output of <code>#print axioms</code>, are in the appendix.</p>
 	</div>
-	<div class="pe-res-page pe-res-4">
-		<header class="pe-thm-head pe-side-head"><span class="no">5</span><h3>{l8('bandSide')}</h3><span class="sub">no exact idempotent nearby</span></header>
-		<p class="pe-side-lead">{@html lead(7)}</p>
-		{#each sides as s, i (s.id)}
-			<article class="pe-thm pe-side" id="res-{s.id}">
-				<header class="pe-thm-head"><span class="no">5{'ab'[i]}</span><h3>{s.name}</h3></header>
-				<div class="pe-thm-body">
-					<div class="formal">
-						<p>{@html s.html}</p>
-						<div class="disp">{#each s.display as l}<div>{@html l}</div>{/each}</div>
-					</div>
-					<aside class="rail">
-						<div class="r r-app"><span class="k">applies</span><span class="v"><span class="hyp">{@html s.hyp}</span></span></div>
-						<div class="r r-const"><span class="k">distance at least</span><span class="v num">{@html s.constant}</span></div>
-						<div class="r r-lean"><span class="k">Lean</span><span class="v"><code>{s.lean.short}</code> <span class="ln">{s.lean.lines}</span></span></div>
-					</aside>
-				</div>
-			</article>
-		{/each}
-		<p class="pe-res-fine">The displayed lines of the two families restate the Lean statements <code>side_spin</code> and <code>side_simplex</code> in the notation of the setting; the sentences above them are the page's own (<code>site/content/07-one-short.md</code>). E ranges over the exactly idempotent positive unital maps on the same matrices.</p>
+	<div class="pe-res-page pe-res-side">
+		<header class="pe-thm-head pe-side-head"><span class="no">5</span><h3>{l8('bandSide')}</h3></header>
+		<p class="pe-side-lead">{@html prose(lead(7))}</p>
+		{@render thm(sides[0], 'pe-side')}
 	</div>
+	<div class="pe-res-page pe-res-side">{@render thm(sides[1], 'pe-side')}</div>
 </section>
