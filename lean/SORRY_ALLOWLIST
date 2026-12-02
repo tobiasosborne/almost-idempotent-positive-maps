@@ -7,9 +7,6 @@ AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/Lieb.lean
 AlmostIdempotent/Inputs/PowersStormer.lean
-AlmostIdempotent/Main.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
-AlmostIdempotent/Structure/ColumnCompression/Source.lean
 AlmostIdempotent/Structure/Composition/Division.lean
-AlmostIdempotent/Structure/InitialBlocks.lean
-AlmostIdempotent/Structure/LocalTable.lean
+AlmostIdempotent/Structure/InitialBlocks/TriangleTable.lean
