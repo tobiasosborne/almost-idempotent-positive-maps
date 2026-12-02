@@ -10,7 +10,9 @@
  * Bounds and brackets are not drawn: the page prints them in the readout line.
  *
  * One row per k. The form is a perforated strip with one hole per dimension of the space Φ acts
- * on, n = 2^k − 1, and a hairline ghost of the one slot more that a faithful copy of the spin factor
+ * on, n = 2^k − 1. Strips are aligned by their leading (right-hand) edge: the ink impression's at 0,
+ * the pink impression's at the defect, so every position right of 0 is a distance and nothing else
+ * is. Behind the trailing end, a hairline ghost of the one slot more that a faithful copy of the spin factor
  * needs (2^k; node s-spin, step ⟨2⟩1: H_m is a hyperplane of (ℂ²)^{⊗k}). (A second study, one
  * disc with three pink impressions, was drawn and set aside: design/renders/sheet7-study-B-disc.png.)
  *
@@ -45,8 +47,8 @@ export type Layout = {
   words: boolean;
 };
 
-export const WIDE: Layout = { width: 1296, x0: 150, S: 2700, FW: 560, F: 58, band: 0, words: true };
-export const NARROW: Layout = { width: 358, x0: 0, S: 900, FW: 200, F: 26, band: 20, words: false };
+export const WIDE: Layout = { width: 1296, x0: 520, S: 1950, FW: 400, F: 58, band: 0, words: true };
+export const NARROW: Layout = { width: 358, x0: 150, S: 570, FW: 140, F: 24, band: 20, words: false };
 
 /** The step of the axis perforation, in units of distance. */
 export const AXIS_STEP = 0.01;
@@ -75,14 +77,17 @@ function stripPath(x: number, len: number, cy: number, h: number): SubPath {
 }
 
 /**
- * Geometry of the strip for a member: 2^k slots on one pitch along a fixed length; the strip covers
- * the first n = 2^k − 1 of them (one hole each), the last slot is the ghost.
+ * Geometry of the strip for a member, in offsets from its leading (right-hand) edge, which sits on the
+ * distance being shown: 2^k slots on one pitch; the strip covers the n = 2^k − 1 slots nearest the
+ * leading edge (one hole each), and the slot beyond its trailing end is the ghost. The strip runs back
+ * to the left of 0: it is the object, not a measurement.
  */
 export function stripGeometry(r: SpinRow, L: Layout): { pitch: number; len: number; holeR: number; centres: number[]; ghost: number } {
   const pitch = (L.FW - L.F) / (r.twoToK - 1);
   const holeR = Math.min(0.3 * pitch, 0.2 * L.F);
-  const centres = Array.from({ length: r.n }, (_, i) => L.F / 2 + i * pitch);
-  return { pitch, len: L.F + (r.n - 1) * pitch, holeR, centres, ghost: L.F / 2 + r.n * pitch };
+  const len = L.F + (r.n - 1) * pitch;
+  const centres = Array.from({ length: r.n }, (_, i) => -L.F / 2 - i * pitch);
+  return { pitch, len, holeR, centres, ghost: -L.F / 2 - r.n * pitch };
 }
 
 export type RowWords = { row: string };
@@ -104,19 +109,22 @@ export function rowFigure(r: SpinRow, L: Layout, t = 1, words?: RowWords): Displ
   }
   if (t > 0) {
     const holes = (dx: number) => g.centres.map((c) => ellipse(L.x0 + dx + c, cy, g.holeR, g.holeR));
+    // leading edge at distance 0 (Φ); the strip runs back to the left of it
     items.push({
-      kind: 'form', ink: 'ink', coverage: 1, role: 'once', paths: [stripPath(L.x0, g.len, cy, L.F)],
+      kind: 'form', ink: 'ink', coverage: 1, role: 'once', paths: [stripPath(L.x0 - g.len, g.len, cy, L.F)],
       holes: { pitch: [g.pitch, 0], measures: [1, 0], r: g.holeR, centres: g.centres.map((c) => [L.x0 + c, cy] as Pt) },
     });
-    // the slot a faithful copy of the spin factor would need: one more, not there
-    items.push({ kind: 'outline', ink: 'ink', weight: W_GHOST, dash: [2, 2.5], role: 'ghost', paths: [poly([[L.x0 + g.len, cy - L.F / 2], [L.x0 + g.len + g.pitch, cy - L.F / 2], [L.x0 + g.len + g.pitch, cy + L.F / 2], [L.x0 + g.len, cy + L.F / 2]]), ellipse(L.x0 + g.ghost, cy, g.holeR, g.holeR)] });
+    // the slot a faithful copy of the spin factor would need: one more, not there, at the trailing end
+    const t0 = L.x0 - g.len;
+    items.push({ kind: 'outline', ink: 'ink', weight: W_GHOST, dash: [2, 2.5], role: 'ghost', paths: [poly([[t0, cy - L.F / 2], [t0 - g.pitch, cy - L.F / 2], [t0 - g.pitch, cy + L.F / 2], [t0, cy + L.F / 2]]), ellipse(L.x0 + g.ghost, cy, g.holeR, g.holeR)] });
     if (t > 0.4) {
+      // the second impression: the same strip, its leading edge at the defect
       const d = lerp(0, sa, phase(t, 0.4, 0.8)) * L.S;
-      items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [stripPath(L.x0 + d, g.len, cy, L.F), ...holes(d)] });
+      items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [stripPath(L.x0 - g.len + d, g.len, cy, L.F), ...holes(d)] });
     }
   }
   if (words) {
-    if (L.band === 0) items.push(label(L.x0 - 16, cy + 5, words.row, 'ink', 'end'));
+    if (L.band === 0) items.push(label(L.x0 - g.len - g.pitch - 14, cy + 5, words.row, 'ink', 'end'));
     else items.push(label(0, 14, words.row));
   }
   return { width: L.width, height: H, items, alt: `n = ${r.n}: the strip printed twice, off by ${sa.toFixed(4)}; every exact positive idempotent at least ${r.distanceBound.value.toFixed(4)} away` };

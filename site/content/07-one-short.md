@@ -14,7 +14,7 @@ A second family, of quantum channels on n − 1 dimensions with n ≥ 256, stays
 
 ## Caption
 
-The same strip printed twice, for n = 15, 31 and 63, on one scale of distance from Φ: the pink impression is off by the defect over hermitian inputs. The green edge at 1/3 is the proved distance to every exactly idempotent positive unital map. Dashed: the one slot more a faithful spin factor needs.
+The same strip printed twice, for n = 15, 31 and 63, on one scale of distance from Φ: the near-black leading edge sits at 0, the pink at the defect over hermitian inputs. The green edge at 1/3 is the proved distance to every exactly idempotent positive unital map. Dashed, at the far end: the one slot more a faithful spin factor needs.
 
 ## Key
 
