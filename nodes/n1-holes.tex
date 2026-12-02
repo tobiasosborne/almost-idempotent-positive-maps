@@ -99,8 +99,10 @@ This gives the third constant. Multilinearity gives the asserted
 scaling, and every numerical constant is independent of dimension.
 \end{proof}
 
-\begin{remark}[Comparison with earlier drafts]
-The square-root bound in an earlier draft of this lemma is valid. Its choice
+\begin{remark}[Comparison with earlier research notes]
+This remark is the prover's comment on five unreviewed research notes of the project, the files
+\texttt{plan/drafts/astra-*.md} of the repository; none of them is used in the proof.
+The square-root bound in the note \texttt{astra-n3n4}, \S3, is valid. Its choice
 $x=u\pm\sqrt\eta\,n$ tests a general bounded kernel element $n$
 at a fixed scale. Later it pairs a hole with an arbitrary bounded $z$
 by $s_\omega(h)s_\omega(z)$. This uses only one small factor.
@@ -108,17 +110,17 @@ For the actual nested word, step 3 gives a small seminorm for $b\circ Z$
 as well. It uses the range condition on $b$ to control $\Phi(b\circ Z)$
 and to replace $b^2$ by $P(b^2)$ at small cost against $Z$.
 
-In a second draft, the positive shift of $q_a$ serves as
+In the note \texttt{astra-jordanise}, \S2, the positive shift of $q_a$ serves as
 $Z$. The inequality for $M=\norm{\Phi(bZb)}$ closes because its
 coefficient under the square root is $O(\eta)$. In
-a third draft, in its upper bound for the first theorem by two uses of Kadison's inequality,
+the note \texttt{astra-adversary}, in its upper bound for the first theorem by two uses of Kadison's inequality,
 the same inequality closes separately for each $\rho$ before the
-supremum is taken. In a fourth draft, in its section on the first theorem,
+supremum is taken. In the note \texttt{astra-jordan-toolkit}, in its section on the first theorem,
 optimization on lines $b+t n$ retains $s_\omega(n)$ in the mixed
 estimate. Its use of the triangle inequality on $bZ$ and $Zb$ is
 valid for $x\mapsto\omega(x^*x)^{1/2}$, as in step 3.
 
-The alternative in a fifth draft also works.
+The alternative in the note \texttt{astra-reduction}, \S1, also works.
 After scaling $\norm h\le1/2$, its positive unital normalization
 of $\Phi$ by $Y=(1-h^2)^{-1}$ gives
 $\Phi(bY^{-1}b)\ge\Phi(b)\Phi(Y)^{-1}\Phi(b)$ by ordinary
