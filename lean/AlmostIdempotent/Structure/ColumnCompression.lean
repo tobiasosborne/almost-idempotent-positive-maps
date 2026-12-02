@@ -444,6 +444,41 @@ private theorem discarded_product (D : AdaptedColumn d K) (re : K →ₗ[ℝ] �
     hY, hraw, hy, hZ]
   linarith
 
+open ColumnCompression in
+/-- A padded old contraction against a non-old contraction splits into one original
+local test and the product with the orthogonal discarded difference. -/
+private theorem moving_mixed (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (x : HermMat K D.n) (Z : HermMat K (D.n + 1)) (hx : ‖x‖ ≤ 1) (hZ : ‖Z‖ ≤ 1)
+    (h₀ : principalBlockLinear Z = 0) :
+    let pad := sandwich (oldFrame K D.n).matrix
+    ‖d.diamond _ (D.map re (pad x)) (D.map re Z) - D.map re (pad x * Z)‖ ≤
+      (localCost + 10 ^ 19) * grid h := by
+  let pad := sandwich (oldFrame K D.n).matrix
+  obtain ⟨l, F, h₁, h₂, ha, hb, hv, _⟩ :=
+    movingFrame D.rank_ge D.a D.b D.distinct (columnVector Z) (columnVector Z)
+  obtain ⟨k, G, hk, hk', hinc, hkill⟩ := F.enlargeByImage x
+  let x' := G.compress x
+  let y := x - x'
+  have nx : ‖x'‖ ≤ 1 := (G.compress_norm_le re hr x).trans hx
+  have ny : ‖y‖ ≤ 2 := (norm_sub_le x x').trans (by linarith)
+  have he : pad x = pad x' + pad y := by simp [y, map_sub]
+  have hz : pad y * Z = 0 := F.discard_product y hkill Z h₀ hv
+  have hs := (anchorBounds d).nonneg
+  have hn : ‖pad x'‖ ≤ 1 := ((oldFrame K D.n).norm_sandwich_le re hr _).trans nx
+  have hC : 0 ≤ localCost := by norm_num [localCost, certM, tableCost]
+  have hloc := hl (pad x') Z (G.localPair (by omega) (by omega) _ _ (hinc _ ha) (hinc _ hb)
+    _ Z (G.fix_padded_compression x) (G.fix_blocks Z (by simp [h₀]) (hinc _ hv)))
+  change ‖d.diamond _ (D.map re (pad x')) (D.map re Z) - D.map re (pad x' * Z)‖ ≤ _ at hloc
+  have hlimit : localCost * grid h * ‖pad x'‖ * ‖Z‖ ≤ localCost * grid h := by
+    grw [hn, hZ]
+    simp
+  have hdiscard := discarded_product d D re hr F y Z ny hZ h₀ hkill ha hb hv
+  change ‖d.diamond _ (D.map re (pad y)) (D.map re Z)‖ ≤ _ at hdiscard
+  change ‖d.diamond _ (D.map re (pad x)) (D.map re Z) - D.map re (pad x * Z)‖ ≤ _
+  rw [he, map_add, map_add, LinearMap.add_apply, add_mul, hz, add_zero, add_sub_right_comm]
+  exact (norm_add_le ..).trans ((add_le_add (hloc.trans hlimit) hdiscard).trans (by nlinarith))
+
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
 under the old part, and charge the product with the discarded orthogonal compression.
