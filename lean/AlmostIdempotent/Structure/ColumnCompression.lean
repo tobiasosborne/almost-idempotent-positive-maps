@@ -479,6 +479,40 @@ private theorem moving_mixed (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (h
   rw [he, map_add, map_add, LinearMap.add_apply, add_mul, hz, add_zero, add_sub_right_comm]
   exact (norm_add_le ..).trans ((add_le_add (hloc.trans hlimit) hdiscard).trans (by nlinarith))
 
+open ColumnCompression in
+/-- Each pair of parts of unit-ball inputs is either old-old, moving old-column, or
+contained in the rank-five frame for two non-old inputs. -/
+private theorem moving_unit (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (X Y : HermMat K (D.n + 1)) (hX : ‖X‖ ≤ 1) (hY : ‖Y‖ ≤ 1) (i j : Fin 3) :
+    ‖d.diamond _ (D.map re (part X i)) (D.map re (part Y j)) -
+      D.map re (part X i * part Y j)‖ ≤ (localCost + 10 ^ 19) * grid h := by
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hC : 0 ≤ localCost := by norm_num [localCost, certM, tableCost]
+  have nx := (part_norm re hr X i).trans hX
+  have ny := (part_norm re hr Y j).trans hY
+  have pr (Z : HermMat K (D.n + 1)) (hz : ‖Z‖ ≤ 1) : ‖principalBlockLinear Z‖ ≤ 1 :=
+    (norm_restrict_le re hr Z Fin.castSucc (Fin.castSucc_injective D.n)).trans hz
+  by_cases hi : i = 0 <;> by_cases hj : j = 0
+  · subst i j
+    rw [oldPart X, oldPart Y]
+    exact (padded_product_bound D re _ _ (pr X hX) (pr Y hY)).trans
+      (mul_le_mul_of_nonneg_right (by linarith) hs)
+  · subst i
+    rw [oldPart]
+    exact moving_mixed d D re hr hl _ _ (pr X hX) ny (principal_nonold _ _ hj)
+  · subst j
+    rw [(cornerAlgebra d _ (Finset.insert_nonempty D.j D.S)).1.comm, mul_comm, oldPart Y]
+    exact moving_mixed d D re hr hl _ _ (pr Y hY) nx (principal_nonold _ _ hi)
+  · have H := hl (part X i) (part Y j) (local_nonold d D _ _ (principal_nonold _ _ hi)
+        (principal_nonold _ _ hj))
+    apply H.trans
+    change localCost * grid h * ‖part X i‖ * ‖part Y j‖ ≤ _
+    grw [nx, ny]
+    simp
+    nlinarith
+
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
 under the old part, and charge the product with the discarded orthogonal compression.
