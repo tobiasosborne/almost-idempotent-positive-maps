@@ -80,7 +80,7 @@ test('magnified view: pink height at the pole equals η × stretch, in Bloch uni
   }
 });
 
-test('discs: each pink disc sits on a front dot\'s once-position, its area proportional to how far Φ² moves that dot, one scale for all states', () => {
+test('discs: each pink disc sits on a front dot\'s once-position, its area proportional to how far Φ² moves that dot, the pole disc standing for the state\'s η', () => {
   for (const d of [0.02, WORKED_DELTA, 0.3, 0.5, 0.94]) {
     const K = chooseStretch(d), M = magBox(K), V = M.U * K;
     const list = magnifiedFigure({ ...st(d), rows: 'discs' });
@@ -91,12 +91,12 @@ test('discs: each pink disc sits on a front dot\'s once-position, its area propo
     for (const e of discs) {
       const zOnce = (M.cy - e.cy) / V;                 // = δ·z_k
       const move = (d - d * d) * Math.abs(zOnce / d);  // δ(1 − δ)|z_k|
-      close(e.rx, discRadius(move, SIZES_MAG.discs.pole!), 1e-9);
+      close(e.rx, discRadius(move, SIZES_MAG.discs.pole!, press(d).eta), 1e-9);
       assert.ok(Math.abs(zOnce / d) < 1, 'on a row of the ball');
     }
     // the largest disc is on the top row, z = 0.95: its move is 0.95·η
     const rmax = Math.max(...discs.map((e) => e.rx));
-    close(rmax, discRadius(0.95 * press(d).eta, SIZES_MAG.discs.pole!), 1e-9);
+    close(rmax, SIZES_MAG.discs.pole! * Math.sqrt(0.95), 1e-9);
   }
   // a disc of radius `pole` stands for the worked example's η
   close(discRadius(press(WORKED_DELTA).eta, 7), 7, 1e-12);

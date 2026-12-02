@@ -56,14 +56,16 @@ export function largestMove(T: Mat3, T2: Mat3): number {
 
 /**
  * The error printed on the rows. 'discs': at each front dot's once-position a pink disc whose area
- * is proportional to how far Φ² moves that dot, on one scale for every state: a disc of radius
- * `pole` stands for a move of MOVE_REF (the worked example's η, 0.0564). The largest discs are at the
- * poles, where the move is η; a dot on the green line, which Φ² does not move, gets none. Each disc
+ * is proportional to how far Φ² moves that dot. A disc of radius `pole` stands for a move of `ref`:
+ * the state's own largest move η when `size.perState` is set (the magnified view and the fallback, so
+ * the screen stays a screen at every δ and never merges into a slab), and MOVE_REF (the worked
+ * example's η, 0.0564) otherwise (the six small pictures, which are compared with one another). The
+ * largest discs are at the poles, where the move is η; a dot on the green line, which Φ² does not move, gets none. Each disc
  * prints in one layer of pink (their union), so where discs overlap the ink does not stack. A small ink dot marks the once-position, and
  * the twice-positions get small pink dots where their rows stay apart. 'strokes': an ink dot at the
  * once-position and a pink stroke to the twice-position, the move itself.
  */
-function errorMarks(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: 'discs' | 'strokes', halfH: number, second: number, size: { dot: number; dotPink: number; hair: number; pole?: number }): Item[] {
+function errorMarks(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: 'discs' | 'strokes', halfH: number, second: number, size: MarkSize): Item[] {
   const once = rowImages(fr, T, axis), twice = rowImages(fr, T2, axis);
   const inWin = (p: Pt) => Math.abs(p[1] - fr.cy) <= halfH;
   const big = largestMove(T, T2);
@@ -75,7 +77,7 @@ function errorMarks(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: 'discs' | 
     if (second <= 0 || big < 1e-15) return;
     const q = twice[k].dots[i];
     if (style === 'discs') {
-      const r = discRadius(rowMove(T, T2, row.vs[i], axis), size.pole ?? 7);
+      const r = discRadius(rowMove(T, T2, row.vs[i], axis), size.pole ?? 7, size.perState ? big : MOVE_REF);
       if (r > 0.05) marks.push(ellipse(p[0], p[1], r, r));
     } else if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.2) {
       marks.push(poly([p, inWin(q) ? q : [q[0], fr.cy + Math.sign(q[1] - fr.cy) * halfH]]));
@@ -94,10 +96,13 @@ function errorMarks(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: 'discs' | 
 /** The move that a disc of radius `pole` stands for: the worked example's η = 0.06 · 0.94. */
 export const MOVE_REF = WORKED_DELTA * (1 - WORKED_DELTA);
 
-/** Radius of the pink disc for a move: area proportional to the move, radius `pole` at MOVE_REF. */
-export function discRadius(move: number, pole: number): number {
-  return pole * Math.sqrt(move / MOVE_REF);
+/** Radius of the pink disc for a move: area proportional to the move, radius `pole` at the move `ref`. */
+export function discRadius(move: number, pole: number, ref = MOVE_REF): number {
+  return pole * Math.sqrt(move / ref);
 }
+
+/** Mark sizes: ink dot, pink dot, hairline or stroke weight, pole disc radius, and the disc scale. */
+export type MarkSize = { dot: number; dotPink: number; hair: number; pole?: number; perState?: boolean };
 
 /** The default printing of the rows in the side views. */
 export const ROW_STYLE: RowStyle = 'discs';
@@ -105,13 +110,13 @@ export const ROW_STYLE: RowStyle = 'discs';
 const STYLE_OF = (s: RowStyle | undefined): RowStyle => s ?? ROW_STYLE;
 
 /** Mark sizes (sheet units) per style: ink dot, pink dot, hairline or stroke weight, pole disc radius. */
-export const SIZES_MAG: Record<RowStyle, { dot: number; dotPink: number; hair: number; pole?: number }> = {
+export const SIZES_MAG: Record<RowStyle, MarkSize> = {
   dots: { dot: 1.6, dotPink: 1.6, hair: 0.6 },
   chords: { dot: 1.6, dotPink: 1.6, hair: 0.6 },
-  discs: { dot: 1.3, dotPink: 1.3, hair: 0, pole: 7 },
+  discs: { dot: 1.3, dotPink: 1.3, hair: 0, pole: 7, perState: true },
   strokes: { dot: 1.9, dotPink: 1.3, hair: 1.5 },
 };
-export const SIZES_SMALL: Record<RowStyle, { dot: number; dotPink: number; hair: number; pole?: number }> = {
+export const SIZES_SMALL: Record<RowStyle, MarkSize> = {
   dots: { dot: 0.7, dotPink: 0.7, hair: 0.35 },
   chords: { dot: 0.7, dotPink: 0.7, hair: 0.35 },
   discs: { dot: 0.5, dotPink: 0.5, hair: 0, pole: 3 },
@@ -321,7 +326,7 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
   const zw = magBox(K).halfH / (MAG_BOX.U * K);
   if (K > 1) items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(winFr, zw * B.R)] });
   // the error as on the magnified view: a pink disc at each front dot's once-position, area as the move
-  items.push(...errorMarks(fr, im.T, im.T2, st.axis ?? 2, 'discs', B.R, im.second, { dot: 0, dotPink: 0, hair: 0, pole: 4 }));
+  items.push(...errorMarks(fr, im.T, im.T2, st.axis ?? 2, 'discs', B.R, im.second, { dot: 0, dotPink: 0, hair: 0, pole: 4, perState: true }));
   items.push({ kind: 'outline', ink: 'ink', weight: W_ONCE, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const showLate = t >= 0.9;
