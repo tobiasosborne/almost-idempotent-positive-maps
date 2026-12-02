@@ -83,4 +83,55 @@ theorem existsUnitalTriangle {i j k : Fin r} (hm : d.Maximal)
   · rw [norm_sub_rev]
     simpa [tensor, P, triangle, hL, hR] using hnear (R.symm x) (L.symm y)
 
+
+/-- Both reverse triangle products on the unit sphere. The exact factors `l` and `r'`
+are left and right division by the unit coefficient, respectively. -/
+theorem triangleDivisionEstimates {i j k : Fin r} (hm : d.Maximal)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) {n : ℕ}
+    {f : Chart d (i, j) n} {g : Chart d (j, k) n} {v : Chart d (i, k) n}
+    (af : Adapted d f) (ag : Adapted d g) (av : Adapted d v) (P : Product (V n))
+    (hP : ∀ x y, ‖P x y‖ = ‖x‖ * ‖y‖)
+    (near : ∀ x y, ‖tensor d f g v x y - P x y‖ ≤ triangle h * ‖x‖ * ‖y‖)
+    (x z l r' : V n) (hx : ‖x‖ = 1) (hl : P x l = z) (hr : P r' x = z) :
+    ‖tensor d f v g x z - l‖ ≤ 3 * triangle h * ‖z‖ ∧
+      ‖tensor d v g f z x - r'‖ ≤ 3 * triangle h * ‖z‖ := by
+  obtain ⟨hu, hs⟩ := tensorSmall d.nonneg d.small
+  norm_num [radius] at hs
+  have ht : 0 ≤ triangle h := mul_nonneg (by norm_num [polarFactor]) hu
+  have hs' : triangle h ≤ 1 / 2 := by unfold triangle polarFactor; linarith
+  have he : inverseFactor * edgeError h ≤ triangle h / 2 := by
+    unfold triangle polarFactor tensorError tensorFactor inverseFactor at *
+    linarith
+  have comm {a b c : Fin r × Fin r} (F : Chart d a n) (G : Chart d b n) (K : Chart d c n)
+      (t y : V n) : tensor d F G K t y = tensor d G F K y t := by
+    simp [tensor, d.algebra.comm (F t) (G y)]
+  have iso (T : Module.End ℝ (V n)) (hT : ∀ y, ‖T y‖ = ‖y‖) :
+      ∃ M : V n ≃ₗᵢ[ℝ] V n, ∀ y, M y = T y := by
+    let j : V n →ₗᵢ[ℝ] V n := ⟨T, hT⟩
+    exact ⟨⟨LinearEquiv.ofInjectiveEndo T j.injective, hT⟩, fun _ ↦ rfl⟩
+  constructor
+  · obtain ⟨M, hM⟩ := iso (P x) (by simp [hP, hx])
+    have inv : M.symm z = l := by rw [← hl, ← hM, M.symm_apply_apply]
+    rw [← inv]
+    apply triangle_reverse_multiplier (tensor d f g v x) _ M ht hs' he
+    · intro y
+      simpa only [hM, hx, mul_one] using near x y
+    · intro y
+      have H := (coordinateEstimates d hij hjk hik (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
+        (edgeForm d hm i j hij) af ag av x y).2
+      simpa only [hx, one_pow, one_smul, mul_one] using H
+  · obtain ⟨M, hM⟩ := iso (P.flip x) (by simp [hP, hx])
+    have hM' (y) : M y = P y x := hM y
+    have inv : M.symm z = r' := by rw [← hr, ← hM', M.symm_apply_apply]
+    rw [← inv, comm v g f]
+    apply triangle_reverse_multiplier (tensor d g f v x) _ M ht hs' he
+    · intro y
+      rw [comm g f v, hM']
+      simpa [hx, mul_comm, mul_left_comm, mul_assoc] using near y x
+    · intro y
+      have H := (coordinateEstimates d hjk.symm hij.symm hik.symm (Or.inr rfl) (Or.inr rfl)
+        (Or.inr rfl) (edgeForm d hm j k hjk) ag af av x y).2
+      simpa only [hx, one_pow, one_smul, mul_one] using H
+
+
 end AlmostIdempotent.N2
