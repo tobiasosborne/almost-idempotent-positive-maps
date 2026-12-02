@@ -7,7 +7,7 @@
 	import { onMount } from 'svelte';
 	import { writeHash } from '../hash.ts';
 	import { toSvg } from '../../../../core/svg.ts';
-	import { isMark, keyGlyph, proofMapFigure, resolveMark, theoremOrder, THEOREMS } from '../../../../core/section8.ts';
+	import { isMark, keyGlyph, proofMapFigure, resolveMark, THEOREMS } from '../../../../core/section8.ts';
 	import type { Hit, ProofMap } from '../../../../core/section8.ts';
 	import {
 		axioms, keyItems, kindOf, label, markName, printAxioms, readoutLine, sentences, statementLines,
@@ -28,7 +28,6 @@
 	const live = $derived(sentences(selected));
 	const shownTheorem = $derived(THEOREMS.find((t) => t.name === selected) ?? THEOREMS.find((t) => t.short === 'n1')!);
 	const key = keyItems();
-	const tallOrder = theoremOrder('tall');
 	// print: three named states as small multiples
 	const printStates = ['AlmostIdempotent.n1', 'AlmostIdempotent.n2', 'AlmostIdempotent.n3'].map((id) => ({
 		id, list: proofMapFigure({ selected: id }, 1, wordsTall, 'tall'), name: markName(id)
@@ -157,7 +156,7 @@
 		<div class="tall-only">
 			{@render map(tall, 'mt')}
 			<ol class="tallnames" aria-hidden="true">
-				{#each tallOrder as t (t.name)}<li>{words.theorems[t.short]}</li>{/each}
+				{#each THEOREMS as t (t.name)}<li>{words.theorems[t.short]}</li>{/each}
 			</ol>
 		</div>
 	</figure>

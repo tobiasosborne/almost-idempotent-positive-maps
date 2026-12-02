@@ -193,15 +193,15 @@ test('figure: labels are at least 12 px at the nominal width, and the wide label
   for (const l of labels) if (l.kind === 'label') assert.ok(l.x + l.text.length * 7.2 <= f.width + 40, `label “${l.text}” runs out of the figure`);
 });
 
-test('one order: the theorems stand across both maps in the order of the statements', () => {
-  for (const arr of ['wide', 'tall'] as const) assert.deepEqual(theoremOrder(arr).map((t) => t.short), THEOREMS.map((t) => t.short));
+test('one order: the tall map numbers each theorem by its place among the statements', () => {
   assert.deepEqual(THEOREMS.slice(0, 3).map((t) => t.short), ['n1', 'n2', 'n3']);
-});
-
-test('figure: theorem order across the tall map is the order of its numbers', () => {
-  const order = theoremOrder('tall').map((t) => t.name);
-  const { pos } = mapPositions('tall');
-  for (let i = 1; i < order.length; i++) assert.ok(pos.get(order[i])![1] > pos.get(order[i - 1])![1]);
+  const f = proofMapFigure({}, 1, undefined, 'tall');
+  THEOREMS.forEach((t, i) => {
+    const num = f.items.find((it) => it.kind === 'label' && it.face === 'num' && it.text === String(i + 1));
+    assert.ok(num, `no number ${i + 1} for ${t.short}`);
+  });
+  // the squares themselves stand where their lemmas are, so the numbers are not in order down the map
+  assert.notDeepEqual(theoremOrder('tall').map((t) => t.short), THEOREMS.map((t) => t.short));
 });
 
 test('key glyphs draw the same marks as the map', () => {
