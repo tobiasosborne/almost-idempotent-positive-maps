@@ -77,4 +77,21 @@ theorem double_incident_edge (i j p : Fin n) (hij : i ≠ j) (hip : i ≠ p) (hj
     single_mul_single_of_ne _ _ _ _ hip.symm, single_mul_single_of_ne _ _ _ _ hjp,
     single_mul_single_of_ne _ _ _ _ hjp.symm, single_mul_single_same, add_comm]
 
+omit [Algebra ℝ K] [StarModule ℝ K] in
+/-- Reversing the orientation conjugates the coefficient of an edge. -/
+theorem edgeEntry_reverse (i j : Fin n) (v : K) :
+    edgeEntry j i (star v) = edgeEntry i j v := by
+  apply HermMat.ext
+  simp [edgeEntry, add_comm]
+
+/-- Every old matrix with vanishing last column annihilates the final diagonal. -/
+theorem old_mul_last (X : HermMat K (n + 1)) (hX : ∀ i, X.val i (Fin.last n) = 0) :
+    X * diagonalEntry (Fin.last n) = 0 := by
+  apply HermMat.ext
+  have hr (i : Fin (n + 1)) : X.val (Fin.last n) i = 0 := by
+    rw [← X.isHermitian.apply, hX, star_zero]
+  ext i j
+  rw [HermMat.mul_val, diagonalEntry_val, HermMat.zero_val]
+  simp [Matrix.mul_apply, single_apply, mul_ite, ite_mul, ite_and, hX, hr]
+
 end AlmostIdempotent.N2.ColumnCompression
