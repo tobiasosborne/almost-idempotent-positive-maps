@@ -2,5 +2,4 @@ AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex
 AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
 AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean
 AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
-AlmostIdempotent/Inputs/Lieb.lean
 AlmostIdempotent/Structure/Composition/Division.lean

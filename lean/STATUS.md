@@ -5,6 +5,9 @@ file and none in anything it imports; `#print axioms` (via `scripts/check.sh`) i
 `scripts/SorryLeaves.lean` lists, for each open headline theorem, exactly which `sorry`-carrying
 declarations it reaches; this file is driven by its output. Snapshot: 2026-12-02 11:40.
 
+**PHASE B DONE (2026-12-02):** `n3` is on the three standard axioms; every headline theorem is.
+The only `sorry`s left are five Track B / Adams statements that no headline theorem reaches.
+
 **PHASE A DONE (2026-12-02 11:40):** `n2` is on the three standard axioms; `n3` rests only on
 the three classical inputs in the table below; everything builds; CHECK PASSED (d2ef419).
 
@@ -31,7 +34,7 @@ the three classical inputs in the table below; everything builds; CHECK PASSED (
 ```
 'AlmostIdempotent.n1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.n2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AlmostIdempotent.n3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AlmostIdempotent.n3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.n3_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.side_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.side_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,9 +45,9 @@ CHECK PASSED
 
 * **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract`; `jbModel_laws` (every `JBModel s`
   satisfies the unital JB laws, so N2/N3 certify a genuine JB-algebra); `n3_lower_bound` (model
-  version); `side_spin`; `n2` (2026-12-02).
-* **Not yet:** `n3`, which rests only on ONE classical input, `Inputs.lieb_skewInformation_add`
-  (Lieb 1973 Thm 1; Phase B; route awaiting the advisor's choice).
+  version); `side_spin`; `n2`; `n3` (2026-12-02).
+* **Not yet:** none. All eight theorems checked by `check.sh` depend only on
+  `[propext, Classical.choice, Quot.sound]` (2026-12-02, after Phase B).
 
 ## Open leaves (`scripts/SorryLeaves.lean`, 2026-12-02 11:40) and the resume list
 
@@ -55,7 +58,7 @@ CHECK PASSED
 | ~~`N2.movingPair`~~ | — | Phase A | — | PROVED 2026-12-02 (231, 6·10¹⁸ s, localCost + 10¹⁹ close as stated), merged |
 | ~~`Factorization.singletonPolynomial`, `realAnchorReadout`~~ | — | Phase A | — | PROVED 2026-12-02 (constants close: 2736, 205200 ≤ 206000, 344, 3096), merged |
 | ~~`Inputs.cohn_reversal`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; from the existing three-letter induction `JordanPolynomial.Cohn.bounded` with cutoff `|w|`) |
-| `Inputs.lieb_skewInformation_add` | n3 | classical | — | Phase B |
+| ~~`Inputs.lieb_skewInformation_add`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; Wigner–Yanase case via left/right multiplication on Hilbert–Schmidt columns, positive 2×2 blocks and `CFC.sqrt_le_sqrt`) |
 | ~~`Inputs.powersStormer_sqrt_sub`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; eigenbasis form of the Powers–Størmer argument) |
 
 Not reached by any headline theorem (Track B, parked): `Structure/Composition/Division`
