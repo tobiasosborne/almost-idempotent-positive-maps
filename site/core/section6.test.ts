@@ -92,6 +92,13 @@ test('parseSci keeps tiny values exact', () => {
   assert.deepEqual(parseSci('5.64e-2'), { m: 5.64, e: -2 });
   assert.equal(sciToString({ m: 5.64, e: -2 }), '5.64e-2');
   assert.equal(parseSci('x'), null);
+  for (const f of ['10^-1108', '10^(-1108)', '10**-1108', '10⁻¹¹⁰⁸', '10^\u22121108', '1·10^-1108', '1×10⁻¹¹⁰⁸', '-1108']) {
+    assert.deepEqual(parseSci(f), { m: 1, e: -1108 }, f);
+  }
+  for (const f of ['5.64·10^-2', '5.64*10^-2', '5.64x10^-2', '5.64 × 10⁻²', '56.4e-3', '0.0564']) assert.deepEqual(parseSci(f), { m: 5.64, e: -2 }, f);
+  assert.deepEqual(parseSci('1e 3'), { m: 1, e: 3 });
+  assert.deepEqual(parseSci('4.85·10^2'), { m: 4.85, e: 2 });
+  for (const f of ['', '10^', '10^-x', '-1.5', '1e-1108.5', 'e5']) assert.equal(parseSci(f), null, f);
   close(sciLog({ m: 1, e: -1108 }), -1108);
 });
 
@@ -130,4 +137,12 @@ test('statements plate: reads back exactly as the content, character for charact
   assert.equal((second[0] as { lines: string[] }).lines.length, 6);
   const third = clauses[3].parts.filter((p) => p.kind === 'display');
   assert.equal((third[0] as { lines: string[] }).lines.length, 3);
+  // the three points the advisor asked to be exact
+  const all = plateText(clauses);
+  assert.ok(all.includes('every finite-dimensional unital JB-algebra J'));
+  assert.ok(all.includes('positive unital real-linear maps Δ'));
+  assert.ok(all.includes('all positive unital real-linear Δ, Υ'));
+  assert.ok(!/ linear (maps )?[ΔΥ]/.test(all));
+  const sheet4 = readFileSync(new URL('../content/04-targets.md', import.meta.url), 'utf8').split('\n')[0].replace(/^# /, '');
+  assert.ok(all.includes(`the sheet “${sheet4}”`));
 });

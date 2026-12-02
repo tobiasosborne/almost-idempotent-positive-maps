@@ -394,6 +394,8 @@ export function smallMapFigure(st: ExactState): DisplayList {
   else if (P && rk === 1) {
     const [a, b] = segmentEnds(P);
     items.push({ kind: 'outline', ink: 'green', weight: 1.6, role: 'exact', paths: [poly([[S.c + S.R * a[0], S.c - S.R * a[1]], [S.c + S.R * b[0], S.c - S.R * b[1]]])] });
+    // where P's image leaves the ball (P not positive), its two ends are ringed, as on the large view
+    if (Math.hypot(a[0], a[1]) > 1 + 1e-9) for (const e of [a, b]) items.push(ring('green', S.c + S.R * e[0], S.c - S.R * e[1], { r: 3.5, width: 1.4 }, 'exact-end'));
   } else if (P) items.push(ring('green', S.c, S.c, { r: 4, width: 2 }, 'exact'));
   return { width: S.width, height: S.height, items, alt: `η ${fmt(m.eta, 4)}` };
 }

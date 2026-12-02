@@ -11,33 +11,15 @@
  */
 import {
   N1_P_DISTANCE, N1_THRESHOLD,
-  blochMatrixOf, isPositiveUnitalQubit, mat3Mul, mat3Norm, mat3Sub, spectralIdempotentIteration,
+  blochMapNorm, blochMatrixOf, isPositiveUnitalQubit, mat3Mul, mat3Sub, spectralIdempotentIteration,
   spectralIdempotentSeries, unitalQubitMap,
 } from '../engine/index.ts';
 import type { Mat3 } from '../engine/index.ts';
 
 export { N1_P_DISTANCE, N1_THRESHOLD };
 
-/**
- * The norm ‖L‖ of a qubit map L that kills 1 and acts on Bloch vectors by the real 3×3 matrix M
- * (L(a₀1 + a·σ) = (Ma)·σ, a ∈ ℂ³), in the full induced norm and in the norm over hermitian inputs:
- * both equal the largest singular value s of M. The engine proves this only for rank one
- * (`mapNormRankOneQubit`); here is the general case.
- *
- * ‖L‖_sa = s. A hermitian X = a₀1 + a·σ (a real) has eigenvalues a₀ ± |a|, so ‖X‖ = |a₀| + |a|, and
- * ‖L(X)‖ = |Ma|. Hence ‖L(X)‖ ≤ s|a| ≤ s‖X‖, with equality at a₀ = 0 and a a top right singular
- * vector.
- * ‖L‖ ≤ s. Write M = U D Vᵀ with U, V orthogonal and D = diag(d₁, d₂, d₃), 0 ≤ dᵢ ≤ s. Every
- * orthogonal Q is the Bloch matrix of a unital map Ψ_Q that is an isometry for the operator norm on
- * all complex 2×2 matrices (rotations: X ↦ WXW* for a unitary W; −1 = transpose ∘ conjugation by Y).
- * D/s lies in the cube [−1, 1]³, the convex hull of the sign matrices diag(±1, ±1, ±1), which are
- * orthogonal. The traceless part τ(X) = X − Tr(X)/2·1 = (X − Y Xᵀ Y)/2 (Cayley–Hamilton: X + adj X =
- * Tr X·1, and adj X = Y Xᵀ Y for 2×2 X) has ‖τ(X)‖ ≤ ‖X‖. Now L = Ψ_U ∘ τ ∘ (Σ pₖ s Ψ_{Dₖ}) ∘ Ψ_{Vᵀ},
- * so ‖L(X)‖ ≤ s‖X‖. With ‖L‖_sa ≤ ‖L‖, both norms are s.
- */
-export function blochMapNorm(M: Mat3): number {
-  return mat3Norm(M);
-}
+/** Moved to the engine (`site/engine/defect.ts`); re-exported here for the sheet's callers. */
+export { blochMapNorm };
 
 /** A 3×3 inverse by cofactors; throws on a singular matrix. */
 export function mat3Inv(A: Mat3): Mat3 {

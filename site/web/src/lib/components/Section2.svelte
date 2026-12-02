@@ -9,10 +9,10 @@
 	import { presetState } from '../../../../core/exact.ts';
 	import type { ExactState } from '../../../../core/exact.ts';
 	import {
-		SNAP, ballFigure2, distanceFigure, linValue, linX, smallMapFigure, snapDecadesFigure, snapLineFigure, snapRowY
+		SNAP, linValue, linX, smallMapFigure, snapDecadesFigure, snapLineFigure, snapRowY
 	} from '../../../../core/section2.ts';
 	import { onMount } from 'svelte';
-	import { distStep, figureWords, keyEntries, label, model, presets, readoutLine, sentences, text } from '../s2.ts';
+	import { figureWords, keyEntries, label, model, presets, readoutLine, sentences, text } from '../s2.ts';
 	import { label as label1 } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
 	import SheetHead from './SheetHead.svelte';
@@ -26,10 +26,17 @@
 	const m = $derived(model(st));
 	const snap = $derived(snapLineFigure(st, 1, figureWords.snap));
 	const snapDec = $derived(snapDecadesFigure(st, 1, figureWords.snap));
-	const ball = $derived(ballFigure2(st, 1, figureWords.ball));
-	const dist = $derived(distanceFigure(st, figureWords.dist));
-	const smalls = presets.map((p) => ({ ...p, list: smallMapFigure(presetState(p.key)), m: model(presetState(p.key)) }));
-	const present = $derived(keyFor([snap, snapDec, ball, dist, ...smalls.map((s) => s.list)]));
+	// the presets row; the one whose eigenvectors are in use follows the dragged eigenvalues
+	const smalls = $derived(presets.map((p) => {
+		const s = p.key === st.preset ? st : presetState(p.key);
+		return { ...p, list: smallMapFigure(s), m: model(s) };
+	}));
+	// yellow is printed in HTML (the readout and the presets' η tags), not in the display lists
+	const present = $derived.by(() => {
+		const k = keyFor([snap, snapDec, ...smalls.map((s) => s.list)]);
+		if (m.inside || smalls.some((s) => s.m.inside)) k.add('yellow');
+		return k;
+	});
 	const key = keyEntries();
 
 	const isPreset = (k: string) => {
@@ -129,22 +136,6 @@
 		</div>
 	</figure>
 
-	<figure class="fig ballfig">
-		<figcaption>
-			<h3 class="label">{label('ballTitle')}</h3>
-			<p class="cap">{label('ballCaption')}</p>
-		</figcaption>
-		{@html toSvg(ball)}
-	</figure>
-
-	<figure class="fig distfig">
-		<figcaption>
-			<h3 class="label">{label('distTitle')}</h3>
-			<p class="cap">{label('distCaption', { step: distStep })}</p>
-		</figcaption>
-		{@html toSvg(dist)}
-	</figure>
-
 	<div class="caption">
 		{#each text.caption as para}<p>{@html para}</p>{/each}
 	</div>
@@ -160,10 +151,8 @@
 		{/each}
 	</div>
 
-	<div class="prose">
-		<div class="section">
-			{#each text.body as para}<p>{@html para}</p>{/each}
-		</div>
+	<div class="s2body">
+		{#each text.body as para}<p>{@html para}</p>{/each}
 	</div>
 
 	<footer class="foot">
@@ -175,28 +164,29 @@
 <style>
 	.s2 {
 		display: grid;
-		grid-template-columns: 340px minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-columns: 340px minmax(0, 1fr);
 		column-gap: var(--sp-6);
-		grid-template-areas: 'head head head' 'text snap snap' 'text ball dist' 'text ball cap' 'gal gal gal' 'prose prose prose' 'foot foot foot';
+		grid-template-areas: 'head head' 'text cap' 'snap snap' 'gal gal' 'body body' 'foot foot';
 		align-content: start;
 	}
 	.head { grid-area: head; }
 	.text { grid-area: text; }
-	.snapfig { grid-area: snap; }
-	.ballfig { grid-area: ball; }
-	.distfig { grid-area: dist; align-self: start; }
-	.caption { grid-area: cap; font-size: var(--fs-small); line-height: 1.45; }
-	.caption p { margin: var(--sp-4) 0 0; }
+	.snapfig { grid-area: snap; margin-top: var(--sp-4); }
+	.caption { grid-area: cap; font-size: var(--fs-small); line-height: 1.45; max-width: 62ch; align-self: end; }
+	.caption p { margin: var(--sp-3) 0 0; }
 	.gallery { grid-area: gal; }
-	.prose { grid-area: prose; }
+	.s2body { grid-area: body; columns: 2; column-gap: var(--sp-6); margin-top: var(--sp-5); margin-left: calc(340px + var(--sp-6)); }
+	.s2body p { margin: 0 0 var(--sp-3); break-inside: avoid-column; }
 	.foot { grid-area: foot; }
 	.text h2 { margin: var(--sp-5) 0 var(--sp-3); }
 	.text .claim { max-width: 32ch; }
-	.ballfig :global(svg) { max-width: 360px; }
-	.snaprow { display: grid; grid-template-columns: 440fr 470fr; column-gap: 0; align-items: start; }
+	.read :global(p) { max-width: 36ch; }
+	.snaprow { display: grid; grid-template-columns: 440fr 470fr; column-gap: var(--sp-5); align-items: start; }
+	/* the snap at full width: the drawing scales up, its labels are set smaller to stay near 13 px */
+	.snapfig :global(svg .fig-label), .snapfig :global(svg .fig-num) { font-size: 9.5px; }
 	.snapwrap { position: relative; touch-action: none; }
 	.handle {
-		position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+		position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
 		cursor: ew-resize; touch-action: none;
 	}
 	.handle:focus { outline: 1px dashed var(--ink); outline-offset: 2px; }
@@ -204,27 +194,25 @@
 		display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3);
 		margin-top: var(--sp-5); border-top: var(--hair) solid var(--rule); padding-top: var(--sp-3);
 	}
-	.galcap { grid-column: 1 / -1; font-size: var(--fs-small); margin: 0; }
+	.galcap { grid-column: 1 / -1; font-size: var(--fs-small); margin: 0; max-width: 90ch; }
 	.gallery .nm { display: block; font-size: 13px; line-height: 1.3; margin: 2px 0 2px; min-height: 2.6em; }
 	.gallery .n6 i { right: 30%; top: 0; height: 1.3em; }
 	.gallery .st:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
-	.prose { display: block; }
-	.prose .section { columns: 2; column-gap: var(--sp-6); max-width: 1000px; margin-left: calc(340px + var(--sp-6)); }
 
 	@media screen and (max-width: 980px) {
-		.s2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'snap' 'ball' 'dist' 'cap' 'gal' 'prose' 'foot'; }
+		.s2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'snap' 'cap' 'gal' 'body' 'foot'; }
 		.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-		.prose .section { columns: 1; margin-left: 0; }
+		.s2body { columns: 1; margin-left: 0; max-width: 62ch; }
 		.snaprow { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-4); }
 		.snapfig :global(svg .fig-label) { font-size: 16px; }
-		.ballfig :global(svg) { max-width: none; }
+		.snapfig :global(svg .fig-num) { font-size: 15px; }
 		.handle { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
 	}
 	@media print {
-		.s2 { grid-template-columns: 1fr 1fr; grid-template-areas: 'head head' 'text text' 'snap snap' 'ball dist' 'cap cap' 'gal gal' 'prose prose' 'foot foot'; column-gap: var(--sp-4); }
+		.s2 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'cap' 'snap' 'gal' 'body' 'foot'; }
 		.handle { display: none; }
 		.gallery { grid-template-columns: repeat(7, 1fr); }
-		.prose .section { margin-left: 0; }
+		.s2body { margin-left: 0; }
 		.fig, .gallery, .st { break-inside: avoid; }
 	}
 </style>
