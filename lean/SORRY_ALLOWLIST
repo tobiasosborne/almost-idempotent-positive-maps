@@ -5,5 +5,4 @@ AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
 AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/Lieb.lean
 AlmostIdempotent/Inputs/PowersStormer.lean
-AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/Composition/Division.lean

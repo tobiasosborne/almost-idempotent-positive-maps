@@ -10,9 +10,12 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
-public import AlmostIdempotent.Structure.ColumnCompression.Seed
+public import AlmostIdempotent.Structure.ColumnCompression.Relators
+public import AlmostIdempotent.Structure.ColumnCompression.DiscardProjection
+public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
+import Mathlib.Analysis.Normed.Module.Normalize
 
 /-!
 # Moving compressions and the whole-column bound (t2-effective 6.2, 7.5)
@@ -155,20 +158,50 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
       basisDefect (m := m) B L X' Y'
   have hexact : ∀ a b, ExactSeed a b → pairError m V a b = 0 :=
     frameRepresentative_exact_seed m d.algebra.comm hl hk.1 hk.2 D.link G
-  have hbounds :
-      (∀ a, ‖V a‖ ≤ basisNorm) ∧
-      (∀ a, (a.val.2.1.val < l ∨ a.val.1.val = l ∨
-        (a.val.1.val = 0 ∧ a.val.2.2.val = 0)) → ‖V a‖ ≤ 2) ∧
-      (∀ a b, Seed a b →
-        ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
-         (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
-        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) ∧
-      (∀ b, ‖G b‖ ≤ basisNorm) ∧
-      ((∀ a b, ‖pairError m V a b‖ ≤ tableCost * grid h) →
-        ∀ b, ‖G b - V b‖ ≤ tableCost * grid h) := by
-    sorry
+  have hg (b : Entry l k) : ‖G b‖ ≤ basisNorm :=
+    raw_contraction_le re hr D _ ((F.withLast.norm_sandwich_le re hr _).trans (B.norm_entry_le b))
+  have hword := firstColumnWord D re F hl hanchors B hk.1
+  have hV := frameRepresentative_eq m hl hk.1 (D.link : A) G hword
+  have hvnorm (b : Entry l k) : ‖V b‖ ≤ basisNorm := by
+    change ‖frameRepresentative m hl hk.1 (D.link : A) G b‖ ≤ _
+    rw [hV]
+    split
+    · rw [show ‖(D.link : A)‖ = 1 from D.norm_link]
+      norm_num [basisNorm]
+    · exact hg b
+  have hletter (u : Entry l k) (hu : u.val.2.1.val < l ∨ u.val.1.val = l ∨
+      (u.val.1.val = 0 ∧ u.val.2.2.val = 0)) : ‖V u‖ ≤ 2 := by
+    change ‖frameRepresentative m hl hk.1 (D.link : A) G u‖ ≤ _
+    rw [hV]
+    split
+    · rw [show ‖(D.link : A)‖ = 1 from D.norm_link]
+      norm_num
+    · rename_i hnot
+      change ‖D.raw re (sandwich F.withLast.matrix (B.entry u))‖ ≤ 2
+      by_cases ho : u.val.2.1.val < l
+      · rw [raw_framed_block D re F _ (fun i ↦ B.old_last u ho i.castSucc), B.old_last u ho,
+          map_zero, zero_smul, add_zero]
+        have hp : ‖principalBlockLinear (B.entry u)‖ ≤ ‖B.entry u‖ :=
+          norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective _)
+        have hn := (F.norm_sandwich_le re hr _).trans (hp.trans (B.norm_entry_le u))
+        calc
+          _ ≤ 2 * ‖sandwich F.matrix (principalBlockLinear (B.entry u))‖ := D.old_le _
+          _ ≤ 2 * 1 := mul_le_mul_of_nonneg_left hn zero_le_two
+          _ = 2 := mul_one _
+      · have hlast : u.val.2.1.val = l := by have := u.val.2.1.isLt; omega
+        have hdiag : u.val.1.val = l := by tauto
+        rw [B.last_entry u hdiag, raw_framed_last D re hr F]
+        exact partialSum_norm d _
+  let p : Fin l := ⟨0, by omega⟩
+  have hp (t : Fin D.n) : F.matrix t p = if t = D.a then 1 else 0 := by
+    by_cases ht : t = D.a <;> simpa [ht] using hanchors 0 p rfl t
+  have hprimitive := primitive_relators D hm re hr F B p rfl hp V hV hexact
+  have hrestore := frameRepresentative_restore (C := tableCost * grid h) m hl hk.1 hk.2
+    (D.link : A) G
+    (firstColumnWord D re F hl hanchors B hk.1)
+    (mul_nonneg (by norm_num [tableCost]) (anchorBounds d).nonneg)
   exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
-    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2.1, hbounds.2.2.2.2, hu, hv, hsum⟩
+    ⟨hvnorm, hletter, hprimitive, hexact⟩, hg, hrestore, hu, hv, hsum⟩
 
 /-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
 common support, the entries obey the relators of TableInput. After replay and restoration,
@@ -323,6 +356,164 @@ private theorem localEstimate (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re
       unfold localCost
       linarith
 
+open ColumnCompression in
+omit [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
+/-- The old part is the padded principal submatrix. -/
+private theorem oldPart {n : ℕ} (X : HermMat K (n + 1)) :
+    part X 0 = sandwich (oldFrame K n).matrix (principalBlockLinear X) := by
+  apply HermMat.ext
+  ext i j
+  rw [oldFrame_sandwich]
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [part, partIndex, Fin.castSucc_ne_last, principalBlockLinear]
+  rfl
+
+open ColumnCompression in
+omit [Nontrivial K] in
+/-- The old block, the last diagonal and the pure column are all contractions of the input. -/
+private theorem part_norm {n : ℕ} (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (X : HermMat K (n + 1)) (i : Fin 3) : ‖part X i‖ ≤ ‖X‖ := by
+  fin_cases i
+  · change ‖part X 0‖ ≤ _
+    rw [oldPart]
+    exact ((oldFrame K n).norm_sandwich_le re hr _).trans
+      (norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective n))
+  · let F : Frame K (n + 1) 1 := Frame.coordinates (fun _ ↦ Fin.last n)
+        (fun a b _ ↦ Subsingleton.elim a b)
+    have he : part X 1 = F.compress X := by
+      apply HermMat.ext
+      ext i j
+      rw [show (F.compress X).val i j = _ from last_compress X i j]
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;>
+        simp [part, partIndex, hi, hj]
+    exact he ▸ F.compress_norm_le re hr X
+  · have he : part X 2 = across (Fin.last n) X := by
+      apply HermMat.ext
+      ext i j
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;>
+        simp [part, partIndex, across, hi, hj]
+    exact he ▸ norm_across_le re hr _ X
+
+omit [Nontrivial K] [∀ n, HermMat.StandardCase K n] in
+/-- Removing the old part leaves a zero principal block. -/
+private theorem principal_nonold {n : ℕ} (X : HermMat K (n + 1)) (i : Fin 3) (hi : i ≠ 0) :
+    principalBlockLinear (part X i) = 0 := by
+  apply HermMat.ext
+  ext a b
+  change (part X i).val a.castSucc b.castSucc = 0
+  simp [part, partIndex, Fin.castSucc_ne_last, Ne.symm hi]
+
+open ColumnCompression in
+omit [Nontrivial K] in
+/-- Any two matrices with zero old blocks already form one bounded-rank test. -/
+private theorem local_nonold (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1))
+    (hX : principalBlockLinear X = 0) (hY : principalBlockLinear Y = 0) :
+    LocalPair D.a D.b X Y := by
+  obtain ⟨l, F, hl, hu, ha, hb, hv, hw⟩ :=
+    movingFrame D.rank_ge D.a D.b D.distinct (columnVector X) (columnVector Y)
+  exact F.localPair hl (by omega) _ _ ha hb X Y
+    (F.fix_blocks X (by simp [hX]) hv) (F.fix_blocks Y (by simp [hY]) hw)
+
+open ColumnCompression in
+/-- The enlarged corner product of the discarded old input with the non-old part
+costs at most the step 6.2 allowance on the source unit balls. -/
+private theorem discarded_product (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    {l : ℕ} (F : Frame K D.n l) (y : HermMat K D.n) (Z : HermMat K (D.n + 1))
+    (hy : ‖y‖ ≤ 2) (hZ : ‖Z‖ ≤ 1) (h₀ : principalBlockLinear Z = 0)
+    (hyF : y.val * F.matrix = 0) (ha : F.Contains (Pi.single D.a 1))
+    (hb : F.Contains (Pi.single D.b 1)) (hv : F.Contains (columnVector Z)) :
+    ‖d.diamond _ (D.map re (sandwich (oldFrame K D.n).matrix y)) (D.map re Z)‖ ≤
+      6 * 10 ^ 18 * grid h := by
+  let U := D.map re (sandwich (oldFrame K D.n).matrix y)
+  let W := D.map re Z
+  let Y := D.old y
+  let G := D.raw re Z
+  obtain ⟨px, nx⟩ := project_padded D re y
+  change ‖(U : A) - Y‖ ≤ _ at px
+  change ‖U‖ ≤ _ at nx
+  obtain ⟨pz, _, _, nz, _, _⟩ := localProjectionErrors d re hr D Z 0 (by simp)
+  change ‖(W : A) - G‖ ≤ _ at pz
+  change ‖W‖ ≤ _ at nz
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hY := D.old_le y
+  change ‖Y‖ ≤ _ at hY
+  have hraw := discard_raw D re hr F y Z hy hZ h₀ hyF ha hb hv
+  change ‖m Y G‖ ≤ _ at hraw
+  change ‖(d.diamond _ U W : A)‖ ≤ _
+  grw [norm_le_norm_sub_add _ (m Y G), corner_change D U W Y G, H.corner, px, nx, pz, nz,
+    hY, hraw, hy, hZ]
+  linarith
+
+open ColumnCompression in
+/-- A padded old contraction against a non-old contraction splits into one original
+local test and the product with the orthogonal discarded difference. -/
+private theorem moving_mixed (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (x : HermMat K D.n) (Z : HermMat K (D.n + 1)) (hx : ‖x‖ ≤ 1) (hZ : ‖Z‖ ≤ 1)
+    (h₀ : principalBlockLinear Z = 0) :
+    let pad := sandwich (oldFrame K D.n).matrix
+    ‖d.diamond _ (D.map re (pad x)) (D.map re Z) - D.map re (pad x * Z)‖ ≤
+      (localCost + 10 ^ 19) * grid h := by
+  let pad := sandwich (oldFrame K D.n).matrix
+  obtain ⟨l, F, h₁, h₂, ha, hb, hv, _⟩ :=
+    movingFrame D.rank_ge D.a D.b D.distinct (columnVector Z) (columnVector Z)
+  obtain ⟨k, G, hk, hk', hinc, hkill⟩ := F.enlargeByImage x
+  let x' := G.compress x
+  let y := x - x'
+  have nx : ‖x'‖ ≤ 1 := (G.compress_norm_le re hr x).trans hx
+  have ny : ‖y‖ ≤ 2 := (norm_sub_le x x').trans (by linarith)
+  have he : pad x = pad x' + pad y := by simp [y, map_sub]
+  have hz : pad y * Z = 0 := F.discard_product y hkill Z h₀ hv
+  have hs := (anchorBounds d).nonneg
+  have hn : ‖pad x'‖ ≤ 1 := ((oldFrame K D.n).norm_sandwich_le re hr _).trans nx
+  have hC : 0 ≤ localCost := by norm_num [localCost, certM, tableCost]
+  have hloc := hl (pad x') Z (G.localPair (by omega) (by omega) _ _ (hinc _ ha) (hinc _ hb)
+    _ Z (G.fix_padded_compression x) (G.fix_blocks Z (by simp [h₀]) (hinc _ hv)))
+  change ‖d.diamond _ (D.map re (pad x')) (D.map re Z) - D.map re (pad x' * Z)‖ ≤ _ at hloc
+  have hlimit : localCost * grid h * ‖pad x'‖ * ‖Z‖ ≤ localCost * grid h := by
+    grw [hn, hZ]
+    simp
+  have hdiscard := discarded_product d D re hr F y Z ny hZ h₀ hkill ha hb hv
+  change ‖d.diamond _ (D.map re (pad y)) (D.map re Z)‖ ≤ _ at hdiscard
+  change ‖d.diamond _ (D.map re (pad x)) (D.map re Z) - D.map re (pad x * Z)‖ ≤ _
+  rw [he, map_add, map_add, LinearMap.add_apply, add_mul, hz, add_zero, add_sub_right_comm]
+  exact (norm_add_le ..).trans ((add_le_add (hloc.trans hlimit) hdiscard).trans (by nlinarith))
+
+open ColumnCompression in
+/-- Each pair of parts of unit-ball inputs is either old-old, moving old-column, or
+contained in the rank-five frame for two non-old inputs. -/
+private theorem moving_unit (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (X Y : HermMat K (D.n + 1)) (hX : ‖X‖ ≤ 1) (hY : ‖Y‖ ≤ 1) (i j : Fin 3) :
+    ‖d.diamond _ (D.map re (part X i)) (D.map re (part Y j)) -
+      D.map re (part X i * part Y j)‖ ≤ (localCost + 10 ^ 19) * grid h := by
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hC : 0 ≤ localCost := by norm_num [localCost, certM, tableCost]
+  have nx := (part_norm re hr X i).trans hX
+  have ny := (part_norm re hr Y j).trans hY
+  have pr (Z : HermMat K (D.n + 1)) (hz : ‖Z‖ ≤ 1) : ‖principalBlockLinear Z‖ ≤ 1 :=
+    (norm_restrict_le re hr Z Fin.castSucc (Fin.castSucc_injective D.n)).trans hz
+  by_cases hi : i = 0 <;> by_cases hj : j = 0
+  · subst i j
+    rw [oldPart X, oldPart Y]
+    exact (padded_product_bound D re _ _ (pr X hX) (pr Y hY)).trans
+      (mul_le_mul_of_nonneg_right (by linarith) hs)
+  · subst i
+    rw [oldPart]
+    exact moving_mixed d D re hr hl _ _ (pr X hX) ny (principal_nonold _ _ hj)
+  · subst j
+    rw [(cornerAlgebra d _ (Finset.insert_nonempty D.j D.S)).1.comm, mul_comm, oldPart Y]
+    exact moving_mixed d D re hr hl _ _ (pr Y hY) nx (principal_nonold _ _ hi)
+  · have H := hl (part X i) (part Y j) (local_nonold d D _ _ (principal_nonold _ _ hi)
+        (principal_nonold _ _ hj))
+    apply H.trans
+    change localCost * grid h * ‖part X i‖ * ‖part Y j‖ ≤ _
+    grw [nx, ny]
+    simp
+    nlinarith
+
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
 under the old part, and charge the product with the discarded orthogonal compression.
@@ -333,7 +524,30 @@ private theorem movingPair (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
     (X Y : HermMat K (D.n + 1)) (i j : Fin 3) :
     ‖d.diamond _ (D.map re (part X i)) (D.map re (part Y j)) -
       D.map re (part X i * part Y j)‖ ≤ (localCost + 10 ^ 19) * grid h * ‖X‖ * ‖Y‖ := by
-  sorry
+  -- Maximality enters through the supplied local tests. The reduction also applies at small rank.
+  have _ := hm
+  have _ := hn
+  let unit (Z : HermMat K (D.n + 1)) := NormedSpace.normalize Z
+  have nunit (Z : HermMat K (D.n + 1)) : ‖unit Z‖ ≤ 1 := by
+    by_cases hz : Z = 0
+    · simp [unit, hz]
+    · exact (NormedSpace.norm_normalize hz).le
+  have splitPart (Z : HermMat K (D.n + 1)) (k : Fin 3) :
+      part Z k = ‖Z‖ • part (unit Z) k := by
+    conv_lhs => rw [← NormedSpace.norm_smul_normalize Z]
+    apply HermMat.ext
+    ext a b
+    change (if partIndex a b = k then ‖Z‖ • (unit Z).val a b else 0) =
+      ‖Z‖ • (if partIndex a b = k then (unit Z).val a b else 0)
+    split <;> simp
+  have H := moving_unit d D re hr hl (unit X) (unit Y) (nunit X) (nunit Y) i j
+  rw [splitPart X i, splitPart Y j, smul_mul_assoc, mul_smul_comm]
+  simp only [map_smul, LinearMap.smul_apply]
+  rw [smul_comm ‖Y‖ ‖X‖]
+  simp only [← smul_sub, norm_smul,
+    Real.norm_of_nonneg (norm_nonneg _)]
+  grw [H]
+  exact le_of_eq (by ring)
 
 /-- Large-rank moving compression estimate (effective 6.2). Compress to the span of the two
 anchors and the column vectors, then enlarge by its image under the old test matrix.

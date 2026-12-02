@@ -142,4 +142,48 @@ theorem frameRepresentative_exact_seed (m : Product A) (hcomm : ∀ a b, m a b =
       rw [← integerCoeff_cast, ← integerCoeff_cast, integerCoeff_comm]
     exact hswap.trans (ordered b a hba.1 hba.2)
 
+/-- The raw first-column word is the product of the real anchor and the matching
+second-column representative. Its only restoration cost is the replayed real pair. -/
+theorem frameRepresentative_restore (m : Product A) (hn : 3 ≤ n) (hk : 0 < k)
+    (hk' : k ≤ 4) (link : A) (G : Entry n k → A)
+    (hword : ∀ t, G (columnEntry 0 (by omega) t) =
+      (2 : ℝ) • m (G (anchorEntry hn hk)) (G (columnEntry 1 (by omega) t)))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hpair : ∀ a b, ‖pairError m (frameRepresentative m hn hk link G) a b‖ ≤ C)
+    (b : Entry n k) : ‖G b - frameRepresentative m hn hk link G b‖ ≤ C := by
+  by_cases hb : b.val.1.val = 0 ∧ b.val.2.1.val = n
+  · have eb : b = columnEntry 0 (by omega) b.val.2.2 :=
+      entry_eq_of_label (Prod.ext hb.1 (Prod.ext hb.2 rfl))
+    have hw := (hword b.val.2.2).symm.trans (congrArg G eb.symm)
+    by_cases ht : b.val.2.2.val = 0
+    · let V := frameRepresentative m hn hk link G
+      have h := hpair (anchorEntry hn hk) (columnEntry 1 (by omega) b.val.2.2)
+      change ‖(2 : ℝ) • m (V _) (V _) - ∑ z, _ • V z‖ ≤ C at h
+      simp only [anchor_coeff hn hk' hk, ite_smul, one_smul, zero_smul,
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h
+      have ha : V (anchorEntry hn hk) = G (anchorEntry hn hk) := by
+        simp [V, frameRepresentative, anchorEntry, show 1 ≠ n by omega]
+      have hc : V (columnEntry 1 (by omega) b.val.2.2) =
+          G (columnEntry 1 (by omega) b.val.2.2) := by
+        simp [V, frameRepresentative, columnEntry]
+      simpa only [ha, hc, hw, ← eb] using h
+    · simp [frameRepresentative, hb, ht, hw, hC]
+  · simpa only [frameRepresentative, ite_eq_right hb, sub_self, norm_zero] using hC
+
+/-- With the first-column word identity, only the real link changes its raw image. -/
+theorem frameRepresentative_eq (m : Product A) (hn : 3 ≤ n) (hk : 0 < k)
+    (link : A) (G : Entry n k → A)
+    (hword : ∀ t, G (columnEntry 0 (by omega) t) =
+      (2 : ℝ) • m (G (anchorEntry hn hk)) (G (columnEntry 1 (by omega) t)))
+    (b : Entry n k) : frameRepresentative m hn hk link G b =
+      if b.val.1.val = 0 ∧ b.val.2.1.val = n ∧ b.val.2.2.val = 0 then link else G b := by
+  by_cases hb : b.val.1.val = 0 ∧ b.val.2.1.val = n
+  · have eb : b = columnEntry 0 (by omega) b.val.2.2 :=
+      entry_eq_of_label (Prod.ext hb.1 (Prod.ext hb.2 rfl))
+    have hw := (hword b.val.2.2).symm.trans (congrArg G eb.symm)
+    simp [frameRepresentative, hb.1, hb.2, hw]
+  · have hnot : ¬ (b.val.1.val = 0 ∧ b.val.2.1.val = n ∧ b.val.2.2.val = 0) :=
+      fun h ↦ hb ⟨h.1, h.2.1⟩
+    simp only [frameRepresentative, ite_eq_right hb, ite_eq_right hnot]
+
 end AlmostIdempotent.N2.ColumnCompression
