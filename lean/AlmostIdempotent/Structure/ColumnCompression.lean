@@ -10,6 +10,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
+public import AlmostIdempotent.Structure.ColumnCompression.BasisNorms
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
@@ -155,22 +156,31 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
       basisDefect (m := m) B L X' Y'
   have hexact : ∀ a b, ExactSeed a b → pairError m V a b = 0 :=
     frameRepresentative_exact_seed m d.algebra.comm hl hk.1 hk.2 D.link G
+  have hg (b : Entry l k) : ‖G b‖ ≤ basisNorm :=
+    raw_contraction_le re hr D _ ((F.withLast.norm_sandwich_le re hr _).trans (B.norm_entry_le b))
+  have hword := firstColumnWord D re F hl hanchors B hk.1
+  have hV := frameRepresentative_eq m hl hk.1 (D.link : A) G hword
+  have hvnorm (b : Entry l k) : ‖V b‖ ≤ basisNorm := by
+    change ‖frameRepresentative m hl hk.1 (D.link : A) G b‖ ≤ _
+    rw [hV]
+    split
+    · rw [show ‖(D.link : A)‖ = 1 from D.norm_link]
+      norm_num [basisNorm]
+    · exact hg b
   have hbounds :
-      (∀ a, ‖V a‖ ≤ basisNorm) ∧
       (∀ a, (a.val.2.1.val < l ∨ a.val.1.val = l ∨
         (a.val.1.val = 0 ∧ a.val.2.2.val = 0)) → ‖V a‖ ≤ 2) ∧
       (∀ a b, Seed a b →
         ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
          (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
-        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) ∧
-      (∀ b, ‖G b‖ ≤ basisNorm) := by
+        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) := by
     sorry
   have hrestore := frameRepresentative_restore (C := tableCost * grid h) m hl hk.1 hk.2
     (D.link : A) G
     (firstColumnWord D re F hl hanchors B hk.1)
     (mul_nonneg (by norm_num [tableCost]) (anchorBounds d).nonneg)
   exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
-    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2, hrestore, hu, hv, hsum⟩
+    ⟨hvnorm, hbounds.1, hbounds.2, hexact⟩, hg, hrestore, hu, hv, hsum⟩
 
 /-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
 common support, the entries obey the relators of TableInput. After replay and restoration,
