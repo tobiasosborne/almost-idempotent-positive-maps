@@ -38,11 +38,11 @@
 	// Blocks drawn for a 1440 px screen that are wider than the text block are scaled to fit it
 	// (CSS zoom, so the layout follows); then every label inside a figure is brought up to the type
 	// floor at the size the figure prints: a figure scaled down to its column gets larger labels,
-	// up to 1.6 times its own, rather than unreadable ones. Both are reported.
+	// up to twice its own, rather than unreadable ones. Both are reported.
 	const LABEL_PX = 7 / 0.75; // labels print at 7 pt at least, where the figure allows
 	function fit(root) {
 		const block = root.getBoundingClientRect().width;
-		for (const el of root.querySelectorAll('.pe-sheet .sheet > *, .pe-sheet .plate, .pe-sheet .colourbar')) {
+		for (const el of root.querySelectorAll('.pe-sheet .sheet > :not(.foot)')) {
 			const w = el.scrollWidth;
 			if (w > block + 1 && el.getBoundingClientRect().width <= block + 1) {
 				const z = block / w;
@@ -50,16 +50,21 @@
 				diag.notes.push(`scaled to fit: ${el.className} × ${z.toFixed(2)}`);
 			}
 		}
-		for (const svg of root.querySelectorAll('.pe svg')) {
+	}
+
+	// after pagination, when every figure (print-only ones too) has its printed width
+	function labelFloor(root) {
+		for (const svg of root.querySelectorAll('.pagedjs_page svg')) {
 			const vb = svg.viewBox.baseVal;
 			const w = svg.getBoundingClientRect().width;
 			if (!vb || !vb.width || !w) continue;
-			let k = w / vb.width;
-			for (let a = svg.parentElement; a && a !== root; a = a.parentElement) { const z = parseFloat(a.style.zoom); if (z) k *= z; }
+			const k = w / vb.width; // the drawn width already includes any zoom
 			for (const t of svg.querySelectorAll('text')) {
 				const px = parseFloat(getComputedStyle(t).fontSize);
-				if (px * k >= LABEL_PX) continue;
-				const want = Math.min(LABEL_PX / k, px * 1.6);
+				// a label with a raised index needs room for the index (80 %) to stay at 6.5 pt
+				const floor = t.querySelector('tspan') ? MIN_PX / 0.8 + 0.2 : LABEL_PX;
+				if (px * k >= floor) continue;
+				const want = Math.min(floor / k, px * 2.3);
 				t.style.fontSize = `${want.toFixed(2)}px`;
 			}
 		}
@@ -86,7 +91,7 @@
 				if (inSvg) {
 					const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
 					ts.setAttribute('dy', '-0.38em');
-					ts.setAttribute('font-size', '72%');
+					ts.setAttribute('font-size', '80%');
 					ts.textContent = plain;
 					const back = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
 					back.setAttribute('dy', '0.38em');
@@ -117,6 +122,14 @@
 				const after = sheet.querySelector(':scope > .text');
 				if (after) after.after(el);
 			}
+		}
+		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
+		// first figure, not at the sheet's end
+		for (const sh of root.querySelectorAll('.pe-sheet .sheet')) {
+			const key = sh.querySelector(':scope > .foot .colourbar, :scope > .foot .key8');
+			if (!key) continue;
+			const first = [...sh.children].find((c) => !c.matches('.head, .text, .read, .reg, .foot') && c.querySelector('svg, img') && getComputedStyle(c).display !== 'none');
+			if (first) { key.classList.add('pe-key'); first.after(key); }
 		}
 		fit(root);
 		// per sheet: the registration cross (as the sheet prints it) and the header words
@@ -293,6 +306,7 @@
 			const flow = await previewer.preview(html, sheets, holder);
 			await document.fonts.ready;
 			await Promise.all([...document.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
+			labelFloor(document);
 			audit();
 			return {
 				pages: flow.total,

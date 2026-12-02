@@ -48,7 +48,7 @@
 	data-trim-w={EDITION.trim.w}
 	data-trim-h={EDITION.trim.h}
 >
-	<Cover />
+	<Cover study={EDITION.cover} label={front.title} />
 	<FrontMatter />
 	{#each sections as d (d.file)}
 		{@const n = docNumber(d)}
