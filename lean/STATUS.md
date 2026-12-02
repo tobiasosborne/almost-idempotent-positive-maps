@@ -2,9 +2,24 @@
 
 Updated by the orchestrator at every merge. "Proved" means kernel-checked with no `sorry` in the
 file and none in anything it imports; `#print axioms` (via `scripts/check.sh`) is the authority.
-Snapshot: 2026-12-02 (campaign resumed; serial workers under the quota rules of the day).
-427 Lean files; 22 files still contain `sorry`. `scripts/SorryLeaves.lean` lists, for each open
-headline theorem, exactly which `sorry`-carrying declarations it reaches.
+`scripts/SorryLeaves.lean` lists, for each open headline theorem, exactly which `sorry`-carrying
+declarations it reaches; this file is driven by its output. Snapshot: 2026-12-02 10:40.
+
+## The plan (user decision 2026-12-02; survives restarts)
+
+* **Phase A (now):** formalise the project's OWN mathematics and iron out kinks. Every leaf that
+  is not a restatement of a theorem from the literature gets proved. Done when `n2`, `n3` and
+  `side_spin` rest ONLY on the named list of classical inputs below, everything builds and
+  `check.sh` passes.
+* **Phase B (only after Phase A):** prove the classical inputs.
+* Priority of new assignments: Phase A leaves first (Astra), classical inputs last. A classical
+  fact needed by a Phase A proof and not yet stated is added as a minimal, exactly cited `sorry`
+  theorem under `Inputs/`, and entered in the table below after checking it against the source.
+  Running workers are never stopped for a change of priority.
+* An estimate that does not close with its stated constant goes to the advisor at once.
+* Deleting an unused `sorry` statement: advisor rule of 2026-12-02 (not frozen; reached by no
+  headline theorem and the full build passes without it; only the theorem goes; one commit per
+  file; one line under "Literature inputs no longer needed").
 
 ## Main theorems (`AlmostIdempotent/Main.lean`; the six original statements are signed off and FROZEN)
 
@@ -15,59 +30,71 @@ headline theorem, exactly which `sorry`-carrying declarations it reaches.
 'AlmostIdempotent.n2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'AlmostIdempotent.n3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'AlmostIdempotent.n3_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AlmostIdempotent.side_spin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AlmostIdempotent.side_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.side_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.n3_lower_bound_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlmostIdempotent.jbModel_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
 CHECK PASSED
 ```
 
-* **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract` (the lower bound for an ABSTRACT
-  finite-dimensional unital JB-algebra, the advisor's preferred form of Difference 7);
-  `jbModel_laws` (2026-12-02: every `JBModel s` satisfies the unital JB laws, so N2/N3 in Lean now
-  certify a genuine JB-algebra); `n3_lower_bound` (model version, 2026-12-02: the two leg
-  contractivity lemmas are now the abstract ones of `Factorization/LegContraction`, instantiated
-  at `JBModel s`).
-* **Not yet:** `n2` (21 `sorry` leaves), `n3` (34), `side_spin` (2: `Inputs.spinOfTwoMinimal`,
-  `Inputs.twoMinimalOfNoThree`, both in `Inputs/HancheOlsenStormer`). `n2` does NOT reach
-  `Structure/Composition/Division.sphereFrameBound_of_adams` (checked 2026-12-02).
+* **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract`; `jbModel_laws` (every `JBModel s`
+  satisfies the unital JB laws, so N2/N3 certify a genuine JB-algebra); `n3_lower_bound` (model
+  version); `side_spin` (2026-12-02).
+* **Not yet:** `n2` (3 leaves, all Phase A), `n3` (8 leaves: the same 3, 2 Phase A in RealRepair,
+  3 classical inputs).
 
-## Files still containing `sorry` on `main`, and the resume list
+## Open leaves (`scripts/SorryLeaves.lean`, 2026-12-02 10:20) and the resume list
 
-Branches are in the main repo; `wip/<branch>` refs (the advisor's snapshots, on origin) hold work
-that was uncommitted when the workers stopped. Restart each item from the branch/snapshot named.
-
-| module(s) | `sorry`s | restart from | state | notes |
+| leaf | reached by | kind | restart from | state |
 |---|---|---|---|---|
-| Factorization/JordanRequirements, Resets/JordanRequirements | 3 + 4 | `wip/t3/prove-jordan-requirements-1` | all drafted (`encoderContractive`, `decoderContractive` now closed on main — conflicts there resolve in favour of main); snapshot does NOT build | failing modules: `Jordan/Models/MatrixRepresentation` (77:27 unsolved goals, 80:6 type mismatch, 86:24 stuck metavariables) and `Jordan/Models/Albert/TraceInvariant` (26:73, 51:59 unsolved goals; 56:65 linarith fails). Its `Jordan/Models/OperatorJB` had a modifier-order slip (`local noncomputable instance`), fixed in the scratch worktree `orch/verify-wip` only |
-| Inputs/McCrimmon, Inputs/HancheOlsenStormer, Inputs/EffrosStormer | 1 + 3 + 3 | `wip/t3/prove-literature-inputs` | drafted; snapshot does NOT build | failing: `Inputs/McCrimmon` (45:2 type mismatch after simplification), `Jordan/Models/RankTwo` (84:74 unsolved goals; needed by HancheOlsenStormer). EffrosStormer: its 3 theorems are unused (Corner is self-contained) and the draft deletes them |
-| Inputs/Cohn (`cohn_reversal`, all word lengths) | 1 | — (new) | statement restored | wrongly removed earlier as unused; `Factorization/CycleReadout/Polynomial` needs it for words of every length. The ≤ 11 quantitative form is proved (`Jordan/Polynomial/CohnRepresents`). Needs a proof of Cohn 1954 Thm 4.2 (refs/cohn-1954/) |
-| Structure/JordanRequirements | 11 | `t3/prove-jordan-requirements` (2 commits) + `wip/` | 2 sorries left in the draft; HermMat JB norm = max abs. eigenvalue proved | — |
-| Factorization/RealRepair (`singletonPolynomial`, `realAnchorReadout`) | 2 | `wip/t3/prove-real-repair-lemmas` | drafted, unbuilt | needs planned `Jordan/Models/MatrixStates`. On main `Small.budget_bounds` was renamed `Small.repairBudget_bounds` (advisor fix) — resolve conflicts in favour of the new names |
-| Factorization/TracePairing, TraceRepair | 3 + 6 | `t3/prove-trace-repair-sums` + `wip/` | 1 sorry left in draft | — |
-| Resets/Albert, AlbertRotations | 2 + 2 | `t3/prove-albert-resets` (11 commits) + `wip/` | 3 sorries left; Haar averaging and triality kernel-checked | — |
-| Resets/Matrix | 3 | `wip/t3/prove-matrix-resets` | 1 sorry left: real orthogonal normal form (rotation planes) for n ≥ 3 | exponentiation and n = 2 done |
-| Structure/ColumnCompression (+ Source) | 2 + 1 | `t3/prove-column-helpers` + `wip/` | 2 sorries in draft | snapshot predates the advisor's new `TableInput.exact_seed` field (`Structure/LocalTable.lean`); `localFrame` must now also supply it. On main `cornerFixed` → `idempotentFixed`, `rounded` → `cornerRounded` |
-| Structure/InitialBlocks, LocalTable | 3 + 2 | `t3/prove-initial-blocks-local-table` + `wip/` | 1 sorry in draft; 7 helper modules compiled | also predates `exact_seed` |
-| Structure/Composition/Division (`sphereFrameBound_of_adams`) | 1 | — | Adams-type bound | off the N2 critical path in the informal proof (replaced by `t2-approx-hurwitz`); still imported, so check `#print axioms` of `n2` after the rest closes; target of Track B |
-| Track B topology: ForMathlib/AlgebraicTopology/EquivariantKTheory/{PolynomialIndex, PolynomialLoop, ProjectionClutch}, ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity | 4 | `t3/topology-loop-determinant`, `t3/prove-cokernel-radial-transport`, both + `wip/` | loop approximation helpers committed; cokernel projection drafted, unbuilt | low priority; lead's estimate 2,000–6,500 more lines |
+| `N2.triangleComponentTests` (private, `Structure/InitialBlocks/TriangleTable`) | n2, n3 | Phase A (t2-effective, rank-three initial blocks; constants 160, 1/5000) | `t3/prove-initial-blocks-local-table` | Astra worker running |
+| `N2.localFrame` table bounds (private, `Structure/ColumnCompression`) | n2, n3 | Phase A (t2-effective 7.1–7.4) | `t3/prove-column-helpers` | Astra worker running; `exact_seed` already supplied |
+| `N2.movingPair` (private, `Structure/ColumnCompression`) | n2, n3 | Phase A (t2-effective 6.2, 7.5; `localCost + 10^19`) | `t3/prove-column-helpers` | same worker |
+| `Factorization.singletonPolynomial`, `realAnchorReadout` (private, `Factorization/RealRepair`) | n3 | Phase A (N3 real repair) | `t3/prove-real-repair-lemmas` + `wip/` (old base, never built) | Opus worker running |
+| `Inputs.cohn_reversal` | n3 | classical | — | Phase B |
+| `Inputs.lieb_skewInformation_add` | n3 | classical | — | Phase B |
+| `Inputs.powersStormer_sqrt_sub` | n3 | classical | — | Phase B |
 
-Merged 2026-12-02: `prove-hermmat-norm-laws` (HermMat split into `HermMat/Defs` + public
-`HermMat`; definitions unchanged, the 30 exported signatures diffed identical against the old
-`main`; norm laws and `HermMat.unitalJBLaws` from `RealJordanAlgebra.finiteGroupNorm`); new
-`Factorization/LegContraction` (the leg contractivity lemmas, formerly private in
-`LowerBoundAbstract`) closes `Factorization.encoderContractive`/`decoderContractive`.
-`Resets/JordanRequirements.albertFinite` should now be `inferInstance` (new
-`FiniteDimensional ℝ (HermMat 𝕜 n)` instance in `HermMat/Defs`).
+Not reached by any headline theorem (Track B, parked): `Structure/Composition/Division`
+(`sphereFrameBound_of_adams`), the four `ForMathlib/AlgebraicTopology/EquivariantKTheory` and
+`UnitDiskContinuity` files (`t3/topology-loop-determinant`, `t3/prove-cokernel-radial-transport`).
 
-Merged from snapshots in the 2026-12-01 round (built and gated): `prove-cycle-decoder-encoder`,
+## Classical inputs (Phase B)
+
+| declaration | source | reached by | statement checked against source |
+|---|---|---|---|
+| `Inputs.cohn_reversal` (`Inputs/Cohn.lean`) | P. M. Cohn, Canad. J. Math. 6 (1954), Thm 4.2 (p. 259), `refs/cohn-1954/paper.pdf`: with < 4 free generators every reversible element of the free associative algebra lies in the special Jordan algebra `J₀` (char ≠ 2) | n3 | yes (2026-12-02, orchestrator): `w + rev w` is reversible; ℝ has char 0; the Lean form takes the degree-`|w|` homogeneous component (Jordan monomials are homogeneous) and evaluates the free identity in an arbitrary real algebra; nonempty word required, as stated |
+| `Inputs.lieb_skewInformation_add` (`Inputs/Lieb.lean`) | E. H. Lieb, Adv. Math. 11 (1973), Thm 1 (concavity of `A ↦ Tr K* A^p K A^q`, `p + q ≤ 1`) at `p = q = 1/2` | n3 | yes against the standard statement (source not in `refs/`): `‖[√A, K]‖₂² = 2 Tr K²A − 2 Tr K√AK√A` is convex in `A ≥ 0` and positively homogeneous of degree one, hence subadditive, which is the Lean statement; `K` hermitian, `A, B ≥ 0`, any finite dimension (dimension 0 trivial) |
+| `Inputs.powersStormer_sqrt_sub` (`Inputs/PowersStormer.lean`) | R. T. Powers, E. Størmer, Comm. Math. Phys. 16 (1970), Lemma 4.1: `‖√A − √B‖₂² ≤ ‖A − B‖₁` for `A, B ≥ 0` | n3 | yes against the standard statement (source not in `refs/`): the hypothesis is the dual form of `‖A − B‖₁ ≤ c` (for hermitian `A − B`, `‖A − B‖₁ = sup_{‖X‖ ≤ 1, X = X*} |Tr (A − B) X|`), the conclusion is `Tr z*z ≤ c` with `z = √A − √B`; `c ≥ 0` assumed |
+
+## Literature inputs no longer needed
+
+* `Inputs.EffrosStormer.support_commutes`, `support_product`, `projectionRangeJC` (Effros–Størmer
+  1979, Lemma 1.2(2), 1.2(3), Thm 1.4(1)): deleted 2026-12-02; `SideResult/Corner/*` proves the
+  needed corner facts directly (`side_simplex` on the three standard axioms).
+* `N2.exactClassification` as an input (HOS §2.9, Jordan–von Neumann–Wigner): its only use,
+  the `ε = 0` case of `n2_main`, is covered by the general branch; the statement is now a PROVED
+  corollary of `n2_main` in `Structure/Theorem.lean`.
+
+## Merge log 2026-12-02
+
+`prove-hermmat-norm-laws` (HermMat split into `HermMat/Defs` + `HermMat`, definitions unchanged,
+30 signatures identical); `Factorization/LegContraction` (n3_lower_bound); `n2_main` without the
+`ε = 0` split; `prove-literature-inputs` (Hanche-Olsen–Størmer rank-two spin, `RankTwo`,
+McCrimmon `glennie_special`, Albert Glennie witness: side_spin); `prove-jordan-requirements-1`
+(special realization, JB Kadison, Albert facts); `prove-jordan-requirements` (Hurwitz by
+Cayley–Dickson doubling); `prove-matrix-resets` (SO(n) rotation-plane normal form);
+`prove-albert-resets` (rotation cost 9π closes as stated); `prove-trace-repair-sums` (all nine
+trace estimates, constants close as stated; new inputs Lieb, Powers–Størmer); partial merges of
+`prove-initial-blocks-local-table` (2586b68) and `prove-column-helpers` (4f1b166, `exact_seed`
+supplied, 231 bound proved).
+
+Earlier: merged from snapshots in the 2026-12-01 round: `prove-cycle-decoder-encoder`,
 `prove-jb-model-laws`, `prove-jordan-functional-calculus`, `prove-side-result-spin-geometry`,
-`abstract-jb-lower-bound`. One more duplicate name fixed on merge: `Small.rho_nonneg` in
-`Factorization/CycleReadout/Anchor.lean` renamed `Small.cycleRho_nonneg`.
-
-Superseded snapshots (ignore): `wip/t3/prove-albert-jordan-identity` (certificate route; the
-conceptual proof was merged), `wip/t3/prove-even-tangent-zero` (second route; the cubical proof
-was merged), `wip/t3/prove-n1-contractivity-1` (duplicate).
+`abstract-jb-lower-bound`. Renames on main that snapshots must follow: `cornerRounded`,
+`idempotentFixed`, `Small.repairBudget_bounds`, `Small.cycleRho_nonneg`.
+Superseded snapshots (ignore): `wip/t3/prove-albert-jordan-identity`, `wip/t3/prove-even-tangent-zero`,
+`wip/t3/prove-n1-contractivity-1`.
 
 ## What is proved (no `sorry` in the file; see `#print axioms` for the transitive picture)
 
@@ -76,12 +103,14 @@ Infinitesimal, Averaging, Spin, DirectSum, Newton, Bijective), Structure (Approx
 topology-free replacement for Adams, node `t2-approx-hurwitz`, accepted — Links, Composition,
 Grid, GridRule, Corners, CornerBounds, MixedProjection, NormTest, Maximal, Components, Assembly,
 Anchor, Column, Certificates with all 2,545 replay rows kernel-checked, Threshold), Factorization
-(all except RealRepair, TracePairing, TraceRepair, JordanRequirements), SideResult (all except via
-the inputs above), the Jordan library (Basic, Peirce, Hom, Quadratic with the fundamental formula,
+(all except RealRepair), SideResult (all), Resets (also Matrix, Albert, AlbertRotations,
+JordanRequirements), Structure (also JordanRequirements with Hurwitz, LocalTable, InitialBlocks
+except its TriangleTable helper, ColumnCompression/Source), the Jordan library (Basic, Peirce, Hom, Quadratic with the fundamental formula,
 Frame, OneGenerated, Spectral, SquareCone, FiniteOrderNorm, Products, FunctionalCalculus, JBOrder,
 PositiveMap, Polynomial/{Words, Cohn ≤ 11, CohnRepresents, Glennie}, Models: SpinFactor, SpinJB,
 SpinGeometry, Octonion, OctonionNorm, Special, Classical, Albert with its Jordan identity,
-ModelLaws), Inputs (EvenTangentField by a cubical mod-2 count, QuaternionSpectrum).
+ModelLaws), Inputs (EvenTangentField by a cubical mod-2 count, QuaternionSpectrum, HancheOlsenStormer,
+McCrimmon, AlbertWitness).
 
 ## Findings on the informal side (all resolved)
 
