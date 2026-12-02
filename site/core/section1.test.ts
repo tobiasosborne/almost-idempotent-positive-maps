@@ -218,3 +218,14 @@ test('presets in the side view (y up): symmetrisation registers, the transpose h
   const pt = rings.find((r) => r.role === 'point')!, once = rings.find((r) => r.role === 'once-image')!;
   close(once.y - MAG_BOX.cy, -(pt.y - MAG_BOX.cy), 1e-9);
 });
+
+test('sheet 1 norms: the full norm and the norm on hermitian inputs agree (engine blochMapNorm), so the readout need not say which', async () => {
+  const { blochMapNorm, mapNormRankOneQubit, mat3Sub } = await import('../engine/index.ts');
+  for (const d of [0.02, 0.06, 0.3, 0.7, 0.94]) {
+    const p = press(d);
+    const D = mat3Sub(p.T2, p.T);
+    assert.ok(Math.abs(blochMapNorm(D) - mapNormRankOneQubit(D)) < 1e-12);
+    assert.ok(Math.abs(blochMapNorm(D) - p.eta) < 1e-12);
+    if (p.TP && p.distP) assert.ok(Math.abs(blochMapNorm(mat3Sub(p.T, p.TP)) - p.distP) < 1e-12);
+  }
+});

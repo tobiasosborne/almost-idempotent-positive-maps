@@ -12,7 +12,7 @@ About 90 seconds, no narration. One line per beat; a second line only where mark
 | 6 | The two mirrored strokes ab and ba are averaged into one. | `a∘b = (ab + ba)/2` |
 | 7 | The family of genuine Jordan algebras, as a series. | `ℝ  ℂ  ℍ  𝕆` / `spin factors · one exceptional, 27-dimensional` |
 | 8 | Poster frame: the first theorem's bound. | `Jordan rules hold to within 485 η` / `for η ≤ 1/16, in any dimension` |
-| 9 | The round trip through Δ and Υ, and the lower bound. | `Φ ≈ ΔΥ` / `every factorisation errs by at least η/8` |
+| 9 | The round trip through Δ and Υ, and the lower bound. | `Φ ≈ ΔΥ` / `for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ 6·10⁸² η` / `for every η: the two round-trip errors are never both below η/8` |
 | 10 | The exact pen never comes down, over the counterexample family (spin family, k = 4, 5, 6). | `η → 0` / `no exact positive unital idempotent within 1/3` |
 | 11 | The Lean import graph fills in. | `checked by Lean 4` / `axioms: propext, Quot.sound, Classical.choice` |
 | 12 | Authorship. | `Written proofs and formal proofs by AI models. The formal proofs checked by Lean.` / `No human mathematician has checked them yet.` |
@@ -22,7 +22,7 @@ About 90 seconds, no narration. One line per beat; a second line only where mark
 
 - Beat 2 and beat 8 must not be read together as a claim about the example: at η = 0.0564, 485η = 27.35 says nothing. Beat 8 shows the symbol 485 η with no number substituted.
 - Beat 8 is the first theorem's bound, not the third theorem's error.
-- Beat 9: the third theorem's threshold η ≤ 10⁻¹¹⁰⁸ and constant 6·10⁸² are not on screen until the owner decides whether they go on screen (`design/PLAN.md`, section 10, decision 3). If they do, the second line becomes `for η ≤ 10⁻¹¹⁰⁸: error ≤ 6·10⁸² η; never below η/8`.
+- Beat 9 has three lines. The owner approved showing the threshold and the constant, dryly. The upper bound (second line) covers all three errors of the third theorem and needs η ≤ 10⁻¹¹⁰⁸; the lower bound (third line) holds for every η and concerns the larger of the two composition errors only, so the two are never set under one condition.
 - Beat 9's lower bound is stated for the larger of the two composition errors; "errs by at least η/8" means that the two cannot both be below η/8, where η is the map's actual defect.
 - Beat 10: 1/3 is the theorem's bound, not a measurement; the defect shown falling is the bound 2/n.
 - Beat 11 carries no claim that the first theorem's rate is optimal: that is proved on paper only. No line count or theorem count is shown.

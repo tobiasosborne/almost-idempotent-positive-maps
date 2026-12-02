@@ -10,7 +10,7 @@ A qubit state is a point (x, y, z) in a ball, its Bloch vector. The map Φ keeps
 
 It is positive: it sends positive matrices (hermitian, no negative eigenvalues) to positive matrices; here, it keeps the ball inside itself. It is unital: it leaves the identity matrix unchanged. It is not completely positive: applied to one half of an entangled pair, it can produce something that is not a state, so it is not a quantum channel.
 
-Applied twice, Φ multiplies z by δ². The defect η is the largest change the second application makes to any matrix of norm at most 1, the norm being the largest singular value. Here η = δ(1 − δ); with δ = 0.06, η = 0.0564.
+Applied twice, Φ multiplies z by δ². The defect η is the largest change the second application makes to any matrix of norm at most 1, the norm being the largest singular value. Here η = δ(1 − δ); in the worked example, δ = 0.06 and η = 0.0564.
 
 ## Caption
 
@@ -18,7 +18,7 @@ The ball of qubit states. Cyan is the ball before the map; the near-black outlin
 
 ## Key
 
-How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies; the offset between the black and pink registration marks is the defect η.
+How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies.
 
 ## Readouts
 
@@ -69,6 +69,8 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `ballTitle`: `the ball, to scale`
 - `ballCaptionPerforation`: `Holes in the cyan are {step} apart in x and y, punched through the ball along z, so they lie flat where the surface faces up. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
 - `ballCaptionHalftone`: `Each cyan dot covers the fraction |z| of its cell: the height of the ball's surface there. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
+- `ballCaptionLattice`: `The dots sit on the surface, about 0.1 apart along circles of latitude; each covers the fraction |z| of its patch, the height there. Pink dots are the same dots after Φ twice. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
+- `ballCaptionRows`: `The dots sit on the surface in rows at heights 0.1 apart, 0.1 apart along each row. Pink dots are the same dots after Φ twice. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
 - `ballCaptionFlat`: `Flat transparent inks; the outlines are computed, not traced. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
 - `ballCaptionSide`: `Seen from the side, x across and {axis} up. Holes in the cyan are {step} apart; the thin cyan frame, where drawn, is the window shown at right.`
 - `ballLabel`: `The ball, in three dimensions. Arrow keys turn it; Shift with arrow keys moves the point.`

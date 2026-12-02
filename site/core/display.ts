@@ -86,7 +86,13 @@ export type Label = {
  * eta × REG_SCALE (the token --reg-scale). With eta = 0 the two impressions register exactly. With
  * eta = null only the first impression is printed: the sheet shows nothing yet to measure.
  */
-export type RegCross = { kind: 'regcross'; x: number; y: number; eta: number | null };
+export type RegCross = {
+  kind: 'regcross'; x: number; y: number; eta: number | null;
+  /** Unit direction of the pink impression's offset (default: the diagonal, down and right). */
+  dir?: [number, number];
+  /** The largest offset drawn, in sheet units; beyond it the pink impression stops at this distance. */
+  max?: number;
+};
 
 export type Item = Form | Outline | Ring | Label | RegCross;
 

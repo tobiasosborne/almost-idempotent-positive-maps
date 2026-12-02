@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SYMMETRISATION_T, TRANSPOSE_T, mat3Mul } from '../engine/index.ts';
-import { BALL3D_BOX, DEFAULT_VIEW, ball3d, outlineAxes, project, viewBasis } from './ball3d.ts';
+import { BALL3D_BOX, DEFAULT_VIEW, SCREENS, ball3d, outlineAxes, project, viewBasis } from './ball3d.ts';
 import { press, qubitModel } from './press.ts';
 import { DEFAULT_POINT } from './section1.ts';
 import { withRole } from './display.ts';
@@ -58,4 +58,12 @@ test('t = 0 prints the unpressed ball and nothing pink; t = 1 is the still', () 
   const s0 = ball3d(press(0.06), DEFAULT_POINT, DEFAULT_VIEW, undefined, 0);
   assert.ok(!s0.solids.some((s) => s.ink === 'pink'));
   assert.deepEqual(ball3d(press(0.06), DEFAULT_POINT, DEFAULT_VIEW, undefined, 1), ball3d(press(0.06), DEFAULT_POINT, DEFAULT_VIEW));
+});
+
+test('a surface screen is printed again in pink on the image under Φ² (the same dots, carried by the map)', () => {
+  const s = ball3d(press(0.5), DEFAULT_POINT, DEFAULT_VIEW, SCREENS.rows);
+  const tw = s.solids.filter((x) => x.role === 'twice' && x.use === 'print');
+  assert.equal(tw.length, 1);
+  assert.equal(tw[0].screen.kind, 'rows');
+  assert.ok(!ball3d(press(0.5), DEFAULT_POINT, DEFAULT_VIEW, SCREENS.halftone).solids.some((x) => x.role === 'twice' && x.use === 'print'));
 });

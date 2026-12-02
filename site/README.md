@@ -25,9 +25,9 @@ npm run preview    # serves web/build/ on http://localhost:4173
 npm run dev        # development server
 ```
 
-A state can be linked: `/#delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38&screen=halftone`, or
+A state can be linked: `/#delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38&screen=rows`, or
 `/#map=symmetrisation` and `/#map=transpose` for the two maps off the strip. `view` is azimuth,
-elevation in radians; `screen` is `halftone` (default), `perforation` or `flat`.
+elevation in radians; `screen` is `rows` (default), `lattice`, `halftone`, `perforation` or `flat`.
 
 ## The contract of a figure
 
@@ -74,6 +74,17 @@ of the strip and the six-state labels.
   (δ = 0) and the identity (δ = 1).
 - No type checker is run (`svelte-check` is not installed); Vite strips types without checking.
 
+## Registration crosses (every sheet)
+
+`RegMarks.svelte` prints the four corner crosses of a sheet from `cornerCrosses(eta, width)` in
+`core/furniture.ts`: an ink cross, and the whole pink plate shifted right by η × 140 px (the same
+factor on every sheet). The crosses live in a margin band (the sheet's 72 px top and bottom
+padding) that holds nothing else, so the pink never lands on content; the right-hand pinks run off
+the sheet's edge. One label under the top-left pair states the offset (`regLabel`): "pink offset =
+η × 140 px; η = …", or "in register: η = 0, exact". Props: `eta` (null: ink only), optional
+`symbol` (the sheet's quantity, default η) and `value` (the number as printed, for a quantity a
+double cannot hold).
+
 ## The 3D ball (sheet 1)
 
 The ball of sheet 1 is drawn in three dimensions. The scene is pure data from `core/ball3d.ts`:
@@ -86,9 +97,13 @@ renderer (three 0.186.1, pinned, loaded lazily by `Ball3D.svelte`):
 - Every solid multiplies the framebuffer (blend dst · src), front faces only, so each solid prints
   once per pixel and no depth sorting is needed; the canvas is composited onto the paper with
   `mix-blend-mode: multiply`. Pink prints only in once minus twice, through the stencil buffer.
-- No lighting. The cyan carries a screen that encodes a stated number: `halftone` (dot area = |z|
-  of the surface, the default), `perforation` (holes 0.1 apart in x and y, punched along z), or
-  `flat`. The caption says which.
+- No lighting. The cyan carries a screen that encodes a stated number. The default, `rows`, is a
+  dot screen on the surface itself: rows of dots at heights 0.1 apart, dots 0.1 apart along each
+  row, so the pattern foreshortens towards the limb and a still reads as a ball. `lattice` puts
+  dots on circles of latitude with dot area = |z|; `halftone` is the screen-space version (dot area
+  = |z| in fixed screen cells); then `perforation` and `flat`. With a surface screen the image
+  under Φ² is printed again in pink with the same dots, carried by the map. Studies:
+  `design/renders/ball3d/surface/`.
 - Rendering is on demand (only when the scene or the size changes), deterministic, with the pixel
   ratio capped at 2. `Ball3D.svelte` exports `exportStill(pxWidth)` for a still at a given width.
 - Without WebGL, while three.js loads, and in print, the SVG side view (`ballFigure`) is shown with

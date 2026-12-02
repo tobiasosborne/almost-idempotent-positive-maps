@@ -7,7 +7,7 @@
  * only; for hermiticity-preserving L, ‖L‖_sa ≤ ‖L‖ ≤ 2‖L‖_sa.
  *
  * Computing ‖L‖ exactly for a general map is a non-convex maximisation; this module computes it
- * exactly only where a closed form is proved below, and otherwise returns functions named as lower
+ * exactly only where a closed form is proved below (every qubit map that kills 1: `blochMapNorm`), and otherwise returns functions named as lower
  * or upper bounds.
  */
 import { applySuperop } from './superop.ts';
@@ -15,7 +15,7 @@ import type { Superop } from './superop.ts';
 import { opNorm } from './eigen.ts';
 import { fromRows } from './matrix.ts';
 import type { CMat } from './matrix.ts';
-import { mat3Mul, mat3Sub } from './qubitMaps.ts';
+import { mat3Mul, mat3Norm, mat3Sub } from './qubitMaps.ts';
 import type { Mat3 } from './qubitMaps.ts';
 import { eigvalsh } from './eigen.ts';
 
@@ -36,6 +36,27 @@ export function mapNormRankOneQubit(M: Mat3): number {
   const top = sv[2];
   if (sv[1] > 1e-12 * Math.max(1, top)) throw new Error('mapNormRankOneQubit: Bloch matrix has rank ≥ 2; no closed form');
   return opNorm(m);
+}
+
+/**
+ * The norm ‖L‖ of a qubit map L that kills 1 and acts on Bloch vectors by the real 3×3 matrix M
+ * (L(a₀1 + a·σ) = (Ma)·σ, a ∈ ℂ³), in the full induced norm and in the norm over hermitian inputs:
+ * both equal the largest singular value s of M. It generalises `mapNormRankOneQubit`
+ * (rank one) to every M, so ‖Φ² − Φ‖ is exact for every unital qubit map (M = T² − T).
+ *
+ * ‖L‖_sa = s. A hermitian X = a₀1 + a·σ (a real) has eigenvalues a₀ ± |a|, so ‖X‖ = |a₀| + |a|, and
+ * ‖L(X)‖ = |Ma|. Hence ‖L(X)‖ ≤ s|a| ≤ s‖X‖, with equality at a₀ = 0 and a a top right singular
+ * vector.
+ * ‖L‖ ≤ s. Write M = U D Vᵀ with U, V orthogonal and D = diag(d₁, d₂, d₃), 0 ≤ dᵢ ≤ s. Every
+ * orthogonal Q is the Bloch matrix of a unital map Ψ_Q that is an isometry for the operator norm on
+ * all complex 2×2 matrices (rotations: X ↦ WXW* for a unitary W; −1 = transpose ∘ conjugation by Y).
+ * D/s lies in the cube [−1, 1]³, the convex hull of the sign matrices diag(±1, ±1, ±1), which are
+ * orthogonal. The traceless part τ(X) = X − Tr(X)/2·1 = (X − Y Xᵀ Y)/2 (Cayley–Hamilton: X + adj X =
+ * Tr X·1, and adj X = Y Xᵀ Y for 2×2 X) has ‖τ(X)‖ ≤ ‖X‖. Now L = Ψ_U ∘ τ ∘ (Σ pₖ s Ψ_{Dₖ}) ∘ Ψ_{Vᵀ},
+ * so ‖L(X)‖ ≤ s‖X‖. With ‖L‖_sa ≤ ‖L‖, both norms are s.
+ */
+export function blochMapNorm(M: Mat3): number {
+  return mat3Norm(M);
 }
 
 /**

@@ -35,3 +35,7 @@ lean/scratch/
 !/design/studies/*/renders/film-1920.png
 /design/studies/*/_*.html
 /design/studies/*/study-v*.html
+
+# outside critics get full-page captures; only their report is tracked
+/design/renders/critique-*/*
+!/design/renders/critique-*/REPORT.md

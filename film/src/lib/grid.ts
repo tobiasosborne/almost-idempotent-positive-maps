@@ -22,3 +22,9 @@ export const falling = (s: number): number => s * s;
 
 /** A form coming to rest: fast start, landing gently (cubic ease-out). */
 export const settling = (s: number): number => 1 - (1 - s) ** 3;
+
+/** A turn of the camera: starts and stops at rest (smoothstep), no overshoot. */
+export const turning = (s: number): number => s * s * (3 - 2 * s);
+
+/** Interpolate a number between a and b by s. */
+export const mix = (a: number, b: number, s: number): number => a + (b - a) * s;

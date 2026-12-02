@@ -5,7 +5,7 @@
 	 * site/core/section5.ts (and so by site/engine).
 	 * Linkable: #s5.v=0.42,0.3&s5.rank=2&s5.seed=7
 	 */
-	import { DEFAULT5, PAD, gridFigure, padFigure, padV, peirceModel, unitV } from '../../../../core/section5.ts';
+	import { DEFAULT5, GRID, PAD, cutAt, gridFigure, padFigure, padV, peirceModel, rankNear, unitV } from '../../../../core/section5.ts';
 	import type { Section5State } from '../../../../core/section5.ts';
 	import { keyFor, toSvg } from '../../../../core/index.ts';
 	import { onMount } from 'svelte';
@@ -25,10 +25,9 @@
 
 	const st: Section5State = $derived({ v, rank, seed });
 	const model = $derived(peirceModel(st));
-	const gA = $derived(gridFigure(st, 'a', 1, gridWords, model));
-	const gPA = $derived(gridFigure(st, 'pa', 1, gridWords, model));
+	const grid = $derived(gridFigure(st, 1, gridWords, model));
 	const pad = $derived(padFigure(st, padWords));
-	const present = $derived(keyFor([gA, gPA, pad]));
+	const present = $derived(keyFor([grid, pad]));
 	const key = keyEntries();
 	const eta = $derived(worst(model));
 
@@ -37,7 +36,7 @@
 		{ name: label('printTwo'), st: { ...DEFAULT5, rank: 2 } },
 		{ name: label('printAxis'), st: { ...DEFAULT5, v: [0, 0], rank: 1 } }
 	];
-	const multiples = named.map((x) => ({ name: x.name, a: gridFigure(x.st, 'a', 1, gridWords), pa: gridFigure(x.st, 'pa', 1, gridWords) }));
+	const multiples = named.map((x) => ({ name: x.name, list: gridFigure(x.st, 1, gridWords) }));
 
 	// dragging v on the pad
 	let padEl: HTMLDivElement | undefined = $state();
@@ -60,6 +59,36 @@
 		const d: Record<string, [number, number]> = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] };
 		if (e.key in d) setV(v[0] + d[e.key][0], v[1] + d[e.key][1]);
 		else if (e.key === 'Home') setV(0, 0);
+		else return;
+		e.preventDefault();
+	}
+
+	// dragging the cuts: near a cut (or its knob) the pointer takes it, and it snaps to rank 1 or 2
+	let gridEl: HTMLDivElement | undefined = $state();
+	let cutting = false;
+	let nearCut = $state(false);
+	function gridXY(e: PointerEvent): [number, number] | null {
+		const svg = gridEl?.querySelector('svg');
+		if (!svg) return null;
+		const b = svg.getBoundingClientRect();
+		return [((e.clientX - b.left) * GRID.width) / b.width, ((e.clientY - b.top) * GRID.height) / b.height];
+	}
+	const onCut = (x: number, y: number) => Math.min(Math.abs(x - cutAt(rank)), Math.abs(y - (GRID.y0 + rank * GRID.C))) < 30;
+	function gridDown(e: PointerEvent) {
+		const p = gridXY(e);
+		if (!p || !onCut(p[0], p[1])) return;
+		cutting = true;
+		gridEl?.setPointerCapture(e.pointerId);
+	}
+	function gridMove(e: PointerEvent) {
+		const p = gridXY(e);
+		if (!p) return;
+		if (cutting) rank = rankNear(p[0], p[1]);
+		else nearCut = onCut(p[0], p[1]);
+	}
+	function gridKey(e: KeyboardEvent) {
+		if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') rank = 1;
+		else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') rank = 2;
 		else return;
 		e.preventDefault();
 	}
@@ -88,7 +117,7 @@
 </script>
 
 <section class="sheet s5" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks {eta} />
+	<RegMarks eta={eta > 1e-12 ? eta : 0} symbol="" />
 	<header class="head">
 		<SheetHead name={sheetLabel('sheetName')} of={sheetLabel('sheetOf', { n: String(n), N: String(N) })} />
 		<Readout items={readoutLine(st, model)} />
@@ -97,11 +126,6 @@
 	<div class="text">
 		<h2 class="label">{n} · {text.heading}</h2>
 		{#each text.lead as para}<p class="claim">{@html para}</p>{/each}
-		<div class="presets" role="group" aria-label={label('rankGroup')}>
-			<button type="button" aria-pressed={rank === 1} onclick={() => (rank = 1)}>{label('rankOne')}</button>
-			<button type="button" aria-pressed={rank === 2} onclick={() => (rank = 2)}>{label('rankTwo')}</button>
-			<button type="button" onclick={() => (seed = seed + 1)}>{label('another')}</button>
-		</div>
 		<figure class="padfig">
 			<figcaption>
 				<h3 class="label">{label('padTitle')}</h3>
@@ -125,6 +149,9 @@
 				{@html toSvg(pad)}
 			</div>
 		</figure>
+		<div class="presets">
+			<button type="button" onclick={() => (seed = seed + 1)}>{label('another')}</button>
+		</div>
 		<div class="read" aria-live="polite">
 			{#each sentences(st, model) as s}<p>{@html s}</p>{/each}
 		</div>
@@ -134,24 +161,35 @@
 		<figcaption>
 			<h3 class="label">{label('figTitle')}</h3>
 		</figcaption>
-		<div class="pair">
-			<div class="g">{@html toSvg(gA)}</div>
-			<div class="g">{@html toSvg(gPA)}</div>
+		<div
+			class="g"
+			class:near={nearCut}
+			bind:this={gridEl}
+			tabindex="0"
+			role="slider"
+			aria-label={label('gridName')}
+			aria-valuemin={1}
+			aria-valuemax={2}
+			aria-valuenow={rank}
+			onpointerdown={gridDown}
+			onpointermove={gridMove}
+			onpointerup={() => (cutting = false)}
+			onpointercancel={() => (cutting = false)}
+			onpointerleave={() => (nearCut = false)}
+			onkeydown={gridKey}
+		>
+			{@html toSvg(grid)}
+		</div>
+		<div class="caption">
+			{#each text.caption as para}<p>{@html para}</p>{/each}
 		</div>
 	</figure>
-
-	<div class="caption">
-		{#each text.caption as para}<p>{@html para}</p>{/each}
-	</div>
 
 	<div class="multiples" aria-hidden="true">
 		{#each multiples as mu (mu.name)}
 			<div class="mu">
 				<p class="label">{mu.name}</p>
-				<div class="pair">
-					<div class="g">{@html toSvg(mu.a, { decorative: true })}</div>
-					<div class="g">{@html toSvg(mu.pa, { decorative: true })}</div>
-				</div>
+				{@html toSvg(mu.list, { decorative: true })}
 			</div>
 		{/each}
 	</div>
@@ -173,40 +211,42 @@
 		display: grid;
 		grid-template-columns: 340px minmax(0, 1fr);
 		column-gap: var(--sp-6);
-		grid-template-areas: 'head head' 'text fig' 'text cap' 'prose prose' 'foot foot';
+		grid-template-areas: 'head head' 'text fig' 'prose prose' 'foot foot';
 		align-content: start;
 	}
 	.head { grid-area: head; }
 	.text { grid-area: text; }
-	.grids { grid-area: fig; }
-	.caption { grid-area: cap; }
+	.grids { grid-area: fig; margin: 0; }
 	.prose { grid-area: prose; display: block; }
 	.foot { grid-area: foot; }
 	.text h2 { margin: var(--sp-5) 0 var(--sp-3); }
 	.text .claim { max-width: 32ch; }
-	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
-	.g :global(svg), .pad :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
-	.padfig { margin: 0 0 var(--sp-3); }
+	.grids figcaption { margin: var(--sp-5) 0 var(--sp-2); }
+	.g { max-width: 720px; touch-action: none; }
+	.g.near { cursor: grab; }
+	.g :global(.fig-small) { font-size: 18px; }
+	.g:focus-visible, .pad:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
+	.g :global(svg), .pad :global(svg), .mu :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
+	.caption { max-width: 720px; font-size: var(--fs-small); line-height: 1.45; }
+	.caption :global(p) { margin: var(--sp-3) 0 0; }
+	.padfig { margin: var(--sp-4) 0 var(--sp-3); }
 	.padfig figcaption { margin: 0 0 var(--sp-2); }
 	.padfig h3 { margin: 0 0 2px; }
 	.padfig .cap { font-size: var(--fs-small); line-height: 1.4; margin: 0; }
-	.pad { width: 220px; cursor: crosshair; touch-action: none; }
-	.pad:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
+	.pad { width: 240px; cursor: grab; touch-action: none; }
+	.presets { margin: 0 0 var(--sp-4); }
 	.read :global(p) { margin: 0 0 var(--sp-2); }
 	.prose .section { columns: 2; column-gap: var(--sp-6); }
 	.multiples { display: none; }
 	@media screen and (max-width: 980px) {
-		.s5 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'fig' 'cap' 'prose' 'foot'; }
-		.pair { grid-template-columns: minmax(0, 1fr); }
-		.g :global(.fig-label) { font-size: 17px; }
+		.s5 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'text' 'fig' 'prose' 'foot'; }
+		.g :global(.fig-small) { font-size: 27px; }
 		.prose .section { columns: 1; }
 	}
 	@media print {
-		.s5 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'fig' 'cap' 'prose' 'foot'; }
-		.presets, .padfig, .grids { display: none; }
-		.multiples { display: block; grid-area: fig; }
-		.multiples .mu { break-inside: avoid; }
-		.multiples .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.multiples .label { margin: var(--sp-3) 0 2px; }
+		.s5 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'multi' 'fig' 'prose' 'foot'; }
+		.presets, .padfig, .read, .g, .grids figcaption { display: none; }
+		.multiples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); grid-area: multi; }
+		.multiples .label { margin: 0 0 2px; }
 	}
 </style>

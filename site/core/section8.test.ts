@@ -5,8 +5,9 @@ import { cycleBreakers, geometricCrossings, layering, layoutGraph, spreadQuiet }
 import type { GEdge, GNode } from './graphlayout.ts';
 import {
   ARRANGEMENTS, BANDS, EDGES, LEMMAS, THEOREMS, axiomNames, cone, counts, keyGlyph, mapLayout, mapPositions, markKind,
-  onRoute, proofMapFigure, theoremOrder
+  onRoute, proofMapFigure, theoremOrder, bandTally, mapNames, wrap, LABEL_ADVANCE, LABEL_LINE, resolveMark, PRINT_AXIOMS, nameBox
 } from './section8.ts';
+import { cmapCodepoints } from './fontcmap.ts';
 import type { Arrangement } from './section8.ts';
 import { inksUsed, withRole } from './display.ts';
 import type { Form, Outline, Ring } from './display.ts';
@@ -174,9 +175,9 @@ test('figure: pressing a theorem draws heavy exactly the joins of its cone', () 
   assert.equal(withRole(f, 'selected').length, 1);
 });
 
-test('figure: t = 0 prints nothing but the band names; t = 0.6 all ink and no green; t = 1 everything', () => {
+test('figure: t = 0 prints nothing but the band names, counts and rules; t = 0.6 all ink and no green; t = 1 everything', () => {
   const f0 = proofMapFigure({ selected: null }, 0);
-  assert.ok(f0.items.every((i) => i.kind === 'label'));
+  assert.ok(f0.items.every((i) => i.kind === 'label' || (i as Outline).role === 'band-rule'));
   const f6 = proofMapFigure({ selected: null }, 0.6);
   assert.equal(withRole(f6, 'lemma-green').length + withRole(f6, 'theorem-green').length, 0);
   assert.equal(withRole(f6, 'lemma-ink').length, withRole(proofMapFigure({ selected: null }, 1), 'lemma-ink').length);
@@ -203,4 +204,66 @@ test('key glyphs draw the same marks as the map', () => {
   assert.equal(withRole(keyGlyph('paper'), 'lemma-green').length, 0);
   assert.equal(withRole(keyGlyph('theorem'), 'theorem-green').length, 1);
   assert.equal(withRole(keyGlyph('cycle'), 'join-cycle').length, 1);
+});
+
+test('links: a mark is named by its lemma id, its full Lean name or its short Lean name', () => {
+  assert.equal(resolveMark('n1'), 'AlmostIdempotent.n1');
+  assert.equal(resolveMark('side_spin'), 'AlmostIdempotent.side_spin');
+  assert.equal(resolveMark('AlmostIdempotent.n3'), 'AlmostIdempotent.n3');
+  for (const t of THEOREMS) assert.equal(resolveMark(t.short), t.name);
+  for (const l of LEMMAS) assert.equal(resolveMark(l.id), l.id);
+  assert.equal(resolveMark('nonsense'), null);
+  assert.equal(resolveMark(null), null);
+});
+
+test('band tallies: one mark per lemma of the band, and the counts are those of the data', () => {
+  for (const b of BANDS) {
+    const ls = LEMMAS.filter((l) => l.band === b);
+    const t = bandTally(b, 0, 0, 13, 13, 4.6);
+    const marks = t.items.filter((i) => /^tally-(lemma-ink|lemma-thin|lemma-search)$/.test((i as Ring).role ?? ''));
+    assert.equal(marks.length, ls.length, b);
+    assert.equal(t.route, ls.filter(onRoute).length);
+    assert.equal(t.lean, ls.filter((l) => onRoute(l) && l.lean.established).length);
+    assert.equal(withRole({ width: 0, height: 0, items: t.items, alt: '' }, 'tally-lemma-green').length, ls.filter((l) => markKind(l) === 'lean').length);
+  }
+});
+
+test('names on the wide map: route lemmas only, wrapped within their room, clear of every other mark', () => {
+  const names = mapNames('wide');
+  const g = ARRANGEMENTS.wide;
+  const { pos } = mapPositions('wide');
+  assert.ok(names.size >= 20, `only ${names.size} route lemmas named`);
+  for (const [id, lines] of names) {
+    const l = LEMMAS.find((m) => m.id === id)!;
+    assert.ok(onRoute(l));
+    assert.equal(lines.join(' ').replace(/- /g, '-'), l.label);
+    const [u, v] = pos.get(id)!;
+    const [x0, y0, x1, y1] = nameBox(u, v, lines);
+    for (const [other, p] of pos) {
+      if (other === id) continue;
+      const r = THEOREMS.some((t) => t.name === other) ? g.square : g.r;
+      const inside = p[0] + r > x0 && p[0] - r < x1 && p[1] + r > y0 && p[1] - r < y1;
+      assert.ok(!inside, `the name of ${id} runs over ${other}`);
+    }
+    for (const [o, ol] of names) {
+      if (o === id) continue;
+      const [a0, b0, a1, b1] = nameBox(pos.get(o)![0], pos.get(o)![1], ol);
+      assert.ok(!(a0 < x1 && x0 < a1 && b0 < y1 && y0 < b1), `the names of ${id} and ${o} overlap`);
+    }
+  }
+  assert.deepEqual(wrap('a b-c', 1000), ['a b-c']);
+  assert.equal(wrap('abcdefghij', 3 * LABEL_ADVANCE), null);
+});
+
+test('code face: every character of the eight statements and the #print axioms output has a glyph', () => {
+  const text = THEOREMS.map((t) => t.text).join('') + PRINT_AXIOMS.text;
+  const outside = [...new Set([...text])].filter((c) => c.codePointAt(0)! > 0x7e).sort();
+  // the characters outside ASCII, listed so that a new one is noticed
+  assert.deepEqual(outside.join(''), '±²·¹ΔΕΥΦΨεηᵏ‖•⁰⁵⁶⁷⁸⁹⁻₀ₗₙℂℕℝ→↦∀∃∘∞∧≃≤≥⊗');
+  // Section8.svelte sets code in 'S8 Code' (this file) first
+  const svelte = readFileSync(new URL('../web/src/lib/components/Section8.svelte', import.meta.url), 'utf8');
+  assert.match(svelte, /font-family: 'S8 Code';\s*src: url\('..\/..\/..\/..\/design\/fonts\/NotoSansMono-Regular.ttf'\)/);
+  assert.match(svelte, /--f-code: 'S8 Code'/);
+  const cmap = cmapCodepoints(readFileSync(new URL('../design/fonts/NotoSansMono-Regular.ttf', import.meta.url)));
+  for (const c of [...new Set([...text])]) if (c !== '\n') assert.ok(cmap.has(c.codePointAt(0)!), `no glyph for ${c} (U+${c.codePointAt(0)!.toString(16)})`);
 });

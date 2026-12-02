@@ -5,7 +5,7 @@
  */
 import {
   N1_CONST, N1_P_DISTANCE, N1_THRESHOLD,
-  blochMatrixOf, defectNormUnitalQubit, isCompletelyPositive, jordan, jordanIdentityDefect, mapNormRankOneQubit,
+  blochMapNorm, blochMatrixOf, defectNormUnitalQubit, isCompletelyPositive, jordan, jordanIdentityDefect, mapNormRankOneQubit,
   mat3Mul, mat3Sub, rangeBasis, rangeResidual, spectralIdempotentIteration, unitalQubitMap,
   workedExampleT, WORKED_DELTA,
 } from '../engine/index.ts';
@@ -66,7 +66,10 @@ export function qubitModel(T: Mat3, delta = NaN): Press {
   if (hit) return hit;
   const T2 = mat3Mul(T, T);
   let eta = NaN;
-  try { eta = defectNormUnitalQubit(T); } catch { /* no closed form for this T */ }
+  // For a unital qubit map, a difference of two such maps acts on Bloch vectors only, and its norm
+  // over all matrices equals its norm over hermitian ones (engine `blochMapNorm`): the readout need
+  // not say which norm it prints.
+  try { eta = defectNormUnitalQubit(T); } catch { eta = blochMapNorm(mat3Sub(T2, T)); }
   const phi = unitalQubitMap(T);
   const cp = isCompletelyPositive(phi);
   const snap = spectralIdempotentIteration(phi);
@@ -82,7 +85,7 @@ export function qubitModel(T: Mat3, delta = NaN): Press {
     const D = mat3Sub(T, TP);
     try {
       distP = D.every((r) => r.every((x) => Math.abs(x) < 1e-15)) ? 0 : mapNormRankOneQubit(D);
-    } catch { distP = null; }
+    } catch { distP = blochMapNorm(D); }
     const basis = rangeBasis(snap.P);
     let e = 0;
     for (const a of basis) for (const b of basis) {
