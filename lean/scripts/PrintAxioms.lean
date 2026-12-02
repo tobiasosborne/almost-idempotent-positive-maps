@@ -6,3 +6,5 @@ import AlmostIdempotent.Main
 #print axioms AlmostIdempotent.n3_lower_bound
 #print axioms AlmostIdempotent.side_spin
 #print axioms AlmostIdempotent.side_simplex
+#print axioms AlmostIdempotent.n3_lower_bound_abstract
+#print axioms AlmostIdempotent.jbModel_laws

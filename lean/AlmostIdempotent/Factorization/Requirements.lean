@@ -7,6 +7,7 @@ module
 
 public import AlmostIdempotent.Factorization.Constants
 public import AlmostIdempotent.N1.Theorem
+public import AlmostIdempotent.Structure.Theorem
 
 /-!
 # Range and weighted estimates supplied by upstream layers
@@ -35,11 +36,17 @@ theorem zeroRange_not_normOnly [Subsingleton E] (Φ : Op E →ₗ[ℂ] Op E) :
   norm_num at hn
 
 /-- The nonzero case of `t2-class-unit` ⟨1⟩1 for the original range.
-Knowing that the ambient unit is fixed supplies the missing norm-unit condition. -/
+The fixed ambient unit witnesses nontriviality of the range. -/
 theorem forgetRangeOrder [Nontrivial E] {ε : ℝ} (hε : 0 ≤ ε)
     (hu : (rangeOne Φ : Op E) = 1) (hA : IsOrderedApproxJB ε (rangeMul Φ) (rangeOne Φ)) :
     IsNormApproxJB ε (rangeMul Φ) (rangeOne Φ) := by
-  sorry
+  have hr : rangeOne Φ ≠ 0 := by
+    intro h
+    have h' : (rangeOne Φ : Op E) = 0 :=
+      congrArg (fun x : rangeAlgebra Φ ↦ (x : Op E)) h
+    exact one_ne_zero (hu.symm.trans h')
+  let := nontrivial_of_ne _ _ hr
+  exact N2.forgetOrder hε hA
 
 /-- The nonzero N1 range with the original product and unit satisfies the norm axioms,
 `t3-theorem` ⟨1⟩2 and `t2-class-unit` ⟨1⟩1. -/
@@ -54,11 +61,11 @@ theorem rangeNormOnly [Nontrivial E] (h : Data Φ η) (hη : η ≤ n3Threshold)
     (N1.range_one_coe h₁) (N1.orderedApproxJB h₁)
 
 /-- N2 specialized to the original range algebra, `t3-theorem` ⟨1⟩3.
-The general statement is the fixed `AlmostIdempotent.n2` in the layer above this file. -/
+This uses the model-to-range inclusion from `AlmostIdempotent.n2_main`. -/
 theorem n2OnRange {ε : ℝ} (h₀ : 0 ≤ ε) (hε : ε ≤ n2Threshold)
     (hA : IsNormApproxJB ε (rangeMul Φ) (rangeOne Φ)) :
     ∃ (s : ModelSpec) (v : JBModel s ≃ₗ[ℝ] rangeAlgebra Φ), RangeIso (resetConstB * ε) v := by
-  sorry
+  exact n2_main (rangeMul Φ) (rangeOne Φ) h₀ hε hA
 
 /-- N1 + ordered-to-norm passage + N2, `t3-theorem` ⟨1⟩2–3. -/
 theorem rangeModel [Nontrivial E] (h : Data Φ η) (hη : η ≤ n3Threshold) :
