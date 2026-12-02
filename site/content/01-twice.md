@@ -78,9 +78,9 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `trueCaption`: `Holes in the cyan are {step} apart. The thin cyan frame is the window shown at right. Drag to move the point.`
 - `magTitle`: `from the side, x across and {axis} up, heights ×{K}`
 - `magTitleTrue`: `from the side, x across and {axis} up, to scale`
-- `magCaption`: `Heights stretched {K} times, widths not. The cyan hairline is the part of the ball inside the window. The ball's rows of dots, {step} apart in height: ink where Φ puts them, pink where Φ² puts them; light pink where the two disagree.`
-- `magCaptionTrue`: `Drawn to scale. The ball's rows of dots, {step} apart in height: ink where Φ puts them, pink where Φ² puts them; light pink where the two disagree.`
-- `sixCaption`: `Six values of δ, from the side, all at heights ×{K}: the ball's rows printed once in ink and again in pink. Press one to set δ.`
+- `magCaption`: `Heights stretched {K} times, widths not. The cyan hairline is the part of the ball inside the window. Black dots: the ball's rows after Φ. Pink disc on each: its area is how far Φ² moves that dot, largest at the pole, where it is η.`
+- `magCaptionTrue`: `Drawn to scale. Black dots: the ball's rows after Φ. Pink disc on each: its area is how far Φ² moves that dot, largest at the pole, where it is η.`
+- `sixCaption`: `Six values of δ, from the side, all at heights ×{K}. Pink discs: how far Φ² moves each dot, on one scale for all six. Press one to set δ.`
 - `figBall`: `the ball`
 - `figPoint`: `a point`
 - `figPDisc`: `P: the disc`

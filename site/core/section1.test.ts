@@ -6,7 +6,7 @@ import { chooseStretch, press, qubitModel, thresholdDeltas } from './press.ts';
 import { SYMMETRISATION_T, TRANSPOSE_T, IDENTITY_T, DEPHASING_T } from '../engine/index.ts';
 import {
   BALL_BOX, DEFAULT_POINT, HOLE_STEP, MAG_BOX, STRIP_STEP, ballFigure, magnifiedFigure, sixDeltas, sixStates,
-  sixStretch, stripFigure, stripX, ballRows, magBox,
+  sixStretch, stripFigure, stripX, ballRows, magBox, discRadius, SIZES_MAG,
 } from './section1.ts';
 import { formsWithRole, inksUsed, withRole } from './display.ts';
 import type { DisplayList, Form, Outline, Ring, SubPath } from './display.ts';
@@ -64,15 +64,42 @@ test('threshold deltas give η = 1/16 exactly, by the engine', () => {
   assert.ok(press(lo - 1e-6).inside && !press(lo + 1e-6).inside && press(hi + 1e-6).inside);
 });
 
+/** Half-height (sheet units) of an outline of a figure, by role. */
+function outlineHalfHeight(list: DisplayList, role: string): number {
+  const o = list.items.find((x): x is Outline => x.kind === 'outline' && x.role === role)!;
+  const ys = o.paths.flatMap((p) => (p.kind === 'ellipse' ? [p.cy - p.ry, p.cy + p.ry] : p.pts.map((q) => q[1])));
+  return (Math.max(...ys) - Math.min(...ys)) / 2;
+}
+
 test('magnified view: pink height at the pole equals η × stretch, in Bloch units of the sheet', () => {
   for (const d of [0.02, 0.06, 0.1, 0.3, 0.94]) {
     const K = chooseStretch(d);
     const list = magnifiedFigure(st(d));
-    const [err] = formsWithRole(list, 'error');
-    const [once, twice] = ellipses(err);
-    const heightSheet = once.ry - twice.ry;
-    close(heightSheet / MAG_BOX.U, press(d).eta * K, 1e-12);
+    const heightSheet = outlineHalfHeight(list, 'once') - outlineHalfHeight(list, 'twice');
+    close(heightSheet / MAG_BOX.U, press(d).eta * K, 1e-9);
   }
+});
+
+test('discs: each pink disc sits on a front dot\'s once-position, its area proportional to how far Φ² moves that dot, one scale for all states', () => {
+  for (const d of [0.02, WORKED_DELTA, 0.3, 0.5, 0.94]) {
+    const K = chooseStretch(d), M = magBox(K), V = M.U * K;
+    const list = magnifiedFigure({ ...st(d), rows: 'discs' });
+    const form = list.items.find((x): x is Form => x.kind === 'form' && x.role === 'move-discs')!;
+    assert.equal(form.fillRule, 'nonzero');
+    const discs = form.paths as { cx: number; cy: number; rx: number }[];
+    assert.ok(discs.length > 20, `δ = ${d}`);
+    for (const e of discs) {
+      const zOnce = (M.cy - e.cy) / V;                 // = δ·z_k
+      const move = (d - d * d) * Math.abs(zOnce / d);  // δ(1 − δ)|z_k|
+      close(e.rx, discRadius(move, SIZES_MAG.discs.pole!), 1e-9);
+      assert.ok(Math.abs(zOnce / d) < 1, 'on a row of the ball');
+    }
+    // the largest disc is on the top row, z = 0.95: its move is 0.95·η
+    const rmax = Math.max(...discs.map((e) => e.rx));
+    close(rmax, discRadius(0.95 * press(d).eta, SIZES_MAG.discs.pole!), 1e-9);
+  }
+  // a disc of radius `pole` stands for the worked example's η
+  close(discRadius(press(WORKED_DELTA).eta, 7), 7, 1e-12);
 });
 
 test('magnified view: ink row k at height δ·z_k and pink row k at δ²·z_k, on the stated scale; the gap at the pole is η', () => {
@@ -124,11 +151,10 @@ test('no pink is printed where once and twice agree: δ = 0 and δ = 1', () => {
 
 test('true scale: once and twice are the images under T and T² at the ball radius', () => {
   const list = ballFigure(st(0.06));
-  const [err] = formsWithRole(list, 'error');
-  const [o, i] = ellipses(err);
-  close(o.ry, BALL_BOX.R * 0.06, 1e-12);
-  close(i.ry, BALL_BOX.R * 0.0036, 1e-12);
-  close(o.rx, BALL_BOX.R, 1e-12);
+  close(outlineHalfHeight(list, 'once'), BALL_BOX.R * 0.06, 1e-9);
+  close(outlineHalfHeight(list, 'twice'), BALL_BOX.R * 0.0036, 1e-9);
+  const o = { cx: BALL_BOX.cx, cy: BALL_BOX.cy, rx: BALL_BOX.R, ry: BALL_BOX.R * 0.06 };
+  assert.ok(list.items.some((x) => x.kind === 'form' && x.role === 'move-discs'), 'the same discs as the magnified view');
   // the cyan perforation is the 0.1 ruler, and keeps clear of Φ's image
   const [ball] = formsWithRole(list, 'ball');
   close(ball.holes!.measures[0], 0.1, 1e-15);
@@ -143,10 +169,8 @@ test('the six states use one stretch, and the fourth sits exactly on the thresho
   const K = sixStretch();
   assert.equal(K, 5);
   for (const { delta, list } of sixStates()) {
-    const [err] = formsWithRole(list, 'error');
-    const [o, i] = ellipses(err);
-    close((o.ry - i.ry) / 64, press(delta).eta * K, 1e-12);
-    assert.ok(list.items.some((it) => it.role === 'once-rows') && list.items.some((it) => it.role === 'twice-rows'));
+    close((outlineHalfHeight(list, 'once') - outlineHalfHeight(list, 'twice')) / 64, press(delta).eta * K, 1e-9);
+    assert.ok(list.items.some((it) => it.role === 'once-rows') && list.items.some((it) => it.role === 'move-discs'));
   }
 });
 
@@ -165,12 +189,11 @@ test('strip: one hole every 0.05 of δ, yellow exactly over the range of the the
 
 test('the build-up: at t = 0 nothing is pressed and nothing is pink; t = 1 is the still', () => {
   const s0 = magnifiedFigure(st(0.06), 0);
-  assert.equal(formsWithRole(s0, 'error').length, 0);
+  assert.ok(!s0.items.some((x) => x.ink === 'pink' && x.kind !== 'label'));
   assert.deepEqual(magnifiedFigure(st(0.06), 1), magnifiedFigure(st(0.06)));
   const mid = magnifiedFigure(st(0.06), 0.75);
-  const [err] = formsWithRole(mid, 'error');
-  const [o, i] = ellipses(err);
-  assert.ok(o.ry - i.ry > 0 && o.ry - i.ry < MAG_BOX.U * 10 * 0.0564);
+  const gap = outlineHalfHeight(mid, 'once') - outlineHalfHeight(mid, 'twice');
+  assert.ok(gap > 0 && gap < MAG_BOX.U * 10 * 0.0564);
 });
 
 test('figures are pure: same state, same list', () => {

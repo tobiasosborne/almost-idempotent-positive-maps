@@ -85,7 +85,7 @@
 		const sc = h.get('screen');
 		if (sc && sc in SCREENS) screenKind = sc as keyof typeof SCREENS;
 		const rs = h.get('rows');
-		if (rs === 'dots' || rs === 'chords') rowStyle = rs;
+		if (rs === 'dots' || rs === 'chords' || rs === 'discs' || rs === 'strokes') rowStyle = rs;
 	});
 </script>
 

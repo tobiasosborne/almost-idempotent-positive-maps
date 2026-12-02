@@ -48,6 +48,8 @@ export type Form = {
   coverage: Coverage;
   paths: SubPath[];
   holes?: Perforation;
+  /** 'nonzero' prints the union of overlapping sub-paths in one layer of ink (default 'evenodd'). */
+  fillRule?: 'evenodd' | 'nonzero';
   /** A name for tests and for the key ('error', 'ball', …); not rendered. */
   role?: string;
 };

@@ -11,7 +11,7 @@
  * - six states: t staggers the same build-up across the panels, left to right.
  * - strip: a control, t is ignored.
  */
-import type { DisplayList, Form, Item, Label, Outline, Pt, Ring, TextInk } from './display.ts';
+import type { DisplayList, Form, Item, Label, Outline, Pt, Ring, SubPath, TextInk } from './display.ts';
 import { ellipse, lerp, phase, poly } from './display.ts';
 import { at, ballInWindow, discInsideEllipse, discOutsideEllipse, errorForm, fmt, holeGrid, imageEllipse, sideAxes } from './geometry.ts';
 import type { Frame } from './geometry.ts';
@@ -43,8 +43,80 @@ export type Section1State = {
   rows?: RowStyle;
 };
 
+/**
+ * How far Φ² moves the dot v from where Φ put it, in the side view's Bloch coordinates (across,
+ * vertical), and the largest such move over the ball (at the pole for the worked example: η).
+ */
+export function rowMove(T: Mat3, T2: Mat3, v: number[], axis: 1 | 2): number {
+  return Math.hypot((T[0][0] - T2[0][0]) * v[0], (T[2][2] - T2[2][2]) * v[axis]);
+}
+export function largestMove(T: Mat3, T2: Mat3): number {
+  return Math.max(Math.abs(T[0][0] - T2[0][0]), Math.abs(T[2][2] - T2[2][2]));
+}
+
+/**
+ * The error printed on the rows. 'discs': at each front dot's once-position a pink disc whose area
+ * is proportional to how far Φ² moves that dot, on one scale for every state: a disc of radius
+ * `pole` stands for a move of MOVE_REF (the worked example's η, 0.0564). The largest discs are at the
+ * poles, where the move is η; a dot on the green line, which Φ² does not move, gets none. Each disc
+ * prints in one layer of pink (their union), so where discs overlap the ink does not stack. A small ink dot marks the once-position, and
+ * the twice-positions get small pink dots where their rows stay apart. 'strokes': an ink dot at the
+ * once-position and a pink stroke to the twice-position, the move itself.
+ */
+function errorMarks(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: 'discs' | 'strokes', halfH: number, second: number, size: { dot: number; dotPink: number; hair: number; pole?: number }): Item[] {
+  const once = rowImages(fr, T, axis), twice = rowImages(fr, T2, axis);
+  const inWin = (p: Pt) => Math.abs(p[1] - fr.cy) <= halfH;
+  const big = largestMove(T, T2);
+  const out: Item[] = [];
+  const centres: SubPath[] = [], marks: SubPath[] = [], tw: SubPath[] = [];
+  once.forEach((row, k) => row.dots.forEach((p, i) => {
+    if (!inWin(p)) return;
+    if (size.dot > 0) centres.push(ellipse(p[0], p[1], size.dot, size.dot));
+    if (second <= 0 || big < 1e-15) return;
+    const q = twice[k].dots[i];
+    if (style === 'discs') {
+      const r = discRadius(rowMove(T, T2, row.vs[i], axis), size.pole ?? 7);
+      if (r > 0.05) marks.push(ellipse(p[0], p[1], r, r));
+    } else if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.2) {
+      marks.push(poly([p, inWin(q) ? q : [q[0], fr.cy + Math.sign(q[1] - fr.cy) * halfH]]));
+    }
+  }));
+  // the second impression's own dots, where its rows are at least two dots apart
+  const gap2 = Math.abs(fr.V * T2[2][2] * ROW_DZ);
+  if (second > 0 && style === 'discs' && size.dotPink > 0 && gap2 >= 4 * size.dotPink) twice.forEach((row) => row.dots.filter(inWin).forEach((q) => tw.push(ellipse(q[0], q[1], size.dotPink, size.dotPink))));
+  if (style === 'discs' && marks.length) out.push({ kind: 'form', ink: 'pink', coverage: 'a-pink', role: 'move-discs', paths: marks, fillRule: 'nonzero' });
+  else if (marks.length) out.push({ kind: 'outline', ink: 'pink', weight: size.hair, role: 'move-strokes', paths: marks });
+  if (tw.length) out.push({ kind: 'form', ink: 'pink', coverage: 1, role: 'twice-rows', paths: tw });
+  if (centres.length) out.push({ kind: 'form', ink: 'ink', coverage: 1, role: 'once-rows', paths: centres });
+  return out;
+}
+
+/** The move that a disc of radius `pole` stands for: the worked example's η = 0.06 · 0.94. */
+export const MOVE_REF = WORKED_DELTA * (1 - WORKED_DELTA);
+
+/** Radius of the pink disc for a move: area proportional to the move, radius `pole` at MOVE_REF. */
+export function discRadius(move: number, pole: number): number {
+  return pole * Math.sqrt(move / MOVE_REF);
+}
+
 /** The default printing of the rows in the side views. */
-export const ROW_STYLE: RowStyle = 'dots';
+export const ROW_STYLE: RowStyle = 'discs';
+
+const STYLE_OF = (s: RowStyle | undefined): RowStyle => s ?? ROW_STYLE;
+
+/** Mark sizes (sheet units) per style: ink dot, pink dot, hairline or stroke weight, pole disc radius. */
+export const SIZES_MAG: Record<RowStyle, { dot: number; dotPink: number; hair: number; pole?: number }> = {
+  dots: { dot: 1.6, dotPink: 1.6, hair: 0.6 },
+  chords: { dot: 1.6, dotPink: 1.6, hair: 0.6 },
+  discs: { dot: 1.3, dotPink: 1.3, hair: 0, pole: 7 },
+  strokes: { dot: 1.9, dotPink: 1.3, hair: 1.5 },
+};
+export const SIZES_SMALL: Record<RowStyle, { dot: number; dotPink: number; hair: number; pole?: number }> = {
+  dots: { dot: 0.7, dotPink: 0.7, hair: 0.35 },
+  chords: { dot: 0.7, dotPink: 0.7, hair: 0.35 },
+  discs: { dot: 0.5, dotPink: 0.5, hair: 0, pole: 3 },
+  strokes: { dot: 0.7, dotPink: 0.5, hair: 0.7 },
+};
 
 /** Coverage of the light pink tint where once and twice disagree, under the rows. */
 export const TINT = 0.14;
@@ -54,8 +126,9 @@ export const TINT = 0.14;
  * so each pink row sits below its ink row by (up₁ − up₂)·z_k, which is η·z_k for the worked example.
  * In the 'chords' style the pink rows are hairlines only, and the ink rows carry their dots.
  */
-function rowsTwice(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: RowStyle, halfH: number, second: number, size: { dot: number; dotPink: number; hair: number }): Item[] {
+function rowsTwice(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: RowStyle, halfH: number, second: number, size: { dot: number; dotPink: number; hair: number; pole?: number }): Item[] {
   const out: Item[] = [];
+  if (style === 'discs' || style === 'strokes') return errorMarks(fr, T, T2, axis, style, halfH, second, size);
   if (style === 'dots') {
     out.push(...rowsLayer(fr, T, axis, 'ink', 'dots', halfH, size.dot, 0, 'once-rows'));
     if (second > 0) out.push(...rowsLayer(fr, T2, axis, 'pink', 'dots', halfH, size.dotPink, 0, 'twice-rows'));
@@ -170,8 +243,12 @@ export function ballRows(): BallRow[] {
   return out;
 }
 
-/** How the side views print the rows: dots as on the ball, or one hairline chord per row. */
-export type RowStyle = 'dots' | 'chords';
+/**
+ * How the side views print the rows: 'dots' (both impressions as dots), 'chords' (hairlines),
+ * 'discs' (at each dot's once-position a pink disc whose area is how far Φ² moves that dot),
+ * 'strokes' (from each dot's once-position a pink stroke to its twice-position).
+ */
+export type RowStyle = 'dots' | 'chords' | 'discs' | 'strokes';
 
 /**
  * The ball's rows under a diagonal side matrix D = diag(across, 1, up) (sideModel), seen from the
@@ -179,22 +256,27 @@ export type RowStyle = 'dots' | 'chords';
  * Returns, per row, its image as sheet points (the dots, duplicates seen through the ball merged)
  * and the closed or open polyline of the whole row circle (the chord).
  */
-function rowImages(fr: Frame, D: Mat3, axis: 1 | 2): { z: number; dots: Pt[]; chord: Pt[] }[] {
+function rowImages(fr: Frame, D: Mat3, axis: 1 | 2): { z: number; dots: Pt[]; vs: number[][]; chord: Pt[] }[] {
+  // the coordinate towards the viewer: y in the view with z up, z in the view with y up
+  const depth = axis === 2 ? 1 : 2;
   return ballRows().map(({ z, rho, n }) => {
     const seen = new Set<string>();
-    const dots: Pt[] = [];
+    const dots: Pt[] = [], vs: number[][] = [];
+    const vec = (phi: number) => [rho * Math.cos(phi), rho * Math.sin(phi), z];
     const pt = (phi: number): Pt => {
-      const v = [rho * Math.cos(phi), rho * Math.sin(phi), z];
+      const v = vec(phi);
       return [fr.cx + fr.U * D[0][0] * v[0], fr.cy - fr.V * D[2][2] * v[axis]];
     };
     for (let j = 0; j < n; j++) {
-      const q = pt((2 * Math.PI * j) / n);
+      const phi = (2 * Math.PI * j) / n, v = vec(phi);
+      if (v[depth] < -1e-12) continue; // front hemisphere only
+      const q = pt(phi);
       const key = `${Math.round(q[0] * 100)},${Math.round(q[1] * 100)}`;
-      if (!seen.has(key)) { seen.add(key); dots.push(q); }
+      if (!seen.has(key)) { seen.add(key); dots.push(q); vs.push(v); }
     }
     const chord: Pt[] = [];
     for (let j = 0; j <= 96; j++) chord.push(pt((2 * Math.PI * j) / 96));
-    return { z, dots, chord };
+    return { z, dots, vs, chord };
   });
 }
 
@@ -238,10 +320,8 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
   const winFr: Frame = { cx: B.cx, cy: B.cy, U: B.R, V: B.R };
   const zw = magBox(K).halfH / (MAG_BOX.U * K);
   if (K > 1) items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(winFr, zw * B.R)] });
-  if (im.second > 0) {
-    const e = errorForm(fr, im.T, im.T2);
-    if (e) items.push(e);
-  }
+  // the error as on the magnified view: a pink disc at each front dot's once-position, area as the move
+  items.push(...errorMarks(fr, im.T, im.T2, st.axis ?? 2, 'discs', B.R, im.second, { dot: 0, dotPink: 0, hair: 0, pole: 4 }));
   items.push({ kind: 'outline', ink: 'ink', weight: W_ONCE, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const showLate = t >= 0.9;
@@ -288,13 +368,14 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
   const im = impressions(st, t);
   const items: Item[] = [];
   items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(fr, M.halfH)] });
-  if (im.second > 0) {
+  const style = STYLE_OF(st.rows);
+  if (im.second > 0 && (style === 'dots' || style === 'chords')) {
     const e = errorForm(fr, im.T, im.T2, undefined, TINT);
     if (e) items.push(e);
   }
   const showLate = t >= 0.9;
   if (showLate && p.TP) items.push(exactOutline(fr, p.TP, M.halfH));
-  items.push(...rowsTwice(fr, im.T, im.T2, st.axis ?? 2, st.rows ?? ROW_STYLE, M.halfH, im.second, { dot: 1.6, dotPink: 1.6, hair: 0.6 }));
+  items.push(...rowsTwice(fr, im.T, im.T2, st.axis ?? 2, style, M.halfH, im.second, SIZES_MAG[style]));
   items.push({ kind: 'outline', ink: 'ink', weight: W_ONCE, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const yTop = M.cy - fr.V * im.T[2][2], yBot = M.cy - fr.V * im.T2[2][2];
@@ -344,12 +425,12 @@ export function smallStateFigure(delta: number, K: number, t = 1, style: RowStyl
   const im = impressions({ delta, point: DEFAULT_POINT }, t);
   const items: Item[] = [];
   items.push({ kind: 'outline', ink: 'cyan', weight: 1, role: 'window', paths: [ballInWindow(fr, S.halfH, 16)] });
-  if (im.second > 0) {
+  if (im.second > 0 && (style === 'dots' || style === 'chords')) {
     const e = errorForm(fr, im.T, im.T2, undefined, TINT);
     if (e) items.push(e);
   }
   if (t >= 0.9 && p.TP) items.push(exactOutline(fr, p.TP, S.halfH));
-  items.push(...rowsTwice(fr, im.T, im.T2, 2, style, S.halfH, im.second, { dot: 0.7, dotPink: 0.7, hair: 0.35 }));
+  items.push(...rowsTwice(fr, im.T, im.T2, 2, style, S.halfH, im.second, SIZES_SMALL[style]));
   items.push({ kind: 'outline', ink: 'ink', weight: 0.9, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: 0.7, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   return { width: S.width, height: S.height, items, alt: `δ = ${fmt(delta, 3)}, η = ${fmt(p.eta, 4)}, heights ×${K}` };

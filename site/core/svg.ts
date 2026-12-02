@@ -58,7 +58,7 @@ export function itemMarkup(it: Item): string {
       let d = pathData(it.paths);
       if (it.holes) for (const [x, y] of it.holes.centres) d += circleData(x, y, it.holes.r);
       if (!d) return '';
-      return `<path class="form ink-${it.ink}" d="${d}" fill-rule="evenodd" style="fill:${inkVar(it.ink)};fill-opacity:${coverageCss(it.coverage)};mix-blend-mode:multiply"/>`;
+      return `<path class="form ink-${it.ink}" d="${d}" fill-rule="${it.fillRule ?? 'evenodd'}" style="fill:${inkVar(it.ink)};fill-opacity:${coverageCss(it.coverage)};mix-blend-mode:multiply"/>`;
     }
     case 'outline': {
       const d = pathData(it.paths);
