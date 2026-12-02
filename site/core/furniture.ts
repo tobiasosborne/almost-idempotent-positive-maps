@@ -4,25 +4,69 @@
  */
 import type { DisplayList, Form, SubPath } from './display.ts';
 import { inksUsed } from './display.ts';
-import { REG_ARM } from './svg.ts';
+import { REG_ARM, REG_SCALE } from './svg.ts';
 
 /** Size of the box that holds one registration cross (equal to the token --reg-size, tested). */
 export const REG_BOX = 2 * (REG_ARM + 7);
 
+/** Sheet units per unit of η in the offset of the pink registration cross (the token --reg-scale). */
+export const REG_PX_PER_ETA = REG_SCALE;
+
+/** Distance of a corner cross's centre from the sheet's edges, in sheet units (page.css places it). */
+export const REG_INSET = 8;
+
 /**
- * A registration cross printed twice, centred in its box: in ink, and again in pink offset on the
- * diagonal by η × REG_SCALE sheet units (the token --reg-scale). Registered exactly when η = 0.
- * There is no cap: the transpose (η = 2) puts its second impression 280 units away, far out of
- * register, which is the truth. With η = null (a sheet with nothing yet to measure) only the ink
+ * A registration cross printed twice, centred in its box: in ink, and again in pink offset by
+ * η × REG_SCALE sheet units (the token --reg-scale). Registered exactly when η = 0. The offset runs
+ * along `dir` (default the diagonal); `max` stops the pink impression at that distance, for a cross
+ * that must stay inside a margin. With η = null (a sheet with nothing yet to measure) only the ink
  * impression is printed.
  */
-export function regCrossFigure(eta: number | null): DisplayList {
+export function regCrossFigure(eta: number | null, opts: { dir?: [number, number]; max?: number } = {}): DisplayList {
   const c = REG_BOX / 2;
   return {
     width: REG_BOX, height: REG_BOX,
-    items: [{ kind: 'regcross', x: c, y: c, eta }],
+    items: [{ kind: 'regcross', x: c, y: c, eta, ...opts }],
     alt: `registration cross, second impression offset by η = ${eta}`,
   };
+}
+
+export type Corner = 'tl' | 'tr' | 'bl' | 'br';
+
+/**
+ * The four corner crosses of a sheet `width` units wide. As on a press whose pink plate has slipped,
+ * every pink impression is shifted by the same vector: η × REG_SCALE to the right, the same factor on
+ * every sheet. It runs along the sheet's top or bottom margin, a band that holds nothing else, so it
+ * never lands on content. The left pinks stay on the sheet up to the right-hand crosses (`max`;
+ * `clamped` beyond, which for a sheet 390 units wide is η > 2.4); the right pinks leave the sheet at
+ * its edge, where page.css trims them.
+ */
+export function cornerCrosses(eta: number | null, width: number): { corner: Corner; list: DisplayList }[] & { clamped: boolean } {
+  const max = Math.max(0, width - 2 * (REG_INSET + REG_BOX / 2));
+  const out = (['tl', 'tr', 'bl', 'br'] as Corner[]).map((corner) => ({
+    corner,
+    list: regCrossFigure(eta, { dir: [1, 0], max }),
+  })) as { corner: Corner; list: DisplayList }[] & { clamped: boolean };
+  out.clamped = eta !== null && eta * REG_SCALE > max;
+  return out;
+}
+
+/** The number in the registration label: four decimals, or two significant digits below 10⁻³. */
+export function regNumber(eta: number): string {
+  if (eta === 0) return '0';
+  return Math.abs(eta) >= 1e-3 ? eta.toFixed(4) : eta.toExponential(1).replace(/e([+-]?)(\d+)/, (_, s, e) => `·10${s === '-' ? '⁻' : ''}${[...e].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')}`).replace(/^(-?[\d.]+)·/, '$1·');
+}
+
+/**
+ * The one label beside the top-left pair: what the offset between the ink and the pink cross is.
+ * `symbol` names the sheet's quantity (η by default); `value` replaces the printed number when the
+ * sheet holds it in a form a double cannot (a number like 10⁻¹¹⁰⁸).
+ */
+export function regLabel(eta: number | null, symbol = 'η', value?: string, clamped = false): string {
+  if (eta === null) return '';
+  const v = value ?? regNumber(eta);
+  if (eta === 0 && value === undefined) return `in register: ${symbol} = 0, exact`;
+  return `pink offset = ${symbol} × ${REG_SCALE} px; ${symbol} = ${v}` + (clamped ? ' (pink stopped at the far corner)' : '');
 }
 
 /** The entries the colour bar can carry: the five inks, and the one overprint that means something. */

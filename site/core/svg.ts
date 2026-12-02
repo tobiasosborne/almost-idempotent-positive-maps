@@ -46,8 +46,8 @@ function circleData(x: number, y: number, r: number): string {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function crossMarkup(stroke: string, dx: number): string {
-  return `<g transform="translate(${f(dx)} ${f(dx)})" style="stroke:${stroke};mix-blend-mode:multiply" fill="none" stroke-width="0.8">` +
+function crossMarkup(stroke: string, dx: number, dy = dx): string {
+  return `<g transform="translate(${f(dx)} ${f(dy)})" style="stroke:${stroke};mix-blend-mode:multiply" fill="none" stroke-width="0.8">` +
     `<circle r="${REG_RING}"/><path d="M${-REG_ARM} 0H${REG_ARM}M0 ${-REG_ARM}V${REG_ARM}"/></g>`;
 }
 
@@ -76,7 +76,12 @@ export function itemMarkup(it: Item): string {
       return `<text class="${cls}" x="${f(it.x)}" y="${f(it.y)}" text-anchor="${it.anchor}" style="fill:${textVar(it.ink)}">${esc(it.text)}</text>`;
     }
     case 'regcross': {
-      const second = it.eta === null ? '' : crossMarkup('var(--pink)', (it.eta * REG_SCALE) / Math.SQRT2);
+      let second = '';
+      if (it.eta !== null) {
+        const d = Math.min(it.eta * REG_SCALE, it.max ?? Infinity);
+        const [ux, uy] = it.dir ?? [Math.SQRT1_2, Math.SQRT1_2];
+        second = crossMarkup('var(--pink)', d * ux, d * uy);
+      }
       return `<g class="regcross" transform="translate(${f(it.x)} ${f(it.y)})">${crossMarkup('var(--ink)', 0)}${second}</g>`;
     }
   }

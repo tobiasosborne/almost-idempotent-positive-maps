@@ -26,3 +26,19 @@ test('the key of section 1 carries pink over cyan only where the true-scale view
   const k1 = keyFor([ballFigure({ delta: 1, point: DEFAULT_POINT }), magnifiedFigure({ delta: 1, point: DEFAULT_POINT })]);
   assert.ok(!k1.has('pink-over-cyan'));
 });
+
+test('corner crosses: the whole pink plate shifts right along the margin by η × 140, stopped only at the far corner', async () => {
+  const { cornerCrosses, regLabel, REG_INSET } = await import('./furniture.ts');
+  const cs = cornerCrosses(0.0564, 1440);
+  const d = Math.round(0.0564 * 140 * 100) / 100;
+  assert.ok(toSvg(cs[0].list).includes(`translate(${d} 0)`)); // tl: to the right
+  assert.ok(toSvg(cs[1].list).includes(`translate(${d} 0)`)); // tr: the same shift
+  assert.ok(!cs.clamped);
+  const t = cornerCrosses(2, 390);
+  assert.ok(toSvg(t[0].list).includes('translate(280 0)') && !t.clamped);
+  const far = cornerCrosses(3, 390);
+  assert.ok(far.clamped && toSvg(far[0].list).includes(`translate(${390 - 2 * (REG_INSET + REG_BOX / 2)} 0)`));
+  assert.equal(regLabel(0), 'in register: η = 0, exact');
+  assert.equal(regLabel(0.0564), 'pink offset = η × 140 px; η = 0.0564');
+  assert.equal(regLabel(null), '');
+});
