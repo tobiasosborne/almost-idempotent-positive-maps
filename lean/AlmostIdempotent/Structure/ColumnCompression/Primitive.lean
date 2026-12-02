@@ -136,4 +136,16 @@ theorem ScalarBasis.extend_entry (B : ScalarBasis K k) (V : Entry l k → A) (a 
   simp [ScalarBasis.extend, LinearMap.sum_apply, ScalarBasis.functional,
     LinearMap.smulRight_apply, B.coord_entry, ite_smul]
 
+omit [FiniteDimensional ℝ A] in
+/-- Each pair residual compares the target doubled product to the linear extension
+evaluated on the exact doubled source product. -/
+theorem ScalarBasis.pair_eq (B : ScalarBasis K k) (V : Entry l k → A) (a b : Entry l k) :
+    pairError m V a b = (2 : ℝ) • m (V a) (V b) -
+      B.extend V ((2 : ℝ) • (B.entry a * B.entry b)) := by
+  unfold pairError
+  congr 1
+  simp only [ScalarBasis.extend, LinearMap.sum_apply, LinearMap.smulRight_apply]
+  change _ = ∑ u, B.coord ((2 : ℝ) • (B.entry a * B.entry b)) u • V u
+  simp only [B.coord_double]
+
 end AlmostIdempotent.N2.ColumnCompression
