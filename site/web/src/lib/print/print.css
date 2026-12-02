@@ -302,7 +302,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
    13.9 pt in one maths face (Noto Sans Math), with air; a rail with where the result applies
    (yellow), its constant (the maths face, large) and the Lean theorem (green). */
 @font-face { font-family: "PE Math"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
-.pe-res { page: results; break-before: right; --m: "PE Math", "Commissioner", "NSMath", sans-serif; }
+.pe-res { page: results; break-before: right; hyphens: manual; --m: "PE Math", "Commissioner", "NSMath", sans-serif; } /* no automatic hyphens: a hyphen set at a line end is copied out as part of the word */
 .pe-res-page + .pe-res-page { break-before: page; }
 .pe-res .m, .pe-thm .disp { font-family: var(--m); font-feature-settings: normal; }
 .pe-res-title { font: var(--fw-title) 26px/1.15 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; margin: 26mm 0 6mm; }
