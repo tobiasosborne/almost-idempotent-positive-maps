@@ -78,18 +78,20 @@ export function errorForm(fr: Frame, T: Mat3, T2: Mat3, holes?: { px: number; py
 /**
  * The outline of the part of the ball inside a window of half-height `halfH` sheet units, in the
  * stretched frame: the arcs x = ±√(1 − z²) for |z| ≤ zw, joined by the window's top and bottom edges,
- * where zw = min(1, halfH/V). Sampled with n points per arc.
+ * where zw = min(1, halfH/V). Sampled with n + 1 points per arc, evenly in angle.
  */
-export function ballInWindow(fr: Frame, halfH: number, n = 24): SubPath {
+export function ballInWindow(fr: Frame, halfH: number, n = 48): SubPath {
   const zw = Math.min(1, halfH / fr.V);
+  const a = Math.asin(zw);
   const pts: Pt[] = [];
+  // sampled evenly in angle, so the arcs stay round near the poles when the window holds them
   for (let k = 0; k <= n; k++) {
-    const z = zw - (2 * zw * k) / n;
-    pts.push([fr.cx + fr.U * Math.sqrt(Math.max(0, 1 - z * z)), fr.cy - fr.V * z]);
+    const th = a - (2 * a * k) / n;
+    pts.push([fr.cx + fr.U * Math.cos(th), fr.cy - fr.V * Math.sin(th)]);
   }
   for (let k = 0; k <= n; k++) {
-    const z = -zw + (2 * zw * k) / n;
-    pts.push([fr.cx - fr.U * Math.sqrt(Math.max(0, 1 - z * z)), fr.cy - fr.V * z]);
+    const th = -a + (2 * a * k) / n;
+    pts.push([fr.cx - fr.U * Math.cos(th), fr.cy - fr.V * Math.sin(th)]);
   }
   return poly(pts, true);
 }

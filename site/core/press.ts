@@ -80,11 +80,17 @@ export function press(delta: number): Press {
 /**
  * The two values of δ where η = δ(1 − δ) equals the threshold 1/16: the theorem applies for δ at
  * most the first or at least the second. Solved from the closed form the engine proves
- * (`defectNormUnitalQubit` of diag(1, 1, δ) is δ(1 − δ)); the tests check it against the engine.
+ * (`defectNormUnitalQubit` of diag(1, 1, δ) is δ(1 − δ)), then moved by single rounding steps until
+ * the engine's own η is at most 1/16 there, so that these δ are inside the range in floating point
+ * too. The tests check both against the engine.
  */
 export function thresholdDeltas(): [number, number] {
   const s = Math.sqrt(1 - 4 * N1_THRESHOLD);
-  return [(1 - s) / 2, (1 + s) / 2];
+  let lo = (1 - s) / 2, hi = (1 + s) / 2;
+  const eta = (d: number) => defectNormUnitalQubit(workedExampleT(d));
+  for (let k = 0; k < 64 && eta(lo) > N1_THRESHOLD; k++) lo -= Number.EPSILON * lo;
+  for (let k = 0; k < 64 && eta(hi) > N1_THRESHOLD; k++) hi += Number.EPSILON * hi;
+  return [lo, hi];
 }
 
 /** The stretch factors the magnified views may use: 1, 2, 5, 10, 20, … */

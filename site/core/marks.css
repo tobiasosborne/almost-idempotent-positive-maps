@@ -1,0 +1,6 @@
+/* Text inside figures drawn by site/core/svg.ts. Colours and blending are set by the renderer
+   from the tokens; this file sets only the faces and sizes (in sheet units, i.e. CSS px at a
+   figure's nominal width). The page may enlarge them at narrow widths (GRAMMAR: ≥ 12 px). */
+svg .fig-label{font-family:var(--f-text);font-size:13px;font-variant-numeric:tabular-nums lining-nums}
+svg .fig-small{font-family:var(--f-text);font-size:14px;font-variant-numeric:tabular-nums lining-nums}
+svg .fig-num{font-family:var(--f-num)}

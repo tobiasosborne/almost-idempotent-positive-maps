@@ -1,0 +1,113 @@
+/* Page layout. Colours, faces and furniture come from site/design/tokens.css; marks from
+   site/core (svg.ts, marks.css). This file places things and sets the print stub. */
+
+/* Numbers inline in prose: the text face with tabular lining figures, a hair of tracking.
+   Cutive Mono is kept for the readout line, the δ value and the small-state labels. */
+.n{font-family:var(--f-text);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em;white-space:nowrap}
+.n.err{color:var(--pink-text)} .n.exact{color:var(--green-text)}
+
+main{display:block}
+.sheet{position:relative;max-width:1440px;margin:0 auto;padding:var(--sp-5) var(--sp-7) var(--sp-5);box-sizing:border-box}
+.sheet + .sheet{border-top:var(--hair) solid var(--rule)}
+
+/* registration crosses at the corners of the sheet */
+.reg{position:absolute;width:var(--reg-size);height:var(--reg-size);pointer-events:none}
+.reg svg{display:block;width:100%;height:100%;overflow:visible}
+.reg.tl{left:8px;top:8px} .reg.tr{right:8px;top:8px} .reg.bl{left:8px;bottom:8px} .reg.br{right:8px;bottom:8px}
+
+/* sheet 1 */
+.s1{display:grid;grid-template-columns:340px 1fr 1fr;column-gap:var(--sp-6);
+  grid-template-areas:"head head head" "text true mag" "text six six" "text cap cap" "prose prose prose" "foot foot foot";align-content:start}
+.s1 .head{grid-area:head} .s1 .text{grid-area:text} .s1 .true{grid-area:true} .s1 .mag{grid-area:mag}
+.s1 .caption{grid-area:cap} .s1 .six{grid-area:six} .s1 .prose{grid-area:prose} .s1 .foot{grid-area:foot}
+
+.s1 h1{margin:var(--sp-5) 0 var(--sp-3)}
+.claim{margin:0 0 var(--sp-4);max-width:30ch}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small)}
+.strip{margin-top:4px;cursor:ew-resize;touch-action:none}
+.strip svg{display:block;width:100%;height:auto;overflow:visible}
+.strip:focus-visible,.drag:focus-visible,.st:focus-visible,.presets button:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
+.scale{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);margin:2px 0 var(--sp-2)}
+.scale .y{background:var(--yellow);padding:0 4px}
+.presets{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-4);font-size:var(--fs-small)}
+.presets button{border:0;background:none;padding:2px 0;font:inherit;color:inherit;cursor:pointer;border-bottom:var(--hair) solid var(--rule)}
+.presets button[aria-pressed=true]{border-bottom:var(--hair-strong) solid var(--ink)}
+.read p{margin:0 0 var(--sp-2)}
+.read p:nth-child(n+4){font-size:var(--fs-small);line-height:1.45}
+
+.fig{margin:0;min-width:0}
+.fig figcaption{margin:var(--sp-4) 0 var(--sp-2)}
+.fig h3{margin:0 0 2px}
+.fig .cap{font-size:var(--fs-small);line-height:1.4;margin:0;min-height:2.8em}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.drag{cursor:crosshair;touch-action:none}
+.caption{font-size:var(--fs-small);line-height:1.45;max-width:78ch}
+.caption p{margin:var(--sp-4) 0 0}
+
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-3);align-items:end;margin-top:var(--sp-4)}
+.six .sixcap{grid-column:1/-1;font-size:var(--fs-small);margin:0}
+.st{border:0;background:none;padding:4px 2px;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative}
+.st svg{display:block;width:100%;height:auto;overflow:visible}
+.st .n6{font-family:var(--f-num);font-size:var(--fs-num-s);line-height:1.3;display:block;position:relative;isolation:isolate}
+.st .n6 i{position:absolute;left:-3px;right:20%;top:1.25em;height:1.3em;background:var(--yellow);mix-blend-mode:multiply;z-index:-1}
+.st[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:-5px;border-bottom:var(--hair-strong) solid var(--ink)}
+
+.prose{display:grid;grid-template-columns:340px 1fr;column-gap:var(--sp-6);margin-top:var(--sp-6);border-top:var(--hair) solid var(--rule);padding-top:var(--sp-3)}
+.prose p{margin:0 0 var(--sp-3)}
+.prose .small{font-size:var(--fs-small);line-height:1.45;color:var(--muted-text)}
+.prose .section{columns:2;column-gap:var(--sp-6)}
+.prose .section h2{column-span:all;margin:0 0 var(--sp-2)}
+.prose .lead{font-size:var(--fs-claim);line-height:1.45}
+.prose p{break-inside:avoid}
+
+.foot{margin-top:var(--sp-5)}
+.colourbar .entry{white-space:nowrap;display:inline-flex;align-items:baseline}
+.colourbar .entry > i{flex:none}
+.colourbar .sw-ink{--c:var(--ink)} .colourbar .sw-pink{--c:var(--pink)} .colourbar .sw-green{--c:var(--green)}
+.colourbar .sw-yellow{--c:var(--yellow)}
+.colourbar .sw-cyan{--c:var(--cyan);opacity:var(--a-cyan)}
+.colourbar .sw-over{position:relative;background:none}
+.colourbar .sw-over b{position:absolute;inset:0;mix-blend-mode:multiply}
+.colourbar .sw-over .c{background:var(--cyan);opacity:var(--a-cyan)}
+.colourbar .sw-over .p{background:var(--pink);opacity:var(--a-pink)}
+.colourbar .sw-reg{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-right:4px}
+.colourbar .sw-reg svg{width:100%;height:100%;overflow:visible}
+
+/* sheets 2 to 8: not designed yet */
+.empty{min-height:360px}
+.empty h2{margin:var(--sp-5) 0 0}
+
+@media (max-width:980px){
+  .sheet{padding:52px 16px 52px}
+  .s1{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "text" "true" "mag" "six" "cap" "prose" "foot"}
+  .six{grid-template-columns:repeat(3,1fr);row-gap:var(--sp-4)}
+  .fig svg .fig-label{font-size:16px}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2) var(--sp-3)}
+  .readout>div{border-left:0;padding:0}
+  .prose{grid-template-columns:minmax(0,1fr)}
+  .prose .section{columns:1}
+  .reg.tl,.reg.bl{left:0} .reg.tr,.reg.br{right:0} .reg.tl,.reg.tr{top:0} .reg.bl,.reg.br{bottom:0}
+  .colourbar .entry{white-space:normal}
+  .colourbar{display:grid;gap:var(--sp-1)}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+
+/* print stub (no Paged.js yet): the controls give way to the six states as small multiples */
+@page{size:189mm 246mm;margin:10mm}
+@media print{
+  .sheet{break-before:page;padding:0 0 var(--sp-4);max-width:none}
+  .sheet:first-child{break-before:auto}
+  .sheet + .sheet{border-top:0}
+  .reg{display:none}
+  .s1{grid-template-columns:1fr 1fr;grid-template-areas:"head head" "text text" "six six" "true mag" "cap cap" "prose prose" "foot foot";column-gap:var(--sp-4)}
+  .control,.presets,.drag:focus-visible{outline:none}
+  .control{display:none}
+  .read p:last-child{display:none}
+  .six{grid-template-columns:repeat(6,1fr)}
+  .six .sixcap{font-size:11px}
+  .st[aria-pressed=true]::after{display:none}
+  .fig .cap{min-height:0}
+  .prose .section{columns:2}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

@@ -59,6 +59,7 @@ test('threshold deltas give η = 1/16 exactly, by the engine', () => {
   const [lo, hi] = thresholdDeltas();
   close(defectNormUnitalQubit(workedExampleT(lo)), N1_THRESHOLD, 1e-15);
   close(defectNormUnitalQubit(workedExampleT(hi)), N1_THRESHOLD, 1e-15);
+  assert.ok(press(lo).inside && press(hi).inside, 'the threshold states are inside the range');
   assert.ok(press(lo - 1e-6).inside && !press(lo + 1e-6).inside && press(hi + 1e-6).inside);
 });
 

@@ -76,8 +76,8 @@ export function itemMarkup(it: Item): string {
       return `<text class="${cls}" x="${f(it.x)}" y="${f(it.y)}" text-anchor="${it.anchor}" style="fill:${textVar(it.ink)}">${esc(it.text)}</text>`;
     }
     case 'regcross': {
-      const dx = (it.eta * REG_SCALE) / Math.SQRT2;
-      return `<g class="regcross" transform="translate(${f(it.x)} ${f(it.y)})">${crossMarkup('var(--ink)', 0)}${crossMarkup('var(--pink)', dx)}</g>`;
+      const second = it.eta === null ? '' : crossMarkup('var(--pink)', (it.eta * REG_SCALE) / Math.SQRT2);
+      return `<g class="regcross" transform="translate(${f(it.x)} ${f(it.y)})">${crossMarkup('var(--ink)', 0)}${second}</g>`;
     }
   }
 }

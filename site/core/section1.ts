@@ -84,6 +84,11 @@ export const BALL_BOX = { width: 420, height: 400, cx: 210, cy: 200, R: 180 };
 /** Geometry of the magnified view: U sheet units per Bloch unit across, window half-height in units. */
 export const MAG_BOX = { width: 420, height: 400, cx: 210, cy: 196, U: 180, halfH: 170 };
 
+/** The magnified view's box at stretch K: at K = 1 the window holds the whole ball. */
+export function magBox(K: number): typeof MAG_BOX {
+  return K === 1 ? { ...MAG_BOX, halfH: MAG_BOX.U } : MAG_BOX;
+}
+
 /** The hole pitch of the error band in the magnified view and the six states: 0.1 Bloch units. */
 export const HOLE_STEP = 0.1;
 
@@ -110,7 +115,7 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
   });
   // the window of the magnified view, as the part of the ball inside it, at true scale
   const winFr: Frame = { cx: B.cx, cy: B.cy, U: B.R, V: B.R };
-  const zw = MAG_BOX.halfH / (MAG_BOX.U * K);
+  const zw = magBox(K).halfH / (MAG_BOX.U * K);
   if (K > 1) items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(winFr, zw * B.R)] });
   if (im.second > 0) {
     const e = errorForm(fr, im.T, im.T2);
@@ -130,7 +135,9 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
   items.push(label(B.cx - B.R * 0.72, B.cy - B.R * 0.78, words.ball));
   if (showLate && p.TP) {
     const flat = p.TP[2][2] === 0;
-    items.push(label(B.cx - B.R, B.cy - 10, flat ? words.pDisc : words.pIdentity, 'green'));
+    // above the window's frame (or just above the disc when there is no frame), at the left edge
+    const yP = K > 1 ? B.cy - zw * B.R - 6 : B.cy - 10;
+    items.push(label(B.cx - B.R * 0.97, yP, flat ? words.pDisc : words.pIdentity, 'green'));
   }
   if (K > 1) items.push(label(B.cx + B.R, B.cy - zw * B.R - 6, words.window(K), 'muted', 'end'));
   const alt = `The ball from the side at true scale, δ = ${fmt(st.delta, 3)}: Φ presses it to height ${fmt(p.T[2][2], 3)}, twice to ${fmt(p.T2[2][2], 4)}.`;
@@ -153,8 +160,8 @@ export const MAG_WORDS = {
  * (pink), P (green), and the point itself (cyan) if it lies in the window.
  */
 export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): DisplayList {
-  const M = MAG_BOX;
   const K = st.stretch ?? chooseStretch(st.delta);
+  const M = magBox(K);
   const fr: Frame = { cx: M.cx, cy: M.cy, U: M.U, V: M.U * K };
   const p = press(st.delta);
   const im = impressions(st, t);
@@ -185,7 +192,7 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
   }
   const top = M.cy - M.halfH, bot = M.cy + M.halfH;
   items.push(label(M.cx - M.U, top - 8, words.once(fmt(p.T[2][2], 3))));
-  if (p.eta > 0) items.push(label(M.cx + M.U - 6, top + 20, words.bracket(fmt(p.eta, 4)), 'ink', 'end'));
+  if (p.eta > 0) items.push(label(M.cx + M.U, top - 8, words.bracket(fmt(p.eta, 4)), 'ink', 'end'));
   items.push(label(M.cx - M.U, bot + 22, words.twice(fmt(p.T2[2][2], 4)), 'pink'));
   if (p.TP) items.push(label(M.cx + M.U, bot + 22, words.exact(fmt(p.TP[2][2], 0)), 'green', 'end'));
   const alt = `The same view with heights stretched ${K} times: the pink band between once and twice is ${fmt(p.eta, 4)} high at the pole.`;
@@ -214,7 +221,7 @@ export function smallStateFigure(delta: number, K: number, t = 1): DisplayList {
   const p = press(delta);
   const im = impressions({ delta, point: DEFAULT_POINT }, t);
   const items: Item[] = [];
-  items.push({ kind: 'outline', ink: 'cyan', weight: 1, role: 'window', paths: [ballInWindow(fr, S.halfH, 12)] });
+  items.push({ kind: 'outline', ink: 'cyan', weight: 1, role: 'window', paths: [ballInWindow(fr, S.halfH, 16)] });
   const pitch = HOLE_STEP * S.U;
   if (im.second > 0) {
     const e = errorForm(fr, im.T, im.T2, { px: pitch, py: pitch, r: 0.24 * pitch });

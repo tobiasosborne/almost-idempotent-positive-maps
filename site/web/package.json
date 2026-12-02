@@ -1,0 +1,24 @@
+{
+	"name": "twice-is-almost-once",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Twice is almost once: the web page (and later the HTML source of the PDF and the film frames).",
+	"scripts": {
+		"slug": "node scripts/slug.ts",
+		"dev": "node scripts/slug.ts && svelte-kit sync && vite dev",
+		"build": "node scripts/slug.ts && svelte-kit sync && vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "4.0.1",
+		"@sveltejs/kit": "3.1.1",
+		"@sveltejs/vite-plugin-svelte": "7.3.1",
+		"svelte": "5.57.3",
+		"vite": "8.3.5"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	}
+}

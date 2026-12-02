@@ -83,9 +83,10 @@ export type Label = {
 
 /**
  * A registration cross, printed twice: in ink at (x, y), and again in pink offset on the diagonal by
- * eta × var(--reg-scale). With eta = 0 the two impressions register exactly.
+ * eta × REG_SCALE (the token --reg-scale). With eta = 0 the two impressions register exactly. With
+ * eta = null only the first impression is printed: the sheet shows nothing yet to measure.
  */
-export type RegCross = { kind: 'regcross'; x: number; y: number; eta: number };
+export type RegCross = { kind: 'regcross'; x: number; y: number; eta: number | null };
 
 export type Item = Form | Outline | Ring | Label | RegCross;
 
@@ -129,7 +130,7 @@ export function inksUsed(list: DisplayList): Ink[] {
   const add = (k: Ink) => { if (!out.includes(k)) out.push(k); };
   for (const it of list.items) {
     if (it.kind === 'form' || it.kind === 'outline' || it.kind === 'ring') add(it.ink);
-    else if (it.kind === 'regcross') { add('ink'); if (it.eta > 0) add('pink'); }
+    else if (it.kind === 'regcross') { add('ink'); if (it.eta !== null) add('pink'); }
   }
   return out;
 }

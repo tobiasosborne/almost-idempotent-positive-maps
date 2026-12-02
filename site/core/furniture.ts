@@ -13,14 +13,15 @@ export const REG_BOX = 2 * (REG_ARM + 7);
  * A registration cross printed twice, centred in its box: in ink, and again in pink offset on the
  * diagonal by η × REG_SCALE sheet units (the token --reg-scale). Registered exactly when η = 0.
  * For η far outside the theorem (the transpose has η = 2) the offset is capped at the box, so the
- * cross reads "badly off" without leaving its corner; `capped` says so.
+ * cross reads "badly off" without leaving its corner; `capped` says so. With η = null (a sheet with
+ * nothing yet to measure) only the ink impression is printed.
  */
-export function regCrossFigure(eta: number): DisplayList & { capped: boolean } {
+export function regCrossFigure(eta: number | null): DisplayList & { capped: boolean } {
   const c = REG_BOX / 2;
   const max = (REG_ARM * Math.SQRT2) / REG_SCALE;
-  const shown = Math.min(eta, max);
+  const shown = eta === null ? null : Math.min(eta, max);
   return {
-    width: REG_BOX, height: REG_BOX, capped: eta > max,
+    width: REG_BOX, height: REG_BOX, capped: eta !== null && eta > max,
     items: [{ kind: 'regcross', x: c, y: c, eta: shown }],
     alt: `registration cross, second impression offset by η = ${eta}`,
   };
