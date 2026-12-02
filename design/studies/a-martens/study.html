@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twice is almost once</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* page layout only; colours, type and furniture come from tokens.css */
+.sheet{position:relative;max-width:1440px;margin:0 auto;padding:var(--sp-5) var(--sp-7) var(--sp-4);
+  display:grid;grid-template-columns:340px 1fr 1fr;column-gap:var(--sp-6);
+  grid-template-areas:"head head head" "text true mag" "text six six" "foot foot foot"}
+.head{grid-area:head}
+.text{grid-area:text}
+.true{grid-area:true}
+.mag{grid-area:mag}
+.six{grid-area:six}
+.foot{grid-area:foot}
+h1{margin:var(--sp-5) 0 var(--sp-3)}
+.claim{margin:0 0 var(--sp-4);max-width:30ch}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small)}
+.strip{position:relative;height:46px;margin-top:4px}
+.strip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.strip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.strip input:focus-visible+svg{outline:1px dashed var(--ink);outline-offset:4px}
+.scale{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);margin:2px 0 var(--sp-4)}
+.scale .y{background:var(--yellow);padding:0 4px}
+.read p{margin:0 0 var(--sp-2)}
+.read p.small{font-size:var(--fs-small);line-height:1.45}
+.fig h4{margin:var(--sp-4) 0 2px}
+.fig .cap{font-size:var(--fs-small);line-height:1.4;margin:0 0 var(--sp-2);min-height:2.8em}
+.fig svg{display:block;width:100%;height:auto;touch-action:none;overflow:visible}
+#tv{cursor:crosshair}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-3);align-items:end;margin-top:var(--sp-3)}
+.six .sixcap{grid-column:1/-1;font-size:var(--fs-small);margin:0}
+.st{border:0;background:none;padding:4px 2px;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative}
+.st svg{display:block;width:100%;height:auto}
+.st .n{font-family:var(--f-num);font-size:var(--fs-num-s);line-height:1.3;display:block;position:relative;isolation:isolate}
+.st .n i{position:absolute;left:-3px;right:20%;top:1.25em;height:1.3em;background:var(--yellow);mix-blend-mode:multiply;z-index:-1}
+.st[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:-5px;border-bottom:var(--hair-strong) solid var(--ink)}
+svg text{font-family:var(--f-text);font-size:13px;fill:var(--ink)}
+@media (max-width:980px){
+  .sheet{grid-template-columns:1fr;grid-template-areas:"head" "text" "true" "mag" "six" "foot";padding:var(--sp-5) 16px var(--sp-4)}
+  .six{grid-template-columns:repeat(3,1fr);row-gap:var(--sp-4)}
+  svg text{font-size:16px}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2) var(--sp-3)}
+  .readout>div{border-left:0;padding:0}
+}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+
+  <header class="head">
+    <div class="sheethead"><span>Almost idempotent positive maps</span><span>proof sheet 1 of 8</span></div>
+    <dl class="readout" aria-live="polite">
+      <div><dt>δ</dt><dd id="r_d"></dd></div>
+      <div><dt>twice, δ²</dt><dd id="r_d2"></dd></div>
+      <div><dt>η = ‖Φ² − Φ‖ = δ(1 − δ)</dt><dd class="err" id="r_eta"></dd></div>
+      <div><dt>range of the theorem, η ≤ 1/16</dt><dd><span class="hl" id="r_hl"></span><span id="r_rng"></span></dd></div>
+      <div><dt>‖Φ − P‖ = δ, at most 4η</dt><dd id="r_p"></dd></div>
+      <div><dt>bound 485η</dt><dd id="r_b"></dd></div>
+      <div><dt>error on the disc</dt><dd class="exact">0</dd></div>
+    </dl>
+  </header>
+
+  <section class="text">
+    <h1 class="title"><span>Twice is</span> <span>almost</span> <span>once</span></h1>
+    <p class="claim">If doing a thing twice is almost the same as doing it once, it is close to a thing that is exactly the same twice.</p>
+    <div class="lab"><span>δ, how hard the ball is pressed</span><span class="num" id="dv"></span></div>
+    <div class="strip">
+      <input id="d" type="range" min="0" max="1" step="0.002" value="0.06" aria-label="δ, from 0 to 1">
+      <svg id="strip" viewBox="0 0 340 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <div class="scale"><span class="num">0</span><span class="y">yellow: η ≤ 1/16, the theorem applies</span><span class="num">1</span></div>
+    <div class="read">
+      <p id="w1"></p>
+      <p id="w2"></p>
+      <p class="small" id="w3"></p>
+    </div>
+  </section>
+
+  <section class="fig true">
+    <h4 class="label">the ball, from the side, to scale</h4>
+    <p class="cap">One qubit: a hermitian operator is a point (x, y, z) of the ball. Φ sends it to (x, y, δz). Drag to move a point.</p>
+    <svg id="tv" viewBox="0 0 420 400" role="img" aria-label="The ball and its images, to scale"></svg>
+  </section>
+
+  <section class="fig mag">
+    <h4 class="label" id="magT"></h4>
+    <p class="cap" id="magC"></p>
+    <svg id="mv" viewBox="0 0 420 400" role="img" aria-label="Magnified side view"></svg>
+  </section>
+
+  <section class="six" id="six" aria-label="Six values of δ">
+    <p class="sixcap">Six values of δ, from the side, all at heights ×5. Holes are 0.1 apart across and 0.02 apart in height. Press one to set δ.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="colourbar">
+      <span><i class="sw" style="--c:var(--ink)"></i>Φ, once; text</span>
+      <span><i class="sw" style="--c:var(--pink)"></i>Φ², twice; every error</span>
+      <span><i class="sw" style="--c:var(--green)"></i>P, exact</span>
+      <span><i class="sw sw-t" style="--c:var(--cyan)"></i>the ball, before the map</span>
+      <span><i class="sw sw-o"></i>pink over cyan: error, inside the ball</span>
+      <span><i class="sw" style="--c:var(--cyan);height:2px;vertical-align:3px"></i>cyan frame: a window inside the ball</span>
+      <span><i class="sw" style="--c:var(--yellow)"></i>where the theorem applies</span>
+    </div>
+    <div class="slug"><span>main f44e62a · propext, Classical.choice, Quot.sound · 2 Dec 2026</span><span>registration crosses: second impression offset by η</span></div>
+  </footer>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const css=getComputedStyle(document.documentElement), V_=n=>css.getPropertyValue(n).trim();
+const C={ink:V_('--ink'),pink:V_('--pink'),green:V_('--green'),cyan:V_('--cyan'),yellow:V_('--yellow'),paper:V_('--paper'),pinkT:V_('--pink-text'),greenT:V_('--green-text')};
+const A={cyan:+V_('--a-cyan'),pink:+V_('--a-pink')};
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const tx=(p,x,y,s,a={})=>{const e=el('text',{x,y,...a},p);e.textContent=s;return e;};
+const f=(x,n)=>x.toFixed(n);
+let delta=0.06, pt=[0.55,0,0.62];
+const lo=(1-Math.sqrt(.75))/2, hi=1-lo;           // η ≤ 1/16  ⇔  δ ≤ 0.067 or δ ≥ 0.933
+const ell=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`;
+const ring=(p,x,y,c,r)=>el('circle',{cx:x,cy:y,r,fill:'none',stroke:c,'stroke-width':r*.55,class:'m'},p);
+
+// the error band: inside once, outside twice, with holes on a fixed pitch (a ruler in the form)
+function band(p,cx,cy,U,K,d,pitch,hr){
+  const H1=U*K*d, H2=Math.max(U*K*d*d,.01);
+  let path=ell(cx,cy,U,H1)+ell(cx,cy,U,H2);
+  for(let i=-20;i<=20;i++){const x=i*pitch; if(Math.abs(x)>U-hr) continue;
+    for(let j=0;j<40;j++){const y=(j+.5)*pitch; for(const s of [1,-1]){
+      const yy=s*y, inOnce=(x/U)**2+((Math.abs(yy)+hr)/H1)**2<1, outTwice=(x/U)**2+((Math.abs(yy)-hr)/H2)**2>1 && Math.abs(yy)-hr>H2*Math.sqrt(Math.max(0,1-(x/U)**2));
+      if(inOnce&&outTwice) path+=`M${cx+x-hr} ${cy-yy}a${hr} ${hr} 0 1 0 ${2*hr} 0a${hr} ${hr} 0 1 0 ${-2*hr} 0Z`;}}}
+  el('path',{d:path,fill:C.pink,'fill-opacity':A.pink,'fill-rule':'evenodd',class:'m'},p);
+  el('path',{d:ell(cx,cy,U,H1),fill:'none',stroke:C.ink,'stroke-width':1.1,class:'m'},p);
+  el('path',{d:ell(cx,cy,U,H2),fill:'none',stroke:C.pink,'stroke-width':.9,class:'m'},p);
+}
+
+/* true scale: the ball is a flat cyan disc; once is the ink outline; the error is the pink band */
+const TV=document.getElementById('tv'), TX=210, TY=200, TR=180;
+function drawTrue(){
+  TV.innerHTML='';
+  el('circle',{cx:TX,cy:TY,r:TR,fill:C.cyan,'fill-opacity':A.cyan,class:'m'},TV);
+  band(TV,TX,TY,TR,1,delta,1e9,1);
+  el('path',{d:`M${TX-TR-24} ${TY}H${TX+TR+24}`,stroke:C.green,'stroke-width':1.4,class:'m'},TV);
+  const [x,z]=[pt[0],pt[2]];
+  el('path',{d:`M${TX+TR*x} ${TY-TR*z}V${TY-TR*delta*z}`,stroke:C.ink,'stroke-width':.6,'stroke-dasharray':'1.5 3'},TV);
+  ring(TV,TX+TR*x,TY-TR*z,C.cyan,7); ring(TV,TX+TR*x,TY,C.green,7.5);
+  ring(TV,TX+TR*x,TY-TR*delta*z,C.ink,5); ring(TV,TX+TR*x,TY-TR*delta*delta*z,C.pink,5);
+  tx(TV,TX+TR*x+13,TY-TR*z+5,'a point');
+  tx(TV,TX-TR-24,TY-12,'P: the disc',{style:'fill:'+C.greenT});
+  tx(TV,TX-TR+8,TY-TR+10,'the ball');
+}
+let drag=false;
+function pick(ev){const r=TV.getBoundingClientRect(),sx=(ev.clientX-r.left)*420/r.width,sy=(ev.clientY-r.top)*400/r.height;
+  let x=(sx-TX)/TR,z=(TY-sy)/TR;const n=Math.hypot(x,z);if(n>.985){x*=.985/n;z*=.985/n;}pt=[x,0,z];draw();}
+TV.addEventListener('pointerdown',e=>{drag=true;TV.setPointerCapture(e.pointerId);pick(e);});
+TV.addEventListener('pointermove',e=>{if(drag)pick(e);});
+TV.addEventListener('pointerup',()=>drag=false);
+
+/* magnified: heights ×K, widths true; the whole window lies inside the ball, so it is cyan */
+const MV=document.getElementById('mv'), MX=210, MY=196, MU=180;
+function drawMag(){
+  MV.innerHTML='';
+  let K=1; for(const k of [1,2,5,10,20,50,100,200,500]) if(k*Math.max(delta,1e-9)<=0.8) K=k;
+  const d2=delta*delta, eta=delta*(1-delta), V=MU*K;
+  document.getElementById('magT').textContent=`the same, heights ×${K}`;
+  document.getElementById('magC').textContent= K>1?`The frame lies wholly inside the ball. Heights stretched ${K} times, widths not. Holes in the pink are 0.1 apart across and ${f(.1/K,K>=20?3:2)} apart in height.`:`Drawn to scale. Holes in the pink are 0.1 apart.`;
+  el('rect',{x:MX-MU-12,y:MY-170,width:2*MU+24,height:340,fill:'none',stroke:C.cyan,'stroke-width':1.2},MV);
+  band(MV,MX,MY,MU,K,delta,MU*0.1,2.6);
+  el('path',{d:`M${MX-MU-12} ${MY}H${MX+MU+12}`,stroke:C.green,'stroke-width':1.6,class:'m'},MV);
+  const xs=MX+MU*pt[0];
+  ring(MV,xs,MY,C.green,7.5); ring(MV,xs,MY-V*delta*pt[2],C.ink,5); ring(MV,xs,MY-V*d2*pt[2],C.pink,5);
+  // the gap at the pole is exactly η
+  const yt=MY-V*delta, yb=MY-V*d2;
+  if(eta>0){
+    el('path',{d:`M${MX-8} ${yt}h16M${MX} ${yt}V${yb}M${MX-8} ${yb}h16`,stroke:C.ink,'stroke-width':1},MV);
+    tx(MV,MX+MU-4,MY-150,`bracket: gap at the pole = η = ${f(eta,4)}`,{'text-anchor':'end'});
+  }
+  tx(MV,MX-MU-12,MY-176,`once: height ${f(delta,3)}`);
+  tx(MV,MX-MU-12,MY+190,`twice: height ${f(d2,4)}`,{style:'fill:'+C.pinkT});
+  tx(MV,MX+MU+12,MY+190,'P: height 0, exact',{'text-anchor':'end',style:'fill:'+C.greenT});
+}
+
+/* six states */
+const SIX=document.getElementById('six'), SER=[0.02,0.04,0.06,lo,0.08,0.10];
+SER.forEach(v=>{
+  const b=document.createElement('button'); b.className='st'; b.dataset.v=v;
+  const s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','0 0 140 74');
+  el('rect',{x:.5,y:2.5,width:139,height:69,fill:'none',stroke:C.cyan,'stroke-width':1},s);
+  band(s,70,37,64,5,v,6.4,1.5);
+  el('path',{d:'M0 37H140',stroke:C.green,'stroke-width':1.1,class:'m'},s);
+  b.appendChild(s);
+  const eta=v*(1-v), inside=eta<=1/16+1e-12;
+  b.insertAdjacentHTML('beforeend',`<span class="n">δ ${f(v,3)}<br>${inside?'<i></i>':''}η ${f(eta,4)}</span>`);
+  b.addEventListener('click',()=>{delta=v;document.getElementById('d').value=v;draw();});
+  SIX.appendChild(b);
+});
+
+/* δ strip: perforated, yellow under it where the theorem applies */
+const ST=document.getElementById('strip');
+function drawStrip(){
+  ST.innerHTML=''; const X=v=>12+v*316;
+  el('rect',{x:0,y:4,width:X(lo),height:38,fill:C.yellow},ST);
+  el('rect',{x:X(hi),y:4,width:340-X(hi),height:38,fill:C.yellow},ST);
+  let d=`M${X(0)} 14H${X(1)}a9 9 0 0 1 0 18H${X(0)}a9 9 0 0 1 0-18Z`;
+  for(let i=0;i<=20;i++){const x=X(i/20);d+=`M${x-2.6} 23a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0Z`;}
+  el('path',{d,fill:C.ink,'fill-rule':'evenodd',class:'m'},ST);
+  el('circle',{cx:X(delta),cy:23,r:13,fill:C.paper,stroke:C.ink,'stroke-width':4.5},ST);
+  el('circle',{cx:X(delta),cy:23,r:3.2,fill:C.ink},ST);
+}
+
+/* registration crosses at the corners of the sheet: ink, then pink offset by η */
+function drawReg(eta){
+  document.querySelectorAll('.regmark').forEach(e=>e.remove());
+  const sh=document.getElementById('sheet'), w=sh.offsetWidth, h=sh.offsetHeight, off=eta*140*.7071;
+  const m=window.innerWidth<600?14:30;
+  [[m,m],[w-m,m],[m,h-m],[w-m,h-m]].forEach(([x,y])=>{
+    const s=document.createElementNS(NS,'svg'); s.setAttribute('class','regmark'); s.setAttribute('viewBox','-22 -22 44 44');
+    s.style.left=(x-22)+'px'; s.style.top=(y-22)+'px';
+    for(const [c,o] of [[C.ink,0],[C.pink,off]]){
+      const g=el('g',{transform:`translate(${o} ${o})`,stroke:c,class:'m'},s);
+      el('circle',{r:8},g); el('path',{d:'M-15 0H15M0-15V15'},g);
+    }
+    sh.appendChild(s);
+  });
+}
+
+function draw(){
+  const d2=delta*delta, eta=delta*(1-delta), inside=eta<=1/16+1e-12;
+  SIX.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-delta)<1e-9));
+  drawTrue(); drawMag(); drawStrip(); drawReg(eta);
+  document.getElementById('dv').textContent=f(delta,3);
+  document.getElementById('r_d').textContent=f(delta,3);
+  document.getElementById('r_d2').textContent=f(d2,4);
+  document.getElementById('r_eta').textContent=f(eta,4);
+  document.getElementById('r_rng').textContent=inside?'inside':'outside';
+  document.getElementById('r_hl').style.display=inside?'block':'none';
+  document.getElementById('r_p').textContent=`${f(delta,3)} ≤ ${f(4*eta,4)}`;
+  if(delta>4*eta) document.getElementById('r_p').textContent=`${f(delta,3)} > ${f(4*eta,4)}`;
+  document.getElementById('r_b').textContent=f(485*eta,2);
+  document.getElementById('w1').innerHTML=`Once, the ball is pressed to height <span class="num">${f(delta,3)}</span>. Twice, to <span class="num err">${f(d2,4)}</span>. Nothing moves sideways. The gap is η = δ(1 − δ) = <span class="num err">${f(eta,4)}</span>.`;
+  const w2=document.getElementById('w2'), w3=document.getElementById('w3');
+  if(eta<1e-12){w2.innerHTML=`The two impressions register exactly: at δ = ${delta<.5?0:1}, Φ is itself idempotent.`;w3.innerHTML='';}
+  else if(inside){
+    w2.innerHTML=`η is at most 1/16, so the first theorem applies. It gives an exact idempotent P within 4η of Φ. Here P presses the ball onto the <span class="exact">disc</span>, at distance δ.`;
+    w3.innerHTML=`It also says: on the operators Φ almost fixes, the product P(a∘b) obeys the Jordan-algebra rules up to 485η. Here that is ${f(485*eta,2)} and says nothing. The disc, the span of 1, X, Y, is closed under a∘b, so the true error is 0. The bound bites only when η is far below 1/485.`;
+  } else {w2.innerHTML=`η is more than 1/16, so the first theorem says nothing here. P is still exact, but nothing promises it.`;w3.innerHTML='';}
+}
+document.getElementById('d').addEventListener('input',e=>{delta=+e.target.value;draw();});
+addEventListener('resize',()=>drawReg(delta*(1-delta)));
+document.fonts.ready.then(draw); draw();
+</script>
+</body>
+</html>

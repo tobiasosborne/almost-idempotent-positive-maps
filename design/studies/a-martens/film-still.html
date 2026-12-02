@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Twice is almost once, film still</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+html,body{width:1920px;height:1080px;overflow:hidden}
+svg{display:block}
+text{font-family:var(--f-text);fill:var(--ink)}
+</style>
+</head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const NS='http://www.w3.org/2000/svg', S=document.getElementById('s');
+const css=getComputedStyle(document.documentElement), V_=n=>css.getPropertyValue(n).trim();
+const C={ink:V_('--ink'),pink:V_('--pink'),green:V_('--green'),cyan:V_('--cyan'),yellow:V_('--yellow'),pinkT:V_('--pink-text'),greenT:V_('--green-text'),rule:V_('--rule'),muted:V_('--muted-text')};
+const el=(t,a,p=S)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const tx=(x,y,s,a={})=>{const e=el('text',{x,y,...a});e.textContent=s;return e;};
+const delta=0.06, d2=delta*delta, eta=delta*(1-delta);
+const ell=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`;
+
+// sheet header and readout line
+tx(110,92,'Almost idempotent positive maps',{'font-size':20,'letter-spacing':'.6'});
+tx(1810,92,'proof sheet 1 of 8',{'font-size':20,'text-anchor':'end'});
+el('path',{d:'M110 106H1810',stroke:C.ink,'stroke-width':1});
+const R=[['δ','0.060'],['twice, δ²','0.0036'],['η = ‖Φ² − Φ‖','0.0564'],['range, η ≤ 1/16','inside'],['‖Φ − P‖ ≤ 4η','0.060 ≤ 0.2256'],['error on the disc','0']];
+let x=110;
+R.forEach(([h,v],i)=>{
+  if(i) el('path',{d:`M${x-22} 128V196`,stroke:C.rule,'stroke-width':1});
+  tx(x,150,h,{'font-size':18,'font-weight':600});
+  if(i===3) el('rect',{x:x-6,y:162,width:122,height:38,fill:C.yellow,class:'m'});
+  tx(x,190,v,{'font-size':28,style:'font-family:"Cutive Mono",monospace;'+(i===2?'fill:'+C.pinkT:i===5?'fill:'+C.greenT:'')});
+  x+=[200,210,290,250,370,0][i];
+});
+el('path',{d:'M110 222H1810',stroke:C.rule,'stroke-width':1});
+
+// title
+['TWICE IS','ALMOST','ONCE'].forEach((w,i)=>tx(110,350+i*88,w,{'font-size':78,'font-weight':560,'letter-spacing':'10',style:'font-family:Jost'}));
+tx(110,596,'at right: heights ×5',{'font-size':19,style:'fill:'+C.muted});
+tx(110,622,'holes 0.1 apart across, 0.02 in height',{'font-size':19,style:'fill:'+C.muted});
+// the same ball to scale: a flat cyan disc, once as the ink outline, the error band pink over cyan
+{const cx=330,cy=778,r=100;
+ tx(110,662,'below: the same ball, to scale',{'font-size':19,style:'fill:'+C.muted});
+ el('circle',{cx,cy,r,fill:C.cyan,'fill-opacity':.34,class:'m'});
+ el('path',{d:ell(cx,cy,r,r*delta)+ell(cx,cy,r,Math.max(r*d2,.01)),fill:C.pink,'fill-opacity':.72,'fill-rule':'evenodd',class:'m'});
+ el('path',{d:ell(cx,cy,r,r*delta),fill:'none',stroke:C.ink,'stroke-width':1.4,class:'m'});
+ el('path',{d:`M${cx-r-20} ${cy}H${cx+r+20}`,stroke:C.green,'stroke-width':2,class:'m'});}
+
+// the band at heights ×5, as one large perforated form
+const BX=1210, BY=560, U=560, K=5, V=U*K, H1=V*delta, H2=V*d2, p=U*0.1, hr=4;
+el('rect',{x:BX-U-16,y:BY-250,width:2*U+32,height:500,fill:'none',stroke:C.cyan,'stroke-width':2});
+let d=ell(BX,BY,U,H1)+ell(BX,BY,U,H2);
+for(let i=-10;i<=10;i++){const xx=i*p; if(Math.abs(xx)>U-hr) continue;
+  for(let j=0;j<40;j++){const y=(j+.5)*p; for(const sg of [1,-1]){
+    const inOnce=(xx/U)**2+((y+hr)/H1)**2<1, outTwice=y-hr>H2*Math.sqrt(Math.max(0,1-(xx/U)**2));
+    if(inOnce&&outTwice) d+=`M${BX+xx-hr} ${BY-sg*y}a${hr} ${hr} 0 1 0 ${2*hr} 0a${hr} ${hr} 0 1 0 ${-2*hr} 0Z`;}}}
+el('path',{d,fill:C.pink,'fill-opacity':.72,'fill-rule':'evenodd',class:'m'});
+el('path',{d:ell(BX,BY,U,H1),fill:'none',stroke:C.ink,'stroke-width':2,class:'m'});
+el('path',{d:ell(BX,BY,U,H2),fill:'none',stroke:C.pink,'stroke-width':1.6,class:'m'});
+el('path',{d:`M${BX-U-16} ${BY}H${BX+U+16}`,stroke:C.green,'stroke-width':3,class:'m'});
+const yt=BY-H1, yb=BY-H2;
+el('path',{d:`M${BX-14} ${yt}h28M${BX} ${yt}V${yb}M${BX-14} ${yb}h28`,stroke:C.ink,'stroke-width':1.8});
+tx(BX-U-16,BY-262,'once: height 0.060',{'font-size':22});
+tx(BX+U+16,BY-262,'bracket: gap at the pole = η = 0.0564',{'font-size':22,'text-anchor':'end'});
+tx(BX-U-16,BY+284,'twice: height 0.0036',{'font-size':22,style:'fill:'+C.pinkT});
+tx(BX+U+16,BY+284,'P: height 0, exact',{'font-size':22,'text-anchor':'end',style:'fill:'+C.greenT});
+
+// colour bar and slug line
+el('path',{d:'M110 900H1810',stroke:C.ink,'stroke-width':1});
+[[C.ink,'Φ, once',1],[C.pink,'Φ², twice; every error',1],[C.green,'P, exact',1],[C.cyan,'the ball',.34],['#ab6a8c','pink over cyan: error inside the ball',1],[C.cyan,'cyan frame: inside the ball',0],[C.yellow,'the theorem applies',1]].forEach(([c,t,o],i)=>{
+  const xx=110+[0,150,420,570,730,1130,1420][i];
+  if(o) el('rect',{x:xx,y:918,width:34,height:16,fill:c,'fill-opacity':o,class:'m'}); else el('path',{d:`M${xx} 926h34`,stroke:c,'stroke-width':2});
+  tx(xx+44,932,t,{'font-size':19});
+});
+tx(110,968,'main f44e62a · propext, Classical.choice, Quot.sound · 2 Dec 2026',{'font-size':16,style:'fill:'+C.muted,'letter-spacing':'.5'});
+
+// registration crosses at the sheet's corners: ink, then pink offset by η
+const off=eta*300*.7071;
+[[54,54],[1866,54],[54,1026],[1866,1026]].forEach(([cx,cy])=>{
+  for(const [c,o] of [[C.ink,0],[C.pink,off]]){
+    const g=el('g',{transform:`translate(${cx+o} ${cy+o})`,stroke:c,'stroke-width':1.4,fill:'none',class:'m'});
+    el('circle',{r:16},g); el('path',{d:'M-30 0H30M0-30V30'},g);
+  }
+});
+</script>
+</body>
+</html>
