@@ -67,7 +67,8 @@ theorem endpoint_commutator_le (D : J →ₗ[ℝ] SA E) (T : SA E →ₗ[ℝ] J)
     change |tr (a.val * (D z).val) - g z (T (D z))| ≤ _ at hb
     rw [hinv, show g z z = t z from endpointFunctional_symmetry f hz] at hb
     have hn₂ : ‖D z‖ ≤ 2 := (forward z hn).trans (by linarith [hδ₁])
-    linarith [(abs_le.mp hb).1, mul_le_mul_of_nonneg_left hn₂ (mul_nonneg ht (by positivity : 0 ≤ 2 * r))]
+    linarith [(abs_le.mp hb).1,
+      mul_le_mul_of_nonneg_left hn₂ (mul_nonneg ht (by positivity : 0 ≤ 2 * r))]
   obtain ⟨a, ha, hac, hav⟩ := endpoint y hy hy₁
   obtain ⟨m, hm, hmc, hmv⟩ := endpoint (-y) (by simpa using hy) (by simpa using hy₁)
   have ht : t y + t (-y) = 1 := (endpointFunctional_add_neg f y 1).trans hunit
