@@ -5,7 +5,7 @@ happens on screen. The pipeline follows the Bennett CQ-1 film: Remotion, a beat 
 that are pure functions of their frame, a score walked from the timeline, and numpy synthesis. The
 look is this project's own: a press making impressions on a proof sheet (`site/design/GRAMMAR.md`).
 
-Status: **session 2, cut 5**: shots 1–3 on the page's dot-row ball, with no magnified view (2 Dec 2026). Every shot carries the page's own figure, played by that figure's
+Status: **session 2, cut 6** (2 Dec 2026): the page's slug and axiom order word for word, the plate's rows named in words with the spin factors on it, the third theorem's constant as the page words it, the proof map's lemma labels dropped, and the sound reworked for small speakers. Every shot carries the page's own figure, played by that figure's
 build-up parameter t on the beat grid. The ball is the 3D ball (`site/core/ball3d.ts`), drawn by
 the page's three.js renderer.
 
@@ -40,10 +40,10 @@ the page's three.js renderer.
 - `tools/sound.py` synthesises the sound. `tools/master.sh` masters it.
 - `tools/render.sh` renders in pieces and muxes. `tools/stills.mjs` renders single frames.
 - `stills/`:
-  - `contact-sheet.png`: 40 frames of cut 4.
+  - `contact-sheet.png`: 40 frames of cut 6.
   - `poster.png`: frame 1500.
   - `frame-*.png`: frames at full size (`twice-side`, `delta-moves`, `measured`, `closing`,
-    `exact-above`, `jordan`, `ruler`, `one-short`).
+    `exact-above`, `jordan`, `plate`, `ruler`, `one-short`, `lean`, `end`).
 
 ## How to regenerate
 
@@ -70,13 +70,13 @@ impression lands in ink on a beat, and its second impression lands a beat later.
 | 4 | 0:21–0:26 | 10 | The title in Jost at 150 px. Its pink hairline second impression lands on beat 3, offset by the example's η. | film.md; η from the engine. |
 | 5 | 0:26–0:32 | 12 | Sheet 3 with a = X, b = Y: the 2 × 2 matrix figure at full height. On beat 1 ab lands in near-black, one square per entry. Over beats 3–6 the pink impression slides from ab to ba, each intermediate print a true matrix. On beat 7 the green lands where the two agree. `XY = iZ` / `leaves the disc`. | `section3.ts` `matrixFigure`, `PRESET_XY`. ab = iZ = diag(i, −i), and iZ is outside span{1, X, Y}. |
 | 6 | 0:32–0:38 | 12 | The same with the general pair. The green, where ab and ba overlap, is centred on a∘b. `a∘b =` / `(ab + ba)/2`, with a green second impression dead on. | `section3.ts` `matrixFigure`, `PRESET_GENERAL`; ab = a∘b + ½[a, b] and ba = a∘b − ½[a, b]; dictionary.tex, "Jordan product". |
-| 7 | 0:38–0:45 | 14 | Sheet 4, the plate: ℝ, ℂ and ℍ for n ≤ 4, then 𝕆₃ large. One green stroke per real dimension, counted member by member; the 27 of the exceptional algebra come last and slower. `ℝ ℂ ℍ 𝕆` / `spin factors · one exceptional, 27-dimensional`. | `section4.ts` (tested); dictionary.tex, "Finite-dimensional JB-algebras" (HOS §2.9). The plate shows no spin factors; the words name them. |
-| 8 | 0:45–0:53 | 16 | Poster frame. `485` at 590 px in the text face, with tabular figures. Its `η` turns pink a beat later. The two lines follow, with yellow under `η ≤ 1/16`. | Theorem `n1` (`n1Const` = 485, `n1Threshold` = 1/16); engine `N1_CONST`, `N1_THRESHOLD`. **No number is substituted for η**: at the example's η it would read 27.35, which says nothing. This is the first theorem's bound, not the third's error. |
-| 9 | 0:53–1:02 | 18 | Sheet 6, the ruler of 1,111 decades. It is laid row by row over beats 1–12 while the camera pulls back from ×3.4, close on 485, to the whole ruler. Yellow marks where the theorems apply. Then `Φ ≈ ΔΥ`, the upper bound on one line and the lower bound on the next. | `section6.ts` (tested); constants from engine `constants.ts`. Upper bound: `n3` (`n3Threshold` = 10⁻¹¹⁰⁸, `n3Const` = 5.96·10⁸² ≤ 6·10⁸²). Lower bound: `n3_lower_bound_abstract` (`n3LowerConst` = 8). `prep.ts` checks all three numbers. **The page's reader ring and pink bounds (t ≥ 0.9) are not printed**: they would put the worked example's η into the bounds. |
+| 7 | 0:38–0:45 | 14 | Sheet 4, the plate: rows named in words as the page names them (`real numbers`, `complex numbers`, `quaternions`, then `spin factors`), n ≤ 4 and m = 2…9, and the octonion member large, labelled `octonions · the exceptional one`. One green stroke per real dimension, counted member by member; the 27 of the exceptional algebra come last and slower. Second line: `spin factors · one exceptional, 27-dimensional`. | `section4.ts` (tested); row names from the labels of `04-targets.md` (`rowR`, `rowC`, `rowH`, `rowO`, `rowSpin`, `exceptional`) via `prep.ts`; dictionary.tex, "Finite-dimensional JB-algebras" (HOS §2.9). **Follows the page over film.md**: film.md's line `ℝ  ℂ  ℍ  𝕆` is not printed, and the spin factors the words name are now on the plate. |
+| 8 | 0:45–0:53 | 16 | Poster frame. `485` at 590 px in the text face, with tabular figures. Its `η` turns pink a beat later. The two lines follow, with yellow under `η ≤ 1/16`. | Theorem `n1` (`n1Const` = 485, `n1Threshold` = 1/16); engine `N1_CONST`, `N1_THRESHOLD`. **No number is substituted for η**: at the example's η it would read 27.35, which says nothing. This is the first theorem's bound, not the third's error. "In any dimension" is true: `06-theorems.md` says no constant depends on the dimension of H. |
+| 9 | 0:53–1:02 | 18 | Sheet 6, the ruler of 1,111 decades. It is laid row by row over beats 1–12 while the camera pulls back from ×3.4, close on 485, to the whole ruler. Yellow marks where the theorems apply. Then `Φ ≈ ΔΥ`, the upper bound on one line (`≤ Cη, C ≈ 6·10⁸²`, as the page words it) and the lower bound on the next. | `section6.ts` (tested); constants from engine `constants.ts`. Upper bound: `n3` (`n3Threshold` = 10⁻¹¹⁰⁸, `n3Const` = 5.96·10⁸² ≈ 6·10⁸²). **Follows the page over film.md**: film.md's `≤ 6·10⁸² η` could be read as a bound with a different constant; the wording is taken from `06-theorems.md` by `prep.ts`. Lower bound: `n3_lower_bound_abstract` (`n3LowerConst` = 8). `prep.ts` checks all three numbers. **The page's reader ring and pink bounds (t ≥ 0.9) are not printed**: they would put the worked example's η into the bounds. |
 | 10 | 1:02–1:10 | 16 | Sheet 7, the spin family for n = 15, 31 and 63. Each strip is printed in ink, then as a pink outline offset by the exact defect, against a fixed green edge at 1/3. The crosses step 0.0622 → 0.0312 → 0.0156 as each row's pink lands, and never register. `η → 0` / `no exact positive unital idempotent within 1/3` (green). | `section7.ts`, `site/data/spin-family.json` (engine). The pink offset is the defect on hermitian inputs, (n − 1)/n², from `spinFamilyDefectSa`. **The crosses use that same value, as the page's pink does**; the full defect is slightly larger (`defectFull` in the JSON). The 1/3: `side_spin`. |
-| 11 | 1:10–1:17 | 14 | Sheet 8, the proof map with its lemma names. While the ink is laid, the camera is close (the map's full width) and travels down the bands. As the green Lean impression lands, it pulls back to the whole map, top right. The crosses slide from the n = 63 offset into register. `checked by Lean 4` (green, with a green second impression) / `axioms: …`; the slug at 34 px. | `section8.ts` (`proofmap.json`, `lean-excerpts.json`). `#print axioms` and the slug come from `lean/STATUS.md` and git via `prep.ts`. No optimality claim, no counts. |
+| 11 | 1:10–1:17 | 14 | Sheet 8, the proof map. Its lemma labels (12 px on the sheet) are dropped; the names of the eight theorems are set over it at 26 px. While the ink is laid, the camera is close (the map's full width) and travels down the bands. As the green Lean impression lands, it pulls back to the whole map, top right. The crosses slide from the n = 63 offset into register. `checked by Lean 4` (green, with a green second impression) / `axioms: …`; the slug at 34 px. | `section8.ts` (`proofmap.json`, `lean-excerpts.json`). `#print axioms` and the slug come from `lean/STATUS.md` and git via `prep.ts`. **The axioms are in the order of `lean/STATUS.md`** (`prep.ts` checks they are the same set as film.md's); the slug is the page's `Slug.svelte` wording, word for word. No optimality claim, no counts. |
 | 12 | 1:17–1:23 | 12 | Authorship, at the size of every other line (72 px). | Summary, "How sure we are". |
-| 13 | 1:23–1:30 | 14 | The title printed twice again, the credit, the address and the slug. The sound fades over the last 2.5 s. | Kitaev, arXiv:2405.02434; README. |
+| 13 | 1:23–1:30 | 14 | The title printed twice again, the credit, the address and the slug. The sound fades over the last 2.5 s. | Kitaev, arXiv:2405.02434; README. **The tones beat again here, and that is right**: the title is printed twice with its pink offset by the example's η, and the crosses show that same η, out of register. The beating would be wrong if the crosses were in register at that moment; they are not. |
 
 ## The sound
 
@@ -124,11 +124,26 @@ result into three layers. **Only the first is data.**
    - Words landing are a soft sine bloom (120 → 70 Hz). A press coming to rest is a deeper bloom.
    - Strokes, ruler holes, key entries and cuts are silent.
    - Every event fades in (≥ 4 ms) and out. The mix has nothing above −75 dB beyond 4 kHz.
-- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Over cut 5 the chosen mix
-  measures −16.0 LUFS integrated, true peak −4.8 dBTP, loudness range 4.4 LU.
-- **The other version** (`--backing pad`, pad and drone without the sequence) measures −15.9 LUFS
-  and −5.0 dBTP over cut 5. Its tones stand about 10.7 dB above the backing in their band (8 dB on the
-  laptop stand-in). It is kept as a render for comparison (`out/twice-is-almost-once-pad.mp4`,
+- **Small speakers (cut 6).** Critique 2 found the backing lived below 100 Hz and nothing above
+  4 kHz, so a laptop would play little but the tones. Changed, with the tones untouched:
+  - the sub is an octave up and carries its 2nd and 3rd partials;
+  - the pad is high-passed at 130 Hz;
+  - a quiet shimmer (voices 3–5 two and three octaves up, stereo-offset 11 ms) adds air above
+    2 kHz, lowered on the statement cards;
+  - the reverb's tail is opened (its low-pass moved to 9 kHz);
+  - the first 0.3 s fade in (the first 20 ms now peak at 0.0004 against 0.037).
+  - Energy shares of the masters, before → after: below 100 Hz 23.9 % → 7.4 % (seq) and
+    27.1 % → 7.6 % (pad); 300 Hz–8 kHz 31.8 % → 39.9 % and 30.2 % → 39.7 %; above 4 kHz
+    0.00 % → 0.09 % and 0.10 %.
+  - On the laptop stand-in (everything below 300 Hz removed), while the tones are held, they
+    stand 9.5 dB (seq) and 8.3 dB (pad) above the backing and builds. When no tones are held, the
+    backing above 300 Hz is −26.1 dB (seq) against −22.3 dB full band; before it was −26.2 against
+    −20.5, i.e. the laptop now loses 3.8 dB of it instead of 5.7.
+- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Over cut 6 the chosen mix
+  measures −15.9 LUFS integrated, true peak −5.8 dBTP, loudness range 4.6 LU.
+- **The other version** (`--backing pad`, pad and drone without the sequence) measures −15.9 LUFS,
+  −5.6 dBTP and 3.9 LU over cut 6. Its tones stand about 8 dB above the backing on the
+  laptop stand-in. It is kept as a render for comparison (`out/twice-is-almost-once-pad.mp4`,
   not committed).
 - **Not heard.** Both were judged from measurements, spectrograms and stems. No one has listened
   to them yet; the owner's ear decides.
@@ -177,10 +192,22 @@ result into three layers. **Only the first is data.**
     in `01-twice.md`. `prep.ts` reads it from there, and `key()` throws if the page's key loses
     an entry the film prints. The stills were re-rendered; the cut 4 contact sheet still shows the
     old wording at small size.
+- **Cut 6.** From critique 2 (`design/renders/critique-2/REPORT.md`):
+  - The slug is the page's (`Slug.svelte`) word for word, and the axioms are in the order of
+    `lean/STATUS.md`; both are generated by `prep.ts`, never typed.
+  - The plate names its rows in words, from the page's labels, and shows spin factors m = 2…9.
+  - The third theorem's constant is worded as the page words it.
+  - The proof map's lemma labels are dropped; the eight theorem names are set at 26 px.
+  - Sound for small speakers (see "Sound").
+  - `prep.ts` prints each place where the film follows the page over film.md (beats 7, 9 and
+    11). film.md should be brought into line by whoever owns it.
 
 ## Weak, and open
 
-- **Motion.** Visible motion is about 10 % of samples, against about 22 % for the model. Camera
+- **The ruler's decade labels** (10⁻¹⁰⁰ …) are about 12 px on the frame once the camera has
+  pulled back: not legible. Critique 2 did not mention them.
+- **Υ** in `Φ ≈ ΔΥ` is set in Jost, where it looks like a Latin Y.
+- **Motion.** Visible motion is about 11 % of samples, against about 22 % for the model. Camera
   moves exist in shots 1–3, 9 and 11 only.
 - **Empty beats.** Something arrives on roughly 100 of 180 beats. The empty ones are mostly reading
   rests (the poster, authorship, the end card) and the hold after `P² = P`.
@@ -188,6 +215,7 @@ result into three layers. **Only the first is data.**
   the map is small, the ruler's decade numbers) are 12 px sheet labels, about 17–24 px on the frame: legible at full size but not on a
   phone. The film's words are all ≥ 72 px, except the key lines and the slug.
 - **Shot 7.** The plate is the least developed shot: strokes are counted, but the camera is still.
+  Its row names are 34 px, below the 72 px of the film's words.
 - **Shots 2 and 3.** The δ sweep changes the map on screen: for a few beats Φ is not the worked
   example. The printed δ says so, but a viewer may not read it in time. At true scale the gap at
   δ = 0.06 is a lens about 24 px high around a line of pink dots; it is visible but small, which is
@@ -198,8 +226,8 @@ result into three layers. **Only the first is data.**
 - **The sound** has been measured (loudness, spectrogram, onsets) but not heard by a person.
 - **Sheets 3 and 7** may be redrawn again. The adapters only call `matrixFigure`, `rowFigure`,
   `headFigure` and `axisFigure`, so a redraw needs at most new placement numbers.
-- **Shot 11.** At the end the whole proof map is small (×0.75), so its names cannot be read; they
-  can be read during the close travel.
+- **Shot 11.** At the end the whole proof map is small; only the eight theorem names (26 px) are
+  printed on it.
 
 ## What cannot be shown honestly
 
