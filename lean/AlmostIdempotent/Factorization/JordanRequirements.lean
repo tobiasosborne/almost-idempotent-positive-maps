@@ -6,6 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Factorization.Defs
+import AlmostIdempotent.Factorization.LegContraction
+import AlmostIdempotent.Jordan.Models.ModelLaws
 
 /-!
 # Exact model facts used by factorization
@@ -29,13 +31,15 @@ theorem specialRealization (hs : s.albert = 0) :
 
 /-- Positive unital encoders contract the order-unit norm, `t3-product-free` ⟨1⟩1. -/
 theorem encoderContractive (D : JBModel s →ₗ[ℝ] SA E) (hp : EncPos D) (h₁ : D 1 = 1)
-    (x : JBModel s) : ‖D x‖ ≤ ‖x‖ := by
-  sorry
+    (x : JBModel s) : ‖D x‖ ≤ ‖x‖ :=
+  letI := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  jbEncoder_norm_le D hp h₁ x
 
 /-- Positive unital decoders contract the order-unit norm, `t3-product-free` ⟨1⟩1. -/
 theorem decoderContractive (T : SA E →ₗ[ℝ] JBModel s) (hp : DecPos T) (h₁ : T 1 = 1)
-    (x : SA E) : ‖T x‖ ≤ ‖x‖ := by
-  sorry
+    (x : SA E) : ‖T x‖ ≤ ‖x‖ :=
+  letI := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  jbDecoder_norm_le T hp h₁ x
 
 /-- Finite-dimensional JB Kadison for encoders, `t3-product-free` ⟨1⟩1. -/
 theorem encoderKadison (D : JBModel s →ₗ[ℝ] SA E) (hp : EncPos D) (h₁ : D 1 = 1)

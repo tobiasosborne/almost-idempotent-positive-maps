@@ -41,15 +41,14 @@ def Represents {ι : Type} (w : List ι) (ts : List (ℝ × Monomial ι)) : Prop
       (ts.map fun t ↦ t.1 • t.2.eval (fun x y ↦ (2⁻¹ : ℝ) • (x * y + y * x)) a).sum
 
 /-- Cohn, Thm 4.2 (p. 259), nonempty homogeneous reversible-word specialization over ℝ,
-`refs/cohn-1954/paper.pdf`. Used in `t3-linear-general` ⟨1⟩4. -/
+`refs/cohn-1954/paper.pdf`: for every nonempty word `w` in three letters, `w + rev(w)` is a
+homogeneous Jordan polynomial of degree `|w|`. Used (for words of every length) in
+`Factorization/CycleReadout/Polynomial.lean`, `t3-linear-general` ⟨1⟩4. The quantitative form
+for `|w| ≤ 11` is proved in `Jordan/Polynomial/CohnRepresents.lean`; this general form is a
+literature input still to be proved (restored 2026-12-01 after it was wrongly removed as unused).
+Scholium 4.3 (the tetrad) is not used and is not stated. -/
 theorem cohn_reversal (w : List (Fin 3)) (hw : w ≠ []) :
     ∃ ts, Represents w ts ∧ ∀ t ∈ ts, t.2.degree = w.length := by
-  sorry
-
-/-- Cohn, Scholium 4.3 (pp. 259–260), `refs/cohn-1954/paper.pdf`: the tetrad on four
-distinct letters is outside the generated Jordan algebra, `t3-linear-general` ⟨1⟩4. -/
-theorem cohn_tetrad (ts : List (ℝ × Monomial (Fin 4))) :
-    ¬ Represents ([0, 1, 2, 3] : List (Fin 4)) ts := by
   sorry
 
 end AlmostIdempotent.Inputs

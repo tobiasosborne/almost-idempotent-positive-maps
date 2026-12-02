@@ -11,7 +11,7 @@
 #                                                    scripts/lake.sh env lean Foo.lean
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-SLOTS="${AIPM_SLOTS:-3}"
+SLOTS="${AIPM_SLOTS:-5}"
 SLOTDIR="$HOME/.cache/aipm-lean/slots"
 mkdir -p "$SLOTDIR"
 
@@ -20,10 +20,18 @@ if ! systemctl --user is-active --quiet aipm-lean.slice 2>/dev/null; then
     echo "lake.sh: slice aipm-lean.slice missing; run scripts/setup-worktree.sh" >&2; exit 2; }
 fi
 
+# Low-priority work (AIPM_LOWPRI=1, e.g. the long-horizon topology track) may use only the last
+# slot, and runs with a low CPU weight, so it never delays the critical path.
+FIRST=1; WEIGHT=100
+if [ "${AIPM_LOWPRI:-0}" = 1 ]; then FIRST="$SLOTS"; WEIGHT=10; fi
+# The orchestrator's pre-merge checks (AIPM_ORCH=1) use one reserved extra slot, so merges are
+# never queued behind workers. Total CPU/RAM stay capped by the slice.
+if [ "${AIPM_ORCH:-0}" = 1 ]; then SLOTS=0; FIRST=0; fi
+
 acquire() {
   local waited=0
   while true; do
-    for i in $(seq 1 "$SLOTS"); do
+    for i in $(seq "$FIRST" "$SLOTS"); do
       exec {fd}>"$SLOTDIR/slot$i"
       if flock -n "$fd"; then SLOT_FD=$fd; SLOT=$i; return 0; fi
       exec {fd}>&-
@@ -34,6 +42,6 @@ acquire() {
 }
 acquire
 # The slot lock fd is inherited by the scope; it is released when lake exits.
-exec systemd-run --user --scope --quiet --slice=aipm-lean.slice \
+exec systemd-run --user --scope --quiet --slice=aipm-lean.slice -p CPUWeight="$WEIGHT" \
   --setenv=LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}" \
   env LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}" lake "$@"
