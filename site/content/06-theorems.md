@@ -2,15 +2,13 @@
 
 ## Lead
 
-Three theorems and a lower bound, each with an explicit constant that does not depend on the dimension. The first applies at moderate η; the other two only at values of η so small that their constants are not yet useful.
+Three theorems and a lower bound, all with explicit dimension-free constants. The first applies at moderate η; the second and third need η far too small for practical use.
 
 ## Body
 
-The true error of the worked example is 0, since the matrices P keeps form an exact Jordan algebra.
+Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated, but the constants and thresholds are honest bounds far from optimal.
 
-Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated. The constants are honest bounds, far from the best possible, and of no use yet for any computation.
-
-The lower bound shows that the third theorem has the right rate: no factorisation has errors smaller than an eighth of the defect.
+The lower bound shows the third theorem has the optimal linear rate: for any positive unital factorisation, the larger of the two errors is at least η/8.
 
 ## Statements
 
@@ -33,17 +31,17 @@ where C = 3·10⁶⁹·(5 + 485·4096·10⁷), about 6·10⁸². Positive means:
 
 ## Caption
 
-A ruler in powers of ten, one hole per decade, {holes} holes, from 485 at the top left down to 10⁻¹¹⁰⁸ at the bottom right. Yellow marks where each theorem applies: the first from 1/16 down, almost the whole ruler; the second and the third only at the end of the last row. The black ring is the reader's η; pink rings are the bounds at that η.
+{holes} holes from 485 down to 10⁻¹¹⁰⁸. Yellow marks the first theorem across nearly every row; the second and third begin only at the end of the last row.
 
 ## Key
 
-How to read: near-black, the ruler, the reader's η, and all text; yellow, where a theorem applies; pink, the size of the error it allows, and the lower bound η/8.
+How to read: near-black, ruler, η and text; yellow, theorem applies; pink, error bounds and lower bound η/8.
 
 ## Readouts
 
-- `first`: `Here the first theorem's bounds are below 1: they say something.`
-- `firstVacuous`: `Here the first theorem applies, but 485η is above 1, so its bound says nothing. It bites only below η = 1/485.`
-- `firstOut`: `Above η = 1/16 the first theorem does not apply.`
+- `first`: `First theorem applies and 485η < 1, so its algebra bound bites.`
+- `firstVacuous`: `First theorem applies, but 485η ≥ 1, so that bound says nothing; it bites only below η = 1/485.`
+- `firstOut`: `Above η = 1/16, the first theorem does not apply.`
 
 ## Readout line
 
@@ -63,7 +61,7 @@ How to read: near-black, the ruler, the reader's η, and all text; yellow, where
 ## Labels
 
 - `rulerTitle`: `η on a ruler of powers of ten, one hole per decade`
-- `rulerHint`: `Drag along the ruler, or use the arrow keys: a tenth of a decade per press, ten decades with Page Up and Page Down.`
+- `rulerHint`: `Drag along the ruler (arrows: 0.1 decade; Page Up/Down: 10 decades).`
 - `rulerName`: `η on the ruler`
 - `top`: `485`
 - `sixteenth`: `1/16`
@@ -71,9 +69,9 @@ How to read: near-black, the ruler, the reader's η, and all text; yellow, where
 - `worked`: `worked example`
 - `secondTrack`: `second theorem, from 10⁻¹¹⁰⁵/485 down`
 - `thirdTrack`: `third theorem, from 10⁻¹¹⁰⁸ down`
-- `presetWorked`: `the worked example, 0.0564`
-- `presetBite`: `10⁻⁴, where 485η says something`
-- `presetThird`: `10⁻¹¹⁰⁸, where the third theorem begins`
+- `presetWorked`: `worked example, 0.0564`
+- `presetBite`: `10⁻⁴ (485η bites)`
+- `presetThird`: `10⁻¹¹⁰⁸ (third theorem begins)`
 - `bFour`: `4η`
 - `b485`: `485η`
 - `bC`: `Cη`

@@ -6,36 +6,36 @@
 
 ## Sources
 
-- A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434 (version 2). The completely positive case: Theorem 12.1 (the approximate C\*-algebra), Theorem 2.3 (closeness to a genuine C\*-algebra), Theorem 12.3 (the factorisation); Proposition 3.1 (the exact idempotent near an almost-idempotent element); the question about a nearby idempotent channel, section 1.2.
-- E. G. Effros and E. Størmer, *Positive projections and Jordan structure in operator algebras*, Mathematica Scandinavica 45 (1979), 127–138: the fixed points of a positive unital idempotent form a Jordan algebra on a subspace of the same space. The formalisation proves the facts it needs directly.
-- C. Tian, *Almost-idempotent quantum channels need not be close to idempotent channels*, Zenodo, doi:10.5281/zenodo.22906336 (2026): the negative answer to Kitaev's question for completely positive idempotents.
-- H. Hanche-Olsen and E. Størmer, *Jordan Operator Algebras*: JB-algebras, spin factors and the finite-dimensional classification of Jordan, von Neumann and Wigner (1934).
-- P. M. Cohn, *On homomorphic images of special Jordan algebras*, Canadian Journal of Mathematics 6 (1954), Theorem 4.2, used for the third theorem and proved in the formalisation.
-- The commutative case, where Φ is a stochastic matrix and an exactly idempotent stochastic matrix within a constant times √η does exist: github.com/tobiasosborne/almost-idempotent-stochastic-maps.
-- The plain-text summary of the results, with every statement in full: `summary/summary.pdf` in the repository.
+- A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434 (v2): the completely positive case — Theorems 12.1 (approximate C\*-algebra), 2.3 (closeness to a genuine C\*-algebra), 12.3 (factorisation), Proposition 3.1 (exact spectral idempotent), and §1.2 (nearby idempotent channel question).
+- E. G. Effros and E. Størmer, *Positive projections and Jordan structure in operator algebras*, Mathematica Scandinavica 45 (1979), 127–138: fixed points of a positive unital idempotent form a Jordan algebra on a subspace of the same space; the formalisation proves the facts it needs directly.
+- C. Tian, *Almost-idempotent quantum channels need not be close to idempotent channels*, Zenodo, doi:10.5281/zenodo.22906336 (2026): negative answer to Kitaev's question for completely positive idempotents.
+- H. Hanche-Olsen and E. Størmer, *Jordan Operator Algebras*: JB-algebras, spin factors, and the Jordan–von Neumann–Wigner (1934) finite-dimensional classification.
+- P. M. Cohn, *On homomorphic images of special Jordan algebras*, Canadian Journal of Mathematics 6 (1954), Theorem 4.2: used for the third theorem and proved in Lean.
+- Commutative case (stochastic matrices, where an exact idempotent stochastic matrix within O(√η) does exist): github.com/tobiasosborne/almost-idempotent-stochastic-maps.
+- Full written summary: `summary/summary.pdf`.
 
 ## Repository
 
 github.com/tobiasosborne/almost-idempotent-positive-maps
 
-The formal statements are in `lean/AlmostIdempotent/Main.lean`; `lean/STATEMENTS.md` compares them line by line with the informal ones, and `lean/STATUS.md` records the axioms each result depends on.
+Formal statements: `lean/AlmostIdempotent/Main.lean`; line-by-line comparison with informal statements: `lean/STATEMENTS.md`; axioms per result: `lean/STATUS.md`.
 
 ## Checking the proofs yourself
 
-You need elan, the Lean installer (github.com/leanprover/elan), together with `git` and `curl`. Then:
+Requires elan (github.com/leanprover/elan), `git` and `curl`:
 
     git clone https://github.com/tobiasosborne/almost-idempotent-positive-maps.git
     cd almost-idempotent-positive-maps
     lean/scripts/verify.sh
 
-The script downloads the pinned version of Mathlib, Lean's mathematics library, with its prebuilt files (`lake exe cache get`); builds the whole development with Lean's build tool, Lake (`lake build`); and runs `scripts/PrintAxioms.lean`, which prints the axioms each of the eight main theorems depends on. It fails if any file contains an unproved statement (`sorry`), declares a new axiom, or uses `native_decide`, and it fails unless every main theorem is listed as depending on `propext`, `Classical.choice`, `Quot.sound` and nothing else. If everything passes, its last line is
+The script fetches the pinned Mathlib cache (`lake exe cache get`), builds the development (`lake build`), and runs `scripts/PrintAxioms.lean`. It fails on any `sorry`, custom axiom, `native_decide`, or axiom outside `propext`, `Classical.choice`, `Quot.sound`. Passing output ends with
 
     VERIFIED: all 8 main theorems built and checked by Lean; each depends only on propext, Classical.choice, Quot.sound.
 
-and otherwise a line beginning `NOT VERIFIED:` that says what failed. Every file of this project is checked by Lean's kernel on your machine; beyond that, what is trusted is Lean's small core, these three axioms and Mathlib, whose prebuilt files are downloaded from Mathlib's official build rather than rechecked.
+and failure with `NOT VERIFIED:` and the reason. Lean's kernel checks every project file locally; trusted inputs are Lean's core, the three axioms, and Mathlib's downloaded prebuilt files (not rechecked).
 
-We ran this in fresh clones on 2 December 2026, on a laptop with 12 cores and 30 GB of memory that already had Lean installed: about 1 minute of download and 15 to 20 minutes of building, after which the clone took 8.5 GB of disk, plus 0.46 GB of downloaded Mathlib files in Mathlib's cache folder (by default `~/.cache/mathlib`). The Lean and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`. The project's own gate, `lean/scripts/check.sh`, applies the same checks on the project's machine set-up.
+Tested in fresh clones on 2 December 2026 (12-core, 30 GB laptop, Lean pre-installed): ~1 min download, 15–20 min build, 8.5 GB clone plus 0.46 GB in `~/.cache/mathlib`. Versions are pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`; `lean/scripts/check.sh` runs the same checks on the project's local set-up.
 
 ## Design
 
-The design takes its cue from Karel Martens's overprinted monoprints. Type: Jost, Commissioner and Cutive Mono.
+Cue: Karel Martens's overprinted monoprints. Typefaces: Jost, Commissioner and Cutive Mono.

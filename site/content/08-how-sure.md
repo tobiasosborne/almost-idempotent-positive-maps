@@ -1,8 +1,8 @@
-# How sure we are
+# What is checked
 
 ## Lead
 
-The three theorems, the lower bound and both counterexample families were checked by a computer proof assistant, with the constants and thresholds stated on this page.
+The three theorems, the lower bound and both counterexample families were checked by a proof assistant, with the constants and thresholds stated here.
 
 ## Authorship
 
@@ -10,21 +10,21 @@ An AI model that had not written the formal statements compared them with the in
 
 ## Body
 
-A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. We used Lean 4 with its library Mathlib. The classical theorems used were proved in Lean, not assumed.
+A proof assistant accepts a proof only when every step follows from the axioms by logic. The formalisation uses Lean 4 and Mathlib; every classical theorem it uses is proved in Lean, not assumed.
 
-Not formalised: that the first theorem's rate η cannot be improved (proved on paper only); that the second counterexample family is entanglement breaking, meaning that on half of an entangled pair it leaves an unentangled state (not needed); Adams's theorem on vector fields on spheres (not used).
+Not formalised: optimality of the first theorem's rate η (proved on paper only); that the second counterexample family is entanglement breaking, leaving no entanglement on half of a pair (not needed); Adams's theorem on vector fields on spheres (not used).
 
 ## Caption
 
-The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie to its left; the {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
+The {lemmas} written lemmas (one per table row), joined to what they use to the left; the {theorems} squares are the theorems in Main.lean, joined to the lemmas it cites.
 
 ## Caption tall
 
-The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie above it; the {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list, joined to the lemmas Main.lean cites for them. Dead ends lie in the quieter columns.
+The {lemmas} written lemmas (one per table row), joined to what they use above; the {theorems} squares at the foot are the numbered theorems in Main.lean, joined to the lemmas it cites.
 
 ## Key
 
-How to read: square, ink and green in register, a theorem proved in Lean from the three axioms; disc, ink and green in register, a lemma named by a Lean docstring or the formalisation's architecture table, so part of it, not necessarily all, is formalised; ink ring alone, proved on paper and reviewed, named by no Lean file; thin ring, not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps.
+How to read: square, theorem proved in Lean (three axioms only); disc, lemma named in Lean (part, not necessarily all, formalised); ink ring alone, proved on paper and reviewed, not named in Lean; thin ring, unreviewed, off-route, or superseded; dashed ring, search only, no theorem claimed; line, uses; dotted line, uses a named family; bowed line, mutual reference without a step-level circle.
 
 ## Labels
 
@@ -32,7 +32,7 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 - `bandN2`: `second theorem`
 - `bandN3`: `third theorem`
 - `bandSide`: `side result`
-- `bandCount`: `{k} of the {n} lemmas on its route named in Lean`
+- `bandCount`: `{k} of {n} route lemmas named in Lean`
 - `offRoute`: `dead ends: off the final route`
 - `n1`: `first theorem`
 - `n2`: `second theorem`
@@ -42,16 +42,16 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 - `sideSpin`: `first counterexample family`
 - `sideSimplex`: `second counterexample family`
 - `jbModelLaws`: `the model algebras are JB-algebras`
-- `mapTitle`: `the proof map, from the first lemmas (left) to the theorems stated in Lean (right)`
+- `mapTitle`: `proof map: first lemmas (left) to Lean theorems (right)`
 - `mapHint`: `Press or focus a mark to read it; Escape clears.`
-- `mapTitleTall`: `the proof map, from the first lemmas (top) to the theorems stated in Lean (bottom)`
+- `mapTitleTall`: `proof map: first lemmas (top) to Lean theorems (bottom)`
 - `theoremsTitle`: `The eight theorems of lean/AlmostIdempotent/Main.lean`
 - `lines`: `lines {first}–{last}`
-- `statementTitle`: `{lean}, verbatim from {file}, lines {first}–{last}; the proof term after := is omitted`
+- `statementTitle`: `{lean}, verbatim from {file}, lines {first}–{last} (proof omitted)`
 - `axiomsTitle`: `The three axioms`
-- `printAxiomsTitle`: `The output of #print axioms for the eight theorems, as recorded in {file}, lines {first}–{last}`
+- `printAxiomsTitle`: `#print axioms output for the eight theorems ({file}, lines {first}–{last})`
 - `checked`: `Lean check recorded {date}, commit {commit}.`
-- `verify`: `lean/scripts/check.sh fails unless each of the eight theorems depends on these three axioms only; lean/scripts/verify.sh repeats the whole check from a fresh clone in about twenty minutes. Mathlib's prebuilt files are downloaded, not rechecked.`
+- `verify`: `lean/scripts/check.sh fails unless all eight theorems use only these three axioms; lean/scripts/verify.sh reruns the check from a fresh clone (~20 min), downloading prebuilt Mathlib files rather than rechecking them.`
 - `theoremsTitleShort`: `The eight theorems`
 - `showStatement`: `The statement, verbatim`
 - `showPrintAxioms`: `The output of #print axioms`
@@ -65,9 +65,9 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 
 ## Readout line
 
-- `lemmas`: `lemmas (rows of the lemma table)`
-- `accepted`: `proved on paper and reviewed`
-- `lean`: `named in the Lean development`
+- `lemmas`: `lemmas (table rows)`
+- `accepted`: `proved on paper, reviewed`
+- `lean`: `named in Lean`
 - `theorems`: `theorems proved in Lean`
 
 ## Readouts
@@ -75,23 +75,23 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 - `stAccepted`: `proved on paper and reviewed`
 - `stDraft`: `written, not reviewed`
 - `stOffPath`: `dropped from the final route`
-- `stOffPathDraft`: `dropped from the final route; written, not reviewed`
-- `stSuperseded`: `superseded by later lemmas`
-- `stExplored`: `a search; no theorem claimed`
+- `stOffPathDraft`: `dropped from the final route; unreviewed`
+- `stSuperseded`: `superseded`
+- `stExplored`: `search only; no theorem claimed`
 - `lemmaHead`: `{label}: {status}; {route}.`
 - `routeServes`: `on the route to the {list}`
-- `routeNone`: `not on the route to any headline result`
+- `routeNone`: `not on any headline route`
 - `uses`: `Uses: {list}.`
-- `usesNone`: `Uses no other lemma of the map.`
-- `usesFamily`: `Uses, as a family: {list}.`
-- `inputs`: `Cites from the literature: {list}.`
-- `leanDecl`: `Lean: cited in the docstrings of {n} declarations in {m} files, for example {name} ({file}, line {line}); each formalises part of the lemma, not necessarily all of it.`
-- `leanDeclOne`: `Lean: cited in the docstring of {name} ({file}, line {line}), which formalises part of the lemma, not necessarily all of it.`
-- `leanFiles`: `Lean: named in the documentation of {m} files, for example {file}; no single declaration cites it.`
-- `leanArch`: `The architecture table of the formalisation places it in {path}.`
+- `usesNone`: `Uses no other map lemma.`
+- `usesFamily`: `Uses as a family: {list}.`
+- `inputs`: `Literature cited: {list}.`
+- `leanDecl`: `Lean: cited by {n} declarations in {m} files, e.g. {name} ({file}, line {line}); part, not necessarily all, formalised.`
+- `leanDeclOne`: `Lean: cited by {name} ({file}, line {line}); part, not necessarily all, formalised.`
+- `leanFiles`: `Lean: named in {m} files, e.g. {file}; no single declaration cites it.`
+- `leanArch`: `Architecture table places it in {path}.`
 - `leanHeadline`: `Main.lean cites it for {names}.`
-- `leanNone`: `Lean: no declaration, file or entry of the architecture table names this lemma.`
+- `leanNone`: `Lean: not named by any declaration, file or architecture entry.`
 - `theoremHead`: `{plain}: {lean}, {file}, lines {first}–{last}. Proved in Lean on the three axioms.`
-- `theoremRests`: `Through the joins it rests on {n} lemmas of the map; {k} of them are named in the Lean development.`
-- `theoremNoRoots`: `Its docstring cites no lemma of the map; it checks the definitions of the model algebras.`
+- `theoremRests`: `Rests on {n} map lemmas ({k} named in Lean).`
+- `theoremNoRoots`: `Cites no map lemma; checks the model-algebra definitions.`
 - `and`: ` and `
