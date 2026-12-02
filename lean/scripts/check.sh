@@ -9,7 +9,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 fail=0
 echo "== build"
-if ! scripts/lake.sh build 2>&1 | tee /tmp/aipm-check-build.$$ | grep -E "^error|^✖" ; then :; fi
+if ! AIPM_ORCH=1 scripts/lake.sh build 2>&1 | tee /tmp/aipm-check-build.$$ | grep -E "^error|^✖" ; then :; fi
 if grep -qE "^error|build failed" /tmp/aipm-check-build.$$; then echo "BUILD FAILED"; fail=1; fi
 rm -f /tmp/aipm-check-build.$$
 
@@ -34,5 +34,5 @@ done
 for f in $(cat SORRY_ALLOWLIST); do [ -f "$f" ] || { echo "stale allowlist entry: $f"; }; done
 
 echo "== axioms of the main theorems"
-scripts/lake.sh env lean scripts/PrintAxioms.lean 2>&1
+AIPM_ORCH=1 scripts/lake.sh env lean scripts/PrintAxioms.lean 2>&1
 [ $fail -eq 0 ] && echo "CHECK PASSED" || { echo "CHECK FAILED"; exit 1; }

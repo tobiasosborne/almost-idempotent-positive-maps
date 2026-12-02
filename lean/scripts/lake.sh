@@ -11,7 +11,7 @@
 #                                                    scripts/lake.sh env lean Foo.lean
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-SLOTS="${AIPM_SLOTS:-3}"
+SLOTS="${AIPM_SLOTS:-5}"
 SLOTDIR="$HOME/.cache/aipm-lean/slots"
 mkdir -p "$SLOTDIR"
 
@@ -24,6 +24,9 @@ fi
 # slot, and runs with a low CPU weight, so it never delays the critical path.
 FIRST=1; WEIGHT=100
 if [ "${AIPM_LOWPRI:-0}" = 1 ]; then FIRST="$SLOTS"; WEIGHT=10; fi
+# The orchestrator's pre-merge checks (AIPM_ORCH=1) use one reserved extra slot, so merges are
+# never queued behind workers. Total CPU/RAM stay capped by the slice.
+if [ "${AIPM_ORCH:-0}" = 1 ]; then SLOTS=0; FIRST=0; fi
 
 acquire() {
   local waited=0

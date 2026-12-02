@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Resets.Linearization
+public import AlmostIdempotent.Jordan.Models.Albert.TraceInvariant
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 
 /-!
@@ -21,21 +22,23 @@ namespace AlmostIdempotent.N2
 /-- Dimension needed for integration on Albert endomorphisms (HOS §2.9;
 t2-albert-reset-structural 1). -/
 theorem albertFinite : FiniteDimensional ℝ Albert := by
-  sorry
+  infer_instance
 
 /-- Canonical product as a bilinear map (HOS 2.9; t2-albert-reset-structural 1). -/
 theorem albertBilinear : ∃ m : Product Albert, ∀ x y, m x y = x * y := by
-  sorry
+  exact ⟨LinearMap.mul ℝ Albert, fun _ _ => rfl⟩
 
 /-- The diagonal real trace is invariant under every Albert automorphism
 (t2-albert-reset-structural 1, via the real trace of the multiplier). -/
 theorem albertTrace (g : Albert ≃ₗ[ℝ] Albert) (hg : ∀ x y, g (x * y) = g x * g y) (x : Albert) :
     (∑ i, ((g x).val i i).fst.re) = ∑ i, (x.val i i).fst.re := by
-  sorry
+  exact Albert.cubicTrace_map g hg x
 
 /-- An octonion right-nuclear element is real (t2-albert-reset-structural 3.2). -/
 theorem octonionRightNucleus (c : Octonion) (hc : ∀ x y : Octonion, x * (y * c) = (x * y) * c) :
     ∃ t : ℝ, c = t • (1 : Octonion) := by
-  sorry
+  obtain ⟨t, ht⟩ := Octonion.commutant_eq_scalar (LinearMap.mulRight ℝ c)
+    (fun x y => (hc x y).symm)
+  exact ⟨t, by simpa using ht 1⟩
 
 end AlmostIdempotent.N2
