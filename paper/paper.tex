@@ -62,24 +62,23 @@ either yet.
 \begin{minipage}{\textwidth}
 \fontsize{10}{14.4}\selectfont\raggedright
 Let $\Phi$ be a positive unital linear map on the operators on a finite-dimensional complex
-Hilbert space, with $\norm{\Phi^2-\Phi}\le\eta$. We prove the analogues for such maps of
-Kitaev's theorems on almost-idempotent quantum channels, with every constant independent of
-the dimension. First, if $\eta\le1/16$, an exactly idempotent map $P$ lies within $4\eta$ of
-$\Phi$ on hermitian operators, and the hermitian part of its range, with the product
-$P(a\circ b)$, satisfies each axiom of a JB-algebra up to $485\eta$; the linear rate cannot be
-improved. Second, every finite-dimensional normed algebra that satisfies the JB-algebra axioms up
-to $\varepsilon\le10^{-1105}$ is $C\varepsilon$-isomorphic to a genuine JB-algebra, with
-$C=4096\cdot10^{7}$. Third, if $\eta\le10^{-1108}$, $\Phi$ factors through a finite-dimensional
-JB-algebra without exceptional summand by positive unital maps, with all three factorization
-errors at most $C'\eta$; this rate is optimal, since for any such factorization one of the
-errors is at least $\norm{\Phi^2-\Phi}/8$. Unlike in the commutative case, $\Phi$ need not be
-close to any positive unital idempotent: two explicit families with defect tending to zero stay
-at distance at least $1/3$ and $1/64$ from all of them, the second even completely positive.
-The statements of all of these results except the optimality of the first rate are formalised
-in Lean~4 with Mathlib and checked from the three standard axioms.
+Hilbert space, with defect $\eta=\norm{\Phi^2-\Phi}$. We prove analogues for such maps of Kitaev's
+theorems on almost-idempotent quantum channels, with the symmetrised product
+$a\circ b=\frac12(ab+ba)$ in place of the operator product, and with every constant explicit and
+independent of the dimension. First, if $\eta\le1/16$, the spectral idempotent $P$ built from
+$\Phi$ lies within $4\eta$ of $\Phi$ on hermitian operators, and the hermitian part of its range,
+with the product $P(a\circ b)$, satisfies each rule of a JB-algebra up to $485\eta$; the order
+$\eta$ cannot be improved. Second, every finite-dimensional real normed algebra that satisfies
+the rules of a JB-algebra up to $\varepsilon\le10^{-1105}$ is $C\varepsilon$-isomorphic to a JB-algebra,
+with $C=4096\cdot10^{7}$. Third, if $\eta\le10^{-1108}$, $\Phi$ factors through a
+finite-dimensional JB-algebra without exceptional summand by positive unital maps, with all three
+factorisation errors at most $C'\eta$, $C'\approx6\cdot10^{82}$; for every such factorisation one of
+the errors is at least $\eta/8$, so the linear rate is optimal. Finally, $\Phi$ need not be close
+to an exactly idempotent positive unital map: two families with defect tending to zero stay at
+distance at least $1/3$ and $1/64$ from all of them, the second being the simplex channel of Tian
+and of Li, Lin and Ragone. All of these statements except the optimality of the first rate and
+the entanglement breaking of the simplex channel are checked in Lean~4 with Mathlib.
 \end{minipage}
-\par\vskip 3mm
-{\railsize\color{muted}Draft abstract; to be checked against the results in the second phase.}
 \clearpage
 
 % ------------------------------------------------------------------ contents
