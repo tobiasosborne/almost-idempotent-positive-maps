@@ -2,8 +2,9 @@
 
 "Proved" means kernel-checked; `#print axioms` (via `scripts/check.sh`) is the authority.
 Last end-to-end check: clean build of the project's files from an empty `lean/.lake/build`
-(Mathlib cache untouched) with `scripts/clean-build.sh`, 7784 jobs, 777 s at 10 threads, then
-CHECK PASSED (2026-12-02, 52dcdcc); `scripts/check.sh` re-run on every later commit to `main`.
+(Mathlib cache untouched) with `scripts/clean-build.sh`, 7736 jobs, 787 s at 10 threads, then
+CHECK PASSED (2026-12-02, e001bf4). The earlier end-to-end check was at 52dcdcc (7784 jobs, 777 s);
+the unused Adams side library was removed between the two.
 
 ## Main theorems (`AlmostIdempotent/Main.lean`; statements signed off, see `STATEMENTS.md`)
 

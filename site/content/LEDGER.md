@@ -206,7 +206,7 @@ Ledger brought in step with the text at commit 7a0c994 (2 December 2026). Interf
 | Readout `theoremHead`: "{plain}: {lean}, {file}, lines {first}–{last}. Proved in Lean on the three axioms." | `lean/STATUS.md` (`#print axioms` output); `site/data/lean-excerpts.json` | machine-checked |
 | Labels `n1` … `jbModelLaws` (plain names of the eight theorems); `n3LowerBoundAbstract`: "lower bound, any finite-dimensional JB-algebra" | `Main.lean` | machine-checked |
 | Label `verify`: "lean/scripts/check.sh fails unless each of the eight theorems depends on these three axioms only; lean/scripts/verify.sh repeats the whole check from a fresh clone in about twenty minutes. Mathlib's prebuilt files are downloaded, not rechecked." | `lean/scripts/check.sh`, `checks-lib.sh` (`check_axioms`: a subset of the three passes), `verify.sh` (`lake exe cache get`) | from the literature (project record) |
-| Label `checked`: "Lean check recorded {date}, commit {commit}." | `lean/STATUS.md` (2026-12-02, 52dcdcc) | from the literature (project record) |
+| Label `checked`: "Lean check recorded {date}, commit {commit}." | `lean/STATUS.md` (2026-12-02, e001bf4) | from the literature (project record) |
 | Axioms: `propext` "propositional extensionality: two equivalent statements are equal."; `QuotSound` "a rule for forming quotients, sets of equivalence classes."; `ClassicalChoice` "the axiom of choice." | S§lean (wording); `lean/STATUS.md` (`#print axioms` output) | machine-checked |
 
 ## 09-colophon.md
