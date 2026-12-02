@@ -57,7 +57,7 @@ theorem averageOfBoundedMatrixLogs {K : Type} [NormedRing K] [StarRing K] [Norme
     [StarModule ℝ K] [ContinuousStar K] [CompleteSpace K] [FiniteDimensional ℝ K] [Nontrivial K]
     {n : ℕ} (hn : 2 ≤ n)
     [HermMat.StandardCase K n] (G : Subgroup (HermMat K n ≃ₗ[ℝ] HermMat K n))
-    (hG : (G : Set _) ⊆ matrixActions K n)
+    (hG : (G : Set _) ⊆ (matrixActionGroup K n).carrier)
     (hlog : BoundedMatrixLogs (K := K) (n := n) (G : Set (HermMat K n ≃ₗ[ℝ] HermMat K n))) :
     AverageEstimate (J := HermMat K n) (G : Set (HermMat K n ≃ₗ[ℝ] HermMat K n))
       classicalRotationCost := by
