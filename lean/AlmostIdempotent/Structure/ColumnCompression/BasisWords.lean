@@ -77,4 +77,30 @@ theorem raw_old_edge (re : K →ₗ[ℝ] ℝ) (i j : Fin D.n) (v : K) :
   dsimp only [X] at hz
   simp [hp, hz, hzero, columnValue]
 
+/-- On an off-diagonal column entry only its designated first- or second-depth word survives. -/
+theorem raw_column_edge (re : K →ₗ[ℝ] ℝ) (i : Fin D.n) (v : K) :
+    D.raw re (edgeEntry i.castSucc (Fin.last D.n) v) =
+      if i = D.a then
+        (4 : ℝ) • m (D.old (edgeEntry D.a D.b 1)) (m (D.old (edgeEntry D.b D.a v)) D.link)
+      else (2 : ℝ) • m (D.old (edgeEntry i D.a v)) D.link := by
+  let X := edgeEntry i.castSucc (Fin.last D.n) v
+  have hp : principalBlockLinear X = 0 := by
+    apply HermMat.ext
+    ext x y
+    change X.val x.castSucc y.castSucc = 0
+    simp [X, edgeEntry, fun t ↦ (Fin.castSucc_ne_last t).symm]
+  have hc (x : Fin D.n) : X.val x.castSucc (Fin.last D.n) = if x = i then v else 0 := by
+    simp [X, edgeEntry, Matrix.single_apply, Fin.castSucc_ne_last, eq_comm]
+  have hl : X.val (Fin.last D.n) (Fin.last D.n) = 0 := by
+    simp [X, edgeEntry, Fin.castSucc_ne_last]
+  have hz (a b : Fin D.n) : edgeEntry a b (0 : K) = 0 := by
+    apply HermMat.ext
+    simp [edgeEntry]
+  dsimp only [X] at hc hl
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change columnValue D.old (principalBlockLinear X) _ _ _ _ _ _ _ = _
+  simp only [hp, hc, hl, apply_ite (edgeEntry _ _), hz, Finset.sum_ite_eq',
+    Finset.mem_erase, Finset.mem_univ, and_true, columnValue]
+  by_cases hi : i = D.a <;> simp [hi, Ne.symm]
+
 end AlmostIdempotent.N2.ColumnCompression
