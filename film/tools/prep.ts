@@ -43,7 +43,7 @@ need(N1_THRESHOLD === 1 / 16 && has(8, 'η ≤ 1/16'), 'beat 8 prints η ≤ 1/1
 need(has(8, '485 η') && !/\d\.\d/.test(words[7].lines.join(' ')), 'beat 8 substitutes no number for η');
 need(exactLog10(N3_THRESHOLD) === -1108 && has(9, 'η ≤ 10⁻¹¹⁰⁸'), 'beat 9 prints 10⁻¹¹⁰⁸ (N3_THRESHOLD)');
 const c = Number(N3_CONST.mantissa) * 10 ** (N3_CONST.exponent - 82);
-need(c <= 6 && c > 5.9 && has(9, '6·10⁸² η'), `beat 9 prints 6·10⁸² ≥ C = ${c.toFixed(3)}·10⁸² (N3_CONST)`);
+need(c <= 6 && c > 5.9 && has(9, '6·10⁸²'), `beat 9 prints 6·10⁸² ≥ C = ${c.toFixed(3)}·10⁸² (N3_CONST)`);
 need(N3_LOWER_CONST === 8 && words[8].lines[2]?.includes('η/8') && words[8].lines[2].includes('every η'), 'beat 9, third line: the lower bound η/8 for every η (N3_LOWER_CONST)');
 need(words[8].lines[1]?.includes('10⁻¹¹⁰⁸') && !words[8].lines[1].includes('η/8'), 'beat 9: upper and lower bound on separate lines');
 need(SIDE_SPIN_DISTANCE === 1 / 3 && has(10, '1/3'), 'beat 10 prints 1/3 (SIDE_SPIN_DISTANCE)');

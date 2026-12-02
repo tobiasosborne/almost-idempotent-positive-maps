@@ -239,12 +239,12 @@ Ledger brought in step with the text at commit 7a0c994 (2 December 2026). Interf
 | `P² = P, exactly` | `n1` | machine-checked |
 | `XY = iZ` / `leaves the disc` | Pauli algebra; P keeps span{1, X, Y} | computed in the page |
 | `a∘b = (ab + ba)/2` | D§"Jordan product" | from the literature |
-| `ℝ  ℂ  ℍ  𝕆` / `spin factors · one exceptional, 27-dimensional` | D§"Finite-dimensional JB-algebras"; 3 + 8·3 = 27 | from the literature |
+| `real numbers · complex numbers · quaternions · octonions · spin factors` (the plate's row names, from `04-targets.md`) / `spin factors · one exceptional, 27-dimensional` | D§"Finite-dimensional JB-algebras"; 3 + 8·3 = 27 | from the literature |
 | `Jordan rules hold to within 485 η` / `for η ≤ 1/16, in any dimension` | `n1` | machine-checked |
-| `Φ ≈ ΔΥ` / `for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ 6·10⁸² η` | `n3` (C = 5.96·10⁸² ≤ 6·10⁸²) | machine-checked |
+| `Φ ≈ ΔΥ` / `for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ Cη, C ≈ 6·10⁸²` | `n3` (C = 5.96·10⁸²) | machine-checked |
 | `for every η: the two round-trip errors are never both below η/8` | `n3_lower_bound_abstract`, with η the map's own defect (storyboard note to beat 9) | machine-checked |
 | `η → 0` / `no exact positive unital idempotent closer than 1/3` | `side_spin` | machine-checked |
-| `checked by Lean 4` / `axioms: propext, Quot.sound, Classical.choice` | `lean/STATUS.md` | machine-checked |
+| `checked by Lean 4` / `axioms: propext, Classical.choice, Quot.sound` | `lean/STATUS.md` | machine-checked |
 | `Written proofs and formal proofs by AI models. The formal proofs checked by Lean.` / `No human mathematician has checked them yet.` | S§glance; CLAUDE.md | from the literature (project record) |
 | `Twice is almost once` / `after Kitaev, arXiv:2405.02434` / repository address | K | from the literature |
 | Storyboard note: "at η = 0.0564, 485η = 27.35 says nothing" | 485 × 0.0564 = 27.354; 27.35 exceeds the trivial bound 2(1 + 4η)³ = 3.68 on the Jordan defect, so here the bound really is empty | computed in the page |

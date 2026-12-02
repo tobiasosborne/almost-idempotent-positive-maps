@@ -10,11 +10,11 @@ About 90 seconds, no narration. One line per beat; a second line only where mark
 | 4 | Title. | `Twice is almost once` |
 | 5 | The ordinary product leaves the page. | `XY = iZ` / `leaves the disc` |
 | 6 | The two mirrored strokes ab and ba are averaged into one. | `a∘b = (ab + ba)/2` |
-| 7 | The family of genuine Jordan algebras, as a series. | `ℝ  ℂ  ℍ  𝕆` / `spin factors · one exceptional, 27-dimensional` |
+| 7 | The family of genuine Jordan algebras, as a series. | `real numbers · complex numbers · quaternions · octonions · spin factors` (set as the names of the plate's rows) / `spin factors · one exceptional, 27-dimensional` |
 | 8 | Poster frame: the first theorem's bound. | `Jordan rules hold to within 485 η` / `for η ≤ 1/16, in any dimension` |
-| 9 | The round trip through Δ and Υ, and the lower bound. | `Φ ≈ ΔΥ` / `for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ 6·10⁸² η` / `for every η: the two round-trip errors are never both below η/8` |
+| 9 | The round trip through Δ and Υ, and the lower bound. | `Φ ≈ ΔΥ` / `for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ Cη, C ≈ 6·10⁸²` / `for every η: the two round-trip errors are never both below η/8` |
 | 10 | The exact pen never comes down, over the counterexample family (spin family, k = 4, 5, 6). | `η → 0` / `no exact positive unital idempotent closer than 1/3` |
-| 11 | The Lean import graph fills in. | `checked by Lean 4` / `axioms: propext, Quot.sound, Classical.choice` |
+| 11 | The Lean import graph fills in. | `checked by Lean 4` / `axioms: propext, Classical.choice, Quot.sound` |
 | 12 | Authorship. | `Written proofs and formal proofs by AI models. The formal proofs checked by Lean.` / `No human mathematician has checked them yet.` |
 | 13 | End card. | `Twice is almost once` / `after Kitaev, arXiv:2405.02434` / `github.com/tobiasosborne/almost-idempotent-positive-maps` |
 

@@ -48,7 +48,7 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
     "n": 7,
     "beat": "The family of genuine Jordan algebras, as a series.",
     "lines": [
-      "ℝ  ℂ  ℍ  𝕆",
+      "real numbers · complex numbers · quaternions · octonions · spin factors",
       "spin factors · one exceptional, 27-dimensional"
     ]
   },
@@ -108,7 +108,5 @@ export const KEY_TEXT = "near-black, Φ applied once, and all text; pink, Φ app
 export const CROSS_TEXT = "registration crosses: second impression offset by η";
 export const PLATE_WORDS = {"R":"real numbers","C":"complex numbers","H":"quaternions","O":"octonions","spin":"spin factors","exceptional":"the exceptional one"};
 export const ADJUSTED: string[] = [
-  "beat 11: axioms in the order of lean/STATUS.md and the slug (\"axioms: propext, Classical.choice, Quot.sound\"; film.md has \"axioms: propext, Quot.sound, Classical.choice\")",
-  "beat 9: \"≤ Cη, C ≈ 6·10⁸²\" as the page words the constant (film.md has \"≤ 6·10⁸² η\", true as a bound but readable as another constant)",
-  "beat 7: the rows named in the page's words (real numbers, complex numbers, quaternions, octonions, spin factors, the exceptional one); film.md's line \"ℝ  ℂ  ℍ  𝕆\" is not printed"
+  "beat 7: the rows named in the page's words (real numbers, complex numbers, quaternions, octonions, spin factors, the exceptional one); film.md's line \"real numbers · complex numbers · quaternions · octonions · spin factors\" is not printed"
 ];
