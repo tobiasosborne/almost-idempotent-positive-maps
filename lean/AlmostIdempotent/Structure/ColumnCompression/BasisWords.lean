@@ -103,4 +103,49 @@ theorem raw_column_edge (re : K →ₗ[ℝ] ℝ) (i : Fin D.n) (v : K) :
     Finset.mem_erase, Finset.mem_univ, and_true, columnValue]
   by_cases hi : i = D.a <;> simp [hi, Ne.symm]
 
+/-- In the moving frame the raw map evaluates every first-column unit as the doubled
+product of the old anchor and the corresponding second-column unit. -/
+theorem firstColumnWord (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l) (hl : 3 ≤ l)
+    (hf : ∀ (j : Fin 2) (i : Fin l), i.val = j.val → ∀ u, F.matrix u i =
+      if u = ![D.a, D.b] j then 1 else 0)
+    (B : ScalarBasis K k) (hk : 0 < k) (t : Fin k) :
+    let G := ((D.raw re).comp (sandwich F.withLast.matrix)) ∘ B.entry
+    G (columnEntry 0 (by omega) t) =
+      (2 : ℝ) • m (G (anchorEntry hl hk)) (G (columnEntry 1 (by omega) t)) := by
+  let a : Fin l := ⟨0, by omega⟩
+  let b : Fin l := ⟨1, by omega⟩
+  have ha (u : Fin (D.n + 1)) : F.withLast.matrix u a.castSucc =
+      if u = D.a.castSucc then 1 else 0 := by
+    induction u using Fin.lastCases with
+    | last => simp [Frame.withLast, (Fin.castSucc_ne_last _).symm]
+    | cast u =>
+      by_cases hu : u = D.a <;> simpa [Frame.withLast, hu] using hf 0 a rfl u
+  have hb (u : Fin (D.n + 1)) : F.withLast.matrix u b.castSucc =
+      if u = D.b.castSucc then 1 else 0 := by
+    induction u using Fin.lastCases with
+    | last => simp [Frame.withLast, (Fin.castSucc_ne_last _).symm]
+    | cast u => simpa [Frame.withLast] using hf 1 b rfl u
+  have hn (u : Fin (D.n + 1)) : F.withLast.matrix u (Fin.last l) =
+      if u = Fin.last D.n then 1 else 0 := by
+    induction u using Fin.lastCases <;> simp [Frame.withLast, Fin.castSucc_ne_last]
+  have hunit : B.element ⟨0, hk⟩ = 1 :=
+    B.injective ((B.image _).trans (show basisScalar 0 = B.embed 1 from B.unit.symm))
+  have ev (i : Fin l) (v : Fin k) :
+      B.entry (columnEntry i.val i.isLt v) = edgeEntry i.castSucc (Fin.last l) (B.element v) := by
+    change (if i.castSucc = Fin.last l then _ else _) = _
+    rw [ite_eq_right (Fin.castSucc_ne_last i)]
+    rfl
+  have ea : B.entry (anchorEntry hl hk) = edgeEntry a.castSucc b.castSucc 1 := by
+    change (if a.castSucc = b.castSucc then _ else _) = _
+    rw [ite_eq_right (by intro h; have := congrArg Fin.val h; contradiction)]
+    simp only [anchorEntry, hunit]
+    rfl
+  change D.raw re (sandwich _ (B.entry (columnEntry a.val a.isLt t))) = (2 : ℝ) •
+    m (D.raw re (sandwich _ (B.entry (anchorEntry hl hk))))
+      (D.raw re (sandwich _ (B.entry (columnEntry b.val b.isLt t))))
+  rw [ev, ev, ea, sandwich_edge_coordinates _ _ _ _ _ ha hn,
+    sandwich_edge_coordinates _ _ _ _ _ hb hn, sandwich_edge_coordinates _ _ _ _ _ ha hb,
+    raw_column_edge, raw_column_edge, raw_old_edge, ite_eq_left rfl, ite_eq_right D.distinct.symm]
+  norm_num [smul_smul]
+
 end AlmostIdempotent.N2.ColumnCompression
