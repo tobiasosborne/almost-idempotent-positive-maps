@@ -10,7 +10,7 @@ Kitaev asked whether every almost-idempotent quantum channel is close to an exac
 
 For k ≥ 4, take m = 2k Pauli-type matrices that anticommute in pairs. With the identity they span a spin factor, which needs matrices of size 2ᵏ to be realised faithfully. Cut them down to a subspace one dimension smaller, n = 2ᵏ − 1. The resulting positive unital map Φ has defect at most 2/n, yet stays at distance at least 1/3 from every exactly idempotent positive unital map. What such a map keeps is a Jordan algebra that fits on the same space (Effros and Størmer, 1979); this spin factor does not fit.
 
-A second family, of quantum channels, stays at distance at least 1/64. Tian (2026) found this independently for channels.
+A second family, of quantum channels on n − 1 dimensions with n ≥ 256, stays at distance at least 1/64. Tian (2026) found this independently for channels.
 
 ## Caption
 
