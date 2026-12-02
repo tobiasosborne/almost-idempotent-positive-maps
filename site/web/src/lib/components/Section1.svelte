@@ -29,7 +29,7 @@
 	let preset: Preset = $state(null);
 	let point: BlochPt3 = $state(DEFAULT_POINT);
 	let view: View = $state(DEFAULT_VIEW);
-	let screenKind: keyof typeof SCREENS = $state('halftone');
+	let screenKind: keyof typeof SCREENS = $state('rows');
 
 	const st: Section1State = $derived(preset ? { delta: NaN, point, T: PRESET_T[preset], axis: 1 } : { delta, point });
 	const p = $derived(modelOf(st));
@@ -67,7 +67,8 @@
 	const magCaption = $derived(K > 1 ? label('magCaption', { K: String(K), step: steps.across, pitch: steps.height(K) }) : label('magCaptionTrue', { step: steps.across }));
 	let ball3dReady = $state(false);
 	const sideCaption = $derived(label('ballCaptionSide', { step: steps.across, axis: axisName }));
-	const ballCaption = $derived(label(screenKind === 'perforation' ? 'ballCaptionPerforation' : screenKind === 'halftone' ? 'ballCaptionHalftone' : 'ballCaptionFlat', { step: steps.across }));
+	const CAPTION_KEY = { perforation: 'ballCaptionPerforation', halftone: 'ballCaptionHalftone', lattice: 'ballCaptionLattice', rows: 'ballCaptionRows', flat: 'ballCaptionFlat' } as const;
+	const ballCaption = $derived(label(CAPTION_KEY[screenKind], { step: steps.across }));
 
 	// a state can be linked: #delta=0.94&point=0.3,0.2,0.5&map=transpose&view=-0.6,0.38&screen=halftone
 	onMount(() => {
@@ -81,7 +82,7 @@
 		const v = (h.get('view') ?? '').split(',').map(Number);
 		if (v.length === 2 && v.every(Number.isFinite)) view = { azimuth: v[0], elevation: v[1] };
 		const sc = h.get('screen');
-		if (sc === 'perforation' || sc === 'halftone' || sc === 'flat') screenKind = sc;
+		if (sc && sc in SCREENS) screenKind = sc as keyof typeof SCREENS;
 	});
 </script>
 
@@ -127,9 +128,6 @@
 		<p class="pointline" aria-live="polite">{@html pointLine(p, point)}</p>
 	</figure>
 
-	<div class="caption">
-		{#each text.caption as para}<p>{@html para}</p>{/each}
-	</div>
 
 	<div class="six" role="group" aria-label={label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}>
 		<p class="sixcap">{label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}</p>
@@ -148,7 +146,7 @@
 	</div>
 
 	<footer class="foot">
-		<ColourBar entries={key.entries} {present} eta={p.eta} />
+		<ColourBar entries={key.entries.filter((e) => e.id !== 'note')} {present} eta={p.eta} />
 		{#each text.credit as para}<p class="credit">{@html para}</p>{/each}
 		<Slug />
 	</footer>

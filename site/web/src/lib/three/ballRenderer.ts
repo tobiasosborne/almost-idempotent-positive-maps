@@ -16,7 +16,7 @@
 import {
 	AddEquation, BackSide, CustomBlending, DstColorFactor, FrontSide, GLSL3, Group, Matrix4, Mesh, NotEqualStencilFunc,
 	AlwaysStencilFunc, KeepStencilOp, OrthographicCamera, RawShaderMaterial, ReplaceStencilOp, Scene, SphereGeometry,
-	WebGLRenderer, ZeroFactor
+	Vector3, WebGLRenderer, ZeroFactor
 } from 'three';
 import type { Ball3D, Solid } from '../../../../core/index.ts';
 
@@ -65,7 +65,41 @@ uniform int uScreen;       // 0 flat, 1 perforation in the ball's (x, y), 2 half
 uniform float uPitch;      // perforation pitch, Bloch units
 uniform float uHole;       // hole radius, Bloch units
 uniform float uCellPx;     // halftone cell, device pixels
+uniform vec3 uSurf;        // lattice: (step, 0, 0); rows: (dz, ds, r)
 out vec4 fragColor;
+const float TAU = 6.28318531;
+// signed distance from p to the edge of the nearest dot of a row of n dots on the circle of
+// radius rr at height zr; rad(c) gives the dot radius for a dot centred at c
+float rowDist(vec3 p, float zr, float rr, float n, float lon, int mode, float par) {
+	float ls = TAU / n, col = floor(lon / ls + 0.5), best = 1e9;
+	for (int j = -1; j <= 1; j++) {
+		float lo = (col + float(j)) * ls;
+		vec3 c = vec3(rr * cos(lo), rr * sin(lo), zr);
+		float r = mode == 0 ? par * sqrt(abs(zr) / 3.14159265) : par;
+		best = min(best, length(p - c) - r);
+	}
+	return best;
+}
+float latticeDist(vec3 p, float st) {
+	float lat = asin(clamp(p.z, -1.0, 1.0)), lon = atan(p.y, p.x), row0 = floor(lat / st + 0.5), best = 1e9;
+	for (int k = -1; k <= 1; k++) {
+		float la = (row0 + float(k)) * st;
+		if (abs(la) > 1.5709) continue;
+		float cl = cos(la);
+		best = min(best, rowDist(p, sin(la), cl, max(1.0, floor(TAU * cl / st + 0.5)), lon, 0, st));
+	}
+	return best;
+}
+float rowsDist(vec3 p, vec3 s) {
+	float lon = atan(p.y, p.x), row0 = floor(p.z / s.x), best = 1e9;
+	for (int k = -1; k <= 1; k++) {
+		float zr = (row0 + float(k) + 0.5) * s.x;
+		if (abs(zr) >= 1.0) continue;
+		float rr = sqrt(1.0 - zr * zr);
+		best = min(best, rowDist(p, zr, rr, max(1.0, floor(TAU * rr / s.y + 0.5)), lon, 1, s.z));
+	}
+	return best;
+}
 void main() {
 	float a = uCov;
 	if (uScreen == 1) {
@@ -79,6 +113,11 @@ void main() {
 		float d = length(f);
 		float w = 0.75 / uCellPx;
 		a = (1.0 - smoothstep(r - w, r + w, d)) * min(1.0, uCov * 2.2);
+	} else if (uScreen == 3 || uScreen == 4) {
+		vec3 p = normalize(vObj);                           // the dot pattern lives on the unit sphere
+		float e = uScreen == 3 ? latticeDist(p, uSurf.x) : rowsDist(p, uSurf);
+		float w = max(length(fwidth(p)) * 0.7, 1e-5);
+		a = (1.0 - smoothstep(-w, w, e)) * min(1.0, uCov * 2.2);
 	}
 	fragColor = vec4(mix(vec3(1.0), uInk, a), 1.0);
 }`;
@@ -105,7 +144,9 @@ export function createBallRenderer(canvas: HTMLCanvasElement): BallRenderer | nu
 
 	function material(s: Solid, inks: InkValues, pxPerUnit: number): RawShaderMaterial {
 		const cov = typeof s.coverage === 'number' ? s.coverage : inks[s.coverage];
-		const screen = s.screen.kind === 'perforation' ? 1 : s.screen.kind === 'halftone-z' ? 2 : 0;
+		const sc = s.screen;
+		const screen = { flat: 0, perforation: 1, 'halftone-z': 2, lattice: 3, rows: 4 }[sc.kind];
+		const surf = sc.kind === 'lattice' ? [sc.step, 0, 0] : sc.kind === 'rows' ? [sc.dz, sc.ds, sc.r] : [0, 0, 0];
 		const m = new RawShaderMaterial({
 			glslVersion: GLSL3,
 			vertexShader: VERT,
@@ -116,7 +157,8 @@ export function createBallRenderer(canvas: HTMLCanvasElement): BallRenderer | nu
 				uScreen: { value: screen },
 				uPitch: { value: s.screen.kind === 'perforation' ? s.screen.pitch : 1 },
 				uHole: { value: s.screen.kind === 'perforation' ? s.screen.holeRadius : 0 },
-				uCellPx: { value: s.screen.kind === 'halftone-z' ? s.screen.cell * pxPerUnit : 1 }
+				uCellPx: { value: s.screen.kind === 'halftone-z' ? s.screen.cell * pxPerUnit : 1 },
+				uSurf: { value: new Vector3(surf[0], surf[1], surf[2]) }
 			},
 			blending: CustomBlending,
 			blendEquation: AddEquation,

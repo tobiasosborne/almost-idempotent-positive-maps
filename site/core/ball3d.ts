@@ -42,7 +42,23 @@ export type Screen =
   /** Paper holes where the solid's own coordinates (x, y) lie on a lattice of the given pitch. */
   | { kind: 'perforation'; pitch: number; holeRadius: number }
   /** A halftone in screen space: in each cell of `cell` sheet units, a dot of area fraction |z|. */
-  | { kind: 'halftone-z'; cell: number };
+  | { kind: 'halftone-z'; cell: number }
+  /**
+   * A dot screen on the surface itself: rows of dots along circles of latitude `step` radians apart,
+   * each row with dots `step` apart along it, so every dot owns a patch of about step² of the
+   * sphere; a dot covers the fraction |z| of its patch (z the height of the dot's centre). Dots are
+   * round on the surface, so they foreshorten towards the limb. On an image of the ball the same
+   * dots are carried by the map.
+   */
+  | { kind: 'lattice'; step: number }
+  /**
+   * A dot screen on the surface: rows of dots at the heights z = ±dz/2, ±3dz/2, … (contour lines of
+   * the height, `dz` apart), dots `ds` apart along each row, each of radius `r` (all Bloch units).
+   */
+  | { kind: 'rows'; dz: number; ds: number; r: number };
+
+/** Whether a screen lives on the surface (and so is carried by the map onto the images). */
+export const onSurface = (s: Screen) => s.kind === 'lattice' || s.kind === 'rows';
 
 export type Solid = {
   role: 'ball' | 'once' | 'twice';
@@ -134,9 +150,11 @@ export const BALL3D_WORDS = {
 };
 
 /** The screens of the three studies. */
-export const SCREENS: Record<'perforation' | 'halftone' | 'flat', Screen> = {
+export const SCREENS: Record<'perforation' | 'halftone' | 'lattice' | 'rows' | 'flat', Screen> = {
   perforation: { kind: 'perforation', pitch: 0.1, holeRadius: 0.024 },
   halftone: { kind: 'halftone-z', cell: 7 },
+  lattice: { kind: 'lattice', step: Math.PI / 30 },
+  rows: { kind: 'rows', dz: 0.1, ds: 0.1, r: 0.03 },
   flat: { kind: 'flat' },
 };
 
@@ -155,6 +173,8 @@ export function ball3d(p: Press, point: BlochPt3, view: View, screen: Screen = S
   if (differ) {
     solids.push({ role: 'twice', ink: 'pink', coverage: 'a-pink', M: T2, screen: SCREENS.flat, use: 'mask' });
     solids.push({ role: 'once', ink: 'pink', coverage: 'a-pink', M: T, screen: SCREENS.flat, use: 'print-outside-mask' });
+    // the second impression: the same screened ball printed again in pink, carried by Φ²
+    if (onSurface(screen) && second > 0) solids.push({ role: 'twice', ink: 'pink', coverage: 'a-pink', M: T2, screen, use: 'print' });
   }
   const items: Item[] = [];
   const contour = (ink: Ink, weight: number, M: Mat3, role: string): Item => ({ kind: 'outline', ink, weight, paths: [outline(M, view)], role });

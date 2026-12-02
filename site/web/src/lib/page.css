@@ -109,11 +109,12 @@ main{display:block}
   .fig .cap{min-height:0}
   .prose{columns:2}
   .fig,.six,.st{break-inside:avoid}
+  .sheet svg,.sheet canvas,.sheet img{max-width:100%;height:auto} .sheet *{min-width:0} /* nothing wider than the page */
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
 /* ---- sheet 1: the 3D ball (Ball3D.svelte) ---- */
-.b3d{position:relative;aspect-ratio:420/400;touch-action:none;cursor:grab;outline-offset:4px}
+.b3d{position:relative;aspect-ratio:420/400;touch-action:none;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .b3d.on-point{cursor:move}
 .b3d:focus-visible{outline:1px dashed var(--ink)}
 .b3d canvas,.b3d .overlay{position:absolute;inset:0;width:100%;height:100%}
