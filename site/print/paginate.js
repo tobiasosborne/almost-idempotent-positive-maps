@@ -64,7 +64,7 @@
 				// a label with a raised index needs room for the index (80 %) to stay at 6.5 pt
 				const floor = t.querySelector('tspan') ? MIN_PX / 0.8 + 0.2 : LABEL_PX;
 				if (px * k >= floor) continue;
-				const want = Math.min(floor / k, px * 2.3);
+				const want = Math.min(floor / k, px * (t.querySelector("tspan") ? 2.7 : 2.3));
 				t.style.fontSize = `${want.toFixed(2)}px`;
 			}
 		}
@@ -90,7 +90,7 @@
 				if (!SUBMISSING.test(m[0])) continue;
 				frag.append(s.slice(last, m.index));
 				const sub = document.createElement('sub');
-				sub.className = 'pe-sub';
+				sub.className = 'pe-inf';
 				sub.textContent = [...m[0]].map((c) => SUB[c]).join('');
 				frag.append(sub);
 				last = m.index + m[0].length;
@@ -154,8 +154,13 @@
 		if (slot && plate) slot.replaceWith(plate);
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
+		// sheet 4: the prose stays on the opener; the Jordan plate, its caption and its key make one page
+		const s4 = root.querySelector('.pe-s4 .sheet');
+		const s4plate = s4?.querySelector(':scope > .plate'), s4prose = s4?.querySelector(':scope > .prose');
+		if (s4plate && s4prose) s4plate.before(s4prose);
 		for (const sh of root.querySelectorAll('.pe-sheet .sheet')) {
 			const key = sh.querySelector(':scope > .foot .colourbar, :scope > .foot .key8');
+			if (key && sh === s4 && sh.querySelector(':scope > .caption')) { key.classList.add('pe-key'); sh.querySelector(':scope > .caption').after(key); continue; }
 			if (!key) continue;
 			const first = [...sh.children].find((c) => !c.matches('.head, .text, .read, .reg, .foot') && c.querySelector('svg, img') && getComputedStyle(c).display !== 'none');
 			if (first) { key.classList.add('pe-key'); first.after(key); }
