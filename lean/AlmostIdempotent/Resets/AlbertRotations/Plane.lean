@@ -159,16 +159,16 @@ theorem albertPairFlow (i j : Fin 3) (hij : i ≠ j) (c : Octonion) (hc : c.norm
     let w := albertEdge i j c
     let E := albertProduct h * albertProduct w - albertProduct w * albertProduct h
     NormedSpace.exp (t • E) p = (2⁻¹ : ℝ) • (p + q + (Real.cos t • h - Real.sin t • w)) := by
-  intro p q h w E
-  obtain ⟨Eh, Ew, Es⟩ : E h = -w ∧ E (-w) = -h ∧ E (p + q) = 0 :=
-    principalGenerator i j hij c hc
-  have decomp : p = (2⁻¹ : ℝ) • ((p + q) + h) := by dsimp [h]; module
-  calc
-    _ = NormedSpace.exp (t • E) ((2⁻¹ : ℝ) • ((p + q) + h)) :=
-      congrArg (fun x : Albert ↦ exp (t • E) x) decomp
-    _ = _ := by
-      rw [map_smul, map_add, albertFlow_fixed E Es, albertFlow_plane E h (-w) Eh Ew]
-      simp only [smul_neg, sub_eq_add_neg]
+  dsimp only
+  obtain ⟨Eh, Ew, Es⟩ := principalGenerator i j hij c hc
+  generalize albertProduct (albertAtom i - albertAtom j) * albertProduct (albertEdge i j c) -
+    albertProduct (albertEdge i j c) * albertProduct (albertAtom i - albertAtom j) = E
+    at Eh Ew Es ⊢
+  have decomp : albertAtom i = (2⁻¹ : ℝ) •
+      ((albertAtom i + albertAtom j) + (albertAtom i - albertAtom j)) := by module
+  conv_lhs => rw [decomp]
+  rw [map_smul, map_add, albertFlow_fixed E Es, albertFlow_plane E _ _ Eh Ew]
+  module
 
 /-- The Peirce-zero projection for one diagonal atom. -/
 noncomputable def albertCompress (k : Fin 3) (x : Albert) : Albert :=
