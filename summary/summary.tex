@@ -8,7 +8,7 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title{Almost-idempotent positive maps: summary of the current state}
-\author{}\date{Version 1, 1 December 2026}
+\author{}\date{Version 2, 2 December 2026}
 \begin{document}\maketitle
 
 \section*{Main results at a glance}
@@ -44,9 +44,11 @@ most two rounds of review; no lemma was rejected. Every chain of lemmas on the w
 including the explicit thresholds, the smaller constants and the linear rate in N3, has in addition been
 read from beginning to end once by further, independent AI models (four audit reports). They found no
 wrong step; the gaps in exposition and the small errors they did find were repaired, and the repairs
-checked. The linear rate in N3 rests on a single construction, written up and reviewed twice. No proof
-assistant and no human mathematician has checked the proofs so far. The constants are honest bounds and
-far from optimal; the thresholds are absurdly small.
+checked. The linear rate in N3 rests on a single construction, written up and reviewed twice. In addition,
+N1, N2, N3 with its lower bound, and both counterexample families have been checked by a computer proof
+assistant, with the same constants and thresholds (Section~\ref{sec:lean}); the one statement above that this
+check does not cover is that the order $\eta$ in N1 cannot be improved. No human mathematician has checked
+the proofs so far. The constants are honest bounds and far from optimal; the thresholds are absurdly small.
 
 \section{The question}
 Let $H$ be a finite-dimensional complex Hilbert space (think: the state space of a quantum system with
@@ -115,7 +117,7 @@ unital map, is \emph{false}. We record the counterexamples and do not pursue thi
 \section{Current state}
 \textbf{In short: N1, N2, N3 and the side result are proved}, in the sense explained under ``How sure we
 are'' at the top: every lemma independently reviewed, every chain audited end to end once by further
-models, no proof assistant and no human reader yet.
+models, the main statements checked by a proof assistant (Section~\ref{sec:lean}), no human reader yet.
 
 The project uses three words. \emph{Proved}: an argument written by one agent has passed an independent
 review by a different model. \emph{Drafted}: a complete argument has been written and awaits, or is in,
@@ -193,5 +195,58 @@ not fit there: one example uses $m$ anticommuting Pauli-type matrices, which nee
 the other uses $n$ almost orthogonal directions in fewer than $n$ dimensions. For completely positive
 competitors this was found independently by C.~Tian (2026); the extension to all positive competitors is
 new.
+
+\section{Machine-checked proofs}\label{sec:lean}
+A \emph{proof assistant} is a computer program that accepts a proof only after checking that every
+single step follows from the axioms of mathematics by the rules of logic; nothing is taken on trust
+except the program's small core and the axioms. We used the proof assistant Lean~4 together with
+Mathlib, its large shared library of standard mathematics.
+
+\emph{What is checked.} N1 (error $485\eta$, $P$ within $4\eta$ of $\Phi$, threshold $1/16$), N2 (constant
+$4096\cdot10^{7}$, threshold $10^{-1105}$), N3 (threshold $10^{-1108}$, the constant stated above, no exceptional
+summand) together with its lower bound $\eta/8$, and both counterexample families of the side result
+(distances $1/3$ and $1/64$) are proved in Lean, with the same constants and thresholds as in this summary.
+The formal statements say the same as the informal ones or slightly more: for instance, N2 and N3 produce
+an algebra from the explicit list of JB-algebras given at the top, and a separate formal theorem checks
+that every algebra on that list really is a JB-algebra. Every one of these results depends on nothing
+beyond the three standard axioms built into Lean (propositional extensionality, which says that two
+equivalent statements are equal; a rule for forming quotients, i.e.\ sets of equivalence classes; and the
+axiom of choice).
+
+\emph{Classical theorems proved, not assumed.} The argument uses several published theorems. None of
+them was assumed: each was proved inside the formalisation. They are Cohn's theorem (1954) that a
+polynomial in at most three non-commuting variables which is unchanged by reversing the order of every
+product can be written using only symmetrised products; the Powers--St{\o}rmer inequality between the
+square roots of two positive matrices and their difference; the Wigner--Yanase case of Lieb's concavity
+theorem (a statement about traces of products of square roots of positive matrices); the facts about
+JB-algebras of rank two (those whose unit splits into exactly two minimal orthogonal projections), from the
+textbook of Hanche-Olsen and St{\o}rmer; the Jordan identity for the exceptional 27-dimensional (Albert) algebra;
+Hurwitz's theorem that a real algebra with a unit and a norm coming from an inner product with
+$\norm{xy}=\norm x\norm y$ has dimension 1, 2, 4 or 8;
+Glennie's identity, which holds in every Jordan algebra built from an associative algebra (such as the
+hermitian matrices with the symmetrised product) but fails in the Albert algebra (McCrimmon); Kadison's inequality $\Phi(a)^2\le\Phi(a^2)$ for positive unital maps between JB-algebras; the
+spectral theorem for quaternionic hermitian matrices; the normal form of a real rotation matrix as a block
+diagonal of plane rotations; the fact that a continuous tangent field on a sphere that takes the same value
+at opposite points must vanish somewhere; and the results of Effros and St{\o}rmer on positive projections
+used for the side result. The classification of finite-dimensional JB-algebras (Jordan, von Neumann and
+Wigner, 1934) is not assumed either: it is the special case $\varepsilon=0$ of the proof of N2. An earlier
+version of the proof of N2 used Adams's theorem on the number of independent tangent vector fields on a
+sphere, a deep result of algebraic topology; both the written and the machine-checked proof now replace it
+by an elementary argument (an approximate version of Hurwitz's theorem).
+
+\emph{Are the formal statements the right ones?} A reader that had not written them (an AI model) compared
+each formal statement, and every definition it relies on, with the informal statements of this summary,
+and found no discrepancy.
+
+\emph{What is not formalised.} (i) That the order $\eta$ in N1 cannot be improved. (ii) That the second
+counterexample family is \emph{entanglement breaking}, i.e.\ that applying it to one half of any entangled
+pair of systems leaves an unentangled state; the side result does not need this. (iii) Adams's theorem
+itself: a separate formal library towards it was started and left unfinished; it contains five unproved
+statements, and none of the results above uses them.
+
+\emph{Where to find it.} The directory \texttt{lean/} of the project repository: the file
+\texttt{AlmostIdempotent/Main.lean} contains the formal statements, \texttt{STATEMENTS.md} compares them
+line by line with the informal ones, and \texttt{STATUS.md} records what is proved and the axioms each
+result depends on. The check is reproduced by running \texttt{scripts/check.sh} in \texttt{lean/}.
 
 \end{document}
