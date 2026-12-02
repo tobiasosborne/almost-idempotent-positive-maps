@@ -1,0 +1,5 @@
+/* The film's only addition to site/design/tokens.css: the glyph fallback for the double-struck
+   letters of beat 7 (ℂ ℍ ℝ 𝕆), which the three faces and the tokens' NSMath range lack. Same font file. */
+@font-face{font-family:"NSMathFilm";src:url(../../site/design/fonts/NotoSansMath-Regular.ttf) format("truetype");
+  unicode-range:U+2102,U+210D,U+211D,U+1D546,U+2016,U+2218,U+2212,U+2264,U+2265,U+2248,U+00D7,U+03A6,U+03B4,U+03B5,U+03B7,U+0394,U+03A5,U+2192;font-display:block}
+.sheet svg{display:block}

@@ -1,0 +1,28 @@
+{
+  "name": "film",
+  "version": "0.1.0",
+  "description": "Twice is almost once: the launch film, drawn by site/core",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "prep": "node tools/prep.ts",
+    "score": "node tools/prep.ts && node tools/score.ts > out/score.json && python3 tools/sound.py out/score.json public/score.wav",
+    "studio": "remotion studio",
+    "typecheck": "tsc"
+  }
+}
