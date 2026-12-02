@@ -393,6 +393,26 @@ private theorem part_norm {n : ℕ} (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
         simp [part, partIndex, across, hi, hj]
     exact he ▸ norm_across_le re hr _ X
 
+omit [Nontrivial K] [∀ n, HermMat.StandardCase K n] in
+/-- Removing the old part leaves a zero principal block. -/
+private theorem principal_nonold {n : ℕ} (X : HermMat K (n + 1)) (i : Fin 3) (hi : i ≠ 0) :
+    principalBlockLinear (part X i) = 0 := by
+  apply HermMat.ext
+  ext a b
+  change (part X i).val a.castSucc b.castSucc = 0
+  simp [part, partIndex, Fin.castSucc_ne_last, Ne.symm hi]
+
+open ColumnCompression in
+omit [Nontrivial K] in
+/-- Any two matrices with zero old blocks already form one bounded-rank test. -/
+private theorem local_nonold (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1))
+    (hX : principalBlockLinear X = 0) (hY : principalBlockLinear Y = 0) :
+    LocalPair D.a D.b X Y := by
+  obtain ⟨l, F, hl, hu, ha, hb, hv, hw⟩ :=
+    movingFrame D.rank_ge D.a D.b D.distinct (columnVector X) (columnVector Y)
+  exact F.localPair hl (by omega) _ _ ha hb X Y
+    (F.fix_blocks X (by simp [hX]) hv) (F.fix_blocks Y (by simp [hY]) hw)
+
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
 under the old part, and charge the product with the discarded orthogonal compression.
