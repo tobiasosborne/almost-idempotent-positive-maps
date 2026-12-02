@@ -69,4 +69,21 @@ theorem raw_framed_block (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l) (X : HermM
   simp only [hp, hcol, hz, Finset.sum_const_zero, hlast, columnValue, map_zero,
     LinearMap.zero_apply, smul_zero, add_zero]
 
+omit [∀ n, HermMat.StandardCase K n] [StarModule ℝ K] in
+/-- The entire final column of an old entry vanishes. -/
+theorem ScalarBasis.old_last (B : ScalarBasis K k) (u : Entry l k) (hu : u.val.2.1.val < l)
+    (i : Fin (l + 1)) : (B.entry u).val i (Fin.last l) = 0 := by
+  have ha : u.val.1.val ≤ u.val.2.1.val :=
+    u.property.elim (fun h ↦ le_of_lt h) (fun h ↦ (congrArg Fin.val h.1).le)
+  have h₁ : Fin.last l ≠ u.val.1 := fun h ↦ by
+    have := congrArg Fin.val h
+    change l = _ at this
+    omega
+  have h₂ : Fin.last l ≠ u.val.2.1 := fun h ↦ by
+    have := congrArg Fin.val h
+    change l = _ at this
+    omega
+  apply B.injective
+  simp [B.embed_entry, entryMatrix, h₁, h₂]
+
 end AlmostIdempotent.N2.ColumnCompression
