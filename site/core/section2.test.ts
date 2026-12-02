@@ -86,6 +86,8 @@ test('oblique: Φ positive, P exactly idempotent and unital but not positive; it
   assert.ok(Math.hypot(a[0], a[1]) > 1.05);
   const ball = ballFigure2(presetState('oblique'));
   assert.equal(withRole(ball, 'exact-end').length, 2);
+  assert.equal(withRole(smallMapFigure(presetState('oblique')), 'exact-end').length, 2);
+  assert.equal(withRole(smallMapFigure(presetState('worked')), 'exact-end').length, 0);
   // every other preset with a P has a positive P
   for (const k of ['worked', 'plane', 'line', 'tilted', 'past']) assert.equal(exact(presetState(k)).pPositive, true, k);
 });

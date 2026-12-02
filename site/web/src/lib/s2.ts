@@ -5,7 +5,7 @@
 import { fmt } from '../../../core/geometry.ts';
 import { exact, EXACT_PRESETS, N1_THRESHOLD } from '../../../core/exact.ts';
 import type { ExactModel, ExactState } from '../../../core/exact.ts';
-import { DIST, sci, segmentEnds, xzBlock } from '../../../core/section2.ts';
+import { sci, segmentEnds, xzBlock } from '../../../core/section2.ts';
 import type { KeyId } from '../../../core/furniture.ts';
 import { docNumber, fill, fillText, num, sections, template } from './content.ts';
 import type { ReadoutItem } from './s1.ts';
@@ -52,24 +52,21 @@ export function pOvershoot(m: ExactModel): number | null {
 	return Math.hypot(a[0], a[1]) - 1;
 }
 
-/** The live sentences beside the figure (HTML), at most three. */
+/**
+ * The live sentences beside the figure (HTML): only the caveats, at most two. The numbers
+ * themselves are in the readout line, the eigenvalues in the snap, and P in the presets row.
+ */
 export function sentences(m: ExactModel): string[] {
 	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
 	const out: string[] = [];
-	const lams = num(lamList(m.state.lambdas));
 	const eta = num(fmt(m.eta, 4), 'err');
-	if (m.pLambdas) out.push(R('eigen', { lams, plams: num(m.pLambdas.join(', '), 'exact') }));
 	const dist = m.distP === null ? '' : num(sci(m.distP), 'err');
-	if (!m.converged) {
-		out.push(R('formulaFails', { eta }));
-		return out;
-	}
+	if (!m.converged) return [R('formulaFails', { eta })];
 	if (!m.phiPositive) out.push(R('phiNotPositive', { dist }));
 	else if (m.eta >= 0.25) out.push(R('quarter', { eta, dist }));
 	else if (m.eta > N1_THRESHOLD) out.push(R('aboveThreshold', { eta }));
-	else out.push(R('distance', { dist, fourEta: num(fmt(m.bound4, 4)) }));
 	const over = pOvershoot(m);
-	out.push(over === null ? R('pPositive') : R('pNotPositive', { by: num(fmt(over, 3), 'err') }));
+	if (over !== null) out.push(R('pNotPositive', { by: num(fmt(over, 3), 'err') }));
 	return out;
 }
 
@@ -81,7 +78,7 @@ export function readoutLine(m: ExactModel): ReadoutItem[] {
 	return [
 		{ name: L('eta'), value: fmt(m.eta, 4), tone: 'err', highlight: false },
 		{ name: L('range'), value: L(m.inside ? 'inside' : 'outside'), tone: '', highlight: m.inside },
-		{ name: L('dist'), value: dist, tone: '', highlight: false },
+		{ name: L('dist'), value: dist, tone: '', highlight: m.inside },
 		{ name: L('steps'), value: m.converged ? String(m.iterates.length - 1) : L('undefined'), tone: '', highlight: false },
 		{ name: L('series'), value: m.seriesGap === null ? L('notSummed') : m.seriesGap === 0 ? '0' : m.seriesGap.toExponential(1).replace('-', '−'), tone: '', highlight: false },
 		{ name: L('phiPos'), value: yn(m.phiPositive), tone: '', highlight: false },
@@ -111,24 +108,8 @@ export const figureWords = {
 		gap: (n: number) => label('gap', { n: String(n) }),
 		noLimit: label('noLimit'),
 		exactZero: '0'
-	},
-	ball: {
-		phi: label('figPhi'),
-		p: label('figP'),
-		pOut: (by: string) => label('figPOut', { by }),
-		noP: label('figNoP')
-	},
-	dist: {
-		dist: (v: string) => label('figDist', { v }),
-		noDist: label('figNoDist'),
-		bound: (v: string) => label('figBound', { v }),
-		noClaim: (v: string) => label('figNoClaim', { v }),
-		notPositive: (v: string) => label('figNotPositive', { v }),
-		beyond: (v: string) => label('figBeyond', { v })
 	}
 };
-
-export const distStep = fmt(DIST.step, 2);
 
 /** The model of a state (re-exported for the component). */
 export const model = (s: ExactState) => exact(s);
