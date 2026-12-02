@@ -75,7 +75,7 @@ private theorem localRawTable (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re
     · apply replaySmall d.algebra hh hscale _ hk
       simp
       omega
-  have hpair := replay V hv.norm_le (tableSeeds d.algebra hh hscale hl hk hv)
+  have hpair := replay V hv.norm_le (tableSeeds d.algebra hh hscale hl hk hv) hv.exact_seed
   have hrest := restoredTable d.algebra hh H.nonneg hk V G hv.norm_le hg (hmove hpair) hpair
   rw [hsum]
   have hC : 0 ≤ certM * grid h := mul_nonneg (by norm_num [certM, tableCost]) H.nonneg

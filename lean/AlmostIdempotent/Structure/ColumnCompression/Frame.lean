@@ -35,7 +35,7 @@ private theorem finiteCoefficient (hc : HermMat.StandardCase K 0) : FiniteDimens
 
 end Scalars
 
-variable {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K] {n l p : ℕ}
+variable {K : Type} [Ring K] [StarRing K] {n l p : ℕ}
 
 /-- An ordered family of orthonormal columns. -/
 structure Frame (K : Type) [Ring K] [StarRing K] (n l : ℕ) where
@@ -63,7 +63,9 @@ theorem Frame.hermitian (F : Frame K n l) : F.proj.IsHermitian := by
 /-- The residual after orthogonal projection is orthogonal to every old column. -/
 private theorem Frame.residual (F : Frame K n l) (v : Fin n → K) :
     F.matrixᴴ *ᵥ (v - F.proj *ᵥ v) = 0 := by
-  rw [mulVec_sub, mulVec_mulVec, Frame.proj, ← mul_assoc, F.orth, one_mul, sub_self]
+  rw [mulVec_sub, mulVec_mulVec, Frame.proj, ← Matrix.mul_assoc, F.orth, Matrix.one_mul, sub_self]
+
+variable [Algebra ℝ K] [StarModule ℝ K]
 
 /-- A nonzero column admits a positive real normalization. -/
 private theorem normalize [∀ m, HermMat.StandardCase K m] (v : Fin n → K) (hv : v ≠ 0) :
@@ -87,24 +89,32 @@ private theorem normalize [∀ m, HermMat.StandardCase K m] (v : Fin n → K) (h
 /-- Adjoining a unit vector orthogonal to the given frame. -/
 private def Frame.snoc (F : Frame K n l) (v : Fin n → K)
     (hv : star v ⬝ᵥ v = 1) (ho : F.matrixᴴ *ᵥ v = 0) : Frame K n (l + 1) where
-  matrix i := Fin.lastCases (v i) (F.matrix i)
+  matrix := Matrix.of fun i j ↦ Fin.lastCases (v i) (F.matrix i) j
   orth := by
     ext a b
     induction a using Fin.lastCases <;> induction b using Fin.lastCases
-    · simpa [mul_apply, dotProduct] using hv
+    · simpa [Matrix.mul_apply, dotProduct] using hv
     · rename_i b
       have hh := congrArg star (congrFun ho b)
-      simpa [mul_apply, mulVec, dotProduct, star_sum, star_mul] using hh
+      simpa [Matrix.mul_apply, Matrix.one_apply, mulVec, dotProduct, star_sum, star_mul,
+        fun i ↦ (Fin.castSucc_ne_last i).symm] using hh
     · rename_i a
-      simpa [mul_apply, mulVec, dotProduct] using congrFun ho a
+      simpa [Matrix.mul_apply, Matrix.one_apply, mulVec, dotProduct, Fin.castSucc_ne_last]
+        using congrFun ho a
     · rename_i a b
-      simpa [mul_apply, one_apply] using congrFun (congrFun F.orth a) b
+      simpa [Matrix.mul_apply, Matrix.one_apply] using congrFun (congrFun F.orth a) b
 
+omit [Algebra ℝ K] [StarModule ℝ K] in
 /-- The projection of an enlarged frame is its old projection plus the rank-one term. -/
 private theorem Frame.snoc_mulVec (F : Frame K n l) (v : Fin n → K) (hv ho) (x : Fin n → K) :
     (F.snoc v hv ho).proj *ᵥ x = F.proj *ᵥ x + fun i ↦ v i * (star v ⬝ᵥ x) := by
+  unfold Frame.proj
+  rw [← Matrix.mulVec_mulVec x (F.snoc v hv ho).matrix (F.snoc v hv ho).matrixᴴ,
+    ← Matrix.mulVec_mulVec x F.matrix F.matrixᴴ]
   funext i
-  simp [Frame.proj, ← mulVec_mulVec, mulVec, dotProduct, Frame.snoc, Fin.sum_univ_castSucc]
+  simp only [Matrix.mulVec, dotProduct, Frame.snoc, Fin.sum_univ_castSucc,
+    Matrix.conjTranspose_apply, Fin.lastCases_last, Fin.lastCases_castSucc, Matrix.of_apply,
+    Pi.star_apply, Pi.add_apply]
 
 /-- A frame that contains a prescribed column, extending the previous frame by at most one
 line. Every linear span containing the initial columns and the new vector contains the result. -/
@@ -121,9 +131,11 @@ theorem Frame.adjoin [∀ m, HermMat.StandardCase K m] (F : Frame K n l) (x : Fi
   have hy : y ≠ 0 := fun he ↦ hx (sub_eq_zero.mp he).symm
   obtain ⟨t, ht, hu⟩ := normalize y hy
   let w := t • y
-  have ho : F.matrixᴴ *ᵥ w = 0 := by rw [show w = t • y from rfl, mulVec_smul, F.residual, smul_zero]
+  have ho : F.matrixᴴ *ᵥ w = 0 := by
+    rw [show w = t • y from rfl, mulVec_smul, F.residual, smul_zero]
   let G := F.snoc w hu ho
   have contains_old (v : Fin n → K) (h : F.Contains v) : G.Contains v := by
+    change F.proj *ᵥ v = v at h
     have hh : star w ⬝ᵥ v = 0 := by
       conv_lhs => rw [← h]
       rw [Frame.proj, ← mulVec_mulVec, dotProduct_mulVec]
@@ -133,10 +145,15 @@ theorem Frame.adjoin [∀ m, HermMat.StandardCase K m] (F : Frame K n l) (x : Fi
     change G.proj *ᵥ v = v
     rw [Frame.snoc_mulVec, h, hh]
     simp
+    rfl
   have hw : G.Contains w := by
-    have he : G.matrix *ᵥ Pi.single (Fin.last l) 1 = w := by simp [G, Frame.snoc, mulVec_single_one]
+    have he : G.matrix *ᵥ Pi.single (Fin.last l) 1 = w := by
+      rw [Matrix.mulVec_single_one]
+      funext i
+      simp [G, Frame.snoc, Matrix.col_apply]
     rw [← he]
     apply Frame.contains_mulVec
+  change G.proj *ᵥ w = w at hw
   refine ⟨l + 1, G, Nat.le_succ _, le_rfl, fun i ↦ ⟨i.castSucc, rfl, by simp [G, Frame.snoc]⟩,
     contains_old, ?_, ?_⟩
   · have hy' : G.Contains y := by
@@ -149,21 +166,24 @@ theorem Frame.adjoin [∀ m, HermMat.StandardCase K m] (F : Frame K n l) (x : Fi
       apply Frame.contains_mulVec)
     have he : x = F.proj *ᵥ x + y := by dsimp [y]; abel
     change _ *ᵥ x = x
+    change G.proj *ᵥ (F.proj *ᵥ x) = F.proj *ᵥ x at hp
+    change G.proj *ᵥ y = y at hy'
     conv_lhs => rw [he, mulVec_add, hp, hy']
     exact he.symm
   · intro T hT hTx
     have hTy : T *ᵥ y = y := by
-      simp [y, mulVec_sub, hTx, mulVec_mulVec, Frame.proj, ← mul_assoc, hT]
+      dsimp [y]
+      rw [mulVec_sub, hTx, mulVec_mulVec, Frame.proj, ← Matrix.mul_assoc, hT]
     have hTw : T *ᵥ w = w := by simp [w, mulVec_smul, hTy]
     ext a b
     induction b using Fin.lastCases
-    · simpa [G, Frame.snoc, mul_apply, mulVec, dotProduct] using congrFun hTw a
+    · simpa [G, Frame.snoc, Matrix.mul_apply, mulVec, dotProduct] using congrFun hTw a
     · rename_i b
-      simpa [G, Frame.snoc, mul_apply] using congrFun (congrFun hT a) b
+      simpa [G, Frame.snoc, Matrix.mul_apply] using congrFun (congrFun hT a) b
 
 /-- An orthonormal family cannot have more columns than rows. -/
 theorem Frame.card_le [∀ m, HermMat.StandardCase K m] [Nontrivial K] (F : Frame K n l) : l ≤ n := by
-  letI : FiniteDimensional ℝ K := finiteCoefficient (inferInstance : HermMat.StandardCase K 0)
+  let : FiniteDimensional ℝ K := finiteCoefficient (inferInstance : HermMat.StandardCase K 0)
   let L : (Fin l → K) →ₗ[ℝ] (Fin n → K) := {
     toFun := (F.matrix *ᵥ ·)
     map_add' := mulVec_add _
@@ -217,7 +237,7 @@ theorem Frame.card_le_of_fixed [∀ m, HermMat.StandardCase K m] [Nontrivial K]
   have hv : Vᴴ * V = 1 := by
     calc
       _ = G.matrixᴴ * (F.proj * G.matrix) := by
-        simp [V, Frame.proj, conjTranspose_mul, mul_assoc]
+        simp [V, Frame.proj, conjTranspose_mul, Matrix.mul_assoc]
       _ = 1 := by rw [h, G.orth]
   exact Frame.card_le (Frame.mk V hv)
 
@@ -244,20 +264,21 @@ theorem Frame.withAnchors [∀ m, HermMat.StandardCase K m] [Nontrivial K] (F : 
     · change _ * (1 : Matrix _ _ K).submatrix (Equiv.refl _) f = _
       rw [mul_submatrix_one]
       ext i j
-      fin_cases j <;> simp [f, submatrix_apply, one_apply, ha, hb]
+      fin_cases j <;>
+        simp [B, Frame.coordinates, f, Matrix.submatrix_apply, Matrix.one_apply, ha, hb]; rfl
     · intro v hv
       obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hv
       exact funext fun a ↦ congrFun (congrFun
-        (show F.proj * F.matrix = F.matrix by simp [Frame.proj, mul_assoc, F.orth]) a) i
+        (show F.proj * F.matrix = F.matrix by simp [Frame.proj, Matrix.mul_assoc, F.orth]) a) i
   obtain rfl : k = l := le_antisymm (F.card_le_of_fixed G hFG) (G.card_le_of_fixed F hGF)
   refine ⟨G, ?_, ?_⟩
   · have H : G.proj * F.proj = F.proj := by
       change G.proj * (F.matrix * F.matrixᴴ) = _
-      rw [← mul_assoc, hGF]
+      rw [← Matrix.mul_assoc, hGF]
       rfl
     have H' : F.proj * G.proj = G.proj := by
       change F.proj * (G.matrix * G.matrixᴴ) = _
-      rw [← mul_assoc, hFG]
+      rw [← Matrix.mul_assoc, hFG]
       rfl
     have HA := congrArg conjTranspose H
     rw [conjTranspose_mul, G.hermitian.eq, F.hermitian.eq, H'] at HA
@@ -266,6 +287,6 @@ theorem Frame.withAnchors [∀ m, HermMat.StandardCase K m] [Nontrivial K] (F : 
     obtain ⟨v, hv, he⟩ := hfirst j
     have hvi : v = i := Fin.ext (hv.trans hi.symm)
     subst v
-    simpa [B, Frame.coordinates, f, one_apply] using he u
+    simpa [B, Frame.coordinates, f, Matrix.submatrix_apply, Matrix.one_apply] using he u
 
 end AlmostIdempotent.N2.ColumnCompression

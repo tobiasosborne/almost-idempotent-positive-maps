@@ -47,7 +47,7 @@ theorem positiveSquare (hc : HermMat.StandardCase K 0) (z : K) :
       by simpa [Algebra.smul_def] using (Complex.normSq_eq_conj_mul_self (z := z)).symm⟩
   · exact ⟨Quaternion.normSq z, Quaternion.normSq_nonneg,
       fun h ↦ lt_of_le_of_ne Quaternion.normSq_nonneg (Quaternion.normSq_ne_zero.mpr h).symm,
-      by simp [Algebra.smul_def]⟩
+      by simpa [Algebra.smul_def] using Quaternion.star_mul_self (a := z)⟩
 
 end Scalars
 
@@ -61,28 +61,32 @@ def mass (v : Fin n → K) : ℝ := re (star v ⬝ᵥ v)
 def quadratic (M : Matrix (Fin n) (Fin n) K) (v : Fin n → K) : ℝ :=
   re (star v ⬝ᵥ (M *ᵥ v))
 
+omit [Algebra ℝ K] [StarModule ℝ K] in
 /-- Moving a rectangular matrix to the opposite side of the quaternionic inner product. -/
 private theorem adjoint_left (U : Matrix (Fin n) (Fin p) K) (v : Fin n → K) (w : Fin p → K) :
     star v ⬝ᵥ (U *ᵥ w) = star (Uᴴ *ᵥ v) ⬝ᵥ w := by
   rw [star_mulVec, conjTranspose_conjTranspose, dotProduct_mulVec]
 
+omit [StarModule ℝ K] in
 /-- Orthonormal columns preserve squared length. -/
 theorem mass_mulVec (U : Matrix (Fin n) (Fin p) K) (hu : Uᴴ * U = 1) (v : Fin p → K) :
     mass re (U *ᵥ v) = mass re v := by
   unfold mass
   rw [adjoint_left, mulVec_mulVec, hu, one_mulVec]
 
+omit [StarModule ℝ K] in
 /-- Pull a quadratic form through a rectangular matrix. -/
 theorem quadratic_conjugate (U : Matrix (Fin n) (Fin p) K) (M : Matrix (Fin p) (Fin p) K)
     (v : Fin n → K) : quadratic re (U * M * Uᴴ) v = quadratic re M (Uᴴ *ᵥ v) := by
   unfold quadratic
   rw [← mulVec_mulVec, ← mulVec_mulVec, adjoint_left]
 
+omit [StarModule ℝ K] in
 /-- The diagonal quadratic form is the eigenvalue-weighted sum of the coordinate squares. -/
 private theorem quadratic_diagonal (f : Fin n → ℝ) (v : Fin n → K) :
     quadratic re (diagonal (fun i ↦ f i • (1 : K))) v =
       ∑ i, f i * re (star (v i) * v i) := by
-  simp [quadratic, dotProduct, mulVec_diagonal, smul_mul_assoc, mul_smul_comm]
+  simp [quadratic, dotProduct, mulVec_diagonal]
 
 variable [∀ n, HermMat.StandardCase K n]
 
@@ -131,11 +135,14 @@ theorem norm_le_iff_quadratic (hr : re 1 = 1) (X : HermMat K n) {C : ℝ} (hC : 
         exact mul_le_mul_of_nonneg_right (hf i) (pos _)
       _ = _ := by simp [mass, dotProduct, Finset.mul_sum]
   · intro h i
-    let v := Pi.single i (1 : K)
+    let v : Fin n → K := Pi.single i 1
     have hh := h (U *ᵥ v)
     rw [hx, quadratic_conjugate, mulVec_mulVec, hu', one_mulVec, quadratic_diagonal,
       unitary] at hh
-    simpa [v, mass, dotProduct, Pi.single_apply, hr] using hh
+    have hv (j : Fin n) : re (star (v j) * v j) = if j = i then 1 else 0 := by
+      by_cases hj : j = i <;> simp [v, hj, hr]
+    have hm : mass re v = 1 := by simp [mass, dotProduct, hv]
+    simpa [hv, hm, mul_ite] using hh
 
 /-- Compression by an orthonormal frame contracts the Jordan norm. -/
 theorem norm_compression_le (hr : re 1 = 1) (U : Matrix (Fin n) (Fin p) K) (hu : Uᴴ * U = 1)

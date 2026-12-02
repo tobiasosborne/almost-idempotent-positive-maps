@@ -13,6 +13,8 @@ public import AlmostIdempotent.Factorization.Theorem
 public import AlmostIdempotent.SideResult.Theorem
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
+public import AlmostIdempotent.Jordan.Models.ModelLaws
+public import AlmostIdempotent.Factorization.LowerBoundAbstract
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 
 /-!
@@ -33,9 +35,10 @@ This file contains the statements of the main results and nothing else; see
 * `AlmostIdempotent.side_spin`, `AlmostIdempotent.side_simplex`: no exact positive unital
   idempotent nearby (side result; nodes `s-spin`, `s-simplex`).
 
-## Interface status
-All proofs here are `sorry` until the layers below are complete; `lean/STATUS.md` lists what
-each theorem rests on.
+## Status
+Each theorem here is a one-line appeal to the layer that proves it. Which of them are fully
+proved, and what the others still rest on, is recorded in `lean/STATUS.md` together with the
+output of `#print axioms`.
 -/
 
 @[expose] public section
@@ -98,7 +101,32 @@ theorem n3_lower_bound (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) (hpos 
     ∀ X, ‖Φ (Φ X) - Φ X‖ ≤ n3LowerConst * c * ‖X‖ :=
   n3_lower_bound_main Φ hpos hunit s Δ Υ hΔpos hΔunit hΥpos hΥunit hH hJ
 
+/-- **N3 optimality for an abstract JB-algebra** (added after sign-off, advisor's preferred
+upgrade of Difference 7). The statement of `n3_lower_bound` with the model `JBModel s` replaced
+by an arbitrary finite-dimensional unital JB-algebra `J`, positivity on `J` again through
+squares. -/
+theorem n3_lower_bound_abstract (Φ : (E →L[ℂ] E) →ₗ[ℂ] (E →L[ℂ] E)) (hpos : IsPositiveMap Φ)
+    (hunit : Φ 1 = 1) {J : Type*} [UnitalJBAlgebra J] [FiniteDimensional ℝ J]
+    (Δ : J →ₗ[ℝ] selfAdjoint (E →L[ℂ] E))
+    (Υ : selfAdjoint (E →L[ℂ] E) →ₗ[ℝ] J)
+    (hΔpos : ∀ x : J, 0 ≤ Δ (x * x)) (hΔunit : Δ 1 = 1)
+    (hΥpos : ∀ X : selfAdjoint (E →L[ℂ] E), 0 ≤ X → ∃ y : J, Υ X = y * y)
+    (hΥunit : Υ 1 = 1) {c : ℝ}
+    (hH : ∀ X : selfAdjoint (E →L[ℂ] E),
+      ‖((Δ (Υ X) : selfAdjoint (E →L[ℂ] E)) : E →L[ℂ] E) - Φ X‖ ≤ c * ‖X‖)
+    (hJ : ∀ x : J, ‖Υ (Δ x) - x‖ ≤ c * ‖x‖) :
+    ∀ X, ‖Φ (Φ X) - Φ X‖ ≤ n3LowerConst * c * ‖X‖ :=
+  n3_lower_bound_jb Φ hpos hunit Δ Υ hΔpos hΔunit hΥpos hΥunit hH hJ
+
 end Ambient
+
+/-- **The model algebras are JB-algebras** (required by the advisor's sign-off). For every
+`ModelSpec s`, `JBModel s` with Mathlib's product/`Pi` operations and sup norm satisfies the
+unital JB-algebra laws: commutativity, bilinearity, unit, the Jordan identity,
+`‖xy‖ ≤ ‖x‖‖y‖`, `‖x²‖ = ‖x‖²`, `‖x²‖ ≤ ‖x² + y²‖`, completeness. No instance is declared on
+`JBModel s`. -/
+theorem jbModel_laws (s : ModelSpec) : UnitalJBAlgebra.Laws (JBModel s) :=
+  JBModel.unitalJBLaws s
 
 /-- **N2 (structure theorem).** Every finite-dimensional norm-only `ε`-JB-algebra `(A, m, e)` with
 `0 ≤ ε ≤ ε_* = 10⁻¹¹⁰⁵` admits a linear bijection `v : J ≃ A` from a model JB-algebra `J` that is

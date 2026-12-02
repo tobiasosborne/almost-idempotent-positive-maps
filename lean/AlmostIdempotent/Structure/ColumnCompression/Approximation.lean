@@ -155,7 +155,7 @@ theorem columnPolynomialProjection (S : Finset (Fin r)) (i j : Fin r) (hi : i �
     · norm_num
       nlinarith [mul_le_mul_of_nonneg_right hμ hs, mul_nonneg hs hR]
   obtain ⟨hn, v, _, hv⟩ := he
-  have hf := cornerFixed _ (cornerProjection d L).1 v
+  have hf := idempotentFixed _ (cornerProjection d L).1 v
   have hh := (cornerProjection d L).2.2.1 (T - v)
   rw [map_sub, hf, projectionBound] at hh
   refine ⟨hn, (norm_sub_le_norm_sub_add_norm_sub _ (v : A) _).trans ?_⟩

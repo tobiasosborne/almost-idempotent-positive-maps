@@ -108,11 +108,12 @@ private theorem tail_le {d : D} (hd : 4 * ‖d‖ < 1 / 2) :
       nlinarith [mul_nonneg (norm_nonneg d) (show 0 ≤ 1 - 8 * ‖d‖ by linarith)]
 
 /-- The operator being rounded, written continuously for operator-norm estimates. -/
-noncomputable def rounded (T : D) : D :=
+noncomputable def cornerRounded (T : D) : D :=
   (2⁻¹ : ℝ) • (1 + (2 • T - 1) * binomialSum (T - T ^ 2))
 
 /-- The binomial expression squares to itself in its disk of convergence. -/
-private theorem rounded_sq {T : D} (ht : 4 * ‖T - T ^ 2‖ < 1) : rounded T ^ 2 = rounded T := by
+private theorem rounded_sq {T : D} (ht : 4 * ‖T - T ^ 2‖ < 1) :
+    cornerRounded T ^ 2 = cornerRounded T := by
   let S := binomialSum (T - T ^ 2)
   let Q := ((2 : ℕ) • T - 1) * S
   have hTS : Commute T S :=
@@ -137,11 +138,11 @@ private theorem rounded_sq {T : D} (ht : 4 * ‖T - T ^ 2‖ < 1) : rounded T ^ 
 /-- Idempotence and displacement for real endomorphism rounding. -/
 theorem roundOp_bounds (F : Module.End ℝ A) (T : D) (hF : T.toLinearMap = F)
     (ht : 4 * ‖T - T ^ 2‖ < 1 / 2) : roundOp F ^ 2 = roundOp F ∧
-    ‖(rounded T) - T‖ ≤ 4 * (2 * ‖T‖ + 1) * ‖T - T ^ 2‖ := by
+    ‖(cornerRounded T) - T‖ ≤ 4 * (2 * ‖T‖ + 1) * ‖T - T ^ 2‖ := by
   subst F
   refine ⟨congrArg ContinuousLinearMap.toLinearMap (rounded_sq (T := T) (by linarith)), ?_⟩
   let S := binomialSum (T - T ^ 2)
-  have heq : rounded T - T = (2⁻¹ : ℝ) • (((2 : ℕ) • T - 1) * (S - 1)) := by
+  have heq : cornerRounded T - T = (2⁻¹ : ℝ) • (((2 : ℕ) • T - 1) * (S - 1)) := by
     have hhalf : (2⁻¹ : ℝ) • ((2 : ℕ) • T) = T := by
       rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
       norm_num
