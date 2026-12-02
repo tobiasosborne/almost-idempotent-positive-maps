@@ -6,7 +6,7 @@
 	 */
 	import {
 		DEFAULT_POINT, DEFAULT_VIEW, SCREENS, WORKED_DELTA, ball3d, ballFigure,
-		chooseStretch, keyFor, modelOf, stripFigure
+		chooseStretch, keyFor, modelOf, REG_SCALE, stripFigure
 	} from '../../../../core/index.ts';
 	import type { BlochPt3, Section1State, View } from '../../../../core/index.ts';
 	import { SYMMETRISATION_T, TRANSPOSE_T } from '../../../../engine/index.ts';
@@ -22,6 +22,13 @@
 	import Ball3D from './Ball3D.svelte';
 
 	let { n, N }: { n: number; N: number } = $props();
+
+	/**
+	 * The title printed twice, as on the print cover and in the film: the pink impression off to the
+	 * right by the live η of this sheet's figure × the registration scale, exactly as the corner
+	 * crosses are (in register, so invisible, at δ = 0 and 1). false: the title is printed once.
+	 */
+	const TITLE_TWICE = true;
 
 	type Preset = 'symmetrisation' | 'transpose' | null;
 	const PRESET_T = { symmetrisation: SYMMETRISATION_T, transpose: TRANSPOSE_T };
@@ -109,7 +116,7 @@
 	</header>
 
 	<div class="text">
-		<h1 class="title">{text.title}</h1>
+		<h1 class="title" class:twice={TITLE_TWICE} style:--off="{p.eta * REG_SCALE}px">{text.title}{#if TITLE_TWICE}<span class="imp2" aria-hidden="true">{text.title}</span>{/if}</h1>
 		{#each text.plain as para}<p class="claim">{@html para}</p>{/each}
 		<div class="control">
 			<Strip delta={preset ? null : delta} set={setDelta} label={label('stripLabel')} keyText={label('stripKey')} {presets} />

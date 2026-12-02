@@ -33,6 +33,13 @@ main{display:block}
 .s1 .prose{grid-area:prose;columns:1;border-top:0;padding-top:0;margin-top:var(--sp-4)} .s1 .foot{grid-area:foot}
 
 .s1 h1{margin:var(--sp-5) 0 var(--sp-3)}
+/* the title printed twice (Section1.svelte TITLE_TWICE): the pink impression, the same type in the
+   same box, off to the right by η × --reg-scale like the corner crosses; clipped at the column's
+   edge so a large η never widens the page. Reduced motion: printed once, since it follows the drag */
+.s1 h1.twice{position:relative;overflow-x:clip}
+.s1 h1.twice .imp2{position:absolute;inset:0;display:block;transform:translateX(var(--off));color:var(--pink);mix-blend-mode:multiply;pointer-events:none;user-select:none}
+@media (prefers-reduced-motion:reduce){.s1 h1.twice .imp2{display:none}}
+@media print{.s1 h1.twice .imp2{display:none}}
 .claim{margin:0 0 var(--sp-4);max-width:30ch}
 .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small)}
 .strip{margin-top:4px;cursor:ew-resize;touch-action:pan-y} /* a swipe down it scrolls (drag.ts) */
