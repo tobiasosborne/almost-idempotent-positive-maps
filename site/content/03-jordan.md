@@ -14,14 +14,43 @@ The matrices kept by P in the qubit example, a·1 + xX + yY, form one: X∘Y = 0
 
 ## Caption
 
-Two traceless hermitian 2×2 matrices, a = a₁X + a₂Y + a₃Z and b likewise, drawn as black arrows. Their Jordan product is a multiple of the identity, a∘b = (a₁b₁ + a₂b₂ + a₃b₃)·1, printed as a green bar. Their ordinary product adds a second part, i times the matrix of the cross product a × b; it is not hermitian, and it is printed in pink as an arrow perpendicular to both. Switch on the transpose: the pink arrow of the transposed product points the other way from that of the product of the transposes, and the green bar does not change.
+One column for each of 1, X, Y, Z. Cyan bars: the coefficients of a and b. Below, real part across and imaginary part up: ab is the near-black ring, ba the pink ring. They agree on the real part, the green bar, which is a∘b; they are out of register by the commutator ab − ba, the pink bar. Holes are 0.25 apart. With the transpose on, the thin black circle marks where the map sends ab, the thin green one where it sends a∘b.
 
 ## Key
 
-How to read: black, two observables; green, their Jordan product, which does not depend on order; pink, the part of the ordinary product that does.
+How to read: cyan, the two observables a and b before any map; near-black, the product ab, the transposed observables and the image of ab under the map, and all text; pink, the product in the other order, ba, and the commutator ab − ba by which the two impressions are out of register; green, exact: the Jordan product a∘b, the part in register, which does not depend on order; the offset between the black and pink registration marks is the defect ‖Φ² − Φ‖ of the map applied: 0 for none, 2 for the transpose.
 
 ## Readouts
 
-- `products`: `a∘b = {dot}·1. ab = {dot}·1 + i({cx}X + {cy}Y + {cz}Z).`
-- `transposeOn`: `With the transpose: (ab)ᵀ = bᵀaᵀ = {dotT}·1 + i({tx}X + {ty}Y + {tz}Z), while aᵀbᵀ = {dotT}·1 − i({tx}X + {ty}Y + {tz}Z). (a∘b)ᵀ = aᵀ∘bᵀ = {dotT}·1 either way.`
-- `qubitRange`: `Inside the disc: X∘Y = 0. Outside it: XY = iZ.`
+- `products`: `a∘b = {j}: the part in register. ab − ba = {comm}: the misregistration.`
+- `transposeOn`: `With the transpose, (ab)ᵀ lands on bᵀaᵀ (distance {rev}), not on aᵀbᵀ (distance {kept}). (a∘b)ᵀ lands on aᵀ∘bᵀ (distance {jk}).`
+- `transposeOff`: `Switch on the transpose: it is positive and not completely positive, and it reverses the order of every product.`
+- `qubitRange`: `These are the X and Y of the disc that P keeps on sheet 1: X∘Y = 0 stays inside the disc, while XY = iZ leaves it.`
+
+## Readout line
+
+- `jordan`: `a∘b, in 1, X, Y, Z`
+- `half`: `½(ab − ba), in 1, X, Y, Z`
+- `commNorm`: `‖ab − ba‖`
+- `map`: `map applied, Φ`
+- `none`: `none`
+- `transpose`: `transpose`
+- `defect`: `defect of Φ, ‖Φ² − Φ‖`
+- `reversed`: `‖Φ(ab) − Φ(b)Φ(a)‖`
+- `jordanKept`: `‖Φ(a∘b) − Φ(a)∘Φ(b)‖`
+
+## Labels
+
+- `presetGeneral`: `a general pair`
+- `presetXY`: `a = X, b = Y`
+- `presetCommuting`: `b = a² − {c}·1, they commute`
+- `presets`: `Presets`
+- `transposeToggle`: `apply the transpose, X ↦ Xᵀ`
+- `transposeNote`: `positive, not completely positive; applied twice it is the identity, so its defect is 2 and it is not idempotent`
+- `figTitle`: `the coefficients of a, b and of their two products`
+- `figHint`: `Drag a cyan bar, or focus it and use the arrow keys, to change a or b.`
+- `coefficient`: `coefficient of {name}`
+- `sliderName`: `coefficient of {name} in {m}`
+- `printOff`: `a general pair`
+- `printOn`: `the same pair, transposed`
+- `printXY`: `a = X, b = Y`
