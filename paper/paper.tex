@@ -755,14 +755,80 @@ the files with the Lean modules that name each lemma as their blueprint (the mod
 
 % ------------------------------------------------------------------ 11 open problems
 \division{Open problems and what failed}{Routes that were tried and dropped, and what is open}
-\begin{placeholder}[two pages]
-Open: whether the thresholds and constants can be brought to sensible sizes; the true constant in
-the first theorem. Tried and dropped, each in a sentence with its outcome: local resets (false,
-with the recorded example); resets for spin, matrix and Albert blocks one at a time (subsumed);
-simultaneous Peirce decomposition; the coarse route; the Petz-type decoder (works for one spin
-factor); searches for counterexamples to the second and third theorems (none found) and for a
-lower bound forcing $\sqrt\eta$ (none found); a second write-up of the linear construction.
-\end{placeholder}
+\section{Open problems}
+\begin{itemize}
+\item \emph{Sensible constants.} The thresholds $10^{-1105}$ and $10^{-1108}$ and the constants
+  $4096\cdot10^7$ and about $6\cdot10^{82}$ are what the proofs give, made explicit step by step.
+  We do not know the true orders of magnitude, and we do not claim that any of them is close to
+  optimal. The same applies to $485$ in the first theorem and $1/8$ in the lower bound.
+\item \emph{The constant of the simplex family.} The distance $1/64$ in the side result is not
+  claimed to be sharp; we expect a larger constant to hold for the same maps, but no such bound
+  has been reviewed.
+\item \emph{Distance to exact idempotents in terms of the dimension.} In a fixed dimension, a
+  positive unital map of small defect is close to an exactly idempotent positive unital map (the
+  compactness argument of the introduction), and the side result shows that this fails uniformly
+  in the dimension. How the best distance depends on the defect and the dimension together is
+  open.
+\item \emph{A direct proof of the linear rate.} The third theorem reaches the linear rate through
+  the second theorem and a construction for each kind of block; a shorter route, for instance a
+  decoder built from $\Phi$ alone that works for every block at once, is not known to us.
+\end{itemize}
+
+\section{What was tried and dropped}
+For the second theorem, the route printed here follows the second version of the plan of the proof; several items below belong to the first. Each item below says what was attempted and
+what came of it. ``Accepted'' means the written proof was reviewed and accepted, as for the
+lemmas printed here; ``drafted'' means it was written but never reviewed; ``explored'' means a
+research note with partial arguments, not a proof.
+\begin{itemize}
+\item \emph{Resets with a small displacement} (accepted, as a counterexample). One would like to
+  correct an approximate embedding of a spin factor by a \emph{small} change. That is impossible:
+  there are $\delta_k$-inclusions of the spin factor with $2k$ generators into complex hermitian
+  matrices, with $\delta_k=\pi/k^2$, at distance at least $1/(2k)$ from every exact inclusion. This
+  is why the resets of the second theorem are existence statements.
+\item \emph{Resets for one kind of block at a time} (planned, dropped). Separate resets for spin factors, for matrix blocks, for the Albert algebra and for direct sums were planned, and the one for spin factors drafted; all were dropped when the bijective reset covered them at once. A reset for maps into an exact
+  algebra of operators was dropped after a draft recorded an obstruction: positive unital
+  isometries of spin factors into matrices with small defect at distance one from every exact
+  homomorphism.
+\item \emph{Simultaneous Peirce decomposition, frames, link dichotomy, coordinate rigidity and
+  block merging} (drafted, dropped). The first plan for the second theorem decomposed the algebra
+  for many idempotents at once and recognised blocks through rigidity of the coordinates. Its
+  parts were drafted but not reviewed, and the corner, link and block lemmas of the printed route
+  replaced them. One of the drafts records that the literal link space between two idempotents can have dimension three.
+\item \emph{A coarse route to the second theorem} (explored, open). A structure theorem with a
+  non-explicit modulus, uniform in the dimension, followed by the bijective reset, would also give
+  the second theorem. The exploration proved such a coarse statement for algebras of uniformly
+  bounded cotype, and found that a norm ultraproduct can forget the dimensions of summands; the
+  general case was not settled, and the route was not needed.
+\item \emph{Two further proofs of the coordinate reset} (drafted, not reviewed). Kept as backups after the printed reset was accepted.
+\item \emph{Positive repair, one kind of block at a time} (accepted, off the route). Positive
+  encoders and decoders were proved for commutative models at a linear cost, for a single spin
+  factor (encoder and decoder separately), and for real symmetric matrices at the rate of a square
+  root. A Petz-type decoder, built from an approximately invariant state, was proved for a single
+  spin factor. The repair for all finite sums of blocks at once replaced them.
+\item \emph{The linear rate for restricted models} (accepted, superseded). Before the general
+  linear rate, it was proved for models with only scalar, spin and real matrix blocks, with
+  errors at most $1.1\cdot10^7(5+485\cdot4096\cdot10^7)\eta$. The second theorem does not control
+  which blocks occur, so this was only a partial result; the general construction supersedes it.
+\item \emph{Bounded dimension} (accepted, partial). If the dimension of $J$ is bounded by $d$,
+  positive repair by nets of states gives errors with a modulus that depends on $d$ but not on
+  the dimension of $H$.
+\item \emph{A second write-up of the linear rate} (accepted after one round of review). The
+  construction of the linear rate was written up twice by the same prover. The second write-up
+  uses the same three-cycle construction and the same theorem of Cohn, with different
+  bookkeeping and a larger constant, $2000\cdot2^{10^8}$. It is one construction checked twice, not
+  an independent proof, and it is not printed here.
+\item \emph{Searches for counterexamples} (explored, none found). Four adversarial explorations
+  looked for approximate JB-algebras far from every JB-algebra, for a failure of the coordinate
+  reset, for positive maps with no positive factorisation at a dimension-free cost, and for maps
+  that force the rate $\sqrt\eta$ in the third theorem. None found a counterexample. They left
+  partial results: algebras with a small associator are close to $\ell_\infty^n$; the output
+  coefficient of the coordinate reset is at least $1/2$; and any family forcing the rate
+  $\sqrt\eta$ would need a complex or quaternionic block of rank about $1/\sqrt\eta$. These are
+  research notes, not reviewed proofs.
+\item \emph{Adams's theorem} (replaced). An earlier version of the explicit threshold used Adams's
+  theorem on vector fields on spheres; Lemma~\ref{node:t2-approx-hurwitz} replaced it, as the
+  formalisation division describes.
+\end{itemize}
 
 % ------------------------------------------------------------------ references
 \begin{thebibliography}{HOS84}
