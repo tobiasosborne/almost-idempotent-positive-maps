@@ -126,7 +126,7 @@ theorem quaternionTraceEncoder (h : Small v η δ) (p : Signed v)
     LocalEncoder p (quaternionInsert i) (1 * budget η δ) := by
   let L : HermMat ℍ[ℝ] (s.quaternion.get i) →ₗ[ℝ] JBModel s :=
     LinearMap.prod 0 (LinearMap.prod 0 (LinearMap.prod 0
-      ((LinearMap.single ℝ (fun j ↦ HermMat ℂ (s.complex.get j)) i).prod 0)))
+      ((LinearMap.single ℝ (fun j ↦ HermMat ℍ[ℝ] (s.quaternion.get j)) i).prod 0)))
   let re : ℍ[ℝ] →ₗ[ℝ] ℝ := (QuaternionAlgebra.reₗ _ _ _)
   have hp : ∀ a : ℍ[ℝ], 0 ≤ re (a * star a) := fun a ↦ by
     rw [Quaternion.self_mul_star]
