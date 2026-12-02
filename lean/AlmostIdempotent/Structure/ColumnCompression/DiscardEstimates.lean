@@ -162,4 +162,85 @@ theorem discard_link (y : HermMat K D.n) (hy : ‖y‖ ≤ 2)
     nT, nY]
   linarith
 
+include d in
+/-- The discarded multiplier can be passed through a supported old letter in a raw
+column word, with the commutator error acting on the remaining input. -/
+private theorem pass_letter (y z w : A) (C : ℝ) (hc : ‖commutator m y z‖ ≤ C) :
+    ‖m y (m z w)‖ ≤ C * ‖w‖ + 2 * ‖z‖ * ‖m y w‖ := by
+  have he : m y (m z w) = commutator m y z w + m z (m y w) := (sub_add_cancel _ _).symm
+  rw [he]
+  refine (norm_add_le ..).trans (add_le_add ?_ (d.mul_bound ..))
+  exact ((commutator m y z).le_opNorm w).trans (mul_le_mul_of_nonneg_right hc (norm_nonneg w))
+
+/-- The raw column word has negligible ambient product with the discarded old input. -/
+theorem discard_raw [Nontrivial K] (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (F : Frame K D.n l) (y : HermMat K D.n) (Z : HermMat K (D.n + 1)) (hy : ‖y‖ ≤ 2)
+    (hZ : ‖Z‖ ≤ 1) (h₀ : principalBlockLinear Z = 0) (hyF : y.val * F.matrix = 0)
+    (ha : F.Contains (Pi.single D.a 1)) (hb : F.Contains (Pi.single D.b 1))
+    (hv : F.Contains (columnVector Z)) :
+    ‖m (D.old y) (D.raw re Z)‖ ≤ 10 ^ 10 * grid h := by
+  let v := columnVector Z
+  let z := ∑ b ∈ Finset.univ.erase D.a, edgeEntry b D.a (v b)
+  let a := edgeEntry D.b D.a (v D.a)
+  let b := edgeEntry (K := K) D.a D.b 1
+  let c := diagonalEntry (K := K) D.a
+  let μ := re (Z.val (Fin.last D.n) (Fin.last D.n))
+  let T := (D.link : A)
+  let Y := D.old y
+  let g := F.projection
+  have hc : F.proj * c.val = c.val := by
+    ext x j
+    rw [show c.val = single D.a D.a 1 from diagonalEntry_val _]
+    by_cases hj : j = D.a
+    · subst j
+      simp [(F.coordinate_iff D.a).mp ha, single_apply, eq_comm]
+    · simp [mul_single_apply_of_ne _ _ _ _ _ hj, Ne.symm hj]
+  have hcy := F.discard_old y hyF c hc
+  have nC : ‖c‖ ≤ 1 := by
+    have H := (HermMat.unitalJBLaws (𝕜 := K) (n := D.n)).norm_sq c
+    rw [show c * c = c from diagonalEntry_sq D.a] at H
+    nlinarith [sq_nonneg (‖c‖ - 1), norm_nonneg c]
+  have hYT := discard_link D y hy nC ((mul_comm _ _).trans hcy)
+  have hgY : g * y = 0 := (mul_comm _ _).trans (F.discard_old y hyF g F.proj_idempotent)
+  have com (w : HermMat K D.n) (hw : ‖w‖ ≤ 10) (hf : F.proj * w.val = w.val) :
+      ‖commutator m Y (D.old w)‖ ≤ 10 ^ 6 * grid h :=
+    discard_comm D g y w F.norm_projection_le hy hw hgY (jordan_fixed _ _ hf)
+      (F.discard_old y hyF w hf)
+  obtain ⟨_, nz, na, nb, nμ⟩ := columnCoefficientNorms re hr D.a D.b D.distinct Z
+  change ‖z‖ ≤ _ at nz
+  change ‖a‖ ≤ _ at na
+  change ‖b‖ ≤ _ at nb
+  change |μ| ≤ _ at nμ
+  have hz := com z (by linarith) (F.fix_column_coefficient ha hv)
+  have hA := com a (by linarith) (F.fix_edge hb ha _)
+  have hB := com b (by linarith) (F.fix_edge ha hb _)
+  have hs := (anchorBounds d).nonneg
+  have nT : ‖T‖ = 1 := D.norm_link
+  have pass (w : HermMat K D.n) (hw : ‖w‖ ≤ 10)
+      (hc : ‖commutator m Y (D.old w)‖ ≤ 10 ^ 6 * grid h) :
+      ‖m Y (m (D.old w) T)‖ ≤ 10 ^ 8 * grid h := by
+    grw [pass_letter (d := d) _ _ _ _ hc, D.old_le, hw, nT, hYT]
+    linarith
+  have hz' := pass z (by linarith) hz
+  have ha' := pass a (by linarith) hA
+  have hb' : ‖m Y (m (D.old b) (m (D.old a) T))‖ ≤ 10 ^ 9 * grid h := by
+    grw [pass_letter (d := d) _ _ _ _ hB, d.mul_bound (D.old a), D.old_le, D.old_le,
+      nT, nb, na, hZ, ha']
+    linarith
+  have H := D.old_new y
+  change ‖m Y (d.p {D.j})‖ ≤ _ at H
+  have ev : D.raw re Z = μ • d.p {D.j} + (2 : ℝ) • m (D.old z) T +
+      (4 : ℝ) • m (D.old b) (m (D.old a) T) := by
+    rw [AdaptedColumn.raw, rawColumnLinear_apply]
+    change columnValue D.old (principalBlockLinear Z) _ _ _ _ _ _ _ = _
+    simp only [columnValue, h₀, map_zero, zero_add]
+    rfl
+  change ‖m Y (D.raw re Z)‖ ≤ _
+  rw [ev]
+  simp only [map_add, map_smul]
+  grw [norm_add_le, norm_add_le, norm_smul, norm_smul, norm_smul,
+    Real.norm_eq_abs μ, H, nμ, hy, hZ, hz', hb']
+  norm_num
+  linarith
+
 end AlmostIdempotent.N2.ColumnCompression
