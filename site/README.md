@@ -25,7 +25,9 @@ npm run preview    # serves web/build/ on http://localhost:4173
 npm run dev        # development server
 ```
 
-A state can be linked: `/#delta=0.94&point=0.3,0.5`.
+A state can be linked: `/#delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38&screen=halftone`, or
+`/#map=symmetrisation` and `/#map=transpose` for the two maps off the strip. `view` is azimuth,
+elevation in radians; `screen` is `halftone` (default), `perforation` or `flat`.
 
 ## The contract of a figure
 
@@ -44,7 +46,8 @@ A figure is a pure function `(state, t) → DisplayList` in `core/` (see `core/d
 - **Inks are ids** (`ink`, `pink`, `green`, `cyan`, `yellow`), never colours. The one renderer,
   `core/svg.ts`, writes `var(--pink)`, `var(--a-cyan)`, … and `mix-blend-mode: multiply` on every
   mark, so `design/tokens.css` stays the only source of colour. Faces and label sizes come from
-  `core/marks.css`. There is deliberately no second renderer: page, print and film use the same SVG.
+  `core/marks.css`. The SVG renderer is the only renderer of display lists: page, print and film use
+  the same SVG. The one exception is the 3D ball below.
 - Tests check geometry against the engine (pink height at the pole = η × stretch; hole pitch =
   what the caption states; no pink at δ = 0 and δ = 1; P is the identity for δ > ½ and undefined at
   δ = ½; the threshold states are inside the range; token geometry of the registration cross).
@@ -70,3 +73,31 @@ of the strip and the six-state labels.
   δ strip only reaches the family diag(1, 1, δ). The presets shown are the worked example, P itself
   (δ = 0) and the identity (δ = 1).
 - No type checker is run (`svelte-check` is not installed); Vite strips types without checking.
+
+## The 3D ball (sheet 1)
+
+The ball of sheet 1 is drawn in three dimensions. The scene is pure data from `core/ball3d.ts`:
+`ball3d(press, point, view, screen, t)` returns the solids (each a Bloch matrix M applied to the
+unit ball, with an ink, a coverage and a screen) and an SVG overlay (contours computed
+analytically as hairlines, rings, labels). `web/src/lib/three/ballRenderer.ts` is the thin three.js
+renderer (three 0.186.1, pinned, loaded lazily by `Ball3D.svelte`):
+
+- Inks are read from the CSS tokens at run time and passed as uniforms; the shaders hold no colour.
+- Every solid multiplies the framebuffer (blend dst · src), front faces only, so each solid prints
+  once per pixel and no depth sorting is needed; the canvas is composited onto the paper with
+  `mix-blend-mode: multiply`. Pink prints only in once minus twice, through the stencil buffer.
+- No lighting. The cyan carries a screen that encodes a stated number: `halftone` (dot area = |z|
+  of the surface, the default), `perforation` (holes 0.1 apart in x and y, punched along z), or
+  `flat`. The caption says which.
+- Rendering is on demand (only when the scene or the size changes), deterministic, with the pixel
+  ratio capped at 2. `Ball3D.svelte` exports `exportStill(pxWidth)` for a still at a given width.
+- Without WebGL, while three.js loads, and in print, the SVG side view (`ballFigure`) is shown with
+  its own caption.
+
+Drag the ball to turn it, drag the point's ring to move the point; arrow keys turn, Shift with arrow
+keys moves the point. There is no idle motion. Renders of the studies and states are in
+`design/renders/ball3d/`.
+
+Headless capture with WebGL: Chrome's DevTools-pipe headless mode (the design skill's
+`perceive.py page URL --widths 1440,390 --wait 2500`) renders WebGL with no extra flags; wait about
+2.5 s for three.js to load.

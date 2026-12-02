@@ -24,7 +24,7 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 
 - `delta`: `δ = {delta}. Once, the ball is pressed to height {delta}. Twice, to {delta2}.`
 - `defect`: `Defect η = δ(1 − δ) = {eta}.`
-- `point`: `The point ({x}, {y}, {z}) goes to ({x}, {y}, {z1}) after one application and to ({x}, {y}, {z2}) after two. The second application moves it by {gap}.`
+- `point`: `The point ({x}, {y}, {z}) goes to ({x1}, {y1}, {z1}) after one application and to ({x2}, {y2}, {z2}) after two. The second application moves it by {gap}.`
 - `inRange`: `η = {eta} is at most 1/16: the first theorem applies.`
 - `outOfRange`: `η is above 1/16: the first theorem says nothing about this map.`
 - `presetWorked`: `The worked example: δ = 0.06, η = 0.0564. Positive, unital, not completely positive.`
@@ -40,9 +40,9 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 
 ## Readout line
 
-- `delta`: `δ`
-- `delta2`: `twice, δ²`
-- `eta`: `η = ‖Φ² − Φ‖ = δ(1 − δ)`
+- `delta`: `Φ multiplies (x, y, z) by`
+- `delta2`: `twice, by`
+- `eta`: `η = ‖Φ² − Φ‖`
 - `range`: `range of the theorem, η ≤ 1/16`
 - `inside`: `inside`
 - `outside`: `outside`
@@ -62,11 +62,20 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `presetWorkedName`: `the worked example`
 - `presetPName`: `P itself, δ = 0`
 - `presetIdentityName`: `the identity, δ = 1`
+- `presetSymName`: `symmetrisation`
+- `presetTransposeName`: `the transpose`
+- `otherMaps`: `Other maps, not on the strip:`
 - `trueTitle`: `the ball, from the side, to scale`
+- `ballTitle`: `the ball, to scale`
+- `ballCaptionPerforation`: `Holes in the cyan are {step} apart in x and y, punched through the ball along z, so they lie flat where the surface faces up. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
+- `ballCaptionHalftone`: `Each cyan dot covers the fraction |z| of its cell: the height of the ball's surface there. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
+- `ballCaptionFlat`: `Flat transparent inks; the outlines are computed, not traced. Drag the ball to turn it, the ring to move the point; arrow keys turn it, Shift with arrows moves the point.`
+- `ballCaptionSide`: `Seen from the side, x across and {axis} up. Holes in the cyan are {step} apart; the thin cyan frame, where drawn, is the window shown at right.`
+- `ballLabel`: `The ball, in three dimensions. Arrow keys turn it; Shift with arrow keys moves the point.`
 - `trueCaptionNoWindow`: `Holes in the cyan are {step} apart. Drag to move the point.`
 - `trueCaption`: `Holes in the cyan are {step} apart. The thin cyan frame is the window shown at right. Drag to move the point.`
-- `magTitle`: `the same, heights ×{K}`
-- `magTitleTrue`: `the same, to scale, with the images of the point`
+- `magTitle`: `from the side, x across and {axis} up, heights ×{K}`
+- `magTitleTrue`: `from the side, x across and {axis} up, to scale`
 - `magCaption`: `Heights stretched {K} times, widths not. The cyan hairline is the part of the ball inside the window. Holes in the pink are {step} apart across and {pitch} apart in height.`
 - `magCaptionTrue`: `Drawn to scale. Holes in the pink are {step} apart.`
 - `sixCaption`: `Six values of δ, from the side, all at heights ×{K}. Holes are {step} apart across and {pitch} apart in height. Press one to set δ.`
@@ -74,6 +83,7 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `figPoint`: `a point`
 - `figPDisc`: `P: the disc`
 - `figPAll`: `P: all of the ball`
+- `figPOther`: `P`
 - `figWindow`: `window shown ×{K}`
 - `figOnce`: `once: height {h}`
 - `figTwice`: `twice: height {h}`

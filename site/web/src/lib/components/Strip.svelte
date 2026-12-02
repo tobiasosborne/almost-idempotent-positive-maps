@@ -6,7 +6,7 @@
 	 */
 	import { fmt, STRIP_BOX, STRIP_STEP, stripDelta, stripFigure, toSvg } from '../../../../core/index.ts';
 	type Preset = { name: string; delta: number };
-	let { delta, set, label, keyText, presets }: { delta: number; set: (d: number) => void; label: string; keyText: string; presets: Preset[] } = $props();
+	let { delta, set, label, keyText, presets }: { delta: number | null; set: (d: number) => void; label: string; keyText: string; presets: Preset[] } = $props();
 	let el: HTMLDivElement | undefined = $state();
 	let dragging = false;
 	const svg = $derived(toSvg(stripFigure(delta), { decorative: true }));
@@ -24,7 +24,7 @@
 	function key(e: KeyboardEvent) {
 		const small = e.shiftKey ? 0.001 : 0.01;
 		const steps: Record<string, number> = { ArrowLeft: -small, ArrowDown: -small, ArrowRight: small, ArrowUp: small, PageDown: -STRIP_STEP, PageUp: STRIP_STEP };
-		if (e.key in steps) set(snap(delta + steps[e.key]));
+		if (e.key in steps) set(snap((delta ?? 0) + steps[e.key]));
 		else if (e.key === 'Home') set(0);
 		else if (e.key === 'End') set(1);
 		else return;
@@ -32,7 +32,7 @@
 	}
 </script>
 
-<div class="lab"><span id="strip-label">{label}</span><span class="num">{fmt(delta, 3)}</span></div>
+<div class="lab"><span id="strip-label">{label}</span><span class="num">{delta === null ? '' : fmt(delta, 3)}</span></div>
 <div
 	class="strip"
 	bind:this={el}
@@ -41,8 +41,8 @@
 	aria-labelledby="strip-label"
 	aria-valuemin={0}
 	aria-valuemax={1}
-	aria-valuenow={delta}
-	aria-valuetext={`δ = ${fmt(delta, 3)}`}
+	aria-valuenow={delta ?? undefined}
+	aria-valuetext={delta === null ? '' : `δ = ${fmt(delta, 3)}`}
 	onpointerdown={down}
 	onpointermove={(e) => dragging && fromPointer(e)}
 	onpointerup={() => (dragging = false)}
@@ -54,6 +54,6 @@
 <div class="scale"><span class="num">0</span><span class="y">{keyText}</span><span class="num">1</span></div>
 <div class="presets">
 	{#each presets as pr (pr.name)}
-		<button type="button" aria-pressed={Math.abs(pr.delta - delta) < 1e-12} onclick={() => set(pr.delta)}>{pr.name}</button>
+		<button type="button" aria-pressed={delta !== null && Math.abs(pr.delta - delta) < 1e-12} onclick={() => set(pr.delta)}>{pr.name}</button>
 	{/each}
 </div>

@@ -3,7 +3,7 @@
  * every number from the engine through site/core/press.ts. This module only puts the two together.
  */
 import { applyT, fmt, HOLE_STEP, sixStretch, STRIP_STEP } from '../../../core/index.ts';
-import type { BlochPt, KeyId, Press } from '../../../core/index.ts';
+import type { BlochPt3, KeyId, Press } from '../../../core/index.ts';
 import { docNumber, fill, fillText, front, num, sections, template } from './content.ts';
 
 const D = sections.find((d) => docNumber(d) === 1)!;
@@ -53,16 +53,17 @@ export function keyEntries(): { lead: string; entries: KeyEntry[] } {
  * The live sentences beside the figure (HTML): at most three, and none that repeats a number the
  * readout line already prints, except the 485η sentence, whose caveat is the point.
  */
-export function sentences(p: Press): string[] {
+export function sentences(p: Press, preset: 'symmetrisation' | 'transpose' | null = null): string[] {
 	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
 	const out: string[] = [];
-	if (p.TP === null) {
+	if (preset) out.push(R(preset === 'symmetrisation' ? 'presetSymmetrisation' : 'presetTranspose'));
+	else if (p.TP === null) {
 		out.push(R('outOfRange'), R('exactUndefined', { delta: num(fmt(p.delta, 3)) }));
 		return out;
 	}
-	if (p.distP === 0) out.push(R('exactItself'));
+	else if (p.distP === 0) out.push(R('exactItself'));
 	else if (!p.inside) out.push(R('outOfRange'), R('exactNoClaim'));
-	else out.push(R(p.TP[2][2] === 0 ? 'exactFlat' : 'exactIdentity'));
+	else if (p.TP) out.push(R(p.TP[2][2] === 0 ? 'exactFlat' : 'exactIdentity'));
 	if (p.inside && p.rangeError !== null) {
 		out.push(R(p.bound485 >= 1 ? 'jordanWeak' : 'jordanBites', { bound: num(fmt(p.bound485, 2)), err: num(fmt(p.rangeError, 4), 'exact') }));
 	}
@@ -70,14 +71,21 @@ export function sentences(p: Press): string[] {
 }
 
 /** Where the point goes, for the line under the magnified view (HTML). */
-export function pointLine(p: Press, point: BlochPt): string {
-	const [x, z] = point;
-	const once = applyT(p.T, [x, 0, z]), twice = applyT(p.T2, [x, 0, z]);
+export function pointLine(p: Press, point: BlochPt3): string {
+	const once = applyT(p.T, point), twice = applyT(p.T2, point);
+	const c = (v: number, n: number, tone: '' | 'err' = '') => num(fmt(v, n), tone);
 	return fill(tpl('Readouts', 'point'), {
-		x: num(fmt(x, 2)), y: num('0'), z: num(fmt(z, 2)),
-		z1: num(fmt(once[2], 3)), z2: num(fmt(twice[2], 4), 'err'),
-		gap: num(fmt(Math.abs(once[2] - twice[2]), 4), 'err')
+		x: c(point[0], 2), y: c(point[1], 2), z: c(point[2], 2),
+		x1: c(once[0], 3), y1: c(once[1], 3), z1: c(once[2], 3),
+		x2: c(twice[0], 4, 'err'), y2: c(twice[1], 4, 'err'), z2: c(twice[2], 4, 'err'),
+		gap: c(Math.hypot(once[0] - twice[0], once[1] - twice[1], once[2] - twice[2]), 4, 'err')
 	});
+}
+
+/** The diagonal of a Bloch matrix as "(1, 1, 0.060)", integers without decimals. */
+function factors(T: number[][], n: number): string {
+	const f = (x: number) => (Math.abs(x - Math.round(x)) < 1e-12 ? String(Math.round(x)).replace('-', '−') : fmt(x, n));
+	return `(${f(T[0][0])}, ${f(T[1][1])}, ${f(T[2][2])})`;
 }
 
 export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exact'; highlight: boolean };
@@ -89,8 +97,8 @@ export function readoutLine(p: Press): ReadoutItem[] {
 		? L('undefined')
 		: `${fmt(p.distP, 3)} ${p.distP <= p.bound4 ? '≤' : '>'} ${fmt(p.bound4, 4)}`;
 	return [
-		{ name: L('delta'), value: fmt(p.delta, 3), tone: '', highlight: false },
-		{ name: L('delta2'), value: fmt(p.T2[2][2], 4), tone: '', highlight: false },
+		{ name: L('delta'), value: factors(p.T, 3), tone: '', highlight: false },
+		{ name: L('delta2'), value: factors(p.T2, 4), tone: '', highlight: false },
 		{ name: L('eta'), value: fmt(p.eta, 4), tone: 'err', highlight: false },
 		{ name: L('range'), value: L(p.inside ? 'inside' : 'outside'), tone: '', highlight: p.inside },
 		{ name: L('dist'), value: dist, tone: '', highlight: false },

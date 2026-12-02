@@ -1,13 +1,15 @@
 <script lang="ts">
 	/**
-	 * Proof sheet 1: the front matter and section 1, "Doing it twice". State: δ and the dragged
-	 * point. Everything printed is computed from them by site/core (and so by site/engine).
+	 * Proof sheet 1: the front matter and section 1, "Doing it twice". State: δ (or a preset map
+	 * given by its Bloch matrix), the point, the view of the 3D ball. Everything printed is computed
+	 * from them by site/core (and so by site/engine).
 	 */
 	import {
-		BALL_BOX, DEFAULT_POINT, WORKED_DELTA, ballFigure, chooseStretch, fmt, keyFor, magnifiedFigure, press,
-		sixStates, stripFigure, toSvg
+		DEFAULT_POINT, DEFAULT_VIEW, SCREENS, WORKED_DELTA, ball3d, ballFigure,
+		chooseStretch, fmt, keyFor, magnifiedFigure, modelOf, press, sixStates, stripFigure, toSvg
 	} from '../../../../core/index.ts';
-	import type { BlochPt } from '../../../../core/index.ts';
+	import type { BlochPt3, Section1State, View } from '../../../../core/index.ts';
+	import { SYMMETRISATION_T, TRANSPOSE_T } from '../../../../engine/index.ts';
 	import { onMount } from 'svelte';
 	import { figureWords, keyEntries, label, pointLine, readoutLine, sentences, steps, text } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -16,59 +18,71 @@
 	import Strip from './Strip.svelte';
 	import ColourBar from './ColourBar.svelte';
 	import Slug from './Slug.svelte';
+	import Ball3D from './Ball3D.svelte';
 
 	let { n, N }: { n: number; N: number } = $props();
 
-	let delta = $state(WORKED_DELTA);
-	let point: BlochPt = $state(DEFAULT_POINT);
+	type Preset = 'symmetrisation' | 'transpose' | null;
+	const PRESET_T = { symmetrisation: SYMMETRISATION_T, transpose: TRANSPOSE_T };
 
-	const p = $derived(press(delta));
-	const K = $derived(chooseStretch(delta));
-	const st = $derived({ delta, point, stretch: K });
-	const ball = $derived(ballFigure(st, 1, figureWords.ball));
-	const mag = $derived(magnifiedFigure(st, 1, figureWords.mag));
-	const strip = $derived(stripFigure(delta));
+	let delta = $state(WORKED_DELTA);
+	let preset: Preset = $state(null);
+	let point: BlochPt3 = $state(DEFAULT_POINT);
+	let view: View = $state(DEFAULT_VIEW);
+	let screenKind: keyof typeof SCREENS = $state('halftone');
+
+	const st: Section1State = $derived(preset ? { delta: NaN, point, T: PRESET_T[preset], axis: 1 } : { delta, point });
+	const p = $derived(modelOf(st));
+	const K = $derived(preset ? 1 : chooseStretch(delta));
+	const stK = $derived({ ...st, stretch: K });
+	const side = $derived(ballFigure(stK, 1, figureWords.ball));
+	const mag = $derived(magnifiedFigure(stK, 1, figureWords.mag));
+	const strip = $derived(stripFigure(preset ? null : delta));
+	const words3d = {
+		point: label('figPoint'), pDisc: label('figPDisc'), pAll: label('figPAll'), pOther: label('figPOther'),
+		axes: ['x', 'y', 'z'] as [string, string, string]
+	};
+	const scene = $derived(ball3d(p, point, view, SCREENS[screenKind], 1, words3d));
 	const six = sixStates();
-	const present = $derived(keyFor([ball, mag, strip, ...six.map((s) => s.list)]));
+	// the key: inks printed by the overlay and the side figures, plus those of the 3D solids
+	const present = $derived.by(() => {
+		const k = keyFor([scene.overlay, mag, strip, ...six.map((s) => s.list)]);
+		for (const s of scene.solids) if (s.use !== 'mask') k.add(s.ink);
+		if (scene.solids.some((s) => s.ink === 'pink' && s.use !== 'mask')) k.add('pink-over-cyan');
+		return k;
+	});
 	const key = keyEntries();
+	const setDelta = (d: number) => { preset = null; delta = d; };
 	const presets = [
 		{ name: label('presetWorkedName'), delta: WORKED_DELTA },
 		{ name: label('presetPName'), delta: 0 },
 		{ name: label('presetIdentityName'), delta: 1 }
 	];
-	const magTitle = $derived(K > 1 ? label('magTitle', { K: String(K) }) : label('magTitleTrue'));
+	const others: { name: string; id: Exclude<Preset, null> }[] = [
+		{ name: label('presetSymName'), id: 'symmetrisation' },
+		{ name: label('presetTransposeName'), id: 'transpose' }
+	];
+	const axisName = $derived(preset ? 'y' : 'z');
+	const magTitle = $derived(K > 1 ? label('magTitle', { K: String(K), axis: axisName }) : label('magTitleTrue', { axis: axisName }));
 	const magCaption = $derived(K > 1 ? label('magCaption', { K: String(K), step: steps.across, pitch: steps.height(K) }) : label('magCaptionTrue', { step: steps.across }));
+	let ball3dReady = $state(false);
+	const sideCaption = $derived(label('ballCaptionSide', { step: steps.across, axis: axisName }));
+	const ballCaption = $derived(label(screenKind === 'perforation' ? 'ballCaptionPerforation' : screenKind === 'halftone' ? 'ballCaptionHalftone' : 'ballCaptionFlat', { step: steps.across }));
 
-	// dragging and moving the point
-	let ballEl: HTMLDivElement | undefined = $state();
-	let dragging = false;
-	function setPoint(x: number, z: number) {
-		const r = Math.hypot(x, z);
-		if (r > 1) { x /= r; z /= r; }
-		point = [Math.round(x * 1000) / 1000, Math.round(z * 1000) / 1000];
-	}
-	function fromPointer(e: PointerEvent) {
-		const svg = ballEl?.querySelector('svg');
-		if (!svg) return;
-		const r = svg.getBoundingClientRect();
-		const sx = ((e.clientX - r.left) * BALL_BOX.width) / r.width, sy = ((e.clientY - r.top) * BALL_BOX.height) / r.height;
-		setPoint((sx - BALL_BOX.cx) / BALL_BOX.R, (BALL_BOX.cy - sy) / BALL_BOX.R);
-	}
-	// a state can be linked: #delta=0.94&point=0.3,0.5
+	// a state can be linked: #delta=0.94&point=0.3,0.2,0.5&map=transpose&view=-0.6,0.38&screen=halftone
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
 		const d = Number(h.get('delta'));
 		if (h.has('delta') && d >= 0 && d <= 1) delta = d;
+		const m = h.get('map');
+		if (m === 'symmetrisation' || m === 'transpose') preset = m;
 		const pt = (h.get('point') ?? '').split(',').map(Number);
-		if (pt.length === 2 && pt.every(Number.isFinite)) setPoint(pt[0], pt[1]);
+		if (pt.length === 3 && pt.every(Number.isFinite) && Math.hypot(...pt) <= 1) point = pt as BlochPt3;
+		const v = (h.get('view') ?? '').split(',').map(Number);
+		if (v.length === 2 && v.every(Number.isFinite)) view = { azimuth: v[0], elevation: v[1] };
+		const sc = h.get('screen');
+		if (sc === 'perforation' || sc === 'halftone' || sc === 'flat') screenKind = sc;
 	});
-	function pointKey(e: KeyboardEvent) {
-		const s = e.shiftKey ? 0.01 : 0.05;
-		const d: Record<string, [number, number]> = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] };
-		if (!(e.key in d)) return;
-		e.preventDefault();
-		setPoint(point[0] + d[e.key][0], point[1] + d[e.key][1]);
-	}
 </script>
 
 <section class="sheet s1" id="sheet-{n}" aria-label={text.heading}>
@@ -82,35 +96,26 @@
 		<h1 class="title">{text.title}</h1>
 		{#each text.plain as para}<p class="claim">{@html para}</p>{/each}
 		<div class="control">
-			<Strip {delta} set={(d) => (delta = d)} label={label('stripLabel')} keyText={label('stripKey')} {presets} />
+			<Strip delta={preset ? null : delta} set={setDelta} label={label('stripLabel')} keyText={label('stripKey')} {presets} />
+			<div class="presets others">
+				<span>{label('otherMaps')}</span>
+				{#each others as o (o.id)}
+					<button type="button" aria-pressed={preset === o.id} onclick={() => (preset = o.id)}>{o.name}</button>
+				{/each}
+			</div>
 		</div>
 		<div class="read" aria-live="polite">
-			{#each sentences(p) as s}<p>{@html s}</p>{/each}
+			{#each sentences(p, preset) as s}<p>{@html s}</p>{/each}
 		</div>
 	</div>
 
 	<figure class="fig true">
 		<figcaption>
-			<h3 class="label">{label('trueTitle')}</h3>
-			<p class="cap">{label(K > 1 ? 'trueCaption' : 'trueCaptionNoWindow', { step: steps.across })}</p>
+			<h3 class="label">{label('ballTitle')}</h3>
+			<p class="cap b3d-only" hidden={!ball3dReady}>{ballCaption}</p>
+			<p class="cap side-only" hidden={ball3dReady}>{sideCaption}</p>
 		</figcaption>
-		<div
-			class="drag"
-			bind:this={ballEl}
-			tabindex="0"
-			role="slider"
-			aria-roledescription="movable point"
-			aria-label={label('pointName')}
-			aria-valuenow={point[0]}
-			aria-valuetext={`x ${fmt(point[0], 2)}, z ${fmt(point[1], 2)}`}
-			onpointerdown={(e) => { dragging = true; ballEl?.setPointerCapture(e.pointerId); fromPointer(e); }}
-			onpointermove={(e) => dragging && fromPointer(e)}
-			onpointerup={() => (dragging = false)}
-			onpointercancel={() => (dragging = false)}
-			onkeydown={pointKey}
-		>
-			{@html toSvg(ball)}
-		</div>
+		<Ball3D bind:ready={ball3dReady} {scene} {point} fallback={side} label={label('ballLabel')} setView={(v) => (view = v)} setPoint={(q) => (point = q)} />
 	</figure>
 
 	<figure class="fig mag">
@@ -130,7 +135,7 @@
 		<p class="sixcap">{label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}</p>
 		{#each six as s (s.delta)}
 			{@const q = press(s.delta)}
-			<button type="button" class="st" aria-label={`δ ${fmt(s.delta, 3)}, η ${fmt(q.eta, 4)}`} aria-pressed={Math.abs(s.delta - delta) < 1e-12} onclick={() => (delta = s.delta)}>
+			<button type="button" class="st" aria-label={`δ ${fmt(s.delta, 3)}, η ${fmt(q.eta, 4)}`} aria-pressed={!preset && Math.abs(s.delta - delta) < 1e-12} onclick={() => setDelta(s.delta)}>
 				{@html toSvg(s.list, { decorative: true })}
 				<span class="n6">δ {fmt(s.delta, 3)}<br />{#if q.inside}<i></i>{/if}η {fmt(q.eta, 4)}</span>
 			</button>

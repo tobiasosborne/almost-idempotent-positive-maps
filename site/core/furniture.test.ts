@@ -10,7 +10,8 @@ test('registration cross: exactly registered at η = 0, offset by η × reg-scal
   const s = toSvg(regCrossFigure(0.0564));
   const dx = (0.0564 * 140) / Math.SQRT2;
   assert.ok(s.includes(`translate(${Math.round(dx * 100) / 100} ${Math.round(dx * 100) / 100})`), s);
-  assert.ok(regCrossFigure(2).capped && !regCrossFigure(0.0564).capped);
+  const far = (2 * 140) / Math.SQRT2;
+  assert.ok(toSvg(regCrossFigure(2)).includes(`translate(${Math.round(far * 100) / 100} ${Math.round(far * 100) / 100})`));
 });
 
 test('registration box equals --reg-size', () => {

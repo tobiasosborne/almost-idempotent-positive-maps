@@ -15,22 +15,53 @@ import type { DisplayList, Form, Item, Label, Outline, Ring, TextInk } from './d
 import { ellipse, lerp, phase, poly } from './display.ts';
 import { at, ballInWindow, discInsideEllipse, discOutsideEllipse, errorForm, fmt, holeGrid, imageEllipse, sideAxes } from './geometry.ts';
 import type { Frame } from './geometry.ts';
-import { WORKED_DELTA, chooseStretch, press, thresholdDeltas } from './press.ts';
+import { WORKED_DELTA, chooseStretch, press, qubitModel, thresholdDeltas } from './press.ts';
+import type { Press } from './press.ts';
 import type { Mat3 } from '../engine/index.ts';
 import { mat3Diag } from '../engine/index.ts';
 
 /** A point of the ball in the side view: Bloch (x, z), y = 0. */
 export type BlochPt = [number, number];
 
+/** A point of the ball: Bloch (x, y, z). */
+export type BlochPt3 = [number, number, number];
+
 export type Section1State = {
   delta: number;
-  /** The dragged point, Bloch (x, z) with x² + z² ≤ 1. */
-  point: BlochPt;
+  /** The dragged point, Bloch (x, y, z) with x² + y² + z² ≤ 1. */
+  point: BlochPt3;
+  /**
+   * The map by its Bloch matrix (a preset such as symmetrisation); when given, δ is ignored. The
+   * side views assume T is diagonal; the 3D view (ball3d.ts) draws any T.
+   */
+  T?: Mat3;
+  /** The vertical axis of the side views: 2 (z, the default) or 1 (y, for maps acting on y). */
+  axis?: 1 | 2;
   /** Stretch of the magnified view; by default chooseStretch(δ). */
   stretch?: number;
 };
 
-export const DEFAULT_POINT: BlochPt = [0.55, 0.62];
+export const DEFAULT_POINT: BlochPt3 = [0.4, 0.45, 0.6];
+
+/** The model of the state's map, from the engine. */
+export function modelOf(st: Section1State): Press {
+  return st.T ? qubitModel(st.T) : press(st.delta);
+}
+
+/**
+ * The model reduced to the side view: Bloch matrices diag(T₀₀, 1, Tₐₐ) with a the view's vertical
+ * axis, so that the side figures read the across factor at [0][0] and the height factor at [2][2].
+ */
+export function sideModel(st: Section1State): Press {
+  const p = modelOf(st), a = st.axis ?? 2;
+  const red = (M: Mat3) => mat3Diag([M[0][0], 1, M[a][a]]);
+  return { ...p, T: red(p.T), T2: red(p.T2), TP: p.TP && red(p.TP) };
+}
+
+/** The point in the side view: (x, its coordinate on the vertical axis). */
+export function sidePoint(st: Section1State): BlochPt {
+  return [st.point[0], st.point[st.axis ?? 2]];
+}
 
 /** Ring sizes (sheet units): outer radius and ring width. One size for the point and P, one for the images. */
 const RING_BIG = { r: 9.4, width: 3.9 };
@@ -44,11 +75,14 @@ const HOLE_R = 0.145;
 
 /** The partial press at progress s ∈ [0, 1]: diag(1, 1, 1 − s(1 − δ)), and the second impression. */
 function impressions(st: Section1State, t: number): { T: Mat3; T2: Mat3; first: number; second: number } {
-  const p = press(st.delta);
+  const p = sideModel(st);
   const first = phase(t, 0, 0.5), second = phase(t, 0.5, 1);
-  if (first < 1) return { T: mat3Diag([1, 1, lerp(1, st.delta, first)]), T2: mat3Diag([1, 1, lerp(1, st.delta, first)]), first, second };
+  if (first < 1) {
+    const M = mat3Diag([lerp(1, p.T[0][0], first), 1, lerp(1, p.T[2][2], first)]);
+    return { T: M, T2: M, first, second };
+  }
   const z2 = lerp(p.T[2][2], p.T2[2][2], second);
-  return { T: p.T, T2: mat3Diag([1, 1, z2]), first, second };
+  return { T: p.T, T2: mat3Diag([p.T2[0][0], 1, z2]), first, second };
 }
 
 function ring(ink: Ring['ink'], [x, y]: [number, number], size: { r: number; width: number }, role: string): Ring {
@@ -101,9 +135,9 @@ export const HOLE_STEP = 0.1;
 export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): DisplayList {
   const B = BALL_BOX;
   const fr: Frame = { cx: B.cx, cy: B.cy, U: B.R, V: B.R };
-  const p = press(st.delta);
+  const p = sideModel(st);
   const im = impressions(st, t);
-  const K = st.stretch ?? chooseStretch(st.delta);
+  const K = st.stretch ?? chooseStretch(st.T ? Math.abs(sideModel(st).T[2][2]) : st.delta);
   const items: Item[] = [];
   const pitch = HOLE_STEP * B.R, hr = HOLE_R * pitch;
   const [a1, c1] = sideAxes(im.T);
@@ -125,7 +159,7 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const showLate = t >= 0.9;
   if (showLate && p.TP) items.push(exactOutline(fr, p.TP));
-  const [x, z] = st.point;
+  const [x, z] = sidePoint(st);
   const P0 = at(fr, x, z), P1 = at(fr, x, im.T[2][2] * z);
   if (Math.abs(P1[1] - P0[1]) > RING_BIG.r) {
     items.push({ kind: 'outline', ink: 'ink', weight: W_LEADER, dash: [1.5, 3], role: 'leader', paths: [poly([[P0[0], P0[1] + Math.sign(P1[1] - P0[1]) * RING_BIG.r], P1])] });
@@ -140,7 +174,7 @@ export function ballFigure(st: Section1State, t = 1, words = BALL_WORDS): Displa
     items.push(label(B.cx - B.R * 0.97, yP, flat ? words.pDisc : words.pIdentity, 'green'));
   }
   if (K > 1) items.push(label(B.cx + B.R, B.cy - zw * B.R - 6, words.window(K), 'muted', 'end'));
-  const alt = `The ball from the side at true scale, δ = ${fmt(st.delta, 3)}: Φ presses it to height ${fmt(p.T[2][2], 3)}, twice to ${fmt(p.T2[2][2], 4)}.`;
+  const alt = `The ball from the side at true scale: Φ takes it to height ${fmt(Math.abs(p.T[2][2]), 3)}, twice to ${fmt(Math.abs(p.T2[2][2]), 4)}.`;
   return { width: B.width, height: B.height, items, alt };
 }
 
@@ -160,10 +194,10 @@ export const MAG_WORDS = {
  * (pink), P (green), and the point itself (cyan) if it lies in the window.
  */
 export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): DisplayList {
-  const K = st.stretch ?? chooseStretch(st.delta);
+  const K = st.stretch ?? chooseStretch(st.T ? Math.abs(sideModel(st).T[2][2]) : st.delta);
   const M = magBox(K);
   const fr: Frame = { cx: M.cx, cy: M.cy, U: M.U, V: M.U * K };
-  const p = press(st.delta);
+  const p = sideModel(st);
   const im = impressions(st, t);
   const items: Item[] = [];
   items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(fr, M.halfH)] });
@@ -177,10 +211,11 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
   items.push({ kind: 'outline', ink: 'ink', weight: W_ONCE, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const yTop = M.cy - fr.V * im.T[2][2], yBot = M.cy - fr.V * im.T2[2][2];
-  if (im.second > 0 && yBot - yTop > 0.5) {
+  if (im.second > 0 && Math.abs(yBot - yTop) > 0.5) {
+    // from the pole's image once to its image twice: its length is |T₂₂ − (T²)₂₂|, which is η
     items.push({ kind: 'outline', ink: 'ink', weight: 1, role: 'bracket', paths: [poly([[M.cx - 8, yTop], [M.cx + 8, yTop]]), poly([[M.cx, yTop], [M.cx, yBot]]), poly([[M.cx - 8, yBot], [M.cx + 8, yBot]])] });
   }
-  const [x, z] = st.point;
+  const [x, z] = sidePoint(st);
   if (showLate) {
     if (p.TP) {
       const pz = p.TP[2][2] * z;
@@ -191,9 +226,9 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
     if (im.second > 0) items.push(ring('pink', at(fr, x, im.T2[2][2] * z), RING_SMALL, 'twice-image'));
   }
   const top = M.cy - M.halfH, bot = M.cy + M.halfH;
-  items.push(label(M.cx - M.U, top - 8, words.once(fmt(p.T[2][2], 3))));
+  items.push(label(M.cx - M.U, top - 8, words.once(fmt(Math.abs(p.T[2][2]), 3))));
   if (p.eta > 0) items.push(label(M.cx - M.U, top - 30, words.bracket(fmt(p.eta, 4))));
-  items.push(label(M.cx - M.U, bot + 22, words.twice(fmt(p.T2[2][2], 4)), 'pink'));
+  items.push(label(M.cx - M.U, bot + 22, words.twice(fmt(Math.abs(p.T2[2][2]), 4)), 'pink'));
   if (p.TP) items.push(label(M.cx + M.U, bot + 22, words.exact(fmt(p.TP[2][2], 0)), 'green', 'end'));
   const alt = `The same view with heights stretched ${K} times: the pink band between once and twice is ${fmt(p.eta, 4)} high at the pole.`;
   return { width: M.width, height: M.height, items, alt };
@@ -259,7 +294,7 @@ export function stripDelta(x: number): number {
  * applies (η ≤ 1/16, so the yellow shows through the holes there), and an ink ring with a paper
  * hole at the current δ.
  */
-export function stripFigure(delta: number): DisplayList {
+export function stripFigure(delta: number | null): DisplayList {
   const S = STRIP_BOX;
   const [lo, hi] = thresholdDeltas();
   const items: Item[] = [];
@@ -274,6 +309,8 @@ export function stripFigure(delta: number): DisplayList {
   for (let i = 0; i <= n; i++) centres.push([stripX(i * STRIP_STEP), S.cy]);
   const strip: Form = { kind: 'form', ink: 'ink', coverage: 1, role: 'strip', paths: [poly(pts, true)], holes: { pitch: [pitch, 0], measures: [STRIP_STEP, 0], r: 2.6, centres } };
   items.push(strip);
+  // no ring when the map shown is not on the strip (a preset given by its Bloch matrix)
+  if (delta === null) return { width: S.width, height: S.height, items, alt: 'δ: the map shown is not on this strip' };
   const x = stripX(delta);
   items.push({ kind: 'ring', ink: 'ink', x, y: S.cy, r: 15.25, width: 4.5, knockout: true, role: 'value' });
   items.push({ kind: 'form', ink: 'ink', coverage: 1, role: 'value-dot', paths: [ellipse(x, S.cy, 3.2, 3.2)] });

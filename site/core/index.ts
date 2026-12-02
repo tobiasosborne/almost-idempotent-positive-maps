@@ -5,3 +5,4 @@ export * from './geometry.ts';
 export * from './press.ts';
 export * from './section1.ts';
 export * from './furniture.ts';
+export * from './ball3d.ts';

@@ -107,3 +107,16 @@ main{display:block}
   .fig,.six,.st{break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---- sheet 1: the 3D ball (Ball3D.svelte) ---- */
+.b3d{position:relative;aspect-ratio:420/400;touch-action:none;cursor:grab;outline-offset:4px}
+.b3d.on-point{cursor:move}
+.b3d:focus-visible{outline:1px dashed var(--ink)}
+.b3d canvas,.b3d .overlay{position:absolute;inset:0;width:100%;height:100%}
+.b3d canvas{mix-blend-mode:multiply;visibility:hidden}
+.b3d.ready canvas{visibility:visible}
+.b3d.ready .fallback{display:none}
+.b3d .overlay svg{display:block;width:100%;height:100%;overflow:visible}
+.presets.others{margin-top:calc(-1 * var(--sp-2));align-items:baseline}
+.presets.others span{color:var(--muted-text)}
+@media print{.b3d canvas,.b3d .overlay{display:none}.b3d.ready .fallback{display:block}.presets.others{display:none}.fig .cap.b3d-only{display:none}.fig .cap.side-only{display:block}}

@@ -204,3 +204,17 @@ test('complete positivity comes from the Choi test, per map', () => {
   assert.ok(!tr.inside);
   assert.equal(tr.TP, null); // the iteration diverges on the eigenvalue −1: no P
 });
+
+test('presets in the side view (y up): symmetrisation registers, the transpose has no pink set but a gap of η = 2 at the pole', () => {
+  const sym = { delta: NaN, point: DEFAULT_POINT, T: SYMMETRISATION_T, axis: 1 as const };
+  const tr = { delta: NaN, point: DEFAULT_POINT, T: TRANSPOSE_T, axis: 1 as const };
+  for (const s of [sym, tr]) assert.equal(formsWithRole(magnifiedFigure(s), 'error').length, 0);
+  const br = withRole(magnifiedFigure(tr), 'bracket')[0] as { paths: { pts: [number, number][] }[] };
+  const [[, y0], [, y1]] = br.paths[1].pts;
+  close(Math.abs(y1 - y0) / MAG_BOX.U, qubitModel(TRANSPOSE_T).eta, 1e-12); // K = 1
+  assert.equal(withRole(magnifiedFigure(sym), 'bracket').length, 0);
+  // the transpose's image of the point is its mirror image in y = 0
+  const rings = magnifiedFigure(tr).items.filter((i): i is Ring => i.kind === 'ring');
+  const pt = rings.find((r) => r.role === 'point')!, once = rings.find((r) => r.role === 'once-image')!;
+  close(once.y - MAG_BOX.cy, -(pt.y - MAG_BOX.cy), 1e-9);
+});
