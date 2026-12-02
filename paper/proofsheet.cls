@@ -185,9 +185,9 @@
   \draw[ink,line width=0.5pt] (0,0) circle (1.9pt);}}
 \newcommand\marksquare{\tikz[baseline=-0.6ex]\fill[green] (-1.9pt,-1.9pt) rectangle (1.9pt,1.9pt);}
 \newcommand\markkey{\raggedright
-  \hbox to 6mm{\markring\hss}reviewed on paper\par
-  \hbox to 6mm{\markdisc\hss}reviewed on paper; a Lean module names it as its blueprint\par
-  \hbox to 6mm{\marksquare\hss}reviewed on paper; its statement is a theorem checked in Lean\par}
+  \noindent\hbox to 6mm{\markring\hss}reviewed on paper\par
+  \noindent\hbox to 6mm{\markdisc\hss}reviewed on paper; a Lean module names it as its blueprint\par
+  \noindent\hbox to 6mm{\marksquare\hss}reviewed on paper; its statement is a theorem checked in Lean\par}
 
 % ---------------------------------------------------------------- route data
 % \routelemma{id}{kind}{Lean modules}{Main.lean theorem}; kind: paper | both
@@ -376,7 +376,8 @@
     \def\makelabel##1{\hss{\ps@num##1}}}}{\endlist}
 \def\@biblabel#1{#1}
 \newcommand\citedfor[1]{\par\vskip1pt{\color{muted}#1}}
-\renewcommand\@cite[2]{{\ps@num[#1\if@tempswa, #2\fi]}}
+% the label in the number face, a note (theorem number) in the text face
+\renewcommand\@cite[2]{{\ps@num[#1}\if@tempswa, #2\fi{\ps@num]}}
 
 % ---------------------------------------------------------------- lists
 \RequirePackage{enumitem}
