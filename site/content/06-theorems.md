@@ -33,11 +33,11 @@ where C = 3·10⁶⁹·(5 + 485·4096·10⁷), about 6·10⁸². Positive means:
 
 ## Caption
 
-A ruler in powers of ten, from 485 at the top down to 10⁻¹¹⁰⁸ at the bottom. Yellow marks the values of η at which each theorem applies: up to 1/16 for the first, up to 10⁻¹¹⁰⁸ for the third. The worked example sits at η = 0.0564, inside the first band and more than a thousand decades above the third theorem's band. Slide η along the ruler to read each theorem's bound at that value.
+A ruler in powers of ten, one hole per decade, {holes} holes, from 485 at the top left down to 10⁻¹¹⁰⁸ at the bottom right. Yellow marks the values of η at which each theorem applies: up to 1/16 for the first, which is almost the whole ruler; for the second and the third, only the end of the last row. The worked example sits at η = 0.0564, more than a thousand decades above the third theorem's band. Drag η along the ruler to read each theorem's bound at that value.
 
 ## Key
 
-How to read: yellow, where a theorem applies; pink, the size of the error it allows.
+How to read: near-black, the ruler, the reader's η, and all text; yellow, where a theorem applies; pink, the size of the error it allows, and the lower bound η/8; the offset between the black and pink registration marks is the reader's η.
 
 ## Readouts
 
@@ -48,3 +48,40 @@ How to read: yellow, where a theorem applies; pink, the size of the error it all
 - `third`: `Third theorem: applies. All three errors are at most Cη = {boundC}.`
 - `thirdOut`: `Third theorem: does not apply until η ≤ 10⁻¹¹⁰⁸, {decades} decades further down.`
 - `lowerBound`: `For a map whose defect is exactly {eta}, every factorisation through a JB-algebra has an error of at least {eta}/8 = {etaOver8}.`
+
+## Readout line
+
+- `eta`: `η`
+- `first`: `first theorem, η ≤ 1/16`
+- `four`: `4η`
+- `b485`: `485η`
+- `second`: `second theorem, 485η ≤ 10⁻¹¹⁰⁵`
+- `third`: `third theorem, η ≤ 10⁻¹¹⁰⁸`
+- `cEta`: `Cη, C ≈ 6·10⁸²`
+- `lower`: `lower bound η/8`
+- `decades`: `decades down to 10⁻¹¹⁰⁸`
+- `applies`: `applies`
+- `notApplies`: `does not apply`
+- `noClaim`: `no claim`
+
+## Labels
+
+- `rulerTitle`: `η on a ruler of powers of ten, one hole per decade`
+- `rulerHint`: `Drag along the ruler, or use the arrow keys: a tenth of a decade per press, ten decades with Page Up and Page Down.`
+- `rulerName`: `η on the ruler`
+- `top`: `485`
+- `sixteenth`: `1/16`
+- `bite`: `1/485`
+- `worked`: `worked example`
+- `secondTrack`: `second theorem, from 10⁻¹¹⁰⁵/485 down`
+- `thirdTrack`: `third theorem, from 10⁻¹¹⁰⁸ down`
+- `presetWorked`: `the worked example, 0.0564`
+- `presetBite`: `10⁻⁴, where 485η says something`
+- `presetThird`: `10⁻¹¹⁰⁸, where the third theorem begins`
+- `bFour`: `4η`
+- `b485`: `485η`
+- `bC`: `Cη`
+- `bLower`: `η/8`
+- `plateTitle`: `Statements`
+- `plateNote`: `The setting, the three theorems and the lower bound, exactly.`
+
