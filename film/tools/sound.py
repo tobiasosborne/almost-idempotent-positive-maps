@@ -139,7 +139,14 @@ energy = np.zeros(TOTAL)  # printed area per frame, for the drone's swell
 for f, evs in sorted(by_frame.items()):
     at = f * spf
     imp = [e for e in evs if e["kind"] == "impress"]
-    if imp:
+    small = imp and sum(e["area"] for e in imp) < 1500
+    if small:
+        # a stroke or a small mark (the plate's strokes counted one by one): a pitched tick, no platen
+        x = imp[0]["x"]
+        add(tick(), at, pan_of(x), 0.12)
+        add(struck(ink_freq(imp[0]["ink"], f + 1), 0.35), at, pan_of(x), 0.035)
+        energy[f] += 0.05
+    elif imp:
         area = sum(e["area"] for e in imp)
         w = float(np.clip(np.log10(1 + area) / 5, 0.1, 1.0))
         x = sum(e["area"] * e["x"] for e in imp) / max(area, 1)
@@ -165,8 +172,17 @@ for f, evs in sorted(by_frame.items()):
             for k in range(e["n"]):
                 add(tick(), at + k * spf / max(e["n"], 1), 0.5 + 0.15 * ((k % 2) * 2 - 1), 0.07)
         elif e["kind"] == "land":
-            add(thump(1.0), at, pan_of(e["x"]), 0.75)
-            energy[f] += 1.0
+            w = float(np.clip(e["area"] / 6, 0.3, 1.0))
+            add(thump(w), at, pan_of(e["x"]), 0.75 * w)
+            energy[f] += w
+        elif e["kind"] == "second":
+            # the second impression of words: struck with the first impression's tone, so a pink
+            # second (offset by eta) beats against it and a green one (dead on) sounds in unison
+            x = pan_of(e["x"])
+            add(thump(0.35), at, x, 0.3)
+            add(struck(F0, 2.2), at, x, 0.11)
+            add(struck(F0 + DETUNE * e.get("eta", 0.0), 2.2), at, x, 0.11)
+            energy[f] += 0.4
         elif e["kind"] == "key":
             add(stamp(), at, 0.3, 0.06)
             add(tick(), at, 0.3, 0.04)
@@ -188,7 +204,7 @@ R += roller * 0.6
 # swell: rises with what is printed and decays over about two and a half seconds to silence; while the
 # crosses' two impressions are on the sheet (a measured offset, or registered) the pair is held, so the
 # beating lasts exactly as long as the misregistration is shown, and the shots with nothing to measure rest
-sw = lfilter([1.0], [1, -np.exp(-1 / (FPS * 2.5))], energy)
+sw = lfilter([1.0], [1, -np.exp(-1 / (FPS * 1.2))], energy)
 sw = 0.7 * np.tanh(sw / 2.0) + 0.5 * pink
 swell = np.interp(ta, tf, sw)
 swell = lfilter([0.0015], [1, -0.9985], swell) / 1.0  # 14 ms smoothing

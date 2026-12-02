@@ -4,17 +4,19 @@ import { Audio } from '@remotion/media';
 import '../../site/design/tokens.css';
 import '../../site/core/marks.css';
 import './film.css';
-import { sheetAt, keyAt } from './timeline.ts';
+import { sheetAt } from './timeline.ts';
 import { sheetMarkup } from './lib/render.ts';
 import { BallSlotView } from './BallSlot.tsx';
 
 /** Wait for the three faces and the glyph fallbacks before the first frame is captured. */
-function useFonts() {
+function useFonts(): boolean {
   const [handle] = useState(() => delayRender('fonts'));
+  const [ready, setReady] = useState(false);
   useLayoutEffect(() => {
-    const specs = ['560 92px Jost', '56px Commissioner', '600 13px Commissioner', '56px "Cutive Mono"', '56px NSMath', '56px NSMathFilm'];
-    Promise.all(specs.map((s) => document.fonts.load(s, 'Φη≤ℝ𝕆∘'))).then(() => document.fonts.ready).then(() => continueRender(handle));
+    const specs = ['560 92px Jost', '56px Commissioner', '600 13px Commissioner', '56px NSMath', '56px NSMathFilm'];
+    Promise.all(specs.map((s) => document.fonts.load(s, 'Φη≤ℝ𝕆∘'))).then(() => document.fonts.ready).then(() => { setReady(true); continueRender(handle); });
   }, [handle]);
+  return ready;
 }
 
 /** Yellow under the highlighted words (grammar: a value inside the theorem's range), fitted to the set words. */
@@ -43,12 +45,12 @@ function fitHighlights(root: HTMLDivElement | null) {
 }
 
 export const Film: React.FC<{ withAudio?: boolean }> = ({ withAudio }) => {
-  useFonts();
+  const ready = useFonts();
   const frame = useCurrentFrame();
   const sheet = sheetAt(frame);
   const ref = useRef<HTMLDivElement>(null);
-  const html = sheetMarkup(sheet, keyAt(frame));
-  useLayoutEffect(() => fitHighlights(ref.current), [html]);
+  const html = sheetMarkup(sheet);
+  useLayoutEffect(() => { if (ready) fitHighlights(ref.current); }, [html, ready]);
   return (
     <AbsoluteFill className="sheet" style={{ backgroundColor: 'var(--paper)' }}>
       {sheet.balls.map((b) => <BallSlotView key={b.key} slot={b} />)}

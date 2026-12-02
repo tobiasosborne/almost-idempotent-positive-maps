@@ -5,15 +5,19 @@
   "license": "UNLICENSED",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/media": "4.0.548",
     "@remotion/renderer": "4.0.548",
+    "@types/three": "^0.186.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "^0.186.1"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

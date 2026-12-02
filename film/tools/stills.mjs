@@ -11,8 +11,11 @@ for (const s of spec) {
   if (m) for (let f = +m[1]; f <= +m[2]; f += +m[3]) frames.push(f);
   else frames.push(+s);
 }
-const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
-const browser = await openBrowser('chrome', { chromiumOptions: { gl: 'angle' } });
+const serveUrl = await bundle({
+  entryPoint: path.resolve('src/index.ts'),
+  webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, modules: [path.resolve('node_modules'), 'node_modules'] } }),
+});
+const browser = await openBrowser('chrome', { chromiumOptions: { gl: 'angle-egl' } });
 const composition = await selectComposition({ serveUrl, id: 'Silent', puppeteerInstance: browser });
 for (const frame of frames) {
   if (frame >= composition.durationInFrames) continue;
