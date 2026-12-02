@@ -54,4 +54,27 @@ theorem sandwich_edge_coordinates (U : Matrix (Fin n) (Fin l) K)
   simp [conjTranspose_single, Matrix.mul_add, Matrix.add_mul, move a b i j ha hb,
     move b a j i hb ha]
 
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+variable [FiniteDimensional ℝ A] {m : Product A} {e : A} {h : ℝ} {r : ℕ}
+variable {d : Diagonal m e h r} [∀ n, HermMat.StandardCase K n] (D : AdaptedColumn d K)
+
+/-- Evaluation of the raw column formula on an old edge leaves just its old image. -/
+theorem raw_old_edge (re : K →ₗ[ℝ] ℝ) (i j : Fin D.n) (v : K) :
+    D.raw re (edgeEntry i.castSucc j.castSucc v) = D.old (edgeEntry i j v) := by
+  let X := edgeEntry i.castSucc j.castSucc v
+  have hp : principalBlockLinear X = edgeEntry i j v := by
+    apply HermMat.ext
+    ext x y
+    change (X.val x.castSucc y.castSucc) = _
+    simp [X, edgeEntry, Matrix.single_apply]
+  have hz (x : Fin (D.n + 1)) : X.val x (Fin.last D.n) = 0 := by
+    simp [X, edgeEntry, Fin.castSucc_ne_last]
+  have hzero (a b : Fin D.n) : edgeEntry a b (0 : K) = 0 := by
+    apply HermMat.ext
+    simp [edgeEntry]
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change columnValue D.old (principalBlockLinear X) _ _ _ _ _ _ _ = _
+  dsimp only [X] at hz
+  simp [hp, hz, hzero, columnValue]
+
 end AlmostIdempotent.N2.ColumnCompression
