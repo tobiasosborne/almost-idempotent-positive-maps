@@ -91,7 +91,8 @@
 .pe-half, .pe-contents { break-before: page; }
 .pe-slugsrc { height: 0; overflow: hidden; }
 .pe-reg-zero { display: none; }
-.pe-covernote { margin: 178mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
+.pe-leanfact { margin-top: 4mm !important; }
+.pe-covernote { margin: 160mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
 .pe-half-title { margin: 52mm 0 7mm; font-size: 26px; }
 .pe-half-title { width: 70mm; }
 .pe-sub { font-size: var(--fs-claim); line-height: 1.4; max-width: 96mm; margin: 0 0 14mm; }
@@ -112,13 +113,10 @@
 .pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); margin-top: var(--sp-5); }
 .pe .pe-half-w + .pe-half-w { margin-left: 7mm; }
 
-/* 1 · the ball: halftone still on the opener; side view and window side by side; six states */
+/* 1 · the title, the readout, the ball as a 3D still at the worked example, the body; no controls */
 .pe .pe-s1 .sheet > .text .control { display: none; }
-.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
-.pe .pe-s1 .sheet .fig.mag { margin-left: 7mm; }
-.pe .pe-s1 .sheet .six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
-.pe .pe-s1 .sheet .six .sixcap { grid-column: 1 / -1; margin: 0; }
-.pe .pe-s1 .sheet .pointline { font-size: var(--fs-small); }
+.pe .pe-s1 .sheet .pe-ball { margin-top: 6mm; }
+.pe .pe-s1 .sheet .pe-ball .pointline { font-size: var(--fs-small); max-width: 120mm; margin: 2mm auto 0; text-align: center; }
 .pe .pe-s1 .sheet .prose { margin-top: 8mm; }
 
 /* 2 · the snap full width on the opener; ball and distance side by side; the gallery of seven */
@@ -170,7 +168,7 @@
 /* ── the halftone ball (sheet 1) ───────────────────────────────────────────────────────────── */
 .pe-ball { margin: 0; }
 .pe-ball.empty { display: none; }
-.pe-ball-art { position: relative; width: 96mm; margin: var(--sp-3) auto 0; }
+.pe-ball-art { position: relative; width: 128mm; margin: var(--sp-3) auto 0; }
 .pe-ball-art img, .pe-ball-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pe-ball-art img { mix-blend-mode: normal; }
 .pe-ball-art svg { overflow: visible; }
@@ -179,7 +177,9 @@
 /* ── page furniture drawn by paginate.js ───────────────────────────────────────────────────── */
 .pe-furniture { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 .pe-reg { position: absolute; width: 0; height: 0; overflow: visible; }
-.pe-reg svg { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; overflow: visible; }
+.pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; } /* the page's --reg-size: η = 1 is 140 px = 37 mm */
+.pe-regnote { position: absolute; top: 7.4mm; font: 400 9.4px/1 var(--f-num); color: var(--muted-text); white-space: nowrap; }
+.pe .sheet .reg-note, .pe .sheet .reg-frame { display: none; }
 .pe-runhead {
 	position: absolute; top: 11mm; display: flex; justify-content: space-between;
 	font: 400 9px/1.2 var(--f-text); letter-spacing: .03em; color: var(--ink);
@@ -204,14 +204,24 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 
 /* ── the cover (three studies; see Cover.svelte) ───────────────────────────────────────────── */
 .pe-cover { width: 189mm; height: 245mm; overflow: hidden; background: var(--paper); }
+.pe-cover.pe-back { break-before: left; }
+.pe-back-fact { position: absolute; left: 13mm; top: 34mm; width: 110mm; margin: 0; font-size: 12px; line-height: 1.45; }
 .pe-cover .pe-cover-art { position: absolute; left: 0; top: 0; width: 189mm; height: 245mm; }
 .pe-cover .pe-reg { position: absolute; }
 .pe-cover .pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; }
 .pe-cover-title { position: absolute; left: 19mm; top: 17mm; width: 120mm; }
+.pe-cover-sphere { position: absolute; left: -44mm; top: 52mm; width: 290mm; }
+.pe-cover-sphere .pe-ball { margin: 0; }
+.pe-cover-sphere .pe-ball-art { width: 100%; margin: 0; }
+.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; width: 100%; color: var(--pink); mix-blend-mode: multiply; }
+.pe-cover-title.twice h1 { font-size: 30px; width: 74mm; }
+.pe-cover-regnote { position: absolute; left: 17mm; top: 7.6mm; margin: 0; font: 400 9.4px/1 var(--f-num); color: var(--muted-text); white-space: nowrap; }
+.pe-ramp-label { font: 400 3.2px var(--f-num); fill: var(--ink); }
+.pe-ramp-note { position: absolute; left: 21mm; width: 140mm; top: 220mm; margin: 0; font-size: 9.4px; line-height: 1.35; color: var(--muted-text); }
 .pe-cover-title h1 { position: relative; margin: 0; font: var(--fw-title) 25px/1.1 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; width: 62mm; }
 .pe-cover-title .sub { margin: 5mm 0 0; width: 74mm; font-size: 12px; line-height: 1.4; }
 .pe-cover-title .author { margin: 2mm 0 0; font-size: 12px; color: var(--muted-text); }
-.pe-cover-slug { position: absolute; left: 19mm; right: 19mm; bottom: 9mm; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
+.pe-cover-slug { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8mm; padding: .6mm 2mm; background: var(--paper); white-space: nowrap; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
 /* decls: every theorem and lemma name, as running type */
 .pe-cover-names { position: absolute; left: 13mm; right: 13mm; top: 13mm; bottom: 15mm; overflow: hidden;
 	font: 400 4.3px/1.18 var(--f-num); color: var(--ink); text-align: justify; hyphens: none; word-break: break-all; }
@@ -257,54 +267,65 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-const { break-inside: avoid; }
 #app-constants { break-inside: avoid; }
 
-/* ── the exact statements: two spreads after sheet 6, the heart of the edition ─────────────────
-   One result per panel: name, the statement verbatim with its displayed lines, and a rail with
-   where it applies (yellow), its constant (the numbers face) and the Lean theorem (green). */
-@page results { margin-top: 21mm; }
-.pe-res { page: results; break-before: left; }
+/* ── the exact statements: the heart of the edition ──────────────────────────────────────────
+   The largest running text in the book. Statement prose at 11.6 pt; displayed mathematics at
+   13.9 pt in one maths face (Noto Sans Math), with air; a rail with where the result applies
+   (yellow), its constant (the maths face, large) and the Lean theorem (green). */
+@font-face { font-family: "PE Math"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
+.pe-res { page: results; break-before: right; --m: "PE Math", "Commissioner", sans-serif; }
 .pe-res-page + .pe-res-page { break-before: page; }
-.pe-res-open { margin: 0 0 6mm; }
-.pe-res-open .pe-h { font-size: 18px; margin-bottom: 2.5mm; }
-.pe-res-note { margin: 0; max-width: 118mm; font-size: var(--fs-small); line-height: 1.4; color: var(--muted-text); }
+.pe-res .m, .pe-thm .disp { font-family: var(--m); font-feature-settings: normal; }
+.pe-res-title { font: var(--fw-title) 26px/1.15 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; margin: 26mm 0 6mm; }
+.pe-res-note { font-size: 15.5px; line-height: 1.45; max-width: 118mm; margin: 0 0 14mm; }
+.pe-setting { border-top: 1.1px solid var(--ink); padding-top: 3mm; }
+.pe-setting h3, .pe-res-list { font: 500 11px/1.3 var(--f-title); letter-spacing: .14em; text-transform: uppercase; }
+.pe-setting h3 { margin: 0 0 3mm; }
+.pe-setting p { margin: 0; font-size: 14px; line-height: 1.55; max-width: 140mm; }
+.pe-res-list { list-style: none; padding: 0; margin: 14mm 0 0; border-top: var(--hair) solid var(--ink); }
+.pe-res-list li { padding: 1.8mm 0; border-bottom: var(--hair) solid var(--rule); text-transform: none; letter-spacing: .02em; font: 400 12.4px/1.3 var(--f-text); }
+.pe-res-list .no { display: inline-block; width: 9mm; font-family: var(--f-num); }
+.pe-res-list .sub { color: var(--muted-text); }
 .pe-res code { font-family: "PE Code", "NSMathPre", monospace; font-size: .9em; }
-.pe-thm { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; margin: 0 0 7mm; break-inside: avoid; }
-.pe-thm-head { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 3mm; }
-.pe-thm-head .no { font: 400 15px/1 var(--f-num); min-width: 6mm; }
-.pe-thm-head h3 { margin: 0; font: var(--fw-title, 500) 14px/1.2 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; }
-.pe-thm-head .sub { font-size: var(--fs-small); color: var(--muted-text); }
-.pe-setting p { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
-.pe-setting { border-top-width: var(--hair); }
-.pe-thm-body { display: grid; grid-template-columns: minmax(0, 1fr) 41mm; column-gap: 6mm; }
-.pe-thm .formal { font-size: 12.8px; line-height: 1.5; hyphens: manual; }
-.pe-thm .formal p { margin: 0 0 .6em; }
-.pe-thm .disp { margin: 1.6mm 0 2.6mm 7mm; font-size: 13.4px; line-height: 1.75; }
+.pe-thm { border-top: 1.4px solid var(--ink); padding-top: 3.2mm; margin: 0 0 8mm; break-inside: avoid; }
+.pe-thm-head { display: flex; align-items: baseline; gap: 4mm; margin: 0 0 7mm; }
+.pe-thm-head .no { font: 400 22px/1 var(--f-num); min-width: 8mm; }
+.pe-thm-head h3 { margin: 0; font: var(--fw-title) 19px/1.2 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; }
+.pe-thm-head .sub { font-size: 13px; color: var(--muted-text); }
+.pe-thm-body { display: grid; grid-template-columns: minmax(0, 1fr) 42mm; column-gap: 7mm; }
+.pe-thm .formal { font-size: 15.5px; line-height: 1.55; hyphens: manual; }
+.pe-thm .formal p { margin: 0 0 .7em; }
+.pe-thm .disp { margin: 3mm 0 5mm 8mm; font-size: 18.5px; line-height: 2.05; }
 .pe-thm .disp > div { white-space: nowrap; }
-.pe-res sup { font-size: max(.7em, 8.8px); vertical-align: .5em; line-height: 0; }
-.pe-res sub { font-size: max(.7em, 8.8px); vertical-align: -.28em; line-height: 0; letter-spacing: .02em; }
-.pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .6em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .1em; }
-.pe-res .frac > span:first-child { border-bottom: .75px solid currentColor; padding: 0 .1em; }
-.pe-res .ff { font-family: var(--f-text); font-feature-settings: "frac"; }
-.pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .2em; margin: 0 -.05em; }
-.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 3.5mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
-.pe-thm .rail .r { margin: 0 0 3.2mm; }
-.pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-text); margin-bottom: .6mm; }
+.pe-res sup { font-size: max(.68em, 8.8px); vertical-align: .55em; line-height: 0; }
+.pe-res sub { font-size: max(.68em, 8.8px); vertical-align: -.3em; line-height: 0; letter-spacing: .02em; }
+.pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .62em; font-size: .72em; line-height: 1.08; text-align: center; margin: 0 .12em; }
+.pe-res .frac > span:first-child { border-bottom: .9px solid currentColor; padding: 0 .12em; }
+.pe-res .ff { font-feature-settings: "frac"; }
+.pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .22em; margin: 0 -.05em; }
+.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
+.pe-thm .rail .r { margin: 0 0 4.5mm; }
+.pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 1.2mm; }
 .pe-thm .rail .v { display: block; }
-.pe-thm .rail .num { font: 400 13px/1.35 "Cutive Mono", "NSMath", "Commissioner", monospace; word-spacing: -.4em; }
-.pe-thm .rail .frac { font-size: .86em; }
-.pe-thm .rail .num sup { font-size: .8em; }
-.pe-thm .rail .r-app .v { font-size: 12.4px; }
-.pe-thm .rail .r-lean .v { color: var(--green-text); margin-bottom: .6mm; }
-.pe-thm .rail .r-lean code { color: var(--green-text); font-size: 11px; }
-.pe-thm .rail .r-lean .ln { display: block; font-size: var(--fs-label); color: var(--muted-text); }
-.pe-thm .rail .nf { display: block; margin-top: 1mm; font-size: var(--fs-label); line-height: 1.35; }
-.pe-thm .rail .r-words .v { line-height: 1.4; }
-.pe-side-head { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; }
-.pe-side-lead { margin: 0 0 6mm; max-width: 118mm; }
-.pe-side { border-top-width: var(--hair); }
-.pe-side .pe-thm-head .no { font-size: 12px; }
-.pe-side .pe-thm-head h3 { font-size: 12px; }
-.pe-res-fine, .pe-res-axioms { font-size: var(--fs-small); line-height: 1.42; color: var(--muted-text); max-width: 118mm; margin: 0 0 2.5mm; }
-.pe-res-axioms { border-top: var(--hair) solid var(--ink); padding-top: 2.5mm; margin-top: 10mm; color: var(--ink); }
+.pe-thm .rail .r-app .v { font-size: 16px; line-height: 1.9; }
+.pe-thm .rail .big { font-size: 17px; line-height: 1.75; white-space: nowrap; }
+.pe-thm .rail .what { display: block; margin-top: 1mm; }
+.pe-thm .rail .what .frac { font-size: .8em; }
+.pe-thm .rail .r-lean .v { margin-bottom: 1mm; }
+.pe-thm .rail .r-lean code { color: var(--green-text); font-size: 12px; display: block; }
+.pe-thm .rail .r-lean .ln { display: block; font-size: 9.4px; color: var(--muted-text); }
+.pe-thm .rail .nf { display: block; margin-top: 1.5mm; font-size: var(--fs-label); line-height: 1.35; }
+.pe-side-head { border-top: 1.4px solid var(--ink); padding-top: 3.2mm; margin-bottom: 4mm; }
+.pe-side-lead { margin: 0 0 8mm; max-width: 118mm; font-size: 14px; line-height: 1.5; }
+.pe-side { border-top-width: var(--hair); margin-bottom: 6mm; }
+.pe-side .pe-thm-head { margin-bottom: 4mm; }
+.pe-side .pe-thm-head .no { font-size: 15px; }
+.pe-side .pe-thm-head h3 { font-size: 13px; }
+.pe-side .formal { font-size: 14.5px; }
+.pe-side .disp { margin: 2mm 0 3mm 8mm; font-size: 17.5px; line-height: 1.95; }
+.pe-lower { margin-top: 10mm; }
+.pe-res-axioms { font-size: var(--fs-small); line-height: 1.42; max-width: 120mm; margin: 8mm 0 0; border-top: var(--hair) solid var(--ink); padding-top: 2.5mm; }
 .pe-res-axioms code { color: var(--green-text); }
+.pe-back6 { font-size: var(--fs-small); margin: 6mm 0 0; border-top: var(--hair) solid var(--ink); padding-top: 2mm; }
+.pe-back6 a { color: inherit; text-decoration: none; }
+.pe-back6 a::after { content: " (page " target-counter(attr(href), page) ")"; }
 .pe-toc-res .t { font-weight: 600; }
-.pe-thm .rail .num .ff, .pe-thm .rail .hyp .ff { font-size: 1.25em; line-height: 1; }

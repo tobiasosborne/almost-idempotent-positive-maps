@@ -28,12 +28,13 @@
 	}
 
 	let ballDone = $state(false);
+	let coverDone = $state(true);
 	onMount(async () => {
 		await tick();
 		await document.fonts.ready;
 		// wait for the halftone still of the ball (or its failure, which leaves the vector view)
 		const t0 = performance.now();
-		while (!ballDone && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 50));
+		while (!(ballDone && coverDone) && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 50));
 		document.documentElement.dataset.printReady = '1';
 	});
 </script>
@@ -49,8 +50,9 @@
 	data-trim-w={EDITION.trim.w}
 	data-trim-h={EDITION.trim.h}
 >
-	<Cover study={EDITION.cover} label={front.title} />
-	<FrontMatter />
+	<Cover study={EDITION.cover} label={front.title} bind:done={coverDone} />
+	<FrontMatter statements={EDITION.statements} />
+	{#if EDITION.statements === 'front'}<Statements />{/if}
 	{#each sections as d (d.file)}
 		{@const n = docNumber(d)}
 		{@const Sheet = sheet.get(n)}
@@ -58,7 +60,8 @@
 			{#if n === 1}<PrintBall bind:done={ballDone} />{/if}
 			{#if Sheet}<Sheet {n} {N} />{/if}
 		</div>
-		{#if n === 6}<Statements />{/if}
+		{#if n === 6 && EDITION.statements === 'after6'}<Statements />{/if}
 	{/each}
 	<Appendix />
+	<Cover study={EDITION.back} back />
 </div>

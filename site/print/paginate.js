@@ -16,6 +16,7 @@
 (() => {
 	const PX_PER_MM = 96 / 25.4;
 	const MIN_PX = 6.5 / 0.75; // 6.5 pt in CSS px
+	const REG_PX = 140; // the page's registration scale: η = 1 is 140 CSS px (core/svg.ts REG_SCALE)
 	const diag = { errors: [], warnings: [], notes: [], minType: null };
 
 	// sentences that address a pointer or keyboard: they make no sense on paper
@@ -146,13 +147,22 @@
 			const sheet = root.querySelector(`.pe-s${n} .sheet`);
 			if (!sheet) continue;
 			if (what === 'ball') {
-				const after = sheet.querySelector(':scope > .text');
-				if (after) after.after(el);
+				// the 3D still takes the place of the sheet's live ball (a canvas that cannot print)
+				const live = sheet.querySelector(':scope > .fig.true');
+				if (live) live.replaceWith(el);
+				else sheet.querySelector(':scope > .text')?.after(el);
 			}
 		}
 		// sheet 6's plate of statements (the setting, the theorems and the lower bound, verbatim)
 		// is set by Statements.svelte as two spreads of their own, right after sheet 6
-		root.querySelector('.pe-s6 .sheet .plate')?.remove();
+		const plate6 = root.querySelector('.pe-s6 .sheet .plate');
+		if (plate6) {
+			// in its place, a pointer to the statements pages
+			const back = document.createElement('p');
+			back.className = 'pe-back6';
+			back.innerHTML = `<a href="#results">${plate6.querySelector('#plate-title')?.textContent ?? ''}</a>`;
+			plate6.replaceWith(back);
+		}
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
 		// sheet 4: the prose stays on the opener; the Jordan plate, its caption and its key make one page
@@ -171,10 +181,15 @@
 		const sheets = {};
 		for (const w of root.querySelectorAll('.pe-sheet')) {
 			const n = w.dataset.sheet;
-			const reg = w.querySelector('.reg svg');
+			const reg = w.querySelector('.reg.tl svg') ?? w.querySelector('.reg svg');
 			const head = w.querySelectorAll('.sheethead span');
+			// the sheet's one label for its crosses, with the screen's scale (1 = 140 px) restated on paper
+			const note = (w.querySelector('.reg-note')?.textContent ?? '').trim()
+				.replace(/\(1 = (\d+(?:\.\d+)?) px\)/, (_, px) => `(1 = ${Math.round((Number(px) * 25.4) / 96)} mm)`);
+			const off = Number(note.match(/=\s*(\d+\.\d+)\b/)?.[1] ?? 0);
 			sheets[n] = {
 				reg: reg ? reg.outerHTML : '',
+				note, noteOff: Number.isFinite(off) ? off : 0,
 				name: head[0]?.textContent ?? '',
 				of: head[1]?.textContent ?? '',
 				title: w.dataset.title
@@ -216,12 +231,24 @@
 				if (kind === 'cover') {
 					const sl = document.createElement('div');
 					sl.className = 'pe-slug';
-					sl.textContent = info.slug;
+					// on a paper ground, so a cover that runs to the foot keeps its slug legible
+					const t = document.createElement('span');
+					t.textContent = info.slug;
+					t.style.cssText = 'background:var(--paper);padding:.6mm 2mm';
+					sl.appendChild(t);
 					sl.style.left = '0'; sl.style.right = '0'; sl.style.bottom = '9mm'; sl.style.textAlign = 'center';
 					f.appendChild(sl);
 					box.style.position = 'relative';
 					box.appendChild(f);
 					return;
+				}
+				if (kind === 'sheet' && s?.note) {
+					// beside the top-left pair, in the band above the running head: what the offset is
+					const nt = document.createElement('div');
+					nt.className = 'pe-regnote';
+					nt.textContent = s.note;
+					nt.style.left = `${(9 + 5.8 + 2) * PX_PER_MM + s.noteOff * REG_PX}px`;
+					f.appendChild(nt);
 				}
 				if (kind === 'sheet' || kind === 'appendix' || kind === 'results') {
 					const h = document.createElement('div');
@@ -287,7 +314,7 @@
 				note(px, `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} “${t.textContent.trim().slice(0, 40)}”`, p);
 			}
 			// content that runs off the text block
-			for (const el of content.querySelectorAll('figure, svg, p, pre, table, img')) {
+			if (pg.dataset.peKind !== "cover") for (const el of content.querySelectorAll("figure, svg, p, pre, table, img")) {
 				const r = el.getBoundingClientRect();
 				if (!r.height) continue;
 				if (r.bottom > cb.bottom + 2) diag.warnings.push(`p. ${p}: ${el.tagName.toLowerCase()}.${el.className?.baseVal ?? el.className} runs ${(r.bottom - cb.bottom).toFixed(0)} px below the text block`);
@@ -296,10 +323,6 @@
 			for (const el of content.querySelectorAll('figure[data-split-to], .fig[data-split-to], .st[data-split-to], svg[data-split-to]')) {
 				diag.warnings.push(`p. ${p}: a figure (${el.className?.baseVal ?? el.className}) is split across the page turn`);
 			}
-			// the fill of the page
-			const kids = [...content.querySelectorAll('.pagedjs_area *')].filter((e) => e.getBoundingClientRect().height > 0);
-			const bottom = Math.max(cb.top, ...kids.map((e) => e.getBoundingClientRect().bottom));
-			pg.dataset.peFill = ((bottom - cb.top) / cb.height).toFixed(2);
 		}
 		for (const [w, v] of small) diag.warnings.push(`type below 6.5 pt: ${w}: ${v}`);
 		diag.minType = { pt: +(min * 0.75).toFixed(2), at: minAt };
@@ -359,7 +382,7 @@
 				trim: { w: +meta.trimW, h: +meta.trimH },
 				meta: { title: meta.title, subtitle: meta.subtitle },
 				outline: outline(),
-				fills: [...document.querySelectorAll('.pagedjs_page')].map((p) => ({ page: +p.dataset.pageNumber, kind: p.dataset.peKind, fill: +p.dataset.peFill, cls: p.className.replace(/pagedjs_/g, '') })),
+				kinds: [...document.querySelectorAll('.pagedjs_page')].map((p) => p.dataset.peKind ?? ''),
 				diagnostics: diag
 			};
 		} catch (e) {

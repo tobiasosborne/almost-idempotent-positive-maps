@@ -43,6 +43,14 @@ const warn = (m) => { warnings.push(m); console.warn(`\x1b[33m  ! ${m}\x1b[0m`);
 fs.mkdirSync(OUTDIR, { recursive: true });
 
 // ── 1. build the site ─────────────────────────────────────────────────────────────
+// A release prints "built from <commit>" on every page: that commit must be the whole source of the
+// PDF, so the tree must be clean (the PDF itself and the cover renders aside) and the site rebuilt.
+if (flag('release')) {
+	if (flag('skip-build')) die('--release rebuilds the site (the slug must name the current commit); drop --skip-build');
+	const dirty = execFileSync('git', ['status', '--porcelain'], { cwd: HERE, encoding: 'utf8' })
+		.split('\n').filter((l) => l.trim() && !/site\/print\/twice-is-almost-once\.pdf$|design\/renders\/pdf\//.test(l));
+	if (dirty.length) die(`--release needs a clean tree, so that "built from <commit>" is true; commit first:\n  ${dirty.join('\n  ')}`);
+}
 if (!flag('skip-build')) {
 	if (!fs.existsSync(path.join(WEB, 'node_modules'))) die('site/web/node_modules is missing: run `npm install` in site/web first.');
 	log('building the site (npm run build in site/web)…');
@@ -168,7 +176,7 @@ const families = (() => {
 	if (images > 2) warn(`${images} raster image objects in the PDF (expected only the halftone still of the ball and its mask): something was flattened`);
 }
 const kb = Math.round(fs.statSync(OUT).size / 1024);
-fs.writeFileSync(path.join(OUTDIR, 'report.json'), JSON.stringify({ pages: result.pages, kb, fonts: families, warnings, diagnostics: result.diagnostics, fills: result.fills, outline: result.outline }, null, 1));
+fs.writeFileSync(path.join(OUTDIR, 'report.json'), JSON.stringify({ pages: result.pages, kb, fonts: families, warnings, diagnostics: result.diagnostics, kinds: result.kinds, outline: result.outline }, null, 1));
 log(`wrote ${path.relative(process.cwd(), OUT)}: ${result.pages} pages, ${kb} kB; fonts: ${families.join(', ')}`);
 
 if (flag('proof')) {
@@ -177,6 +185,20 @@ if (flag('proof')) {
 	execFileSync('pdftoppm', ['-r', '110', '-png', OUT, path.join(PROOF, 'pages', 'p')]);
 	execFileSync('pdftoppm', ['-r', '40', '-png', OUT, path.join(PROOF, 'thumb')]);
 	const thumbs = fs.readdirSync(PROOF).filter((f) => f.startsWith('thumb') && f.endsWith('.png')).sort().map((f) => path.join(PROOF, f));
+	// ink on each page, measured: the share of the text block (21 mm top, 22 mm bottom, 15/19 mm
+	// sides) whose pixels differ from the paper by more than 8 %, in the rendered page
+	const W40 = (189 / 25.4) * 40, H40 = (246 / 25.4) * 40, mm = 40 / 25.4;
+	const ink = thumbs.map((t, i) => {
+		const crop = `${Math.round((155 * mm))}x${Math.round((203 * mm))}+${Math.round(17 * mm)}+${Math.round(21 * mm)}`;
+		const v = execFileSync('convert', [t, '-crop', crop, '+repage', '-fuzz', '8%', '-fill', 'white', '-opaque', '#f3f1eb', '-colorspace', 'gray', '-threshold', '99%', '-format', '%[fx:1-mean]', 'info:'], { encoding: 'utf8' });
+		return { page: i + 1, kind: result.kinds[i] ?? '', ink: +Number(v).toFixed(3) };
+	});
+	void W40; void H40;
+	for (const f of ink) if (f.kind !== 'cover' && f.ink < 0.004) warnings.push(`p. ${f.page}: almost no ink in the text block (${(f.ink * 100).toFixed(1)} %)`);
+	const rep = JSON.parse(fs.readFileSync(path.join(OUTDIR, 'report.json'), 'utf8'));
+	rep.ink = ink; rep.warnings = warnings;
+	fs.writeFileSync(path.join(OUTDIR, 'report.json'), JSON.stringify(rep, null, 1));
+	log(`ink in the text block: ${ink.map((f) => Math.round(f.ink * 100)).join(' ')} (%, by page)`);
 	const blank = path.join(PROOF, 'blank.png');
 	execFileSync('convert', [thumbs[0], '-fill', '#5d5f63', '-colorize', '100', blank]);
 	execFileSync('montage', [blank, ...thumbs, '-tile', '8x', '-geometry', '+1+10', '-background', '#5d5f63', path.join(PROOF, 'contact-sheet.png')]);
