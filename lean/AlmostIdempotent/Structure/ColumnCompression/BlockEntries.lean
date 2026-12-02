@@ -97,4 +97,19 @@ theorem ScalarBasis.last_entry (B : ScalarBasis K k) (u : Entry l k) (hu : u.val
     · exact h.1
   rw [ScalarBasis.entry, ite_eq_left hb, ha]
 
+/-- The final diagonal projection evaluates exactly at the new partial diagonal sum. -/
+theorem raw_framed_last (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (F : Frame K D.n l) :
+    D.raw re (sandwich F.withLast.matrix (diagonalEntry (Fin.last l))) = d.p {D.j} := by
+  let X := diagonalEntry (K := K) (Fin.last l)
+  have hc (i : Fin l) : X.val i.castSucc (Fin.last l) = 0 := by
+    simp [X, diagonalEntry, Fin.castSucc_ne_last]
+  have hp : principalBlockLinear X = 0 := by
+    apply HermMat.ext
+    ext i j
+    change X.val i.castSucc j.castSucc = 0
+    by_cases hij : i = j <;> simp [X, diagonalEntry, hij, Fin.castSucc_ne_last]
+  change D.raw re (sandwich _ X) = _
+  rw [raw_framed_block D re F X hc, hp]
+  simp [X, diagonalEntry, hr]
+
 end AlmostIdempotent.N2.ColumnCompression
