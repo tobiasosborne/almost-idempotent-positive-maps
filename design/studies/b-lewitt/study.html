@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twice is almost once</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans.ttf) format("truetype");font-weight:100 700;}
+@font-face{font-family:"NotoMath";src:url(fonts/NotoSansMath.ttf) format("truetype");unicode-range:U+2218,U+2016;}
+:root{
+  --sheet:#f5f4ef;       /* off-white sheet, as the 1970 lithographs */
+  --ink:#151515;         /* Φ as given; text */
+  --graphite:#8f8e88;    /* the ball before anything is done */
+  --red:#c4372c;         /* the second application; every error term */
+  --green:#17735d;       /* P; anything exact */
+  --faint:#151515a6;
+  --gut:16px;
+  --sans:"IBM Plex Sans","NotoMath",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sheet);color:var(--ink)}
+body{font-family:var(--sans);font-size:14px;line-height:1.7;font-feature-settings:"tnum" 1;font-weight:400}
+.page{max-width:1440px;margin:0 auto;padding:64px 120px 80px}
+header{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gut);margin-bottom:40px}
+.title{grid-column:1/2;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;line-height:1.5;padding-top:6px}
+.title span{display:block;color:var(--faint);letter-spacing:.08em;font-weight:400;margin-top:4px;text-transform:none;font-size:12px}
+.claim{grid-column:2/5;margin:0;font-size:24px;line-height:1.38;font-weight:350;letter-spacing:-.006em;max-width:30em}
+.sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);grid-auto-rows:minmax(288px,auto)}
+.cell{position:relative;min-width:0}
+.cell svg{display:block;width:100%;height:100%}
+.big{grid-column:1/3;grid-row:1/3;aspect-ratio:1/1}
+.mag{grid-column:3/5;grid-row:1/2}
+.instr{grid-column:3/4;grid-row:2/3;font-size:12.5px;line-height:1.75}
+.read{grid-column:4/5;grid-row:2/3;font-size:12.5px;line-height:1.6}
+.ser{aspect-ratio:1/1}
+svg path,svg line,svg circle{mix-blend-mode:multiply}
+.big svg{touch-action:none;cursor:crosshair}
+.instr p{margin:0 0 6px}
+.instr ol{list-style:none;margin:0;padding:0}
+.instr li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin:0}
+.instr li svg{width:22px;height:22px;margin-top:2px}
+.cap{position:absolute;left:0;bottom:-2px;font-size:11px;line-height:1.45;color:var(--ink);background:var(--sheet);padding:2px 6px 0 0}
+.cap.r{left:auto;right:0;padding:2px 0 0 6px;text-align:right}
+.mag svg{height:auto}
+.mcap{font-size:11px;line-height:1.45;margin:4px 0 12px}
+.serlab{font-size:11px;line-height:1.45;margin-top:4px}
+.read label{display:flex;justify-content:space-between;font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--ink);margin:6px 0 0}
+.scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-bottom:10px}
+.read table{border-collapse:collapse;width:100%;margin-bottom:10px}
+.read td{padding:1px 0;vertical-align:baseline}
+.read td+td{text-align:right}
+.r{color:var(--red)} .g{color:var(--green)}
+.words{margin:0 0 8px}
+.bound{margin:0;color:var(--ink)}
+.foot{display:flex;justify-content:space-between;margin-top:28px;font-size:11px;color:var(--faint)}
+.after{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);margin-top:22px}
+.note{grid-column:span 2;font-size:12.5px;line-height:1.7;max-width:36em;margin:0}
+@media (max-width:1100px){.page{padding:48px 40px 64px}}
+@media (max-width:760px){
+  .page{padding:28px 16px 48px}
+  header{grid-template-columns:1fr;row-gap:14px;margin-bottom:24px}
+  .title,.claim{grid-column:1/-1}
+  .claim{font-size:20px}
+  .sheet{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .big,.mag,.instr,.read{grid-column:1/-1;grid-row:auto}
+  .after{grid-template-columns:1fr}
+  .note{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="title">Twice is almost once<span>Wall drawing Φ, one qubit</span></div>
+  <p class="claim">If doing a positive map twice is almost the same as doing it once, it lies close to a map for which twice is exactly once. What that map keeps is a Jordan algebra.</p>
+</header>
+
+<div class="sheet">
+  <div class="cell big"><svg id="big" viewBox="0 0 600 600" aria-label="The ball seen from the side: before, after the map once, after twice, and flattened"></svg>
+    <div class="cap" id="bigcap">Full size. Drag to move the point x.</div></div>
+
+  <div class="cell mag"><svg id="mag" viewBox="0 0 600 200" aria-label="The flattened band, magnified vertically"></svg>
+    <div class="mcap" id="magcap"></div>
+    <svg id="mag2" viewBox="0 0 600 120" aria-label="The band of the second application, magnified further"></svg>
+    <div class="mcap" id="mag2cap"></div></div>
+
+  <div class="cell instr">
+    <p>A ball of radius one, seen from the side, using four directions of line and three colours:</p>
+    <ol>
+      <li><svg viewBox="0 0 22 22" id="k1"></svg><span>1) Graphite / diagonal, right to left: the ball. Each point is a state of one qubit.</span></li>
+      <li><svg viewBox="0 0 22 22" id="k2"></svg><span>2) Black / horizontal: the ball after Φ, which multiplies the height by δ.</span></li>
+      <li><svg viewBox="0 0 22 22" id="k3"></svg><span class="r">3) Red / diagonal, left to right: the ball after Φ twice.</span></li>
+      <li><svg viewBox="0 0 22 22" id="k5"></svg><span class="r">4) Red / vertical: from each point drawn once to the same point drawn twice. Its length is the error.</span></li>
+      <li><svg viewBox="0 0 22 22" id="k4"></svg><span class="g">5) Green / one line: P, which multiplies the height by 0. Twice is exactly once.</span></li>
+    </ol>
+  </div>
+
+  <div class="cell read">
+    <label for="delta"><span>δ, the height Φ keeps</span><span id="dval">0.060</span></label>
+    <input id="delta" type="range" min="0" max="1" step="0.001" value="0.06" aria-label="delta">
+    <div class="scale"><span>0, P</span><span>1, identity</span></div>
+    <table>
+      <tr><td>once, height ×</td><td id="t1"></td></tr>
+      <tr class="r"><td>twice, height ×</td><td id="t2"></td></tr>
+      <tr class="r"><td>η = ‖Φ² − Φ‖ = δ(1 − δ)</td><td id="t3"></td></tr>
+      <tr><td>x moves, once to twice</td><td id="t4"></td></tr>
+    </table>
+    <p class="words" id="words"></p>
+    <p class="bound" id="bound"></p>
+  </div>
+
+  <div class="cell"><div class="ser"><svg id="s0" viewBox="0 0 300 300"></svg></div><div class="serlab" id="l0"></div></div>
+  <div class="cell"><div class="ser"><svg id="s1" viewBox="0 0 300 300"></svg></div><div class="serlab" id="l1"></div></div>
+  <div class="cell"><div class="ser"><svg id="s2" viewBox="0 0 300 300"></svg></div><div class="serlab" id="l2"></div></div>
+  <div class="cell"><div class="ser"><svg id="s3" viewBox="0 0 300 300"></svg></div><div class="serlab" id="l3"></div></div>
+
+</div>
+<div class="after">
+  <p class="note">Φ leaves x and y alone and multiplies z by δ, so the side view shows all of it. Φ maps the ball into itself and keeps the centre: it is positive and unital. It is not completely positive. P is the exact idempotent nearby: it flattens the ball onto the disc spanned by 1, X and Y.</p>
+  <p class="note">The four small drawings: the same instruction carried out with δ = 1, ½, 0.06 and 0. At both ends the red lies exactly on the black. At ½ it does not, and the theorem is silent, because η is more than 1/16. At 0.06 the red almost lies on the black, and the theorem applies.</p>
+</div>
+
+<div class="foot"><span id="edition">δ = 0.06</span><span>every line on this sheet is computed in the page</span></div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const COL={ink:'#151515',gr:'#8f8e88',red:'#c4372c',green:'#17735d'};
+let delta=0.06, pt=[0.55,0.62]; // marked point (x, z) in the unit disc
+
+function add(svg,tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+// Lines in direction (dx,dz) at spacing h (in unit-disc coordinates), clipped to the
+// ellipse x^2 + (z/s)^2 <= 1. Returns segments in unit coordinates. The region is computed;
+// the direction is the layer's instruction.
+function hatch(s,dx,dz,h,box){
+  const segs=[]; if(s<=0) return segs;
+  const n=Math.hypot(dx,dz); dx/=n; dz/=n; const nx=-dz, nz=dx;
+  const reach=Math.hypot(1,s)+0.01;
+  for(let c=-reach;c<=reach;c+=h){
+    const px=nx*c, pz=nz*c;
+    // (px+t dx)^2 + ((pz+t dz)/s)^2 = 1
+    const A=dx*dx+dz*dz/(s*s), B=2*(px*dx+pz*dz/(s*s)), C=px*px+pz*pz/(s*s)-1;
+    const D=B*B-4*A*C; if(D<=0) continue;
+    const q=Math.sqrt(D), t1=(-B-q)/(2*A), t2=(-B+q)/(2*A);
+    segs.push([px+t1*dx,pz+t1*dz,px+t2*dx,pz+t2*dz]);
+  }
+  return segs;
+}
+function pathFrom(segs,T){let d='';for(const [a,b,c,e] of segs){const p=T(a,b),q=T(c,e);d+='M'+p[0].toFixed(2)+' '+p[1].toFixed(2)+'L'+q[0].toFixed(2)+' '+q[1].toFixed(2);}return d;}
+function layer(svg,segs,T,col,w,op){if(!segs.length)return;add(svg,'path',{d:pathFrom(segs,T),stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none','stroke-linecap':'butt'});}
+function ellipse(svg,s,T,col,w,op){const pts=[];for(let k=0;k<=240;k++){const t=k/240*2*Math.PI;pts.push(T(Math.cos(t),s*Math.sin(t)));}add(svg,'path',{d:'M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'),stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none'});}
+// labels keep a true 12px on screen whatever the drawing's scale
+function scaleOf(svg){const o=svg.ownerSVGElement||svg;const vb=o.viewBox.baseVal;const w=o.getBoundingClientRect().width||vb.width;return vb.width/w;}
+function txt(svg,x,y,s,col,anchor='start',size=11){const k=scaleOf(svg);const e=add(svg,'text',{x,y,fill:col,'font-family':'IBM Plex Sans, NotoMath, sans-serif','font-size':size*k,'text-anchor':anchor,'paint-order':'stroke','stroke':'#f5f4ef','stroke-width':3*k,'stroke-linejoin':'round'});e.textContent=s;return e;}
+
+// one drawing of the instruction at scale; mz is the vertical magnification
+// Fill the screen ellipse that T makes of {x^2 + (z/s)^2 <= 1} with lines in direction (dx,dy)
+// spaced hpx screen pixels apart. The region is computed; the direction is the layer's rule.
+function hatchS(T,s,dx,dy,hpx){
+  const o=T(0,0), a=T(1,0)[0]-o[0], b=o[1]-T(0,s)[1], segs=[];
+  if(!(b>0.05)) return '';
+  const n=Math.hypot(dx,dy); dx/=n; dy/=n; const nx=-dy, ny=dx, reach=Math.hypot(a,b)+1;
+  let d='';
+  for(let c=-reach;c<=reach;c+=hpx){
+    const px=nx*c, py=ny*c;
+    const A=(dx*dx)/(a*a)+(dy*dy)/(b*b), B=2*(px*dx/(a*a)+py*dy/(b*b)), C=px*px/(a*a)+py*py/(b*b)-1;
+    const D=B*B-4*A*C; if(D<=0) continue;
+    const q=Math.sqrt(D), t1=(-B-q)/(2*A), t2=(-B+q)/(2*A);
+    d+='M'+(o[0]+px+t1*dx).toFixed(2)+' '+(o[1]+py+t1*dy).toFixed(2)+'L'+(o[0]+px+t2*dx).toFixed(2)+' '+(o[1]+py+t2*dy).toFixed(2);
+  }
+  return d;
+}
+function layerS(svg,d,col,w,op){if(d)add(svg,'path',{d,stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none'});}
+function drawing(svg,d,T,opt){
+  const h=opt.h, w=opt.w;
+  layerS(svg,hatchS(T,1,1,1,h.ball),COL.gr,w,0.85);                 // 1) graphite / diagonal, right to left (screen y is down)
+  ellipse(svg,1,T,COL.gr,w,0.9);
+  layerS(svg,hatchS(T,d,1,0,h.once),COL.ink,w,0.9);                 // 2) black / horizontal
+  if(d>0) ellipse(svg,d,T,COL.ink,w,1);
+  layerS(svg,hatchS(T,d*d,1,-1,h.twice),COL.red,w,0.9);             // 3) red / diagonal, left to right
+  if(d>0) ellipse(svg,d*d,T,COL.red,w,1);
+  // the gap: points on the once-boundary, joined to where the second application sends them
+  if(opt.gaps){let g='';for(let k=1;k<opt.gaps;k++){const x=-1+2*k/opt.gaps, zz=Math.sqrt(1-x*x);
+      for(const sg of [1,-1]){const a=T(x,sg*d*zz), b=T(x,sg*d*d*zz); if(Math.abs(a[1]-b[1])>0.3) g+='M'+a[0].toFixed(2)+' '+a[1].toFixed(2)+'L'+b[0].toFixed(2)+' '+b[1].toFixed(2);}}
+    if(g) add(svg,'path',{d:g,stroke:COL.red,'stroke-width':w*1.2,fill:'none'});}
+  const a=T(-1,0), b=T(1,0);                                                    // 4) green / one line
+  add(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:COL.green,'stroke-width':opt.pw||1.6});
+}
+
+function drawBig(){
+  const svg=document.getElementById('big'); svg.innerHTML='';
+  const R=270, cx=300, cy=300, T=(x,z)=>[cx+R*x, cy-R*z];
+  drawing(svg,delta,T,{h:{ball:2.6,once:1.7,twice:3},w:0.55,gaps:96});
+  // the marked point
+  const [x,z]=pt, p0=T(x,z), p1=T(x,delta*z), p2=T(x,delta*delta*z);
+  add(svg,'line',{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],stroke:COL.ink,'stroke-width':0.8,'stroke-dasharray':'1.5 3'});
+  add(svg,'line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:COL.red,'stroke-width':1.6});
+  add(svg,'circle',{cx:p0[0],cy:p0[1],r:4,fill:COL.sheet||'#f5f4ef',stroke:COL.ink,'stroke-width':1});
+  add(svg,'circle',{cx:p1[0],cy:p1[1],r:2.6,fill:COL.ink});
+  add(svg,'circle',{cx:p2[0],cy:p2[1],r:2.6,fill:COL.red});
+  const side=x>0?1:-1, an=x>0?'start':'end';
+  txt(svg,p0[0]+side*9,p0[1]+4,'x',COL.ink,an,12);
+  const ys=Math.abs(p1[1]-p2[1])<14;
+  if(Math.abs(p1[1]-p0[1])>12) txt(svg,p1[0]-side*8,p1[1]+(z>0?-6:14),'Φx',COL.ink,x>0?'end':'start',12);
+  if(!ys) txt(svg,p2[0]+side*8,p2[1]+(z>0?4:-6),'ΦΦx',COL.red,an,12);
+  txt(svg,T(-1,0)[0]-2,T(-1,0)[1]-8,'5) P',COL.green,'start',12);
+  // the instruction's numbers, placed on the drawing as in the location pieces
+  const q=T(-0.42,0.62); txt(svg,q[0],q[1],'1)',COL.ink,'middle',12);
+  if(delta>0.02){const q2=T(-0.5,0); txt(svg,q2[0],q2[1]-Math.max(6,R*delta*0.87)-4,'2)',COL.ink,'middle',12);}
+  // where the magnified band comes from: construction lines, as LeWitt leaves them visible
+  const m=magOf(0), zb=Math.min(1,(MAGS[0].h/2/270)/m);
+  for(const sg of [1,-1]){const hw=Math.sqrt(Math.max(0,1-zb*zb)); const a=T(-hw,sg*zb), b=T(1.1,sg*zb);
+    add(svg,'line',{x1:a[0],y1:a[1],x2:600,y2:b[1],stroke:COL.ink,'stroke-width':0.5,'stroke-dasharray':'1 3','stroke-opacity':0.7});}
+  txt(svg,594,T(0,zb)[1]-6,'band shown ×'+m,COL.ink,'end',11);
+}
+
+function niceMag(d,hpx){ // largest of 1,2,5,10,… with the band filling at most 0.42 of a cell hpx tall
+  const H=0.42*hpx/270; let best=1;
+  for(const m of [1,2,5,10,20,50,100,200,500,1000,2000,5000]) if(d*m<=H) best=m;
+  return best;
+}
+const MAGS=[{id:'mag',cap:'magcap',h:200,who:'once',name:'The band Φ draws'},{id:'mag2',cap:'mag2cap',h:120,who:'twice',name:'The band Φ draws the second time'}];
+function magOf(i){const M=MAGS[i];return niceMag(Math.max(M.who==='once'?delta:delta*delta,1e-9),M.h);}
+function drawMag(){
+  MAGS.forEach((M,i)=>{
+  const svg=document.getElementById(M.id); svg.innerHTML='';
+  const m=magOf(i), R=270, cx=300, cy=M.h/2;
+  const T=(x,z)=>[cx+R*x, cy-R*m*z];
+  const clip=add(svg,'clipPath',{id:'mc'+i}); const r=document.createElementNS(NS,'rect');
+  r.setAttribute('x',0);r.setAttribute('y',0);r.setAttribute('width',600);r.setAttribute('height',M.h);clip.appendChild(r);
+  const g=add(svg,'g',{'clip-path':'url(#mc'+i+')'});
+  drawing(g,delta,T,{h:{ball:4.2,once:2.4,twice:2.6},w:0.55,gaps:i?24:48,mz:m});
+  const [x,z]=pt, p1=T(x,delta*z), p2=T(x,delta*delta*z);
+  add(g,'line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:COL.red,'stroke-width':1.8});
+  add(g,'circle',{cx:p1[0],cy:p1[1],r:2.6,fill:COL.ink});
+  add(g,'circle',{cx:p2[0],cy:p2[1],r:2.6,fill:COL.red});
+  const sd=pt[0]>0?1:-1, an=pt[0]>0?'start':'end';
+  if(p1[1]>-2&&p1[1]<M.h+2) txt(svg,p1[0]+sd*8,p1[1]+(pt[1]>0?-4:12),'Φx',COL.ink,an,12);
+  if(p2[1]>-2&&p2[1]<M.h+2) txt(svg,p2[0]+sd*8,p2[1]+(pt[1]>0?12:-4),'ΦΦx',COL.red,an,12);
+  if(i===0){ // where the next band comes from
+    const m2=magOf(1), zb=(MAGS[1].h/2/270)/m2;
+    for(const sg of [1,-1]){const y=T(0,sg*zb)[1]; add(svg,'line',{x1:0,y1:y,x2:600,y2:y,stroke:COL.ink,'stroke-width':0.5,'stroke-dasharray':'1 3','stroke-opacity':0.7});}
+  }
+  document.getElementById(M.cap).textContent=M.name+', height ×'+m+', width ×1.'+(i===0?' Dotted: the strip shown below.':'');
+  });
+}
+// the once-hatch in drawing() divides by mz so that line spacing on screen stays fine when magnified
+
+function drawSeries(){
+  const ds=[1,0.5,0.06,0];
+  ds.forEach((d,i)=>{
+    const svg=document.getElementById('s'+i); svg.innerHTML='';
+    const R=128, T=(x,z)=>[150+R*x,150-R*z];
+    drawing(svg,d,T,{h:{ball:2.8,once:2.8,twice:2.8},w:0.6,gaps:36,pw:1.4});
+    const eta=d*(1-d);
+    let s='δ = '+(d===0.5?'½':d)+'. ';
+    if(d===1) s+='Φ is the identity. Twice is once.';
+    else if(d===0) s+='Φ is P. Twice is once.';
+    else if(eta<=1/16) s+='η = '+eta.toFixed(4)+', at most 1/16: inside the theorem.';
+    else s+='η = '+eta.toFixed(4)+', more than 1/16: outside the theorem.';
+    document.getElementById('l'+i).textContent=s;
+  });
+}
+
+function keys(){
+  const k=(id,f)=>{const s=document.getElementById(id);s.innerHTML='';f(s);};
+  k('k1',s=>{for(let i=-18;i<22;i+=4)add(s,'line',{x1:Math.max(2,i),y1:2+Math.max(0,2-i),x2:Math.min(20,i+18),y2:2+(Math.min(20,i+18)-i),stroke:COL.gr,'stroke-width':0.8});});
+  k('k5',s=>{for(let i=3;i<22;i+=4)add(s,'line',{x1:i,y1:2,x2:i,y2:20,stroke:COL.red,'stroke-width':0.8});});
+  k('k2',s=>{for(let i=2;i<22;i+=3)add(s,'line',{x1:2,y1:i,x2:20,y2:i,stroke:COL.ink,'stroke-width':0.8});});
+  k('k3',s=>{for(let i=-18;i<22;i+=4)add(s,'line',{x1:Math.max(2,i),y1:20-Math.max(0,2-i),x2:Math.min(20,i+18),y2:20-(Math.min(20,i+18)-i),stroke:COL.red,'stroke-width':0.8});});
+  k('k4',s=>{add(s,'line',{x1:2,y1:11,x2:20,y2:11,stroke:COL.green,'stroke-width':1.6});});
+}
+
+function nf(v){if(v===0)return '0';if(Math.abs(v)<0.001){const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(2)+' × 10'+String(e).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]).join('');}return v.toFixed(4);}
+function readout(){
+  const d=delta, eta=d*(1-d);
+  document.getElementById('dval').textContent=d.toFixed(3);
+  document.getElementById('edition').textContent='δ = '+d.toFixed(3)+'   η = '+eta.toFixed(4);
+  document.getElementById('t1').textContent=nf(d);
+  document.getElementById('t2').textContent=nf(d*d);
+  document.getElementById('t3').textContent=nf(eta);
+  document.getElementById('t4').textContent=nf(Math.abs(pt[1]*(d-d*d)));
+  let w, b;
+  if(d===0||d===1){ w='Drawn twice, the drawing does not change. Φ is idempotent.'; b='';}
+  else if(eta<=1/16){
+    w='Drawn twice, no point moves more than η = '+eta.toFixed(4)+'. That is at most 1/16, so the theorem applies.';
+    b='Its bound on the Jordan defect is 485η = '+(485*eta).toFixed(2)+', which says nothing here. The true defect in this example is 0: the disc that P keeps is exactly a Jordan algebra. The bound only bites when η is far below 1/485.';
+  } else { w='Drawn twice, points move by up to η = '+eta.toFixed(4)+'. That is more than 1/16; the theorem does not apply.'; b='';}
+  document.getElementById('words').textContent=w;
+  document.getElementById('bound').textContent=b;
+}
+function all(){drawBig();drawMag();drawSeries();readout();}
+
+const sl=document.getElementById('delta');
+sl.addEventListener('input',()=>{delta=+sl.value;drawBig();drawMag();readout();});
+const big=document.getElementById('big'); let down=false;
+function pick(e){const r=big.getBoundingClientRect();let x=((e.clientX-r.left)/r.width*600-300)/270, z=-((e.clientY-r.top)/r.height*600-300)/270;
+  const n=Math.hypot(x,z); if(n>1){x/=n;z/=n;} pt=[x,z]; drawBig();drawMag();readout();}
+big.addEventListener('pointerdown',e=>{down=true;big.setPointerCapture(e.pointerId);pick(e);});
+big.addEventListener('pointermove',e=>{if(down)pick(e);});
+big.addEventListener('pointerup',()=>down=false);
+// a state can be named in the address, e.g. study.html#d=0.5&x=-0.4&z=-0.6 (for stills and print)
+(function(){const h=new URLSearchParams(location.hash.slice(1));
+  if(h.has('d')){delta=Math.min(1,Math.max(0,+h.get('d')));sl.value=delta;}
+  if(h.has('x')&&h.has('z')){let x=+h.get('x'),z=+h.get('z');const n=Math.hypot(x,z);if(n>1){x/=n;z/=n;}pt=[x,z];}})();
+keys(); all();
+</script>
+</body>
+</html>

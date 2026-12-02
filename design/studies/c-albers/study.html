@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twice is almost once</title>
+<style>
+@font-face{font-family:"Commissioner";src:url(fonts/Commissioner.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Libertinus Mono";src:url(fonts/LibertinusMono.ttf) format("truetype")}
+/* only for ‖ ∘ ≤ Δ, which the two faces above lack */
+@font-face{font-family:"Libertinus Math";src:url(fonts/LibertinusMath.ttf) format("truetype");unicode-range:U+2016,U+2218,U+2264,U+0394,U+2212}
+:root{
+  --muslin:#ebe4d7;   /* the unbleached cotton the samples are mounted on */
+  --linen:#a3936f;    /* undyed linen thread: the material before any map */
+  --ink:#1d1715;      /* black thread: the map Φ as given; all text */
+  --thread:#c9441f;   /* vermilion, from Black-White-Red: Φ², every gap, every error */
+  --thread-text:#b23a19;
+  --exact:#17666b;    /* teal, from Northwesterly: P and everything exact */
+  --mute:#5b5248;
+  --slip:#f4efe6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--muslin);color:var(--ink)}
+body{font-family:"Commissioner","Libertinus Math",sans-serif;font-size:16.5px;line-height:1.55;
+  font-variation-settings:"FLAR" 40,"VOLM" 0;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 1}
+.mono{font-family:"Libertinus Mono","Libertinus Math",monospace}
+.sheet{max-width:1440px;margin:0 auto;padding:52px 60px 48px;display:grid;
+  grid-template-columns:350px 1fr;grid-template-areas:"head mount" "body mount";grid-template-rows:auto 1fr;
+  column-gap:64px;align-items:start}
+.head{grid-area:head;padding-bottom:20px}.body{grid-area:body}.mount{grid-area:mount}
+.slip{display:inline-block;background:var(--slip);padding:9px 13px 8px;font-size:13.5px;line-height:1.45;
+  box-shadow:0 0 0 .5px rgba(29,23,21,.22), 1px 1px 0 rgba(29,23,21,.06)}
+.slip.title b{display:block;font-weight:400;font-size:25px;line-height:1.2;margin-bottom:6px;letter-spacing:-.01em}
+.col .claim{font-size:19px;line-height:1.45;margin:30px 0 0;font-weight:420;letter-spacing:-.003em}
+.col p{margin:0 0 13px}
+.read{margin-top:24px;padding-top:12px;border-top:1px solid var(--ink)}
+.read p{font-size:15.5px}
+.t{color:var(--thread-text)} .x{color:var(--exact)}
+.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+i.m{font-style:italic}
+/* the mount */
+.mount{display:flex;flex-direction:column;gap:26px}
+.swatches{display:flex;gap:34px;align-items:flex-start}
+.sw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.sw svg{display:block;width:100%;height:auto}
+#A{touch-action:none;cursor:crosshair}
+.sw .slip{align-self:flex-start;font-size:12.5px}
+.key{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 26px;align-items:center}
+.k{display:flex;gap:9px;align-items:center;font-size:13.5px}
+.k svg{width:38px;height:22px;flex:none}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl svg{width:100%;height:auto;touch-action:none;cursor:ew-resize;display:block}
+.cap{font-size:14px;color:var(--mute);margin:0;max-width:74ch}
+@media (max-width:1180px){
+  .sheet{grid-template-columns:1fr;grid-template-areas:"head" "mount" "body";padding:22px 16px 40px;row-gap:26px;grid-template-rows:auto}
+  .sheet{max-width:760px}
+}
+@media (max-width:700px){
+  .swatches{flex-direction:column;gap:22px;align-items:stretch}
+  .key{grid-template-columns:1fr 1fr}
+  .col .claim{font-size:18.5px;margin-top:20px}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<section class="col head">
+  <span class="slip title mono"><b>twice is almost once</b>nearly idempotent positive maps<br>a worked example, one qubit</span>
+  <p class="claim">Apply a positive unital map twice. If the result differs from applying it once
+    by at most <span class="v">η ≤ 1/16</span>, an exactly idempotent map lies within <span class="v">4η</span> of it, and what it almost
+    fixes multiplies like a Jordan algebra, up to an error of <span class="v">485 η</span>.</p>
+</section>
+<section class="col body">
+  <p>The example. A hermitian 2×2 matrix is a point <span class="v">(x, y, z)</span> of a ball.
+    The map Φ keeps <span class="v">x</span> and <span class="v">y</span> and multiplies
+    <span class="v">z</span> by a number δ.</p>
+  <p>Read the ball as cloth: each weft thread is one height <span class="v">z</span>, and Φ is the
+    beater that packs the threads toward the middle. Applied twice, it packs them again.</p>
+  <div class="read" aria-live="polite"><p id="r1"></p><p id="r2"></p><p id="r3"></p></div>
+</section>
+
+<section class="mount" aria-label="The example, drawn as woven cloth">
+  <div class="swatches">
+    <div class="sw">
+      <svg id="A" viewBox="0 0 440 440" role="img" aria-label="The ball as given, woven in undyed thread, and its image under the map, beaten into a band"></svg>
+      <span class="slip mono" id="slipA"></span>
+    </div>
+    <div class="sw">
+      <svg id="B" viewBox="0 0 440 440" role="img" aria-label="The beaten band stretched upward by one over delta"></svg>
+      <span class="slip mono" id="slipB"></span>
+    </div>
+  </div>
+  <div class="key" aria-label="How to read">
+    <span class="k"><svg viewBox="0 0 38 22" data-ink="linen"></svg>the ball, as given</span>
+    <span class="k"><svg viewBox="0 0 38 22" data-ink="ink"></svg>once: Φ</span>
+    <span class="k t"><svg viewBox="0 0 38 22" data-ink="thread"></svg>twice: Φ², and every gap</span>
+    <span class="k x"><svg viewBox="0 0 38 22" data-ink="exact"></svg>exact: P</span>
+  </div>
+  <div class="ctl">
+    <span class="mono t" style="font-size:13px">η = δ(1 − δ), one thread for each δ from 0 to 1; drag along it</span>
+    <svg id="C" viewBox="0 8 900 86" aria-label="Choose delta"></svg>
+  </div>
+  <p class="cap">Left: a cut through the ball along <span class="v">x</span> and
+    <span class="v">z</span>, at true scale (<span class="v">y</span> behaves like <span class="v">x</span>).
+    The black band is the whole ball after one beat: its threads close up and hide the warp.
+    Right: that band stretched upward by <span class="v">1/δ</span>. Stretched, the second beat looks
+    like the first. Drag the point in the ball; drag along the strip to change δ. Φ maps the ball
+    into itself, so it is positive. It is not completely positive.</p>
+</section>
+</main>
+
+<script>
+(() => {
+const NS="http://www.w3.org/2000/svg";
+const C={linen:"#a3936f",ink:"#1d1715",thread:"#c9441f",exact:"#17666b",muslin:"#ebe4d7"};
+let delta=0.06, a={x:0.40,z:0.84};
+try{const q=new URLSearchParams(location.search);            // states for print and film
+  if(q.has("d")) delta=Math.min(.999,Math.max(.005,+q.get("d")));
+  if(q.has("ax")&&q.has("az")){let x=+q.get("ax"),z=+q.get("az"),r=Math.hypot(x,z);if(r>1){x/=r;z/=r;}a={x,z};}}catch(e){}
+const eta=d=>d*(1-d);
+const N=18;                                  // picks above and below the middle
+const picks=[]; for(let k=-N;k<=N;k++) picks.push({k, z:k/(N+1)});
+const ENDS=40, X0=-1.1, W=2.2/ENDS;          // warp ends across x in [-1.1, 1.1]
+const ends=[]; for(let j=0;j<ENDS;j++) ends.push({j, x:X0+(j+.5)*W});
+const G={cx:220, cy:220, R:190};              // both swatches: x scale shared
+const px=x=>G.cx+x*G.R;
+
+function el(svg,tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e;}
+function seg(svg,x1,y1,x2,y2,c,w,op,cap){return el(svg,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":w,"stroke-opacity":op??1,"stroke-linecap":cap||"butt",style:"mix-blend-mode:multiply"});}
+function fit(svg){const w=svg.getBoundingClientRect().width;return w?Math.max(1,svg.viewBox.baseVal.width/w):1;}
+function lab(svg,x,y,s,c,anchor,size){const t=el(svg,"text",{x,y,"text-anchor":anchor||"start",fill:c||C.ink,
+  style:`font-family:'Libertinus Mono','Libertinus Math',monospace;font-size:${(size||15)*fit(svg)}px;letter-spacing:-.04em`});t.textContent=s;
+  if(s){const bb=t.getBBox();const r=document.createElementNS(NS,"rect");
+    for(const [k,v] of Object.entries({x:bb.x-4,y:bb.y,width:bb.width+8,height:bb.height,fill:C.muslin,"fill-opacity":.92}))r.setAttribute(k,v);
+    svg.insertBefore(r,t);}
+  return t;}
+
+// the warp: undyed ends, full height of the swatch
+function warp(svg){ for(const e of ends) seg(svg,px(e.x),14,px(e.x),426,C.linen,1.1,.55); }
+// one pick of plain weave at screen height y: the weft shows where it passes over an end,
+// i.e. where (j + k) is even, and only inside |x| <= half-width
+function pick(svg,k,y,half,c,w,op){
+  for(const e of ends){
+    if(Math.abs(e.x)>half) continue;
+    if(((e.j+k)%2+2)%2!==0) continue;
+    const l=Math.max(px(e.x-W*.62),px(-half)), r=Math.min(px(e.x+W*.62),px(half));
+    if(r>l) seg(svg,l,y,r,y,c,w,op);
+  }
+}
+const half=z=>Math.sqrt(Math.max(0,1-z*z));
+
+function drawA(){
+  const s=document.getElementById("A"); s.textContent="";
+  const zy=z=>G.cy-z*G.R;
+  warp(s);
+  // the ball as given, in undyed thread
+  for(const p of picks) pick(s,p.k,zy(p.z),half(p.z),"#7d6c4c",3.2,.75);
+  // once: every pick beaten to delta*z (black); at true scale they close up
+  for(const p of picks) pick(s,p.k,zy(delta*p.z),half(p.z),C.ink,Math.max(1.2,2*delta*G.R/(2*N+1)+.6),.9);
+  // twice: beaten to delta^2*z (vermilion)
+  for(const p of picks) pick(s,p.k+1,zy(delta*delta*p.z),half(p.z),C.thread,1.1,.95);
+  // exact: P, the fell z = 0, one continuous thread
+  seg(s,px(-1.1),zy(0),px(1.1),zy(0),C.exact,1.3,1);
+  // the point a and its path
+  const A0=[px(a.x),zy(a.z)], A1=[px(a.x),zy(delta*a.z)];
+  seg(s,A0[0],A0[1],A1[0],A1[1],C.ink,1.2,1);
+  el(s,"circle",{cx:A0[0],cy:A0[1],r:6.5,fill:C.ink});
+  el(s,"circle",{cx:A0[0],cy:A0[1],r:22,fill:"transparent",id:"grab"});
+  el(s,"circle",{cx:A1[0],cy:A1[1],r:3.5,fill:C.ink});
+  // the second beat of a, at true scale: visible as a short vermilion step into the band
+  const A2=[px(a.x),zy(delta*delta*a.z)];
+  seg(s,A1[0],A1[1],A2[0],A2[1],C.thread,2.4,1,"round");
+  el(s,"circle",{cx:A2[0],cy:A2[1],r:2.6,fill:C.thread});
+  lab(s,A0[0]+(a.x>0.7?-12:12),A0[1]-10,"a",C.ink,a.x>0.7?"end":"start",17);
+  lab(s,A1[0]+(a.x>0?-10:10),A1[1]-(a.z>=0?14:-24),"Φa",C.ink,a.x>0?"end":"start",15);
+  lab(s,px(-1.1)+2,zy(0)+19,"P",C.exact,"start",15);
+}
+
+function drawB(){
+  const s=document.getElementById("B"); s.textContent="";
+  const M=1/delta, zy=z=>G.cy-z*M*G.R;          // stretched by 1/delta
+  warp(s);
+  // band edges |z| = delta
+  seg(s,px(-1.1),zy(delta),px(1.1),zy(delta),C.ink,.6,.5);
+  seg(s,px(-1.1),zy(-delta),px(1.1),zy(-delta),C.ink,.6,.5);
+  // once: picks at delta*z, now readable
+  for(const p of picks) pick(s,p.k,zy(delta*p.z),half(p.z),C.ink,3.2,.88);
+  // twice: picks at delta^2*z
+  for(const p of picks) pick(s,p.k+1,zy(delta*delta*p.z),half(p.z),C.thread,Math.max(1.2,2*delta*G.R/(2*N+1)+.6),.92);
+  seg(s,px(-1.1),zy(0),px(1.1),zy(0),C.exact,1.3,1);
+  // gaps: at the pole (the worst case) and at the point a
+  const pole1=zy(delta), pole2=zy(delta*delta);
+  seg(s,px(0),pole1,px(0),pole2,C.thread,2.4,1);
+  el(s,"circle",{cx:px(0),cy:pole1,r:3.5,fill:C.ink});
+  lab(s,px(0)-10,pole1+46,"η = "+eta(delta).toFixed(4),"#b23a19","end",15);
+  const y1=zy(delta*a.z), y2=zy(delta*delta*a.z);
+  seg(s,px(a.x),y1,px(a.x),y2,C.thread,2.4,1);
+  el(s,"circle",{cx:px(a.x),cy:y1,r:3.5,fill:C.ink});
+  el(s,"circle",{cx:px(a.x),cy:y2,r:3.5,fill:C.thread});
+  const right=a.x>0.55, ax=px(a.x)+(right?-10:10), an=right?"end":"start";
+  lab(s,ax,y1+(a.z>=0?-10:22),"Φa",C.ink,an,15);
+  lab(s,ax,y2+(a.z>=0?22:-12),"Φ²a","#b23a19",an,15);
+  lab(s,px(-1.1)+2,zy(0)+19,"P",C.exact,"start",15);
+  lab(s,px(-1.1)+2,zy(delta)-8,"z = δ",C.ink,"start",13);
+  lab(s,px(-1.1)+2,zy(-delta)+18,"z = −δ",C.ink,"start",13);
+}
+
+// the δ control: one vermilion end per 0.01, its length η(δ); a hairline at 1/16
+const CX={x0:30,x1:790};
+function drawC(){
+  const s=document.getElementById("C"); s.textContent="";
+  const cw=s.getBoundingClientRect().width, vbw=(cw&&cw<600)?440:900;   // a taller strip on phones
+  s.setAttribute("viewBox",`0 8 ${vbw} 86`);
+  const x0=CX.x0, x1=CX.x1=vbw-110, base=60,H=44, yv=v=>base-(v/.25)*H;
+  for(let i=0;i<100;i++){
+    const d=(i+.5)/100, e=eta(d), x=x0+(i+.5)*(x1-x0)/100, ok=e<=1/16;
+    seg(s,x,base,x,yv(e),C.thread,(x1-x0)/100*.55,ok?.95:.28);
+  }
+  seg(s,x0,yv(1/16),x1,yv(1/16),C.ink,.8,.9);
+  lab(s,x1+8,yv(1/16)+5,"1/16",C.ink,"start",13);
+  seg(s,x0,base,x1,base,C.ink,.8,1);
+  const xd=x0+delta*(x1-x0);
+  seg(s,xd,yv(eta(delta))-10,xd,base+8,C.ink,2,1);
+  const right=delta>.6;
+  lab(s,xd+(right?-8:8),base+24,"δ = "+delta.toFixed(3),C.ink,right?"end":"start",14);
+  lab(s,xd+(right?-8:8),Math.max(30,yv(eta(delta))-12),"η = "+eta(delta).toFixed(4),"#b23a19",right?"end":"start",14);
+  lab(s,x1,base+24,delta>.85?"":"1",C.ink,"end",13);
+  lab(s,x0,base+24,delta<.1?"":"0",C.ink,"start",13);
+}
+
+function keys(){
+  document.querySelectorAll(".k svg").forEach(s=>{
+    const c=C[s.dataset.ink]; s.textContent="";
+    for(let j=0;j<6;j++) seg(s,3+j*6.4,0,3+j*6.4,22,C.linen,.9,.55);
+    if(s.dataset.ink==="exact"){ seg(s,0,11,38,11,c,1.6,1); return; }
+    for(let k=0;k<4;k++) for(let j=0;j<6;j++) if((j+k)%2===0) seg(s,j*6.4,4+k*4.6,j*6.4+6.2,4+k*4.6,
+      s.dataset.ink==="linen"?"#7d6c4c":c,2.6,.9);
+  });
+}
+
+function readout(){
+  const e=eta(delta), gap=delta*(1-delta)*Math.abs(a.z);
+  const f=(v,d)=>v.toFixed(d);
+  document.getElementById("r1").innerHTML=
+   `δ = <span class="v">${f(delta,3)}</span>. One beat moves the thread at height <span class="v">z</span> to <span class="v">${f(delta,3)} z</span>. <span class="t">A second beat moves it to <span class="v">${f(delta*delta,4)} z</span>.</span>`;
+  document.getElementById("r2").innerHTML=
+   `<span class="t">The second beat moves it by <span class="v">δ(1 − δ)|z|</span>: <span class="v">${f(gap,4)}</span> for the point <i class="m">a</i>. The gap is largest at the pole, where it is η = ‖Φ² − Φ‖ = <span class="v">${f(e,4)}</span>.</span>`;
+  document.getElementById("r3").innerHTML= e<=1/16+1e-12
+   ? `That is below <span class="v">1/16</span>, so the theorem applies. Its bound, <span class="v">485 η = ${(485*e).toFixed(2)}</span>, says nothing here: it only bites when η is far below <span class="v">1/485</span>. <span class="x">The true defect in this example is 0. P flattens the ball to the disc, the span of 1, X and Y, and the disc is exactly a Jordan algebra.</span>`
+   : `That is above <span class="v">1/16</span>. The theorem does not apply at this δ. <span class="x">P still flattens the ball to the disc, and the disc is still exactly a Jordan algebra</span>, but nothing guarantees it from η alone.`;
+  document.getElementById("slipA").innerHTML=`the ball, beaten once<br>true scale &nbsp; δ = ${f(delta,3)}`;
+  document.getElementById("slipB").innerHTML=`the band, beaten again<br>stretched upward ×1/δ = ×${(1/delta).toFixed(1)}<br><span class="t">η: the gap at the pole, z = 1</span>`;
+}
+
+function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function all(){drawA();drawB();drawC();readout();}
+
+const A=document.getElementById("A");
+let dragging=false;
+A.addEventListener("pointerdown",ev=>{dragging=true;try{A.setPointerCapture(ev.pointerId);}catch(e){}move(ev);});
+A.addEventListener("pointermove",ev=>{if(dragging)move(ev);});
+A.addEventListener("pointerup",()=>dragging=false);
+A.addEventListener("pointercancel",()=>dragging=false);
+function move(ev){const p=svgPt(A,ev);let x=(p.x-G.cx)/G.R,z=-(p.y-G.cy)/G.R;const r=Math.hypot(x,z);if(r>1){x/=r;z/=r;}a={x,z};all();}
+
+const Cs=document.getElementById("C"); let dc=false;
+function setD(ev){const p=svgPt(Cs,ev);delta=Math.min(.999,Math.max(.005,(p.x-CX.x0)/(CX.x1-CX.x0)));all();}
+Cs.addEventListener("pointerdown",ev=>{dc=true;try{Cs.setPointerCapture(ev.pointerId);}catch(e){}setD(ev);});
+Cs.addEventListener("pointermove",ev=>{if(dc)setD(ev);});
+Cs.addEventListener("pointerup",()=>dc=false);
+Cs.addEventListener("pointercancel",()=>dc=false);
+
+keys(); all();
+addEventListener("resize",()=>all());
+})();
+</script>
+</body>
+</html>

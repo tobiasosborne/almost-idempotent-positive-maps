@@ -23,3 +23,15 @@ __pycache__/
 /scratch/
 .lake/
 lean/scratch/
+
+# design studies: reference images of artists' work (copyright), fonts (OFL, refetchable; the
+# chosen set is tracked in site/design/fonts) and working renders stay local
+/design/studies/_refs/
+/design/studies/*/refs/
+/design/studies/*/fonts/
+/design/studies/*/renders/*
+!/design/studies/*/renders/final-w1440.png
+!/design/studies/*/renders/final-w390.png
+!/design/studies/*/renders/film-1920.png
+/design/studies/*/_*.html
+/design/studies/*/study-v*.html

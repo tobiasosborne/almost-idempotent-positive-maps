@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Twice is almost once, film title frame</title>
+<style>
+@font-face{font-family:"Commissioner";src:url(fonts/Commissioner.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Libertinus Mono";src:url(fonts/LibertinusMono.ttf) format("truetype")}
+@font-face{font-family:"Libertinus Math";src:url(fonts/LibertinusMath.ttf) format("truetype");unicode-range:U+2016,U+2218,U+2264,U+0394,U+2212}
+html,body{margin:0;background:#ebe4d7;color:#1d1715}
+.frame{position:relative;width:1920px;height:1080px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.slip{position:absolute;background:#f4efe6;padding:16px 22px 14px;
+  box-shadow:0 0 0 .8px rgba(29,23,21,.22),2px 2px 0 rgba(29,23,21,.05);
+  font-family:"Libertinus Mono","Libertinus Math",monospace;font-size:22px;line-height:1.5}
+.slip b{display:block;font-weight:400;font-size:40px;line-height:1.15;margin-bottom:8px;letter-spacing:-.015em}
+.line{position:absolute;font-family:"Commissioner","Libertinus Math",sans-serif;font-size:34px;line-height:1.35;
+  font-variation-settings:"FLAR" 40;max-width:640px}
+.t{color:#b23a19}
+</style>
+</head>
+<body>
+<div class="frame">
+  <svg id="S" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+  <p class="line" style="left:120px;top:300px;max-width:470px">Applied twice, it is almost the same as applied once.</p>
+  <div class="slip" style="left:120px;top:640px"><b>twice is almost once</b>one qubit, δ = 0.06<br><span class="t">η = δ(1 − δ) = 0.0564</span></div>
+  <div class="slip" style="left:730px;top:820px;font-size:17px;padding:8px 13px">true scale</div>
+  <div class="slip" style="left:1330px;top:820px;font-size:17px;padding:8px 13px">stretched ×1/δ = ×16.7</div>
+</div>
+<script>
+(() => {
+const NS="http://www.w3.org/2000/svg", s=document.getElementById("S");
+const C={ink:"#1d1715",thread:"#c9441f",exact:"#17666b",linen:"#a3936f",undyed:"#7d6c4c"};
+const delta=0.06, N=18, ENDS=40, X0=-1.1, W=2.2/ENDS, TOP=7;   // picks k <= TOP are woven so far
+const half=z=>Math.sqrt(Math.max(0,1-z*z));
+function seg(x1,y1,x2,y2,c,w,op){const e=document.createElementNS(NS,"line");
+  for(const [k,v] of Object.entries({x1,y1,x2,y2,stroke:c,"stroke-width":w,"stroke-opacity":op??1,style:"mix-blend-mode:multiply"}))e.setAttribute(k,v);s.appendChild(e);}
+function swatch(cx,cy,R,M){                 // M = vertical stretch (1 = true scale)
+  const px=x=>cx+x*R, zy=z=>cy-z*M*R;
+  for(let j=0;j<ENDS;j++){const x=px(X0+(j+.5)*W); seg(x,cy-R*1.13,x,cy+R*1.13,C.linen,1.4,.6);}
+  function pick(k,y,h,c,w,op,upto){
+    for(let j=0;j<ENDS;j++){const xe=X0+(j+.5)*W;
+      if(Math.abs(xe)>h||((j+k)%2+2)%2) continue; if(upto!==undefined&&xe>upto) continue;
+      const l=Math.max(px(xe-W*.62),px(-h)), r=Math.min(px(xe+W*.62),px(h)); if(r>l) seg(l,y,r,y,c,w,op);}
+  }
+  const packed=Math.max(1.6,2*delta*R/(2*N+1)+.8);   // both bands sit at spacing delta*R/(N+1)
+  if(M===1){
+    for(let k=-N;k<=TOP;k++){const z=k/(N+1); pick(k,zy(z),half(z),C.undyed,4.6,.78);}
+    const z=(TOP+1)/(N+1); pick(TOP+1,zy(z),half(z),C.undyed,4.6,.78,0.2);    // the pick being thrown
+    for(let k=-N;k<=TOP;k++){const z=k/(N+1); pick(k,zy(delta*z),half(z),C.ink,packed,.92);}
+  } else {
+    seg(px(-1.1),zy(delta),px(1.1),zy(delta),C.ink,.8,.45); seg(px(-1.1),zy(-delta),px(1.1),zy(-delta),C.ink,.8,.45);
+    for(let k=-N;k<=TOP;k++){const z=k/(N+1); pick(k,zy(delta*z),half(z),C.ink,4.6,.9);}
+    for(let k=-N;k<=TOP;k++){const z=k/(N+1); pick(k+1,zy(delta*delta*z),half(z),C.thread,packed,.95);}
+  }
+  seg(px(-1.12),zy(0),px(1.12),zy(0),C.exact,2,1);
+}
+swatch(985,500,255,1);
+swatch(1585,500,255,1/delta);
+})();
+</script>
+</body>
+</html>

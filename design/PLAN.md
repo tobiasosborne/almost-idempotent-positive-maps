@@ -1,7 +1,9 @@
 # Communicating the result: plan
 
 Three artefacts, one design language: a web page with live demos, a designed PDF, a launch film
-of about 90 seconds. Status: plan only. Nothing is built; the direction is not yet chosen.
+of about 90 seconds. Status (2 Dec 2026): direction chosen by the owner, A (Karel Martens), with
+fixes; record in `design/DESIGN-BRIEF.md`; the three studies are in `design/studies/`. Phase 1
+has started (`site/engine/`, `site/design/`).
 
 Sources for this plan: two Opus studies (2 Dec 2026) of `~/Projects/PicoGPT.jl` (the web book,
 its PDF and its figure system) and of the Bennett CQ-1 launch film
@@ -63,9 +65,11 @@ and four film frames, built with the worked example of section 4, shown side by 
 | B | Sol LeWitt, wall drawings from written instructions | The theorem as an instruction executed by a pen. Line systems superimposed; drawing the same instruction twice changes nothing when it is idempotent. Closest to the Bennett film. | dry, exact, quiet |
 | C | Anni Albers, weavings and weave drafts | ab + ba as over-and-under: the symmetric product is a weave. Jordan algebras as drafts; the Peirce decomposition as a three-block draft. | tactile, exact, warm |
 
-Not yet done: looking at the real works of each (the design method requires it; it is the first
-task of the study phase). An earlier overprint direction drew the verdict "exciting, but a bit
-weird", so A must stay delicate.
+Chosen: A, with these fixes from the owner's review of the studies: no pretend found card (too
+skeuomorphic; the page is an honest proof sheet), flat overprinted forms and no wireframe ball,
+three typefaces, five inks with one meaning each (near-black Φ and text; cyan the ball before the
+map; pink Φ² and every error; green exact things; yellow where the theorem applies). B's numbered
+instruction list may be borrowed for the film. B and C are not built.
 
 ## 4. The worked example that opens all three artefacts
 

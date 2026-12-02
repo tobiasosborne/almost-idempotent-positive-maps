@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<title>Twice is almost once, film still</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans.ttf) format("truetype");font-weight:100 700;}
+@font-face{font-family:"NotoMath";src:url(fonts/NotoSansMath.ttf) format("truetype");unicode-range:U+2218,U+2016;}
+html,body{margin:0;background:#f5f4ef;color:#151515}
+body{width:1920px;height:1080px;overflow:hidden;font-family:"IBM Plex Sans","NotoMath",sans-serif;position:relative}
+svg path,svg line,svg circle{mix-blend-mode:multiply}
+#d{position:absolute;left:150px;top:90px;width:900px;height:900px}
+.t{position:absolute;left:1160px;top:330px;width:600px}
+.t h1{margin:0 0 26px;font-weight:500;font-size:22px;letter-spacing:.2em;text-transform:uppercase}
+.t p{margin:0 0 10px;font-size:19px;line-height:1.75;font-weight:400}
+.t .n{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.t .now{color:#151515}
+.t .later{color:#15151560}
+.ed{position:absolute;bottom:56px;font-size:14px;color:#151515a6}
+</style></head><body>
+<svg id="d" viewBox="0 0 600 600"></svg>
+<div class="t">
+  <h1>Twice is almost once</h1>
+  <p class="n"><span>1)</span><span>Graphite / diagonal: the ball.</span></p>
+  <p class="n now"><span>2)</span><span>Black / horizontal: the ball after Φ, height × 0.06.</span></p>
+  <p class="n later"><span>3)</span><span>Red / diagonal: the same instruction, again.</span></p>
+  <p class="n later"><span>4)</span><span>Green / one line: P. Twice is exactly once.</span></p>
+</div>
+<div class="ed" style="left:150px">δ = 0.06</div>
+<div class="ed" style="right:160px">every line is computed</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const COL={ink:'#151515',gr:'#8f8e88',red:'#c4372c',green:'#17735d'};
+let delta=0.06, pt=[0.55,0.62]; // marked point (x, z) in the unit disc
+
+function add(svg,tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+// Lines in direction (dx,dz) at spacing h (in unit-disc coordinates), clipped to the
+// ellipse x^2 + (z/s)^2 <= 1. Returns segments in unit coordinates. The region is computed;
+// the direction is the layer's instruction.
+function hatch(s,dx,dz,h,box){
+  const segs=[]; if(s<=0) return segs;
+  const n=Math.hypot(dx,dz); dx/=n; dz/=n; const nx=-dz, nz=dx;
+  const reach=Math.hypot(1,s)+0.01;
+  for(let c=-reach;c<=reach;c+=h){
+    const px=nx*c, pz=nz*c;
+    // (px+t dx)^2 + ((pz+t dz)/s)^2 = 1
+    const A=dx*dx+dz*dz/(s*s), B=2*(px*dx+pz*dz/(s*s)), C=px*px+pz*pz/(s*s)-1;
+    const D=B*B-4*A*C; if(D<=0) continue;
+    const q=Math.sqrt(D), t1=(-B-q)/(2*A), t2=(-B+q)/(2*A);
+    segs.push([px+t1*dx,pz+t1*dz,px+t2*dx,pz+t2*dz]);
+  }
+  return segs;
+}
+function pathFrom(segs,T){let d='';for(const [a,b,c,e] of segs){const p=T(a,b),q=T(c,e);d+='M'+p[0].toFixed(2)+' '+p[1].toFixed(2)+'L'+q[0].toFixed(2)+' '+q[1].toFixed(2);}return d;}
+function layer(svg,segs,T,col,w,op){if(!segs.length)return;add(svg,'path',{d:pathFrom(segs,T),stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none','stroke-linecap':'butt'});}
+function ellipse(svg,s,T,col,w,op){const pts=[];for(let k=0;k<=240;k++){const t=k/240*2*Math.PI;pts.push(T(Math.cos(t),s*Math.sin(t)));}add(svg,'path',{d:'M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'),stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none'});}
+// labels keep a true 12px on screen whatever the drawing's scale
+function scaleOf(svg){const o=svg.ownerSVGElement||svg;const vb=o.viewBox.baseVal;const w=o.getBoundingClientRect().width||vb.width;return vb.width/w;}
+function txt(svg,x,y,s,col,anchor='start',size=11){const k=scaleOf(svg);const e=add(svg,'text',{x,y,fill:col,'font-family':'IBM Plex Sans, NotoMath, sans-serif','font-size':size*k,'text-anchor':anchor});e.textContent=s;return e;}
+
+// one drawing of the instruction at scale; mz is the vertical magnification
+// Fill the screen ellipse that T makes of {x^2 + (z/s)^2 <= 1} with lines in direction (dx,dy)
+// spaced hpx screen pixels apart. The region is computed; the direction is the layer's rule.
+function hatchS(T,s,dx,dy,hpx){
+  const o=T(0,0), a=T(1,0)[0]-o[0], b=o[1]-T(0,s)[1], segs=[];
+  if(!(b>0.05)) return '';
+  const n=Math.hypot(dx,dy); dx/=n; dy/=n; const nx=-dy, ny=dx, reach=Math.hypot(a,b)+1;
+  let d='';
+  for(let c=-reach;c<=reach;c+=hpx){
+    const px=nx*c, py=ny*c;
+    const A=(dx*dx)/(a*a)+(dy*dy)/(b*b), B=2*(px*dx/(a*a)+py*dy/(b*b)), C=px*px/(a*a)+py*py/(b*b)-1;
+    const D=B*B-4*A*C; if(D<=0) continue;
+    const q=Math.sqrt(D), t1=(-B-q)/(2*A), t2=(-B+q)/(2*A);
+    d+='M'+(o[0]+px+t1*dx).toFixed(2)+' '+(o[1]+py+t1*dy).toFixed(2)+'L'+(o[0]+px+t2*dx).toFixed(2)+' '+(o[1]+py+t2*dy).toFixed(2);
+  }
+  return d;
+}
+function layerS(svg,d,col,w,op){if(d)add(svg,'path',{d,stroke:col,'stroke-width':w,'stroke-opacity':op,fill:'none'});}
+function drawing(svg,d,T,opt){
+  const h=opt.h, w=opt.w;
+  layerS(svg,hatchS(T,1,1,1,h.ball),COL.gr,w,0.85);                 // 1) graphite / diagonal, right to left (screen y is down)
+  ellipse(svg,1,T,COL.gr,w,0.9);
+  layerS(svg,hatchS(T,d,1,0,h.once),COL.ink,w,0.9);                 // 2) black / horizontal
+  if(d>0) ellipse(svg,d,T,COL.ink,w,1);
+  layerS(svg,hatchS(T,d*d,1,-1,h.twice),COL.red,w,0.9);             // 3) red / diagonal, left to right
+  if(d>0) ellipse(svg,d*d,T,COL.red,w,1);
+  // the gap: points on the once-boundary, joined to where the second application sends them
+  if(opt.gaps){let g='';for(let k=1;k<opt.gaps;k++){const x=-1+2*k/opt.gaps, zz=Math.sqrt(1-x*x);
+      for(const sg of [1,-1]){const a=T(x,sg*d*zz), b=T(x,sg*d*d*zz); if(Math.abs(a[1]-b[1])>0.3) g+='M'+a[0].toFixed(2)+' '+a[1].toFixed(2)+'L'+b[0].toFixed(2)+' '+b[1].toFixed(2);}}
+    if(g) add(svg,'path',{d:g,stroke:COL.red,'stroke-width':w*1.2,fill:'none'});}
+  const a=T(-1,0), b=T(1,0);                                                    // 4) green / one line
+  add(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:COL.green,'stroke-width':opt.pw||1.6});
+}
+
+
+const svg=document.getElementById('d');
+// the pen is executing instruction 2 on a magnified band (height x5), shown in place:
+// graphite done, black lines drawn from the top, the current line half drawn.
+const R=270, cx=300, cy=300, m=5, d=0.06;
+const T=(x,z)=>[cx+R*x, cy-R*m*z];
+const Tb=(x,z)=>[cx+R*x, cy-R*z];
+layerS(svg,hatchS(Tb,1,1,1,3.4),COL.gr,0.6,0.85); ellipse(svg,1,Tb,COL.gr,0.6,0.9);
+// instruction 2 drawn at full size (true), with its lines appearing top to bottom
+const full=hatchS(Tb,d,1,0,1.7).split('M').filter(Boolean);
+const k=Math.floor(full.length*0.62);
+add(svg,'path',{d:'M'+full.slice(0,k).join('M'),stroke:COL.ink,'stroke-width':0.6,fill:'none'});
+const last=full[k].split('L').map(p=>p.split(' ').map(Number));
+const xe=last[0][0]+(last[1][0]-last[0][0])*0.55;
+add(svg,'line',{x1:last[0][0],y1:last[0][1],x2:xe,y2:last[0][1],stroke:COL.ink,'stroke-width':0.6});
+add(svg,'circle',{cx:xe,cy:last[0][1],r:3,fill:'none',stroke:COL.ink,'stroke-width':0.8});
+</script></body></html>
