@@ -109,10 +109,16 @@ are stated anyway; the formalisation and what it checks; how the volume is organ
 
 % ------------------------------------------------------------------ 2 results
 \division{Results}{The exact statements, as checked in Lean}
-\begin{placeholder}[lead paragraph]
-One paragraph: these are the statements proved in the later divisions; each names the Lean
-theorem that checks it and the lemmas that prove it on paper.
-\end{placeholder}
+This division states the results exactly; the later divisions prove them. There are three
+theorems, a lower bound and a side result. Beside each statement, the margin gives the hypothesis
+under which it applies, its constants, the lemmas whose proofs make it up, and the name of the
+theorem in the Lean formalisation whose statement matches it (Division~\ref{div:lean} compares the
+two). The written proofs of all of these lemmas have been reviewed and accepted. Each statement
+was also checked by the Lean kernel, except two points that the margin names: that the first
+theorem's rate cannot be improved, and that the second family of the side result is
+entanglement breaking. Every constant is an explicit number and none depends on the dimension of
+the Hilbert space or of any algebra. The thresholds are absurdly small and the constants
+absurdly large; we state them anyway, because they are what the proofs give.
 
 \section{Setting}
 $H$ is a finite-dimensional complex Hilbert space and $B(H)$ the operators on it, with the
@@ -302,7 +308,7 @@ What the five lemmas do and in which order.
 \nodefile{t3-albert-effective}
 
 % ------------------------------------------------------------------ 10 formalisation
-\division{The formalisation}{What Lean checks, and how its statements differ}
+\division{The formalisation}{What Lean checks, and how its statements differ}\label{div:lean}
 \begin{placeholder}[about three pages]
 The eight theorems of \texttt{Main.lean} and the output of \texttt{\#print axioms}; the modelling
 choices (map norms written pointwise; the model algebras; positivity on $J$ through squares);
