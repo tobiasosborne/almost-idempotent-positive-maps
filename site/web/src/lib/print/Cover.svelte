@@ -43,7 +43,8 @@
 	const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	const [y, m, d] = slug.checked.split('-').map(Number);
 	const slugLine = `built from ${slug.commit} · Lean check recorded ${d} ${MONTHS[m - 1]} ${y}, ${slug.checkedAt} · ${slug.axioms.join(', ')}`;
-	const author = '{author}';
+	/** the author: the `## Author` block of site/content/00-front.md; none is printed while it is absent */
+	const author = front.prose['Author'] ?? [];
 	const twiceTitle = study === 'ball' || study === 'twice';
 
 	// ── holes ───────────────────────────────────────────────────────────────────────
@@ -134,7 +135,7 @@
 	<div class="pe-cover-title" class:twice={twiceTitle} style="--off:{off}mm">
 		<h1>{front.title}{#if twiceTitle}<span class="imp2" aria-hidden="true">{front.title}</span>{/if}</h1>
 		{#each front.prose['Subtitle'] ?? [] as p}<p class="sub">{@html p}</p>{/each}
-		<p class="author">{author}</p>
+		{#each author as a}<p class="author">{@html a}</p>{/each}
 	</div>
 	{/if}
 

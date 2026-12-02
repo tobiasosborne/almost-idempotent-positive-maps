@@ -70,3 +70,7 @@ With `--proof`, the build measures the ink on every rendered page (the share of 
 ## Five covers
 
 The edition is printed with five covers, each made of the project's own data (`Cover.svelte`). The print route takes the cover from its address (`/print/?cover=map`), and the inside cover says what that cover shows. `--release` prints all five, keeps the edition's own (`EDITION.cover`, the ball) as the committed `twice-is-almost-once.pdf`, and copies the five to `site/web/static/edition/`, which is not committed. The page (`Edition.svelte`) reads `static/edition/edition.json` at build time and deals one of the five at random on each visit; in a fresh clone, before a release build, it offers no PDF.
+
+## The author
+
+The author's name is one value in one place: a `## Author` block in `site/content/00-front.md` (one paragraph per line printed). The cover and the colophon print it when the block is there and print nothing, leaving no gap, while it is absent. No author has been decided, so the block is absent.

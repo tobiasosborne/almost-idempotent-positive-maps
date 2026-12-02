@@ -126,8 +126,10 @@
 		<h3 class="pe-h">Colophon</h3>
 		<div class="pe-col2">
 			<div>
-				<h4>Author</h4>
-				{#each colophon['Author'] ?? [] as b}<p>{@html b.html}</p>{/each}
+				{#if front.prose['Author']?.length}
+					<h4>Author</h4>
+					{#each front.prose['Author'] as p}<p>{@html p}</p>{/each}
+				{/if}
 				<h4>Credit</h4>
 				{#each front.prose['Credit'] ?? [] as p}<p>{@html p}</p>{/each}
 				<h4>Design</h4>
