@@ -11,13 +11,16 @@
 	import counts from '../../../../data/counts.json';
 	import excerpts from '../../../../data/lean-excerpts.json';
 	import { front, inline } from '#lib/content.ts';
+	import { EDITION, backOf, type Study } from './edition.ts';
 	import { THEOREMS } from '../../../../core/section8.ts';
 	import { axioms, printAxioms, statementTitle, theoremRows } from '../s8.ts';
 	import {
 		N1_CONST, N1_P_DISTANCE, N1_THRESHOLD, N2_CONST, N2_THRESHOLD, N3_CONST, N3_LOWER_CONST,
 		N3_THRESHOLD, SIDE_SIMPLEX_DISTANCE, SIDE_SPIN_DISTANCE
 	} from '../../../../engine/constants.ts';
-	import cover from '../../../../print/data/cover.json';
+	import coverData from '../../../../print/data/cover.json';
+	/** the cover of this copy: the colophon describes only the covers this copy has */
+	let { cover = EDITION.cover }: { cover?: Study } = $props();
 
 	// ── the colophon, with its code blocks kept (content.ts folds indented lines into prose) ──
 	type Block = { kind: 'p' | 'code' | 'li'; html: string };
@@ -134,8 +137,10 @@
 				{#each front.prose['Credit'] ?? [] as p}<p>{@html p}</p>{/each}
 				<h4>Design</h4>
 				{#each colophon['Design'] ?? [] as b}<p>{@html b.html}</p>{/each}
+				{#if cover === 'ball' || backOf(cover) === 'holes'}
 				<h4>The covers</h4>
-				<p>Front: the ball of the first sheet at the worked example, a still of the page's own three-dimensional drawing at print resolution, with the title and the registration crosses printed twice. Back: the Lean development as a perforated green form: one paper hole for every 20 non-blank lines of a file, rounded up, so that a file of 1 to 20 such lines has one hole; the files in the order of their paths, one place left unpunched between two files, each top-level folder starting a new row. {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines.</p>
+				<p>{#if cover === 'ball'}Front: the ball of the first sheet at the worked example, a still of the page's own three-dimensional drawing at print resolution, with the title and the registration crosses printed twice. {/if}{#if backOf(cover) === 'holes'}Back: the Lean development as a perforated green form: one paper hole for every 20 non-blank lines of a file, rounded up, so that a file of 1 to 20 such lines has one hole; the files in the order of their paths, one place left unpunched between two files, each top-level folder starting a new row. {n(coverData.totals.files)} files, {n(coverData.totals.nonBlank)} non-blank lines.{/if}</p>
+				{/if}
 				<h4>Counts, with their rules</h4>
 				<p>{n(counts.leanFiles.value)} Lean files. {counts.leanFiles.rule}</p>
 				<p>{n(counts.leanLines.nonBlank.value)} non-blank lines. {counts.leanLines.nonBlank.rule}</p>

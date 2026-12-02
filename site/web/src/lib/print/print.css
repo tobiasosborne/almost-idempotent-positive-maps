@@ -336,7 +336,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe .pe-nm { letter-spacing: -.24em; margin-left: -.13em; margin-right: .13em; }
 .pe svg .pe-nm { letter-spacing: -.1em; }
 .pe .pe-sx { font-size: 115%; line-height: 0; }
-.pe svg .pe-sx { font-size: 130%; }
+.pe svg .pe-sx { font-size: 115%; }
 .pe-res .sl { font-size: .8em; margin: 0 -.06em; } /* on the baseline, so it is read out between ¹ and ² */
 .pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .22em; margin: 0 -.05em; }
 .pe-thm .rail { hyphens: manual; border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }

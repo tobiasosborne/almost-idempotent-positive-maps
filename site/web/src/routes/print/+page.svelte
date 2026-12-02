@@ -74,6 +74,6 @@
 		</div>
 		{#if n === 6 && EDITION.statements === 'after6'}<Statements />{/if}
 	{/each}
-	<Appendix />
+	<Appendix {cover} />
 	{#key cover}<Cover study={backOf(cover)} back />{/key}
 </div>
