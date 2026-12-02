@@ -82,9 +82,10 @@ On one qubit, Φ multiplies the Bloch vector by (1, 1, δ). Checked by hand:
 - That range is a Jordan algebra and not an associative one: X∘Y = 0 stays in the disc, while
   XY = iZ leaves it.
 
-So the opening is a true instance of the theorem, not a cartoon, and the page can compute the
-actual Jordan defect and show it under 485η. To be confirmed once more against the nodes before
-anything is built.
+So the opening is a true instance of the theorem, not a cartoon. Confirmed by hand and by the
+tests of `site/engine/` (2 Dec 2026). Two cautions for the text: the actual Jordan defect of this
+example is 0 and 485η = 27.35 says nothing at this η; and the theorem's 4η distance to P is in the
+norm over self-adjoint arguments (here both norms give 0.06).
 
 ## 5. The web page
 
@@ -92,8 +93,10 @@ One long page, eight sections, each landing one idea. Demos are direct manipulat
 autoplay, each with a readout in words and a still state.
 
 1. **Doing it twice.** Demo: the ball. Drag a point, see Φx and ΦΦx; the gap is the second
-   impression; η read live. Presets include the transpose (a reflection: positive, not
-   completely positive).
+   impression; η read live. Presets include the symmetrisation X ↦ (X + Xᵀ)/2 (positive, not
+   completely positive, exactly idempotent: its range is the real symmetric matrices) and the
+   transpose (positive, not completely positive, but an involution: defect 2, far outside the
+   theorem).
 2. **The exact projection nearby.** Demo: eigenvalues near 0 and 1 snap exactly onto 0 and 1.
 3. **Why the product turns Jordan.** Demo: two hermitian 2×2 matrices as arrows; XY against
    a∘b; one toggle applies the transpose, which reverses XY and leaves a∘b alone.
@@ -103,9 +106,10 @@ autoplay, each with a readout in words and a still state.
    into its 1, ½, 0 blocks.
 6. **The three theorems, stated plainly**, with the lower bound η/8. Demo: a powers-of-ten ruler
    from 485 down to 10⁻¹¹⁰⁸. The voice is dry about how small the thresholds are.
-7. **One dimension short.** Demo: the counterexample family for k = 4, 5, 6; the defect falls
-   as 2/n while the distance stays at least 1/3. The 1/3 is labelled as the theorem's bound, not
-   a computation.
+7. **One dimension short.** Demo: the counterexample family for k = 4, 5, 6; the defect is at
+   most 2/n (the proved bound; the computed self-adjoint defect is (n − 1)/n², the full defect is
+   only bracketed, precomputed) while the distance stays at least 1/3. The 1/3 and the 2/n are
+   labelled as the theorem's bounds, not computations.
 8. **How sure we are.** Demo: the proof map (the lemma graph with the Lean counterpart of each
    node), the three axioms, and the sentence that no human mathematician has read the proofs,
    set at the same size as everything else.
