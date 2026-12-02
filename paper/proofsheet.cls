@@ -70,7 +70,7 @@
 \RequirePackage[protrusion=true,expansion=true,tracking=false]{microtype}
 \setlength\parindent{0pt}
 \setlength\parskip{6.6pt plus 1pt}% paragraphs by space: half a line
-\emergencystretch 1.5em
+\emergencystretch 3em
 \tolerance 1200
 \widowpenalty 4000 \clubpenalty 4000
 \raggedbottom
@@ -203,7 +203,10 @@
 \def\ps@idref#1{%
   \ifcsname r@node:\detokenize{#1}\endcsname\hyperref[node:#1]{Lemma~\ref*{node:#1}}%
   \else\ifcsname ps@kind@\detokenize{#1}\endcsname Lemma~??%
-  \else{\ps@num #1}\fi\fi}
+  \else{\ps@num\ps@breakslash{#1}}\fi\fi}
+% file paths may break after a slash
+\newcommand\ps@breakslash[1]{\directlua{tex.sprint((string.gsub("\luaescapestring{\detokenize{#1}}",
+  "/", "/\string\\allowbreak ")))}}
 
 % ---------------------------------------------------------------- the lemma (one node)
 \newif\ifps@innode
@@ -219,8 +222,7 @@
   \hair\nointerlineskip\vskip4pt
   \noindent\rail{%
     \railitem{Status}{\ps@statusmark{#1}}%
-    \railitem{Uses}{#4}%
-    \railitem{Source}{nodes/#1.tex}}%
+    \railitem{Uses}{#4}}%
   {\pslabel{Lemma}\enspace\psnum{\thelemma}}\par\nointerlineskip\vskip3pt
   \noindent{\fontsize{10.4}{13.6}\ps@semibold #2}\par\vskip2pt}
 \def\ps@paperword{paper}\def\ps@bothword{both}\let\ps@m\@empty

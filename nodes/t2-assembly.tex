@@ -1,4 +1,4 @@
-\nodehead{t2-assembly}{Binary assembly and the N2 structure theorem}{accepted}
+\nodehead{t2-assembly}{Binary assembly and the structure theorem}{accepted}
 {\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks},
 \texttt{t2-class-unit}, \texttt{t2-idempotent},
 \texttt{t2-reset-linf}, \texttt{t2-reset-bijective}}
@@ -11,13 +11,13 @@ $R_B\varepsilon$-isomorphism from a finite supremum direct sum of scalars,
 spin factors, classical Hermitian matrix algebras and $H_3(\Oc)$,
 where $R_B=4096\cdot10^7$. One may take $\varepsilon_*=10^{-1105}$ by
 \texttt{t2-effective}, which \texttt{t3-albert-effective} combines with
-$\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$ to give $\eta_*=10^{-1108}$ for N3.
+$\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$ to give $\eta_*=10^{-1108}$ for the third theorem.
 \end{statement}
 \begin{proof}
 \step{1}{1} Fix all tolerances before assembling.
-By \texttt{t2-reset-linf.tex}, C-reset has output coefficient
+By \texttt{t2-reset-linf}, the coordinate reset has output coefficient
 $R_C=10^{311}$ and input radius $t_C=10^{-320}$. In
-\texttt{t2-reset-bijective.tex}, $K_{\max}=10^7$ applies to every
+\texttt{t2-reset-bijective}, $K_{\max}=10^7$ applies to every
 finite-dimensional exact source, so take $R_B=4096K_{\max}$ and
 $t_B=10^{-4}K_{\max}^{-2}=10^{-18}$. For \texttt{t2-uniformity.tex} take
 $R=\max(R_C,R_B)=10^{311}$, $\tau=\min(1/4,t_C/2,t_B/2)=5\cdot10^{-321}$,
@@ -30,7 +30,7 @@ $\tau$-inclusion $D_r\to A$. Choose such a diagonal, form its corners
 $B_S$ in $A$ (with $B_{[r]}=A$), and take its link components as in
 \texttt{t2-links}. By \texttt{t2-blocks}, each component $I$ has a
 unital bijection from its exact model $J_I$ onto $B_I$ with error
-at most $RDh$ after B-reset.
+at most $RDh$ after the bijective reset.
 
 \step{1}{2} There is a uniform positive threshold in $h$ for merging
 any two disjoint nonempty unions of components $S,T$ once their
@@ -57,7 +57,7 @@ stages. This proves bijectivity and contradicts failure. Neither
 model in this argument requires a fixed dimension or a basis lift.
 
 \step{2}{1} In a binary tree with the components as leaves, apply Step~2
-at each internal vertex, then B-reset in $B_{S\cup T}$ with its own
+at each internal vertex, then the bijective reset in $B_{S\cup T}$ with its own
 product and unit. The input radius is respected by $\tau<t_B$ and
 the output bound is $R_BDh\le RDh$ at every vertex because the
 corner was constructed directly in $A$. The merge threshold tests all
@@ -65,7 +65,7 @@ admissible pairs at once. Induction uses it at the same $h$ at all
 vertices, so the tree height does not enter either bound. With two or more
 components the last merge is reset in $B_{[r]}=A$. With one component,
 the Step~1 bijection onto $A$ itself has error at most $RDh<\tau<t_B$,
-so apply B-reset once more to this bijection. In both cases the target of the
+so apply the bijective reset once more to this bijection. In both cases the target of the
 root reset has defect $h$, giving error at most $R_Bh$.
 
 \step{1}{3} Recover the original output coefficient for an approximate
@@ -83,7 +83,7 @@ The original target product of $f(x),f(y)$ minus $f(xy)$ equals
 $a((1+\varepsilon)\rho+\varepsilon(1+\rho))$ because
 $\norm{L_e-I}\le\varepsilon$ and $\norm{xy}\le1$.
 For $\varepsilon\le1/8$ both errors are at most
-$2(\rho+\varepsilon)$. Once this is below $t_B$, B-reset this
+$2(\rho+\varepsilon)$. Once this is below $t_B$, apply the bijective reset to this
 bijection onto the entire original $A_0$ (the full corner).
 It gives $R_B\varepsilon$ in the original product and norm.
 
@@ -97,7 +97,7 @@ and Step~2 (and any small target-defect thresholds in the reset
 inputs, at defect $Dh$). Half the minimum of the resulting positive
 bounds works, with the factor 20 converting working bounds to
 original defects. The only non-bijective reset used in the four nodes
-is C-reset on the maximal coordinate diagonal. No displacement
+is the coordinate reset on the maximal coordinate diagonal. No displacement
 estimate is needed. The non-effective bounds enter through the
 fixed-tolerance contradiction arguments, before any iteration.
 \end{proof}

@@ -1,4 +1,4 @@
-\nodehead{t2-effective}{An explicit threshold for the N2 structure theorem}{accepted}
+\nodehead{t2-effective}{An explicit threshold for the structure theorem}{accepted}
 {\texttt{t2-uniformity}, \texttt{t2-links}, \texttt{t2-blocks}, \texttt{t2-assembly},
 \texttt{t2-peirce}, \texttt{t2-rank2}, \texttt{t2-idempotent}, \texttt{t2-class-unit},
 \texttt{t2-approx-hurwitz}, \texttt{t2-reset-linf}, \texttt{t2-reset-bijective}, \texttt{t2-albert-reset-structural};
@@ -24,7 +24,7 @@ of a reset diagonal in the resulting exactly unital algebra $A$. Set
 Here $R=\max(1,R_C,R_B)$ and $\tau=\min(1/4,t_C/2,t_B/2)$,
 where $t_C=10^{-320}$ and $t_B=10^{-4}/(10^7)^2=10^{-18}$.
 By \texttt{t2-uniformity}, step $\langle1\rangle5$, the eligible diagonal
-sizes are bounded by $\dim A$, size one is eligible, and C-reset at the
+sizes are bounded by $\dim A$, size one is eligible, and the coordinate reset at the
 largest eligible size gives an $Rh$-diagonal. Its corners have defect
 and ambient product comparison at most $Dh$ and $\|Q_S\|\le320$.
 
@@ -43,11 +43,11 @@ steps $\langle1\rangle1$--$6$. All corners used in resets are taken in $A$.
 $t\le10^{-110}$, and put $s=10^{50}t$. All products without a subscript use the working algebra.
 Locally in this proof write $T_X=L_{p_X}$ for its ambient multiplier, including for the empty
 and full sets. The bounds of \texttt{t2-peirce} and \texttt{t2-uniformity} give
-\[
+\begin{gather*}
  \|T_X\|\le2,\quad \|f(T_X)\|\le56t,\quad
- \|Q_X-g(T_X)\|\le 4\cdot10^6t,
+ \|Q_X-g(T_X)\|\le 4\cdot10^6t,\\
  \qquad f(z)=2z^3-3z^2+z,\quad g(z)=2z^2-z.
-\]
+\end{gather*}
 Indeed \texttt{t2-uniformity}, step 4 compares the dictionary projection with $g$ of the
 modified multiplier within $27\cdot10^5bh$. Changing the multiplier by at most $3d$ costs at
 most $27d$. Empty and full sets satisfy this comparison exactly.
@@ -189,7 +189,7 @@ used.
 \step{2}{2} The common dimension belongs to $\{1,2,4,8\}$.
 \pf Apply \texttt{t2-approx-hurwitz} to the three linked edges, using (4)
 and the estimates and dimension equalities of $\langle2\rangle1$.
-\begin{remark}
+\begin{remark}[Not used in the proof]
 Alternatively, Adams (1962), Thm.~1.1, gives the same dimension restriction.
 \end{remark}
 \step{1}{3} Triangle coordinates approximate a composition algebra, associative on a four-vertex clique.
@@ -307,7 +307,7 @@ $\|v_0(a)u-a_i u\|\le500s$. Expanding $w(a,b)w(a',b')$ as a quadratic polynomial
 $b-a_i,b'-a'_i$ gives product error at most $d+4(500s)+16t\le2100s$. All coordinate atoms have
 norm at least $1/2$ (they are the unsplit atoms, $u,u'$). The sign test and the lower test of
 (7) on a maximizing coordinate give dictionary error at most $10^4s$. For $10^4s<\tau$ this
-contradicts maximality. C-reset at the largest eligible size remains the accepted effective
+contradicts maximality. The coordinate reset at the largest eligible size remains the effective
 input. The splitting step has no dependence on that size.
 
 \step{2}{3} A binary merge costs at most $10^6s$.
@@ -346,7 +346,7 @@ as maps into the ambient space, has norm less than $10^9s<1$. This forces rank a
 injectivity of $Q_i$ on that spectral range. It has rank at least one:
 $\|(Q_iQ_{\{i,j\}}-Q_i)p_i\|\le 2s$ by the symbol rule, and $Q_i p_i=p_i$, and $\|p\|\le 2$ (use
 $\|p_i\|\le1+d$). Apply the same proof at $p'$. Since $L_{p'}^C=I_C-L_p^C$, the one-projection
-there is the zero-cluster projection at $p$. Both ranks are one. Now t2-rank2 gives an error at
+there is the zero-cluster projection at $p$. Both ranks are one. Now \texttt{t2-rank2} gives an error at
 most $130000(31s)$ for the spin isomorphism; its parameter is $1+\dim E_{ij}$ by step
 $\langle1\rangle1$. This proves recognition with $5\cdot10^6s<\tau$. The threshold applies to
 arbitrary link dimension. A scalar component uses its exact unit and has error at most $Dh$.
@@ -502,12 +502,12 @@ the actual $w(Z)$ differs from $Z_*$ by at most $10^{15}s$. Thus $w(Z)$ has one-
 residual at $d_g$ at most $10^{16}s$. Also $\|w(Z)\|\le 10^3+1$. For a unit old $y$ with
 $g'y=yg'=0$, compute $T(\alpha(y)w(Z))$ in both orders using the last commutator bound with
 $T=L_{d_g}$. The difference gives
-\[
+\begin{multline*}
  \|\alpha(y)w(Z)\|
  \le(2\|\alpha(y)\|+64\|\alpha(y)\|)10^{16}s
-  +(2+64)\|w(Z)\|500s+2\cdot10^4s\|\alpha(y)\|\|w(Z)\|
+  +(2+64)\|w(Z)\|500s\\+2\cdot10^4s\|\alpha(y)\|\|w(Z)\|
  < 2\cdot10^{18}s .
-\]
+\end{multline*}
 The old input actually maps to $Q_{S+j}\alpha(y)$ within $2s$ of $\alpha(y)$, and the enlarged
 corner product costs at most $t\|w(y)\|\|w(Z)\|$ more. Thus the corner product has norm at most
 $3\cdot10^{18}s$.
@@ -662,6 +662,13 @@ old rank and then by real field dimension. The independent integer replay
 \texttt{scratch/effective-A2/verify.py} verifies all 2,545 rows, the complete
 table in each presentation, the restrictions in larger ranks and the stated
 maximum $C$. Its per-presentation results are in \texttt{scratch/effective-A2/output.txt}.
+\begin{remark}[Computer certificate]
+Step $\langle1\rangle7$ rests on a computer certificate: the 2,545 rows in the nine files of
+\texttt{scratch/effective-A2/cert/}, checked by the integer replay
+\texttt{scratch/effective-A2/verify.py}. The Lean formalisation replays every row in the
+kernel (\texttt{lean/AlmostIdempotent/Structure/Certificates.lean} and
+\texttt{lean/AlmostIdempotent/Structure/Replay/}).
+\end{remark}
 
 \step{2}{5} The certificate gives a whole-column product bound.
 \pf There are at most $11+4\binom{11}2=231$ basis elements in the enlarged local source. Every
@@ -716,7 +723,7 @@ The whole-column test works at each rank.
 gives scalar singleton corners. Steps $\langle1\rangle1$--$3$ give the
 link components, their dimensions and coefficient fields. Steps
 $\langle1\rangle5$--$7$ give a unital bijection on each initial block and
-on every enlargement of a classical block. B-reset after each of these
+on every enlargement of a classical block. The bijective reset after each of these
 bijections restores the bound $R_BDh\le t$, since the corner comes from
 the whole algebra. Step $\langle1\rangle4$ and the same reset therefore
 apply at every binary merge with the same input bound, independently
@@ -725,7 +732,7 @@ has defect $h$, so the root reset costs at most $R_Bh$. The change
 back to the original norm and product in \texttt{t2-assembly}, step
 $\langle1\rangle3$, gives a unital bijection of error at most
 $2(R_Bh+\varepsilon)$. The last bound of step $\langle1\rangle8$
-permits B-reset in the original target of defect $\varepsilon$, giving
+permits the bijective reset in the original target of defect $\varepsilon$, giving
 the asserted $R_B\varepsilon$.
 \end{proof}
 

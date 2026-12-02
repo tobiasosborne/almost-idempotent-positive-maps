@@ -1,15 +1,15 @@
 \nodehead{t2-uniformity}{Uniform corners and a maximal diagonal}{accepted}
 {Dictionary (norm-only class and inclusions), \texttt{t2-class-unit},
-\texttt{t2-idempotent} and \texttt{t2-peirce} (accepted),
-\texttt{t2-reset-linf} (C-reset input), HOS 2.6.2--5, 3.1.4}
+\texttt{t2-idempotent} and \texttt{t2-peirce},
+\texttt{t2-reset-linf} (coordinate reset input), HOS 2.6.2--5, 3.1.4}
 
-\begin{remark}[Definitions] The terms reset diagonal, $D_r$, $p_S$, $Q_S$, $B_S$, the corner products, scalar singleton corner, $E_{S,T}$, linking, components and link dimension are defined in \texttt{dictionary.tex}, section ``Corners of a reset diagonal''.\end{remark}
+\begin{remark}[Definitions] The terms reset diagonal, $D_r$, $p_S$, $Q_S$, $B_S$, the corner products, scalar singleton corner, $E_{S,T}$, linking, components and link dimension are defined in the dictionary, section ``Corners of a reset diagonal''.\end{remark}
 \begin{statement}
 Let $A$ be a norm-only $h$-JB-algebra with exact unit $e$, $\norm e=1$.
 For an original defect $\varepsilon\le1/8$, \texttt{t2-class-unit}
 gives this setting with $h=20\varepsilon$. Use the fixed input radii
-$t_C,t_B>0$ of C-reset and B-reset and take $R\ge1$ bounding the
-C-reset output coefficient (it may bound both). Set
+$t_C,t_B>0$ of the coordinate and bijective resets and take $R\ge1$ bounding the
+coordinate reset's output coefficient (it may bound both). Set
 \[
  \tau=\min(1/4,t_C/2,t_B/2),\qquad b=1+192R,\qquad D=2\cdot10^{11}b .
 \]
@@ -182,7 +182,7 @@ Every bounded sequence in $J$ has an ultralimit in $J$.
 isometric homomorphism, so size one is eligible. Every $\tau$-inclusion
 is injective since $\tau<1$, hence its size is at most $\dim A$.
 Choose a unital $\tau$-inclusion at the largest eligible size $r$.
-Since $\tau\le t_C/2$, the accepted C-reset (\texttt{t2-reset-linf})
+Since $\tau\le t_C/2$, the coordinate reset (\texttt{t2-reset-linf})
 gives a unital $10^{311}h$-inclusion on the same $D_r$. Its error is
 at most $Rh$ by the choice of $R$.
 

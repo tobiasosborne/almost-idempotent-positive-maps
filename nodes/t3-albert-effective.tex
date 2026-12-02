@@ -1,4 +1,4 @@
-\nodehead{t3-albert-effective}{Effective Albert exclusion and the N3 interval}{accepted}
+\nodehead{t3-albert-effective}{Effective Albert exclusion and the threshold of the third theorem}{accepted}
 {\texttt{n1-spectral}, \texttt{n1-holes}, \texttt{t2-effective},
 \texttt{t3-theorem}, \texttt{t3-linear-general}; Kadison's inequality;
 K.~McCrimmon, \emph{A Taste of Jordan Algebras}, Universitext, Springer (2004),
@@ -17,7 +17,7 @@ $0\le\delta\le\delta_1$ has no Albert summand.
 
 With $R_B=4096\cdot10^7$, one may take $\boxed{\eta_*=10^{-1108}}$
 in \texttt{t3-theorem} and \texttt{t3-linear-general}(a). On this interval
-the latter supplies positive unital legs on the special N2 model, with the
+the latter supplies positive unital legs on the special model of the second theorem, with the
 maximum of the three factorization errors at most $3\cdot10^{69}(5+485R_B)\eta$.
 \end{statement}
 
@@ -28,12 +28,12 @@ on the linear factorization error uses that node.
 
 
 \step{1}{1} At $\eta\le10^{-70}$ a linear embedding with the following bounds is impossible.
-\[
+\begin{gather*}
  \tfrac12\|x\|\le\|u(x)\|\le2\|x\|,\qquad
- \|u(x\circ y)-P(u(x)\circ u(y))\|\le \gamma\|x\|\|y\|,
+ \|u(x\circ y)-P(u(x)\circ u(y))\|\le \gamma\|x\|\|y\|,\\
  \qquad \gamma=10^{-35}.
  \tag{A1}
-\]
+\end{gather*}
 The product on the right inside \(P\) is the ambient operator Jordan product. The proof does not
 require the image of the unit to be the ambient identity.
 \pf Suppose such a real linear $u:F\to R$ exists.
@@ -179,7 +179,7 @@ $5\cdot10^{-26}$, and the second lies between $2\cdot10^{-1108}$
 and $3\cdot10^{-1108}$. Exact comparisons are recorded in
 \texttt{scratch/t2-effective/thresholds.py}. On the rounded interval,
 $485\eta\le\varepsilon_*$, $\delta=485R_B\eta\le\delta_1$ and
-$\eta\le\eta_1$. Thus N2 and steps $\langle1\rangle1$--$3$ supply the
+$\eta\le\eta_1$. Thus the second theorem and steps $\langle1\rangle1$--$3$ supply the
 special model. With $\rho=\frac32((1-4\eta)^{-1/2}-1)\le4\eta$,
 the repair parameter satisfies
 \[

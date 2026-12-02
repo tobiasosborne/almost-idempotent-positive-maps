@@ -15,10 +15,10 @@ a norm-one range element whose projected square has norm $1-\eta/2$.
 \step{2}{1} Write $Y_{11},X,Y_{44}$ for the diagonal blocks of $Y\in M_4$
 of sizes $1,2,1$. Put $u=\eta/2$, $\tau(X)=\operatorname{Tr}(X)/2$,
 $S(X)=(X+X^{\mathsf T})/2$, and define
-\[
- D(s,A)=\operatorname{diag}(s,A,\tau(A)),\qquad
+\begin{gather*}
+ D(s,A)=\operatorname{diag}(s,A,\tau(A)),\qquad\\
  U(Y)=\big((1-u)Y_{11}+uY_{44},S(X)\big),\qquad \Phi=DU.
-\]
+\end{gather*}
 Here $A$ is a complex symmetric $2\times2$ matrix. These formulas are
 complex linear and $\Phi(I_4)=I_4$. If $Y\ge0$, both end entries are
 nonnegative, $X\ge0$ by compression, and $X^{\mathsf T}\ge0$ since
@@ -83,12 +83,12 @@ cardinality, with positive weights $w_j$ summing to one. Suppose that
 $\sum_{j:i\in K_j}w_j=c$ for every coordinate $i$, with $1/2<c<1$.
 For $|K_j|=2k$ take $d_j=2^k$ and assign the following $2k$ matrices,
 in any fixed order, to its retained coordinates:
-\[
+\begin{gather*}
  Z^{\otimes(l-1)}\otimes T\otimes I_2^{\otimes(k-l)}
- \quad(1\le l\le k,\ T\in\{X_0,Y_0\}),\quad
+ \quad(1\le l\le k,\ T\in\{X_0,Y_0\}),\quad\\
  X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
  Y_0=\begin{pmatrix}0&-i\\i&0\end{pmatrix}.
-\]
+\end{gather*}
 Write $G_{ji}$ for the assigned matrix, and set $G_{ji}=0$ at omitted
 coordinates. An empty set uses a scalar block. The displayed matrices
 are traceless hermitian involutions. Distinct ones anticommute since
@@ -100,12 +100,12 @@ $G_j(v)^2=(\sum_{i\in K_j}v_i^2)I_{d_j}$.
 
 \step{2}{2} Define complex-linear maps on the complexified spin space
 and the full matrix algebra of size $N=\sum_jd_j$ by
-\[
- D_c(a,v)=\bigoplus_j(aI_{d_j}+G_j(v)),\qquad
+\begin{gather*}
+ D_c(a,v)=\bigoplus_j(aI_{d_j}+G_j(v)),\qquad\\
  U_c(B)=\left(\sum_jw_j\tau_j(B_{jj}),\
-       \Big(\sum_jw_j\tau_j(B_{jj}G_{ji})\Big)_{i=1}^m\right),
+       \Big(\sum_jw_j\tau_j(B_{jj}G_{ji})\Big)_{i=1}^m\right),\\
  \qquad \Phi_c=D_cU_c .
-\]
+\end{gather*}
 They preserve the respective units and are positive on the real ordered
 spaces. Indeed $a\ge|v|$ implies $D_c(a,v)\ge0$ by the square formula.
 For $B\ge0$ each $C=B_{jj}\ge0$ has real vector coefficients

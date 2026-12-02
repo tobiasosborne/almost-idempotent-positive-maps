@@ -5,7 +5,7 @@
 \input{route}
 \loadnodemacros{../nodes/macros}
 \makeatletter
-\newcommand\nodefile[1]{\input{../nodes/#1}}
+\newcommand\nodefile[1]{\typeout{PSNODE #1}\input{../nodes/#1}\typeout{PSNODEEND}}
 % the dictionary's body, read from ../dictionary.tex between \maketitle and \end{document};
 % its first paragraph (about the repository) is skipped
 \newcommand\dictionarybody{\directlua{
@@ -16,7 +16,10 @@
   body = body:gsub("node \string\\texttt", "\string\\texttt")
   for line in (body .. "\string\n"):gmatch("(.-)\string\n") do tex.print(line) end}}
 \makeatother
-\shorttitle{Almost-idempotent positive maps and Jordan algebras}
+% the title, held once
+\newcommand\papertitle{Almost-idempotent positive maps and Jordan algebras}
+\shorttitle{\papertitle}
+\AtBeginDocument{\hypersetup{pdftitle={\papertitle}}}
 
 \begin{document}%\typeout{PSDIM textheight=\the\textheight\space topmargin=\the\topmargin\space headsep=\the\headsep\space footskip=\the\footskip\space voffset=\the\voffset\space paperheight=\the\paperheight}
 
@@ -24,7 +27,7 @@
 \makeatletter\thispagestyle{bare}\makeatother
 \vspace*{52mm}
 {\fontsize{15}{18.5}\selectfont\makeatletter\ps@titleface\makeatother
- ALMOST-IDEMPOTENT\\POSITIVE MAPS AND\\JORDAN ALGEBRAS\par}
+ \parbox{82mm}{\raggedright\MakeUppercase{\papertitle}}\par}
 \vskip 7mm
 \parbox{110mm}{\raggedright\fontsize{11}{15}\selectfont The complete proofs: three theorems, a
 lower bound and an obstruction, for positive maps on matrices that are almost idempotent.}\par
@@ -293,7 +296,6 @@ What the five lemmas do and in which order.
 \nodefile{t3-signed-legs}
 \nodefile{t3-product-free}
 \nodefile{t3-no-albert}
-\nodefile{t3-repair-matrix}
 \nodefile{t3-repair-sums}
 \nodefile{t3-theorem}
 \nodefile{t3-linear-general}

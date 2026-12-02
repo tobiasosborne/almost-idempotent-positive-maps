@@ -1,6 +1,6 @@
-\nodehead{t3-linear-general}{Linear factorization through the N2 model and an optimality bound}{accepted}
+\nodehead{t3-linear-general}{Linear factorization through the model of the structure theorem, and an optimality bound}{accepted}
 {\texttt{n1-spectral}, \texttt{n1-weighted-kadison}, \texttt{n1-jordan},
-\texttt{t2-class-unit},\newline \texttt{t2-assembly} (N2), \texttt{t3-no-albert},
+\texttt{t2-class-unit},\newline \texttt{t2-assembly} (the second theorem), \texttt{t3-no-albert},
 \texttt{t3-signed-legs}, \texttt{t3-repair-sums},
 \texttt{t3-product-free}, \texttt{t3-theorem},
 dictionary entries on map norms, the range product and $\delta$-isomorphisms,
@@ -21,7 +21,8 @@ full induced norm, with $\eta_*$ and $R_B$ as in \texttt{t3-theorem}.
 With $\varepsilon_*=10^{-1105}$ from \texttt{t2-effective} and the Albert thresholds
 $\eta_1=10^{-70}$ and $\delta_1=10^{-35}/8$, \texttt{t3-albert-effective} shows
 that one may take $\eta_*=10^{-1108}$.
-For the model $J$ supplied by N2 there are positive unital real linear
+For the model $J$ supplied by the second theorem, which has no Albert summand
+(step $\langle1\rangle2$), there are positive unital real linear
 maps $\Delta:J\to\BHsa$ and $L:\BHsa\to J$ such that
 $\Upsilon=L\circ\Phi|_{\BHsa}$ satisfies
 \[
@@ -69,7 +70,7 @@ the normalized trace projection and $I$ the identity map, since
 $\Phi^2-\Phi=-a(1-a)(I-E)$.
 
 \step{1}{2} On the interval of \texttt{t3-theorem}, the supplied-model
-estimate in \textup{(a)} gives the stated N2 estimate.
+estimate in \textup{(a)} gives the stated estimate for the model of the second theorem.
 \pf With $\varepsilon_*,R_B$ from \texttt{t2-assembly} and
 $\eta_1,\delta_1$ from \texttt{t3-no-albert}, one choice of threshold is
 \[
@@ -79,7 +80,7 @@ $\eta_1,\delta_1$ from \texttt{t3-no-albert}, one choice of threshold is
 By \texttt{n1-spectral}, $P1=1$ and $\rho\le4\eta$. By
 \texttt{n1-jordan} and \texttt{t2-class-unit} the exact-unit range
 satisfies the norm-only axioms with defect $485\eta\le\varepsilon_*$.
-Use the conclusion of N2 as in \texttt{t3-theorem}, steps
+Use the conclusion of the second theorem as in \texttt{t3-theorem}, steps
 $\langle1\rangle2$--$3$, to obtain a unital $\delta$-isomorphism onto $R$
 with $\delta=485R_B\eta$. The bounds $\eta\le\eta_1$, $\delta\le\delta_1$
 exclude Albert summands by \texttt{t3-no-albert}. Thus this $J$ has the
@@ -377,5 +378,5 @@ and contractivity bounds each of the three errors by $2\le4000Ks$.
 Together with the exact case of $\langle1\rangle3$, this proves the
 bound $30000Ks=3\cdot10^{69}s$ for every $s$.
 
-\qedstep{1} \pf Step $\langle1\rangle9$ gives the supplied-model bound. Step $\langle1\rangle2$ applies it to the N2 model, and step $\langle1\rangle1$ proves optimality.
+\qedstep{1} \pf Step $\langle1\rangle9$ gives the supplied-model bound. Step $\langle1\rangle2$ applies it to the model of the second theorem, and step $\langle1\rangle1$ proves optimality.
 \end{proof}
