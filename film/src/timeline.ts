@@ -29,22 +29,22 @@ export const SHOTS: Shot[] = [
     n: 1, name: 'once', beats: S1.beats, words: w(1), sheet: shot1,
     sources: [
       'The ball of qubit states in 3D, Φ = diag(1, 1, δ) on Bloch vectors, δ = 0.06: design/PLAN.md §4; engine workedExampleT; scene site/core/ball3d.ts (outlines computed exactly from the matrices), drawn by site/web/src/lib/three/ballRenderer.ts.',
-      'Halftone dot area = |z| of the surface: ball3d.ts SCREENS.halftone; GRAMMAR §3 (3D objects).',
+      'Screen: the page\'s default SCREENS.rows (dots on the surface in rows 0.1 apart in height); true scale throughout, nothing stretched.',
     ],
   },
   {
     n: 2, name: 'twice', beats: S2.beats, words: w(2), sheet: shot2,
     sources: [
-      'Twice = Φ² = diag(1, 1, δ²); pink only where once and twice disagree: ball3d.ts (stencil set difference).',
-      'Heights 0.060 and 0.0036, η = δ(1 − δ) = 0.0564: engine defectNormUnitalQubit (qubitMaps.test.ts); prep.ts checks the printed 0.0564. Magnified view and bracket = η: section1.ts magnifiedFigure (tested); "heights ×10" from chooseStretch.',
-      'Crosses offset by η × REG_SCALE: site/core/svg.ts; the key line is the Key of site/content/01-twice.md.',
+      'Twice = Φ² = diag(1, 1, δ²): the same dots printed again in pink where Φ² carries them, and pink fill where once and twice disagree (ball3d.ts). Seen edge on at true scale: heights 0.06 and 0.0036.',
+      'δ then moves 0.06 → 0.2 → 0.06, as the page\'s strip does; δ is printed while it moves; the crosses follow η = δ(1 − δ) of the state shown (press.ts, engine defectNormUnitalQubit). Back at 0.06: η = 0.0564, checked by prep.ts.',
+      'Crosses offset by η × REG_SCALE: site/core/svg.ts; their meaning is the slugNote of site/content/01-twice.md.',
     ],
   },
   {
     n: 3, name: 'exact', beats: S3.beats, words: w(3), sheet: shot3,
     sources: [
-      'P = projection onto span{1, X, Y}, the disc: engine spectralIdempotentIteration (spectral.test.ts). P² = P: theorem n1 (Main.lean); summary N1.',
-      'From above (orthographic, elevation 90°) the ball, Φ\'s image and P\'s image have one outline (Φ and P keep x and y), so the pink set difference is empty: a true view, not a claim that Φ = P (they differ by 0.06 in z).',
+      'P = projection onto span{1, X, Y}, the disc: engine spectralIdempotentIteration. P² = P: theorem n1 (Main.lean); summary N1.',
+      'δ slides 0.06 → 0, the page\'s preset for P: press(0).T = diag(1, 1, 0) = P, η = 0, so the two impressions coincide and the crosses register (η = δ(1 − δ) shown live). Then the camera rises to look from above (orthographic, elevation 90°): a true view of P.',
     ],
   },
   { n: 4, name: 'title', beats: S4.beats, words: w(4), sheet: shot4, sources: ['Title: film.md. Second impression offset by the worked example\'s η = 0.0564 (engine).'] },

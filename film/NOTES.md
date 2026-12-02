@@ -5,7 +5,7 @@ happens on screen. The pipeline follows the Bennett CQ-1 film: Remotion, a beat 
 that are pure functions of their frame, a score walked from the timeline, and numpy synthesis. The
 look is this project's own: a press making impressions on a proof sheet (`site/design/GRAMMAR.md`).
 
-Status: **session 2, cut 4** (cut 4 re-fits sheets 3 and 8, which were redrawn upstream after cut 3). Every shot carries the page's own figure, played by that figure's
+Status: **session 2, cut 5**: shots 1–3 on the page's dot-row ball, with no magnified view (2 Dec 2026). Every shot carries the page's own figure, played by that figure's
 build-up parameter t on the beat grid. The ball is the 3D ball (`site/core/ball3d.ts`), drawn by
 the page's three.js renderer.
 
@@ -29,8 +29,8 @@ the page's three.js renderer.
   - the η of the registration crosses;
   - the key lines and the slug.
 - `src/lib/ball.ts` and `src/BallSlot.tsx`: the ball slot.
-  - `ballPicture(slot)` returns the core's description: a 3D scene from `ball3d` with the halftone
-    screen, or the magnified side view from `magnifiedFigure`.
+  - `ballPicture(slot)` returns the core's description: a 3D scene from `ball3d` with the page's
+    default screen (`SCREENS.rows`). The magnified side view left the page and the film on 2 Dec 2026.
   - `BallSlotView` draws the solids with `createBallRenderer` (`site/web/src/lib/three/ballRenderer.ts`,
     three.js 0.186.1) and the overlay with the core's SVG renderer.
   - Headless WebGL needs `angle-egl`; it is set in `remotion.config.ts` and in `tools/stills.mjs`.
@@ -42,7 +42,8 @@ the page's three.js renderer.
 - `stills/`:
   - `contact-sheet.png`: 40 frames of cut 4.
   - `poster.png`: frame 1500.
-  - `frame-*.png`: six frames at full size.
+  - `frame-*.png`: frames at full size (`twice-side`, `delta-moves`, `measured`, `closing`,
+    `exact-above`, `jordan`, `ruler`, `one-short`).
 
 ## How to regenerate
 
@@ -63,9 +64,9 @@ impression lands in ink on a beat, and its second impression lands a beat later.
 
 | # | time | beats | on screen | where each fact comes from |
 |---|---|---|---|---|
-| 1 | 0:00–0:06 | 12 | The ball in three-quarter view, a cyan halftone. On beat 1 it lands. Over beats 3.4–5 Φ presses it (falling ease) to its image, outlined in ink. The camera turns slowly. Words: `Φ, once`. | Φ = diag(1, 1, δ) on Bloch vectors, δ = 0.06: `design/PLAN.md` §4, engine `workedExampleT`. Geometry from `ball3d.ts`, outlines computed from the matrices. Halftone dot area = \|z\| of the surface. |
-| 2 | 0:06–0:13 | 14 | The camera turns to the side view, and the second impression lands on beat 3. The gap is seen edge on: a pink lens, where once and twice differ. The crosses' pink lands offset by η. `Φ, twice`, with a pink second impression. On beat 7 the shot cuts to the magnified side view (heights ×10, stated). On beat 9 the bracket appears with `η = 0.0564`, and its pink second impression follows. | η = δ(1 − δ) = 0.0564: engine `defectNormUnitalQubit`; `prep.ts` checks the printed number. The pink is the stencil set difference once − twice (`ball3d.ts`). The bracket is `magnifiedFigure` (tested). The crosses' offset is η × `REG_SCALE`. |
-| 3 | 0:13–0:21 | 16 | The turn of the film, with room. P lands in green on beat 1. Over beats 2–6 the camera rises from the side to straight above. The crosses' pink slides into register over beats 6–7 and the two tones fall into unison. On beat 8 `P² = P, exactly` lands in green, and on beat 9 its green second impression lands dead on. Six beats are held. | P is the projection onto span{1, X, Y}: engine `spectralIdempotentIteration`. P² = P: theorem `n1`, summary N1. **From above** the ball, Φ's image and P's image have one outline, because Φ and P keep x and y. That is a true orthographic view (elevation 90°), not a claim that Φ = P; they differ by 0.06 in z. |
+| 1 | 0:00–0:06 | 12 | The ball in three-quarter view, in the page's default screen: cyan dots on the surface in rows 0.1 apart in height. On beat 1 it lands. Over beats 3.4–5 Φ presses it (falling ease) to its image, outlined in ink. The camera turns slowly. Words: `Φ, once`. | Φ = diag(1, 1, δ) on Bloch vectors, δ = 0.06: `design/PLAN.md` §4, engine `workedExampleT`. Geometry from `ball3d.ts` with `SCREENS.rows`; outlines computed from the matrices. True scale; nothing stretched. |
+| 2 | 0:06–0:13 | 14 | The camera turns to the side view, and the second impression lands on beat 3: the same dots printed again in pink where Φ² carries them. Seen edge on at true scale, the gap is a pink lens (heights 0.06 and 0.0036). The crosses' pink lands offset by η. `Φ, twice`, with a pink second impression. Over beats 6–10.5, δ moves 0.06 → 0.2 → 0.06, as the page's strip does, with `δ = …` printed: the two impressions separate and close, and the crosses and the tones follow η = δ(1 − δ). Back at 0.06, on beat 11, `η = 0.0564` lands, with its pink second impression. | η = δ(1 − δ) = 0.0564 at δ = 0.06: engine `defectNormUnitalQubit`; `prep.ts` checks the printed number. The pink is the stencil set difference once − twice, plus the dots under Φ² (`ball3d.ts`). The crosses' offset is η × `REG_SCALE`; their meaning is the `slugNote` of `01-twice.md`. While δ moves, every η shown is that of the state on screen. |
+| 3 | 0:13–0:21 | 16 | The turn of the film, with room. P's green outline lands on beat 1, edge on. Over beats 2–5 δ slides 0.06 → 0 (the page's preset for P), still edge on: the pink lens closes, the crosses register and the tones fall into unison. Over beats 5–8 the camera rises to straight above: a clean disc of dots. On beat 8 `P² = P, exactly` lands in green, and on beat 9 its green second impression lands dead on. Six beats are held. | P is the projection onto span{1, X, Y}: engine `spectralIdempotentIteration`. P² = P: theorem `n1`, summary N1. **At δ = 0 the map is P**: `press(0).T` = diag(1, 1, 0) = P, η = 0, so once and twice coincide and the core prints no pink. The crosses follow η = δ(1 − δ) of the state shown; nothing is scripted. |
 | 4 | 0:21–0:26 | 10 | The title in Jost at 150 px. Its pink hairline second impression lands on beat 3, offset by the example's η. | film.md; η from the engine. |
 | 5 | 0:26–0:32 | 12 | Sheet 3 with a = X, b = Y: the 2 × 2 matrix figure at full height. On beat 1 ab lands in near-black, one square per entry. Over beats 3–6 the pink impression slides from ab to ba, each intermediate print a true matrix. On beat 7 the green lands where the two agree. `XY = iZ` / `leaves the disc`. | `section3.ts` `matrixFigure`, `PRESET_XY`. ab = iZ = diag(i, −i), and iZ is outside span{1, X, Y}. |
 | 6 | 0:32–0:38 | 12 | The same with the general pair. The green, where ab and ba overlap, is centred on a∘b. `a∘b =` / `(ab + ba)/2`, with a green second impression dead on. | `section3.ts` `matrixFigure`, `PRESET_GENERAL`; ab = a∘b + ½[a, b] and ba = a∘b − ½[a, b]; dictionary.tex, "Jordan product". |
@@ -123,10 +124,10 @@ result into three layers. **Only the first is data.**
    - Words landing are a soft sine bloom (120 → 70 Hz). A press coming to rest is a deeper bloom.
    - Strokes, ruler holes, key entries and cuts are silent.
    - Every event fades in (≥ 4 ms) and out. The mix has nothing above −75 dB beyond 4 kHz.
-- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. The chosen mix measures
-  −16.0 LUFS integrated, true peak −5.4 dBTP, loudness range 4.6 LU.
-- **The other version** (`--backing pad`, pad and drone without the sequence) measures −16.0 LUFS
-  and −5.1 dBTP. Its tones stand about 10.7 dB above the backing in their band (8 dB on the
+- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Over cut 5 the chosen mix
+  measures −16.0 LUFS integrated, true peak −4.8 dBTP, loudness range 4.4 LU.
+- **The other version** (`--backing pad`, pad and drone without the sequence) measures −15.9 LUFS
+  and −5.0 dBTP over cut 5. Its tones stand about 10.7 dB above the backing in their band (8 dB on the
   laptop stand-in). It is kept as a render for comparison (`out/twice-is-almost-once-pad.mp4`,
   not committed).
 - **Not heard.** Both were judged from measurements, spectrograms and stems. No one has listened
@@ -162,6 +163,16 @@ result into three layers. **Only the first is data.**
   - Sheet 8 grew lemma names and became taller (1296 × 1039). Shot 11 now travels down the map
     close up, then pulls back.
   - Cut 4 measures −15.9 LUFS with true peak −3.7 dBTP. Something arrives on 101 of 180 beats.
+- **Cut 5.** The page changed its ball to the dot rows and removed the magnified side view (owner:
+  "the side view is not working for me").
+  - Every ball shot now uses `SCREENS.rows`. Shot 2's magnified cut is replaced by the δ sweep at
+    true scale, and shot 3 closes the gap by sliding δ to 0, the page's P.
+  - A first try rose to the top view while δ was still sliding. From above, the last pink dots
+    overprinted the whole ball dark and then vanished in one frame. The slide now happens edge on,
+    before the rise.
+  - The sound is unchanged in design; its events re-timed themselves from the new score. Because
+    the crosses follow η(δ) during the sweep, the tones now beat faster (up to 4.8 a second at
+    δ = 0.2) and slow again: data.
   - Sheet 1's key then lost its sentence about the crosses; the page now states it as `slugNote`
     in `01-twice.md`. `prep.ts` reads it from there, and `key()` throws if the page's key loses
     an entry the film prints. The stills were re-rendered; the cut 4 contact sheet still shows the
@@ -177,8 +188,13 @@ result into three layers. **Only the first is data.**
   the map is small, the ruler's decade numbers) are 12 px sheet labels, about 17–24 px on the frame: legible at full size but not on a
   phone. The film's words are all ≥ 72 px, except the key lines and the slug.
 - **Shot 7.** The plate is the least developed shot: strokes are counted, but the camera is still.
-- **Shot 3.** Seen from above, the pink difference is empty because the outlines coincide. Exactness
-  is carried by the crosses registering, the unison and the green; the shape itself does not change.
+- **Shots 2 and 3.** The δ sweep changes the map on screen: for a few beats Φ is not the worked
+  example. The printed δ says so, but a viewer may not read it in time. At true scale the gap at
+  δ = 0.06 is a lens about 24 px high around a line of pink dots; it is visible but small, which is
+  why the sweep is there.
+- **The core's δ → 0 step.** Between δ = 0.01 and 0 the core stops printing Φ²'s dots (once and twice
+  are equal). Seen edge on this is a thin line vanishing. The camera rises only after δ = 0, because
+  from above the last pink dots overprint the whole ball and then vanish in one frame.
 - **The sound** has been measured (loudness, spectrogram, onsets) but not heard by a person.
 - **Sheets 3 and 7** may be redrawn again. The adapters only call `matrixFigure`, `rowFigure`,
   `headFigure` and `axisFigure`, so a redraw needs at most new placement numbers.
@@ -192,4 +208,5 @@ result into three layers. **Only the first is data.**
 - The reader's ring on the ruler at the worked example's η.
 - Crosses offset by the "true" defect of the spin family: only bounds on the full defect are known.
   The film shows the exact hermitian defect, as the page does, and says so here.
-- A top view in which Φ's and P's images differ: they do not differ in that view.
+- A stretched view of the gap: the page dropped the magnified side view, and the film shows only
+  true scale.

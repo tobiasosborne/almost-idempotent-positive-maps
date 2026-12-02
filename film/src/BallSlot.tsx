@@ -2,7 +2,7 @@
  * The picture of a ball slot: the page's three.js renderer (site/web/src/lib/three/ballRenderer.ts)
  * prints the solids of site/core/ball3d.ts on a canvas that multiplies onto the paper, and the one
  * SVG renderer prints the overlay (contours, rings, labels) over it. Deterministic: a slot gives
- * one image. The magnified side view is the core's SVG figure alone.
+ * one image.
  */
 import { useLayoutEffect, useRef } from 'react';
 import { toSvg } from '../../site/core/svg.ts';
