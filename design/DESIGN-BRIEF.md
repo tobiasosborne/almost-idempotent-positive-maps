@@ -73,3 +73,4 @@ Worked example checked by hand against the first theorem: P = diag(1, 1, 0) on B
   find a fitting shader"; "the older version had the wall-of-text problem. once the text
   stabilises use a gemini neon subagent to find the minimal content that carries everything." 
 - Of the magnified side view on sheet 1: "the pink from the side pic is flat and not interesting".
+- Of the PDF: "the pdf edition should definitely feature the human readable versions of the main results". Of the film sound: "i like how the audio comes in phase in the video as the registration marks get closer. could you make the backing track more sci fi synth, and less annoying scratchy noises for the builds".
