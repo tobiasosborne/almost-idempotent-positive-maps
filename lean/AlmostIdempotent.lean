@@ -158,6 +158,8 @@ public import AlmostIdempotent.Resets.PowerCalculus.Recurrence
 public import AlmostIdempotent.Inputs.Cohn
 public import AlmostIdempotent.Inputs.EffrosStormer
 public import AlmostIdempotent.Inputs.HancheOlsenStormer
+public import AlmostIdempotent.Jordan.Models.RankTwo
+public import AlmostIdempotent.Inputs.AlbertWitness
 public import AlmostIdempotent.Inputs.McCrimmon
 public import AlmostIdempotent.Factorization.AlbertExclusion
 public import AlmostIdempotent.Factorization.AlbertExclusion.Restriction
@@ -269,6 +271,12 @@ public import AlmostIdempotent.Jordan.JBOrder
 public import AlmostIdempotent.ForMathlib.Analysis.BernsteinPartition
 public import AlmostIdempotent.Jordan.PositiveMap
 public import AlmostIdempotent.Jordan.Special
+public import AlmostIdempotent.Jordan.Models.Albert.TraceInvariant
+public import AlmostIdempotent.Jordan.Models.OperatorJB
+public import AlmostIdempotent.Jordan.Models.MatrixRepresentation
+public import AlmostIdempotent.Jordan.Models.ClassicalRepresentation
+public import AlmostIdempotent.Jordan.Models.SpinRepresentation
+public import AlmostIdempotent.Jordan.Models.SpecialModel
 public import AlmostIdempotent.Jordan.Models.OctonionNorm
 public import AlmostIdempotent.Jordan.Models.Classical
 public import AlmostIdempotent.Jordan.Models.Albert.ConceptualCoordinates

@@ -42,6 +42,7 @@ theorem AdaptedColumn.old_le (x : HermMat K D.n) : ‖D.old x‖ ≤ 2 * ‖x‖
 theorem AdaptedColumn.old_product (x y : HermMat K D.n) :
     ‖m (D.old x) (D.old y) - D.old (x * y)‖ ≤ grid h * ‖x‖ * ‖y‖ := by
   have H := anchorBounds d
+  have hs := H.nonneg
   let z := d.diamond D.S (D.α x) (D.α y)
   have hc := (cornerAlgebra d D.S ⟨_, D.oldVertex⟩).2.2 (D.α x) (D.α y)
   rw [norm_sub_rev] at hc
@@ -56,6 +57,7 @@ theorem AdaptedColumn.old_product (x y : HermMat K D.n) :
 theorem AdaptedColumn.old_new (x : HermMat K D.n) :
     ‖m (D.old x) (d.p {D.j})‖ ≤ 440 * grid h * ‖x‖ := by
   have H := anchorBounds d
+  have hs := H.nonneg
   have hdis : Disjoint D.S {D.j} := by simpa using D.newVertex
   let q := d.unit {D.j}
   have hq : (q : A) = d.p {D.j} := (cornerProjection d _).2.1
@@ -93,6 +95,9 @@ theorem AdaptedColumn.link_half :
   have hd : m (D.old (diagonalEntry D.a)) D.link - m (d.p {D.i}) D.link =
       m (D.old (diagonalEntry D.a) - d.p {D.i}) D.link := by simp
   have H := anchorBounds d
+  have hs := H.nonneg
+  have hh := d.nonneg
+  have hmove : 0 ≤ anchorMove := by norm_num [anchorMove]
   have hn : ‖(D.link : A)‖ = 1 := D.norm_link
   have ha : ‖D.old (diagonalEntry D.a) - d.p {D.i}‖ ≤ anchorMove * grid h := D.anchor
   grw [norm_sub_le_norm_sub_add_norm_sub _ (m (d.p {D.i}) D.link) _, hd, d.algebra.norm_mul_le,

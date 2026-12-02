@@ -41,11 +41,16 @@ theorem norm_restrict_le (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (X : HermMat K
   let I := Equiv.refl (Fin n)
   let U := (1 : Matrix (Fin n) (Fin n) K).submatrix I f
   have adj : Uᴴ = (1 : Matrix (Fin n) (Fin n) K).submatrix f I := by
-    rw [U, conjTranspose_submatrix, conjTranspose_one]
+    dsimp only [U]
+    rw [conjTranspose_submatrix, conjTranspose_one]
   apply norm_compression_le re hr U
-  · rw [adj, one_submatrix_mul f I, U, submatrix_submatrix]
+  · rw [adj, one_submatrix_mul f I]
+    dsimp only [U]
+    rw [submatrix_submatrix]
     exact submatrix_one f hf
-  · rw [adj, one_submatrix_mul f I, U, mul_submatrix_one I]
+  · rw [adj, one_submatrix_mul f I]
+    dsimp only [U]
+    rw [mul_submatrix_one I]
     rfl
 
 /-- The off-diagonal part joining the chosen coordinate to its complement. -/
@@ -53,7 +58,7 @@ def across (i : Fin n) (X : HermMat K n) : HermMat K n :=
   ⟨fun a b ↦ if (a = i ↔ b = i) then 0 else X.val a b, by
     ext a b
     change star (if (b = i ↔ a = i) then 0 else X.val b a) = _
-    by_cases h : a = i ↔ b = i <;> simp [h, iff_comm (b = i), X.isHermitian.apply]⟩
+    by_cases ha : a = i <;> by_cases hb : b = i <;> simp [ha, hb, X.isHermitian.apply]⟩
 
 /-- Averaging a matrix and the negative of its diagonal sign conjugate costs no norm. -/
 theorem norm_across_le (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (i : Fin n) (X : HermMat K n) :
@@ -61,12 +66,12 @@ theorem norm_across_le (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (i : Fin n) (X :
   let s := fun j : Fin n ↦ if j = i then (-1 : K) else 1
   let S := diagonal s
   have hs : Sᴴ = S := by
-    simp [S, s, diagonal_conjTranspose, Function.comp_def, apply_ite star]
+    simp [S, s, diagonal_conjTranspose, apply_ite star]
   have hsq : Sᴴ * S = 1 := by
-    rw [hs, show S * S = diagonal (fun j ↦ s j * s j) from diagonal_mul_diagonal]
+    rw [hs, show S * S = diagonal (fun j ↦ s j * s j) from diagonal_mul_diagonal s s]
     congr 1
     ext j
-    by_cases hj : j = i <;> simp [s, hj, Matrix.one_apply]
+    by_cases hj : j = i <;> simp [s, hj]
   let Z : HermMat K n := ⟨Sᴴ * X.val * S, isHermitian_conjTranspose_mul_mul _ X.isHermitian⟩
   have hz : ‖Z‖ ≤ ‖X‖ := norm_compression_le re hr S hsq X Z rfl
   have he : across i X = (2⁻¹ : ℝ) • (X - Z) := by
@@ -94,10 +99,21 @@ theorem norm_real_edge_le (i j : Fin n) (hij : i ≠ j) : ‖edgeEntry (K := K) 
     simp only [single_mul_single_of_ne _ _ _ _ hij, single_mul_single_of_ne _ _ _ _ hij.symm,
       single_mul_single_same, one_mul, add_zero, zero_add]
     ext a b
-    by_cases ha : a = i <;> by_cases hb : a = j <;> by_cases hc : a = b <;>
-      simp_all [P, single, diagonal_apply]
+    by_cases hab : a = b
+    · subst b
+      simp only [Matrix.add_apply, Matrix.diagonal_apply_eq, Matrix.single_apply, P, and_self]
+      by_cases ha : a = i
+      · subst a
+        simp [Ne.symm hij]
+      · by_cases hb : a = j
+        · subst a
+          simp [hij]
+        · simp [ha, hb, Ne.symm ha, Ne.symm hb]
+    · have hnot (c : Fin n) : ¬ (c = a ∧ c = b) := fun h ↦ hab (h.1.symm.trans h.2)
+      simp [P, hab, hnot]
   have hp : P * P = P := by
-    rw [show P * P = diagonal _ from diagonal_mul_diagonal]
+    dsimp only [P]
+    rw [diagonal_mul_diagonal]
     congr 1
     ext a
     by_cases ha : a = i ∨ a = j <;> simp [ha]
