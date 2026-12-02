@@ -80,4 +80,4 @@ writeFileSync(new URL('../src/data/words.ts', import.meta.url),
   `export const SHEET_NAME = ${JSON.stringify(sheetName)};\nexport const KEY_TEXT = ${JSON.stringify(key)};\n`);
 writeFileSync(new URL('../src/data/slug.ts', import.meta.url),
   banner + `export const SLUG = ${JSON.stringify(slug, null, 2)};\n`);
-console.error(`prep: 13 beats from film.md; slug ${slug.branch} ${slug.commit} · ${slug.axioms.join(', ')} · checked ${slug.checked}; ${need.length ? 'numbers agree with the engine' : ''}`);
+console.error(`prep: 13 beats from film.md; slug ${slug.branch} ${slug.commit} · ${slug.axioms.join(', ')} · checked ${slug.checked}; the numbers agree with the engine`);

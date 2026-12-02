@@ -3,8 +3,8 @@
  * with the gap measured, and the exact P landing in register. Each is a pure function of its frame.
  *
  * What an impression is in time here:
- * - a flat form arrives as a pass from the left, at a roller's constant speed (`reveal`), so the
- *   perforation's columns go by at the ruler's pitch;
+ * - a flat form arrives whole, in one frame, on the beat: the platen meets the sheet (a pass from
+ *   the left was tried in the first cut and read as a video wipe, not as printing);
  * - a press is the core's t moving under a falling platen (quadratic ease-in), so the impression
  *   lands hardest on the beat;
  * - words arrive in one frame, on the beat, as a stamp.
@@ -25,13 +25,13 @@ export const LINE_SIZE = 56;
 
 const words = (n: number) => WORDS[n - 1].lines;
 
-/** Shot 1: the ball is printed (cyan, a pass), then pressed flat by Φ (a fall onto the beat). */
-export const S1 = { beats: 16, PASS: [beats(2), beats(3)], PRESS: [beats(6.4), beats(8)], WORDS: beats(10) };
+/** Shot 1: the ball is printed (cyan, in one frame on the beat), then pressed flat by Φ (a fall onto the beat). */
+export const S1 = { beats: 12, BALL: beats(1), PRESS: [beats(3.4), beats(5)], WORDS: beats(6) };
 export function shot1(f: number): Sheet {
   const t = 0.5 * falling(span(f, S1.PRESS[0], S1.PRESS[1]));
   const ball: BallSlot = {
     key: 'ball', state: STATE, view: 'true-scale', t, box: { x: 1044, y: 152, s: 1.8 },
-    reveal: span(f, S1.PASS[0], S1.PASS[1]),
+    reveal: f >= S1.BALL ? 1 : 0,
   };
   const lines: Line[] = [];
   if (f >= S1.WORDS) lines.push({ key: 'once', text: words(1)[0], x: TEXT_X, y: 520, size: LINE_SIZE, face: 'text', ink: 'ink' });
@@ -39,7 +39,7 @@ export function shot1(f: number): Sheet {
 }
 
 /** Shot 2: the second impression lands; the gap at the pole is η, measured by the bracket and the crosses. */
-export const S2 = { beats: 18, PRESS: [beats(3.2), beats(4)], WORDS: beats(6), MEASURE: beats(9) };
+export const S2 = { beats: 14, PRESS: [beats(2.2), beats(3)], WORDS: beats(4), MEASURE: beats(6) };
 /** Shot 3: P lands; the crosses' second impression slides into register. */
 export const S3 = { beats: 10, REGISTER: [beats(1), beats(3)], WORDS: beats(4) };
 

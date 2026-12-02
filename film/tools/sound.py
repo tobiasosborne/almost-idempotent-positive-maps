@@ -15,7 +15,10 @@ The idea carried by the sound: two impressions are two tones.
 - Words arrive as a stamp: a short dry clack of type, no pitch.
 - A press (a figure's t moving) is a rising, filtered pressure; it lands with a heavier strike.
 - The perforation is the ruler: every row or column of holes that opens under the press is a tick.
-- A pass (a form printed from the left by a roller) is a short band of roller noise.
+- A pass (a form printed from the left by a roller) is a short band of roller noise (unused since the
+  second cut: forms now arrive whole).
+- The tones are held only while the crosses' two impressions are on the sheet; elsewhere the sound
+  rests between impressions.
 Usage: sound.py score.json out.wav
 """
 import json
@@ -182,9 +185,11 @@ L += roller * 0.8
 R += roller * 0.6
 
 # ---------- the two tones -------------------------------------------------------------------------------
-# swell: rises with what is printed and decays over about three seconds, over a quiet floor
-sw = lfilter([1.0], [1, -np.exp(-1 / (FPS * 3.0))], energy)
-sw = 0.35 + 0.65 * np.tanh(sw / 2.5)
+# swell: rises with what is printed and decays over about two and a half seconds to silence; while the
+# crosses' two impressions are on the sheet (a measured offset, or registered) the pair is held, so the
+# beating lasts exactly as long as the misregistration is shown, and the shots with nothing to measure rest
+sw = lfilter([1.0], [1, -np.exp(-1 / (FPS * 2.5))], energy)
+sw = 0.7 * np.tanh(sw / 2.0) + 0.5 * pink
 swell = np.interp(ta, tf, sw)
 swell = lfilter([0.0015], [1, -0.9985], swell) / 1.0  # 14 ms smoothing
 e_a = np.interp(ta, tf, np.maximum(eta, 0))

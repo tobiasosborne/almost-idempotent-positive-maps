@@ -11,8 +11,8 @@ NP=$(( (TOTAL + PIECE - 1) / PIECE ))
 if [[ "${1:-}" == "mux" ]]; then
   ls out/parts/p*.mp4 | sort | sed "s|^out/parts/|file '|; s|$|'|" > out/parts/list.txt
   ffmpeg -y -loglevel error -f concat -safe 0 -i out/parts/list.txt -c copy out/silent.mp4
-  ffmpeg -y -loglevel error -i out/silent.mp4 -i public/score.wav -map 0:v -map 1:a -c:v copy \
-    -af "loudnorm=I=-16:TP=-2:LRA=11,alimiter=limit=0.70:attack=2:release=60:level=false" \
+  tools/master.sh public/score.wav out/master.wav
+  ffmpeg -y -loglevel error -i out/silent.mp4 -i out/master.wav -map 0:v -map 1:a -c:v copy \
     -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart out/twice-is-almost-once.mp4
   echo "out/twice-is-almost-once.mp4"
   exit 0

@@ -7,7 +7,7 @@ import type { DisplayList, TextInk } from '../../../site/core/display.ts';
 import { svgInner } from '../../../site/core/svg.ts';
 import type { KeyId } from '../../../site/core/furniture.ts';
 import type { Holder, Line, Sheet } from './sheet.ts';
-import { FURN, furniture, offsetPx } from './sheet.ts';
+import { CROSS_SCALE, FURN, crosses, furniture, offsetPx } from './sheet.ts';
 import { W, H } from './grid.ts';
 
 const f = (x: number) => String(Math.round(x * 100) / 100);
@@ -82,7 +82,7 @@ export function placedMarkup(list: DisplayList, x: number, y: number, s: number,
 
 /** Everything on the sheet except the ball slots (rendered underneath by the ball slot component). */
 export function sheetMarkup(sheet: Sheet, key: Set<KeyId>): string {
-  let body = placedMarkup(furniture(sheet, key), 0, 0, FURN);
+  let body = placedMarkup(furniture(sheet, key), 0, 0, FURN) + placedMarkup(crosses(sheet.eta), 0, 0, CROSS_SCALE);
   for (const h of sheet.holders) body += holderMarkup(h);
   sheet.placed.forEach((p, i) => { body += placedMarkup(p.list, p.x, p.y, p.s, p.reveal ?? 1, `p${i}`); });
   for (const l of sheet.lines) body += lineMarkup(l);

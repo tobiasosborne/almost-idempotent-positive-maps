@@ -13,7 +13,7 @@ import type { DisplayList, Item, SubPath } from '../../site/core/display.ts';
 import { SHOTS, STARTS, TOTAL, keyAt, sheetAt, shotAt } from '../src/timeline.ts';
 import { ballList } from '../src/lib/ball.ts';
 import type { Sheet } from '../src/lib/sheet.ts';
-import { CROSSES, FURN } from '../src/lib/sheet.ts';
+import { CROSSES, CROSS_SCALE } from '../src/lib/sheet.ts';
 import { BEAT, FPS, W } from '../src/lib/grid.ts';
 
 type Mark = { key: string; ink: string; area: number; x: number; kind: 'form' | 'line' | 'mark' };
@@ -102,9 +102,9 @@ function sheetMarks(sh: Sheet): { marks: Mark[]; holes: Map<string, number>; pas
     if (l.highlight) marks.push({ key: `${sh.id}:line:${l.key}:hl`, ink: 'yellow', area: l.highlight.length * l.size * l.size * 0.6, x, kind: 'form' });
   }
   for (const h of sh.holders) marks.push({ key: `${sh.id}:holder`, ink: 'rule', area: (h.w + h.h) * 2 * 1.5, x: h.x + h.w / 2, kind: 'mark' });
-  const cx = (CROSSES[0][0] + CROSSES[1][0]) / 2 * FURN;
-  marks.push({ key: `${sh.id}:reg:ink`, ink: 'ink', area: 4 * 2 * 30 * FURN, x: cx, kind: 'mark' });
-  if (sh.eta !== null) marks.push({ key: `${sh.id}:reg:pink`, ink: 'pink', area: 4 * 2 * 30 * FURN, x: cx, kind: 'mark' });
+  const cx = (CROSSES[0][0] + CROSSES[1][0]) / 2;
+  marks.push({ key: `${sh.id}:reg:ink`, ink: 'ink', area: 4 * 2 * 30 * CROSS_SCALE, x: cx, kind: 'mark' });
+  if (sh.eta !== null) marks.push({ key: `${sh.id}:reg:pink`, ink: 'pink', area: 4 * 2 * 30 * CROSS_SCALE, x: cx, kind: 'mark' });
   return { marks, holes: hs, pass };
 }
 

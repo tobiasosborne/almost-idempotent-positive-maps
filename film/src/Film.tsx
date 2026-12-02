@@ -33,9 +33,9 @@ function fitHighlights(root: HTMLDivElement | null) {
     const b = { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
     const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     r.setAttribute('data-hl-form', '1');
-    r.setAttribute('x', String(b.x - 8));
+    r.setAttribute('x', String(b.x - 5));
     r.setAttribute('y', String(b.y + b.height * 0.06));
-    r.setAttribute('width', String(b.width + 16));
+    r.setAttribute('width', String(b.width + 10));
     r.setAttribute('height', String(b.height * 0.92));
     r.setAttribute('style', 'fill:var(--yellow);mix-blend-mode:multiply');
     text.parentNode?.insertBefore(r, text);

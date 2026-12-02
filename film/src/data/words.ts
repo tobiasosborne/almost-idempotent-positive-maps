@@ -89,7 +89,7 @@ export const WORDS: { n: number; beat: string; lines: string[]; replaced?: strin
     "n": 12,
     "beat": "Authorship.",
     "lines": [
-      "Proofs written and reviewed by AI models, checked by Lean.",
+      "Written proofs and formal proofs by AI models. The formal proofs checked by Lean.",
       "No human mathematician has checked them yet."
     ]
   },

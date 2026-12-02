@@ -9,7 +9,7 @@ import { keyFor } from '../../site/core/furniture.ts';
 import type { DisplayList } from '../../site/core/display.ts';
 import { BEAT } from './lib/grid.ts';
 import type { Sheet } from './lib/sheet.ts';
-import { furniture } from './lib/sheet.ts';
+import { crosses, furniture } from './lib/sheet.ts';
 import { ballList } from './lib/ball.ts';
 import { S1, S2, S3, shot1, shot2, shot3 } from './scenes/opening.ts';
 import { S4, S8, S12, S13, holding, shot4, shot8, shot12, shot13 } from './scenes/cards.ts';
@@ -85,14 +85,14 @@ export const SHOTS: Shot[] = [
     ],
   },
   {
-    n: 10, name: 'one-short', beats: 14, words: w(10), sheet: h(10, 14).sheet, placeholder: 'figure from sheet 7 (the counterexample family)',
+    n: 10, name: 'one-short', beats: 16, words: w(10), sheet: h(10, 16).sheet, placeholder: 'figure from sheet 7 (the counterexample family)',
     sources: [
       'Spin family k = 4, 5, 6 (n = 15, 31, 63): defect at most 2/n, distance at least 1/3 to every positive unital idempotent: side_spin; summary, side result; engine SIDE_SPIN_*.',
       'The crosses step by the proved bound 2/n, not by a measured defect; 1/3 is the theorem\'s bound, not a measurement.',
     ],
   },
   {
-    n: 11, name: 'lean', beats: 14, words: w(11), sheet: h(11, 14).sheet, placeholder: 'figure from sheet 8 (the Lean import graph)',
+    n: 11, name: 'lean', beats: 16, words: w(11), sheet: h(11, 16).sheet, placeholder: 'figure from sheet 8 (the Lean import graph)',
     sources: [
       'Axioms propext, Quot.sound, Classical.choice: #print axioms in lean/STATUS.md (also on the slug line, read by prep.ts).',
       'No claim here about the optimality of the first theorem\'s rate (proved on paper only). No line or theorem counts.',
@@ -134,6 +134,7 @@ export function listsOf(sheet: Sheet): DisplayList[] {
     ...sheet.balls.filter((b) => (b.reveal ?? 1) > 0).map(ballList),
     ...sheet.placed.map((p) => p.list),
     furniture(sheet, new Set()),
+    crosses(sheet.eta),
   ];
 }
 

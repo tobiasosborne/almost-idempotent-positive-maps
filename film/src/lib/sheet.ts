@@ -65,12 +65,26 @@ export type Sheet = {
 
 export const SHOTS_TOTAL = 13;
 
-/** Positions of the four registration crosses, in sheet units. */
-export const CROSSES: [number, number][] = [[37, 37], [1243, 37], [37, 683], [1243, 683]];
+/** Positions of the four registration crosses, in frame pixels. */
+export const CROSSES: [number, number][] = [[46, 46], [1874, 46], [46, 1034], [1874, 1034]];
+
+/**
+ * Scale of the registration crosses on the frame. Larger than the rest of the furniture (1.5): at
+ * film scale and viewing distance the page's crosses are too small to show the misregistration,
+ * which is the film's subject. The cross and its offset scale together, so the rule (offset =
+ * η × REG_SCALE in the cross's own units) is kept; the first cut used 1.5.
+ */
+export const CROSS_SCALE = 2.6;
 
 /** The offset of a second impression, in frame pixels, for a given η (per axis). */
 export function offsetPx(eta: number): number {
-  return (eta * REG_SCALE * FURN) / Math.SQRT2;
+  return (eta * REG_SCALE * CROSS_SCALE) / Math.SQRT2;
+}
+
+/** The registration crosses as a core display list in frame pixels / CROSS_SCALE units. */
+export function crosses(eta: number | null): DisplayList {
+  const items: Item[] = CROSSES.map(([x, y]) => ({ kind: 'regcross', x: x / CROSS_SCALE, y: y / CROSS_SCALE, eta }));
+  return { width: 1920 / CROSS_SCALE, height: 1080 / CROSS_SCALE, items, alt: 'registration crosses' };
 }
 
 // ---- the key ------------------------------------------------------------------------------------------
@@ -95,12 +109,11 @@ const day = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); ret
 export const SLUG_TEXT = `${SLUG.branch} ${SLUG.commit} · ${SLUG.axioms.join(', ')} · checked ${day(SLUG.checked)}`;
 
 /**
- * The furniture as a core display list in sheet units (1280 × 720): the registration crosses, the
- * header, the colour bar with the entries printed so far, the slug line.
+ * The furniture as a core display list in sheet units (1280 × 720): the header, the colour bar with
+ * the entries printed so far, the slug line. The crosses are a list of their own (`crosses`).
  */
 export function furniture(sheet: Sheet, key: Set<KeyId>): DisplayList {
   const items: Item[] = [];
-  for (const [x, y] of CROSSES) items.push({ kind: 'regcross', x, y, eta: sheet.eta });
   const L = 73, R = 1207;
   const label = (x: number, y: number, text: string, ink: TextInk = 'ink', anchor: 'start' | 'end' = 'start'): Item =>
     ({ kind: 'label', x, y, text, ink, anchor, face: 'text', size: 'label' });
