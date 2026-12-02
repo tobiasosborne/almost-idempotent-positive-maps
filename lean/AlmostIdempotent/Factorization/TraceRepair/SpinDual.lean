@@ -118,9 +118,9 @@ private noncomputable def spinBlockDualImpl (i : Fin s.spin.length) :
       real_inner_comm (y.1 i).vec b.vec]
     rfl
   norm_insert b := by
-    suffices h : ‖Function.update (0 : (j : Fin s.spin.length) → SpinFactor (s.spin.get j))
-        i b‖ ≤ ‖b‖ by simpa [spinInsert, Prod.norm_def, norm_nonneg] using h
-    exact (Pi.norm_single (i := i) (G := fun j ↦ SpinFactor (s.spin.get j)) b).le
+    change max _ ‖(0 : ((j : Fin s.real.length) → HermMat ℝ (s.real.get j)) × _)‖ ≤ _
+    rw [norm_zero, max_le_iff]
+    exact ⟨(Pi.norm_single (i := i) (G := fun j ↦ SpinFactor (s.spin.get j)) b).le, norm_nonneg b⟩
   square_of_pair := spin_square_of_pair
   norm_of_pair z c hc h := by
     have hb := (le_abs_self _).trans (h z)
