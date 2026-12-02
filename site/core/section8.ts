@@ -454,7 +454,8 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
     items.push({ kind: 'ring', ink: 'ink', x: p[0], y: p[1], r: g.r + 5, width: 1.4, role: 'selected' });
   }
   const alt = `The proof map: ${LEMMAS.length} lemmas of the written proof, each joined to the lemmas it uses, and the ${THEOREMS.length} theorems stated in Lean.`;
-  const [w, h] = arr === 'wide' ? [g.width, extent[1] + 16] : [g.width, extent[0] + g.square + 20];
+  // tall: the rows run across; the box widens if the data has more rows than the nominal width holds
+  const [w, h] = arr === 'wide' ? [g.width, extent[1] + 16] : [Math.max(g.width, extent[1] + 4), extent[0] + g.square + 20];
   return { width: w, height: h, items, alt, hits };
 }
 
