@@ -5,7 +5,7 @@ happens on screen. The pipeline follows the Bennett CQ-1 film: Remotion, a beat 
 that are pure functions of their frame, a score walked from the timeline, and numpy synthesis. The
 look is this project's own: a press making impressions on a proof sheet (`site/design/GRAMMAR.md`).
 
-Status: **session 2, cut 3**. Every shot carries the page's own figure, played by that figure's
+Status: **session 2, cut 4** (cut 4 re-fits sheets 3 and 8, which were redrawn upstream after cut 3). Every shot carries the page's own figure, played by that figure's
 build-up parameter t on the beat grid. The ball is the 3D ball (`site/core/ball3d.ts`), drawn by
 the page's three.js renderer.
 
@@ -40,7 +40,7 @@ the page's three.js renderer.
 - `tools/sound.py` synthesises the sound. `tools/master.sh` masters it.
 - `tools/render.sh` renders in pieces and muxes. `tools/stills.mjs` renders single frames.
 - `stills/`:
-  - `contact-sheet.png`: 40 frames of cut 3.
+  - `contact-sheet.png`: 40 frames of cut 4.
   - `poster.png`: frame 1500.
   - `frame-*.png`: six frames at full size.
 
@@ -67,13 +67,13 @@ impression lands in ink on a beat, and its second impression lands a beat later.
 | 2 | 0:06–0:13 | 14 | The camera turns to the side view, and the second impression lands on beat 3. The gap is seen edge on: a pink lens, where once and twice differ. The crosses' pink lands offset by η. `Φ, twice`, with a pink second impression. On beat 7 the shot cuts to the magnified side view (heights ×10, stated). On beat 9 the bracket appears with `η = 0.0564`, and its pink second impression follows. | η = δ(1 − δ) = 0.0564: engine `defectNormUnitalQubit`; `prep.ts` checks the printed number. The pink is the stencil set difference once − twice (`ball3d.ts`). The bracket is `magnifiedFigure` (tested). The crosses' offset is η × `REG_SCALE`. |
 | 3 | 0:13–0:21 | 16 | The turn of the film, with room. P lands in green on beat 1. Over beats 2–6 the camera rises from the side to straight above. The crosses' pink slides into register over beats 6–7 and the two tones fall into unison. On beat 8 `P² = P, exactly` lands in green, and on beat 9 its green second impression lands dead on. Six beats are held. | P is the projection onto span{1, X, Y}: engine `spectralIdempotentIteration`. P² = P: theorem `n1`, summary N1. **From above** the ball, Φ's image and P's image have one outline, because Φ and P keep x and y. That is a true orthographic view (elevation 90°), not a claim that Φ = P; they differ by 0.06 in z. |
 | 4 | 0:21–0:26 | 10 | The title in Jost at 150 px. Its pink hairline second impression lands on beat 3, offset by the example's η. | film.md; η from the engine. |
-| 5 | 0:26–0:32 | 12 | Sheet 3 with a = X, b = Y: four coefficient columns, 2 × 2 at ×1.45, cropped. The bars grow over beats 1–3; ab and ba land together on beat 4; the pink commutator follows. `XY = iZ` / `leaves the disc`. | `section3.ts` `columns`, `PRESET_XY`; ab = iZ is outside span{1, X, Y}. |
-| 6 | 0:32–0:38 | 12 | The same with the general pair. The green Jordan bar is where ab and ba agree. `a∘b =` / `(ab + ba)/2`, with a green second impression dead on. | `section3.ts`, `PRESET_GENERAL`; dictionary.tex, "Jordan product". |
+| 5 | 0:26–0:32 | 12 | Sheet 3 with a = X, b = Y: the 2 × 2 matrix figure at full height. On beat 1 ab lands in near-black, one square per entry. Over beats 3–6 the pink impression slides from ab to ba, each intermediate print a true matrix. On beat 7 the green lands where the two agree. `XY = iZ` / `leaves the disc`. | `section3.ts` `matrixFigure`, `PRESET_XY`. ab = iZ = diag(i, −i), and iZ is outside span{1, X, Y}. |
+| 6 | 0:32–0:38 | 12 | The same with the general pair. The green, where ab and ba overlap, is centred on a∘b. `a∘b =` / `(ab + ba)/2`, with a green second impression dead on. | `section3.ts` `matrixFigure`, `PRESET_GENERAL`; ab = a∘b + ½[a, b] and ba = a∘b − ½[a, b]; dictionary.tex, "Jordan product". |
 | 7 | 0:38–0:45 | 14 | Sheet 4, the plate: ℝ, ℂ and ℍ for n ≤ 4, then 𝕆₃ large. One green stroke per real dimension, counted member by member; the 27 of the exceptional algebra come last and slower. `ℝ ℂ ℍ 𝕆` / `spin factors · one exceptional, 27-dimensional`. | `section4.ts` (tested); dictionary.tex, "Finite-dimensional JB-algebras" (HOS §2.9). The plate shows no spin factors; the words name them. |
 | 8 | 0:45–0:53 | 16 | Poster frame. `485` at 590 px in the text face, with tabular figures. Its `η` turns pink a beat later. The two lines follow, with yellow under `η ≤ 1/16`. | Theorem `n1` (`n1Const` = 485, `n1Threshold` = 1/16); engine `N1_CONST`, `N1_THRESHOLD`. **No number is substituted for η**: at the example's η it would read 27.35, which says nothing. This is the first theorem's bound, not the third's error. |
 | 9 | 0:53–1:02 | 18 | Sheet 6, the ruler of 1,111 decades. It is laid row by row over beats 1–12 while the camera pulls back from ×3.4, close on 485, to the whole ruler. Yellow marks where the theorems apply. Then `Φ ≈ ΔΥ`, the upper bound on one line and the lower bound on the next. | `section6.ts` (tested); constants from engine `constants.ts`. Upper bound: `n3` (`n3Threshold` = 10⁻¹¹⁰⁸, `n3Const` = 5.96·10⁸² ≤ 6·10⁸²). Lower bound: `n3_lower_bound_abstract` (`n3LowerConst` = 8). `prep.ts` checks all three numbers. **The page's reader ring and pink bounds (t ≥ 0.9) are not printed**: they would put the worked example's η into the bounds. |
 | 10 | 1:02–1:10 | 16 | Sheet 7, the spin family for n = 15, 31 and 63. Each strip is printed in ink, then as a pink outline offset by the exact defect, against a fixed green edge at 1/3. The crosses step 0.0622 → 0.0312 → 0.0156 as each row's pink lands, and never register. `η → 0` / `no exact positive unital idempotent within 1/3` (green). | `section7.ts`, `site/data/spin-family.json` (engine). The pink offset is the defect on hermitian inputs, (n − 1)/n², from `spinFamilyDefectSa`. **The crosses use that same value, as the page's pink does**; the full defect is slightly larger (`defectFull` in the JSON). The 1/3: `side_spin`. |
-| 11 | 1:10–1:17 | 14 | Sheet 8, the proof map. The camera starts at ×2 on the lemmas while the ink is laid, then pulls back to the whole map as the green Lean impression lands. The crosses slide from the n = 63 offset into register. `checked by Lean 4` (green, with a green second impression) / `axioms: …`; the slug at 34 px. | `section8.ts` (`proofmap.json`, `lean-excerpts.json`). `#print axioms` and the slug come from `lean/STATUS.md` and git via `prep.ts`. No optimality claim, no counts. |
+| 11 | 1:10–1:17 | 14 | Sheet 8, the proof map with its lemma names. While the ink is laid, the camera is close (the map's full width) and travels down the bands. As the green Lean impression lands, it pulls back to the whole map, top right. The crosses slide from the n = 63 offset into register. `checked by Lean 4` (green, with a green second impression) / `axioms: …`; the slug at 34 px. | `section8.ts` (`proofmap.json`, `lean-excerpts.json`). `#print axioms` and the slug come from `lean/STATUS.md` and git via `prep.ts`. No optimality claim, no counts. |
 | 12 | 1:17–1:23 | 12 | Authorship, at the size of every other line (72 px). | Summary, "How sure we are". |
 | 13 | 1:23–1:30 | 14 | The title printed twice again, the credit, the address and the slug. The sound fades over the last 2.5 s. | Kitaev, arXiv:2405.02434; README. |
 
@@ -96,8 +96,8 @@ into sound:
   no sound.
 - **Words** sound as a type clack. The ruler's holes tick, one tick per 40 holes. A key entry is a
   small tick.
-- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Cut 3 measures −16.0 LUFS
-  integrated with true peak −3.5 dBTP.
+- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Cut 4 measures −15.9 LUFS
+  integrated with true peak −3.7 dBTP.
 
 ## What was seen and changed (session 2)
 
@@ -123,6 +123,12 @@ into sound:
   - Shot 10 is cropped to its content at ×1.52, and its crosses now follow the pink the figure
     prints (previously the bound 2/n, which disagreed with the new figure).
   - The limiter was lowered after AAC brought the true peak to −2.1.
+- **Cut 4.** After cut 3 was pushed, sheets 3 and 8 were redrawn upstream.
+  - Sheet 3 dropped its coefficient columns for one matrix figure in which ab and ba are printed
+    over each other. The adapter now plays its t: ink alone, then the pink slide, then the green.
+  - Sheet 8 grew lemma names and became taller (1296 × 1039). Shot 11 now travels down the map
+    close up, then pulls back.
+  - Cut 4 measures −15.9 LUFS with true peak −3.7 dBTP. Something arrives on 101 of 180 beats.
 
 ## Weak, and open
 
@@ -130,15 +136,17 @@ into sound:
   moves exist in shots 1–3, 9 and 11 only.
 - **Empty beats.** Something arrives on roughly 100 of 180 beats. The empty ones are mostly reading
   rests (the poster, authorship, the end card) and the hold after `P² = P`.
-- **Small labels.** The figures' own labels (`coefficient of X`, the plate's cells, the proof map's
-  node names) are 12 px sheet labels, about 17–24 px on the frame: legible at full size but not on a
+- **Small labels.** The figures' own labels (the plate's cells, the proof map's node names when
+  the map is small, the ruler's decade numbers) are 12 px sheet labels, about 17–24 px on the frame: legible at full size but not on a
   phone. The film's words are all ≥ 72 px, except the key lines and the slug.
 - **Shot 7.** The plate is the least developed shot: strokes are counted, but the camera is still.
 - **Shot 3.** Seen from above, the pink difference is empty because the outlines coincide. Exactness
   is carried by the crosses registering, the unison and the green; the shape itself does not change.
 - **The sound** has been measured (loudness, spectrogram, onsets) but not heard by a person.
-- **Sheets 3 and 7** may be redrawn again. The adapters only call `columns`, `rowFigure`,
+- **Sheets 3 and 7** may be redrawn again. The adapters only call `matrixFigure`, `rowFigure`,
   `headFigure` and `axisFigure`, so a redraw needs at most new placement numbers.
+- **Shot 11.** At the end the whole proof map is small (×0.75), so its names cannot be read; they
+  can be read during the close travel.
 
 ## What cannot be shown honestly
 

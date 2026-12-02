@@ -2,13 +2,13 @@
  * Shots 5, 6, 7, 9, 10 and 11: the figures of sheets 3, 4, 6, 7 and 8 of the page, played by their
  * own build-up parameter t on the beat grid. Thin adapters: each places the core's display lists and
  * maps frames to t; nothing is redrawn. Sheets 3 and 7 may be redrawn after a critique; their
- * adapters only call `columns`, `rowFigure`, `headFigure` and `axisFigure` and read their sizes.
+ * adapters only call `matrixFigure`, `rowFigure`, `headFigure` and `axisFigure` and read their sizes.
  */
 import type { DisplayList } from '../../../site/core/display.ts';
 import type { Line, Placed, Sheet } from '../lib/sheet.ts';
 import { LINE, M } from '../lib/sheet.ts';
-import { beats, mix, span, turning } from '../lib/grid.ts';
-import { PRESET_GENERAL, PRESET_XY, columns } from '../../../site/core/section3.ts';
+import { beats, falling, mix, span, turning } from '../lib/grid.ts';
+import { PRESET_GENERAL, PRESET_XY, matrixFigure } from '../../../site/core/section3.ts';
 import { PLATE, memberFigure, dimension } from '../../../site/core/section4.ts';
 import type { Member } from '../../../site/core/section4.ts';
 import { WORKED_ETA, rulerFigure } from '../../../site/core/section6.ts';
@@ -28,23 +28,19 @@ const line = (k: string, s: string, y: number, ink: Line['ink'] = 'ink', second?
 
 // ---- shots 5 and 6: sheet 3, ab and ba as two impressions --------------------------------------------
 /**
- * The four columns (coefficients of 1, X, Y, Z) side by side. t ∈ [0, ⅓] the bars of a and b grow;
- * [⅓, ⅔] the two products land together; [⅔, 1] the pink commutator and the green Jordan bar.
+ * The matrix figure of sheet 3: ab and ba printed over each other, cell by cell. Core t: [0, ½] the
+ * near-black impression ab alone; [½, 1] the pink impression slides from ab to ba (every
+ * intermediate print a true matrix); green (a∘b, where they agree) from t = 0.9.
  */
-function jordanSheet(n: 5 | 6, f: number, pair: { a: number[]; b: number[] }): Sheet {
-  const S = { BARS: [beats(1), beats(3)], PRODUCTS: [beats(4), beats(5)], LAST: [beats(6), beats(7)], W1: beats(8), W2: beats(9) };
-  let t = 0;
-  if (f >= S.BARS[0]) t = (1 / 3) * span(f, S.BARS[0], S.BARS[1]);
-  if (f >= S.PRODUCTS[0]) t = 1 / 3 + (1 / 3) * span(f, S.PRODUCTS[0], S.PRODUCTS[1]);
-  if (f >= S.LAST[0]) t = 2 / 3 + (1 / 3) * span(f, S.LAST[0], S.LAST[1]);
-  const cols = columns({ a: pair.a as never, b: pair.b as never, transpose: false }, t);
-  // two by two on the right, as large as the frame allows; the words on the left
-  // (cropped: the columns' right margins overlap the next column's empty left, and the frame cuts
-  // their unused top and bottom margins)
-  const s = 1.45;
-  const pitchX = 362 * s, pitchY = 352 * s;
-  const x0 = 1890 - 2 * pitchX, y0 = 22 - 12 * s;
-  const placed: Placed[] = f >= S.BARS[0] ? cols.map((c, i) => ({ key: `col${i}`, list: c, x: x0 + (i % 2) * pitchX, y: y0 + Math.floor(i / 2) * pitchY, s })) : [];
+function jordanSheet(n: 5 | 6, f: number, pair: { a: [number, number]; b: [number, number] }): Sheet {
+  const S = { INK: [beats(1), beats(2)], SLIDE: [beats(3), beats(6)], GREEN: beats(7), W1: beats(8), W2: beats(9) };
+  let t = 0.5 * falling(span(f, S.INK[0], S.INK[1]));
+  if (f >= S.SLIDE[0]) t = 0.5 + 0.39 * turning(span(f, S.SLIDE[0], S.SLIDE[1]));
+  if (f >= S.GREEN) t = 1;
+  const list = matrixFigure({ a: pair.a, b: pair.b, transpose: false }, Math.max(t, 1e-3));
+  // as large as the frame allows, on the right; the words on the left
+  const s = 1000 / list.height;
+  const placed: Placed[] = f >= S.INK[0] ? [{ key: 'matrix', list, x: 1880 - list.width * s, y: 40, s }] : [];
   const ws = words(n);
   const lines: Line[] = [];
   // a long formula breaks after its equals sign
@@ -162,11 +158,14 @@ export const S11 = { beats: 14, INK: [beats(0.5), beats(6)], GREEN: [beats(6), b
 export function shot11(f: number): Sheet {
   const t = f < S11.GREEN[0] ? 0.6 * span(f, S11.INK[0], S11.INK[1]) : 0.6 + 0.4 * span(f, S11.GREEN[0], S11.GREEN[1]);
   const map: DisplayList = proofMapFigure({ selected: null }, Math.max(t, 1e-3));
-  // camera: close on the first theorem's lemmas while the ink is laid, pulling back to the whole
-  // map as the green impression lands
-  const z = turning(span(f, S11.INK[0], S11.GREEN[0]));
-  const s = 2.0 * Math.pow(1.2 / 2.0, z);
-  const x = mix(1920 - map.width * 2.0 + 120, 1920 - map.width * 1.2 - 40, z), y = mix(-40, 30, z);
+  // camera: close (the map's full width) and travelling down the bands while the ink is laid,
+  // then pulling back to the whole map, top right, as the green impression lands
+  const CLOSE = 1880 / map.width, FAR = 780 / map.height;
+  const pan = turning(span(f, S11.INK[0], S11.INK[1]));
+  const z = turning(span(f, S11.GREEN[0], S11.GREEN[1]));
+  const s = CLOSE * Math.pow(FAR / CLOSE, z);
+  const x = mix(20, 1880 - map.width * FAR, z);
+  const y = mix(mix(10, 1070 - map.height * CLOSE, pan), 30, z);
   const ws = words(11);
   const lines: Line[] = [];
   if (f >= S11.W1) lines.push(head('l1', ws[0], 895, 'green', f >= S11.W2 ? { ink: 'green', eta: 0 } : undefined));
