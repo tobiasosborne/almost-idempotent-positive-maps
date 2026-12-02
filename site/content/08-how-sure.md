@@ -10,28 +10,30 @@ An AI model that had not written the formal statements compared them with the in
 
 ## Body
 
-A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. We used Lean 4 with its library Mathlib. The check rests on the three standard axioms listed beside the theorems. The classical theorems used were proved in Lean, not assumed.
+A proof assistant accepts a proof only after checking that every step follows from the axioms by the rules of logic. We used Lean 4 with its library Mathlib. The classical theorems used were proved in Lean, not assumed.
 
 Not formalised: that the first theorem's rate η cannot be improved (proved on paper only); that the second counterexample family is entanglement breaking, meaning that on half of an entangled pair it leaves an unentangled state (not needed); Adams's theorem on vector fields on spheres (not used).
 
 ## Caption
 
-The proof map. Each mark is one of the {lemmas} lemmas of the written proof, one per row of its lemma table, joined to the lemmas it uses, which lie to its left. Rows are grouped by the theorem a lemma is listed under; dead ends lie in the quieter rows. The squares are the {theorems} theorems stated in Lean, each joined to the lemmas that Main.lean cites for its result.
+The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie to its left; the {theorems} squares at the right are the theorems stated in Lean, joined to the lemmas Main.lean cites for them.
 
 ## Caption tall
 
-The proof map. Each mark is one of the {lemmas} lemmas of the written proof, one per row of its lemma table, joined to the lemmas it uses, which lie above it. Columns are grouped by the theorem a lemma is listed under; dead ends lie in the quieter columns. The squares are the {theorems} theorems stated in Lean, numbered as in the list, each joined to the lemmas that Main.lean cites for its result.
+The proof map: the {lemmas} lemmas of the written proof, one per row of its lemma table, each joined to the lemmas it uses, which lie above it; the {theorems} squares at the foot are the theorems stated in Lean, numbered as in the list, joined to the lemmas Main.lean cites for them. Dead ends lie in the quieter columns.
 
 ## Key
 
-How to read: square, ink and green in register, a theorem proved in Lean from the three axioms; disc, ink and green in register, a lemma that a Lean docstring or the formalisation's architecture table names, which usually means part of it, not necessarily all, is formalised there; ink ring alone, proved on paper and reviewed, and no Lean file names it; thin ring, written but not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps (as the lemma table records); crosses in register, the theorems on this sheet are checked by Lean.
+How to read: square, ink and green in register, a theorem proved in Lean from the three axioms; disc, ink and green in register, a lemma named by a Lean docstring or the formalisation's architecture table, so part of it, not necessarily all, is formalised; ink ring alone, proved on paper and reviewed, named by no Lean file; thin ring, not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps.
 
 ## Labels
 
-- `bandN1`: `listed under the first theorem`
-- `bandN2`: `listed under the second theorem`
-- `bandN3`: `listed under the third theorem`
-- `bandSide`: `listed under the side result`
+- `bandN1`: `first theorem`
+- `bandN2`: `second theorem`
+- `bandN3`: `third theorem`
+- `bandSide`: `side result`
+- `bandCount`: `{k} of the {n} lemmas on its route named in Lean`
+- `offRoute`: `dead ends: off the final route`
 - `n1`: `first theorem`
 - `n2`: `second theorem`
 - `n3`: `third theorem`
@@ -48,8 +50,11 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 - `statementTitle`: `{lean}, verbatim from {file}, lines {first}–{last}; the proof term after := is omitted`
 - `axiomsTitle`: `The three axioms`
 - `printAxiomsTitle`: `The output of #print axioms for the eight theorems, as recorded in {file}, lines {first}–{last}`
-- `checked`: `Last end-to-end check recorded there: {date}, commit {commit}.`
-- `development`: `The development: {files} Lean files under lean/AlmostIdempotent, {lines} non-blank lines (comments included), {decls} declarations introduced by theorem or lemma.`
+- `checked`: `Lean check recorded {date}, commit {commit}.`
+- `verify`: `lean/scripts/check.sh fails unless each of the eight theorems depends on these three axioms only; lean/scripts/verify.sh repeats the whole check from a fresh clone in about twenty minutes. Mathlib's prebuilt files are downloaded, not rechecked.`
+- `theoremsTitleShort`: `The eight theorems`
+- `showStatement`: `The statement, verbatim`
+- `showPrintAxioms`: `The output of #print axioms`
 - `printTitle`: `Three states: what the first, second and third theorems rest on, drawn heavy.`
 
 ## Axioms
@@ -63,14 +68,10 @@ How to read: square, ink and green in register, a theorem proved in Lean from th
 - `lemmas`: `lemmas (rows of the lemma table)`
 - `accepted`: `proved on paper and reviewed`
 - `lean`: `named in the Lean development`
-- `dropped`: `unreviewed, dropped or superseded`
-- `searches`: `searches, no theorem claimed`
 - `theorems`: `theorems proved in Lean`
-- `axioms`: `axioms`
 
 ## Readouts
 
-- `none`: `Nothing is pressed. The marks with green are named in the Lean development; the ink rings alone are proved on paper only.`
 - `stAccepted`: `proved on paper and reviewed`
 - `stDraft`: `written, not reviewed`
 - `stOffPath`: `dropped from the final route`

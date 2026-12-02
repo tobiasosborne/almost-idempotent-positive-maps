@@ -2,7 +2,7 @@
  * Writes src/lib/slug.json: the facts the slug line prints, read from the repository, never typed.
  * - branch and commit: the checked-out HEAD (`git`);
  * - axioms: the `#print axioms` line for AlmostIdempotent.n1 in lean/STATUS.md;
- * - checked: the date of the last end-to-end check recorded there ("CHECK PASSED (YYYY-MM-DD, …)").
+ * - checked, checkedAt: the date and commit of the last end-to-end check recorded there ("CHECK PASSED (YYYY-MM-DD, <commit>)").
  * Run from site/web: `node scripts/slug.ts` (npm run build does it first).
  */
 import { execSync } from 'node:child_process';
@@ -24,4 +24,4 @@ const slug = {
 	source: 'lean/STATUS.md'
 };
 writeFileSync(new URL('../src/lib/slug.json', import.meta.url), JSON.stringify(slug, null, '\t') + '\n');
-console.log(`slug: ${slug.branch} ${slug.commit} · ${slug.axioms.join(', ')} · checked ${slug.checked}`);
+console.log(`slug: built from ${slug.commit} · Lean check recorded ${slug.checked}, ${slug.checkedAt} · ${slug.axioms.join(', ')}`);
