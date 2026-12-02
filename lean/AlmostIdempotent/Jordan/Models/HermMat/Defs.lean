@@ -120,7 +120,7 @@ theorem norm_def (x : HermMat 𝕜 n) : ‖x‖ = jordanNorm x := rfl
 /-- The four standard hermitian models: `𝕜 = ℝ, ℂ, ℍ[ℝ]` with any `n`, and `𝕜 = 𝕆` with
 `n = 3`. A closed inductive proposition, indexing the scalar type together with all its
 operations, so that proofs can eliminate it by cases (a `Prop` class with a trivial field would
-also admit degenerate coefficient structures, e.g. dual numbers, where `jordanNorm` is not a
+also allow degenerate coefficient structures, e.g. dual numbers, where `jordanNorm` is not a
 norm). -/
 class inductive StandardCase : (𝕜 : Type) → [NonAssocRing 𝕜] → [StarRing 𝕜] → [Module ℝ 𝕜] →
     [StarModule ℝ 𝕜] → ℕ → Prop where
