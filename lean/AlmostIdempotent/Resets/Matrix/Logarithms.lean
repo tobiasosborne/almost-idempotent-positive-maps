@@ -48,7 +48,8 @@ private theorem exp_phase (θ : ℝ) :
 
 /-- Every quaternionic unitary in rank at least two has a commutator logarithm of cost
 at most two pi, before conversion to Jordan multipliers. -/
-theorem quaternionBoundedMatrixLogs (hn : 2 ≤ n) : BoundedMatrixLogs (matrixActions ℍ[ℝ] n) := by
+theorem quaternionBoundedMatrixLogs (hn : 2 ≤ n) :
+    BoundedMatrixLogs (matrixActionGroup ℍ[ℝ] n).carrier := by
   let +nondep : NormedAlgebra ℚ ℍ[ℝ] := .restrictScalars ℚ ℝ _
   intro g hg
   obtain ⟨U, hU, hU', hg⟩ := hg
