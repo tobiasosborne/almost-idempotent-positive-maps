@@ -26,53 +26,51 @@ open scoped Matrix
 
 variable {n : ℕ}
 
-/-- A real coordinate column. -/
-private abbrev Col (n : ℕ) := Fin n → ℝ
-/-- A square real matrix in the coordinate basis. -/
-private abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 
 /-- The diagonal embedding in the symmetric matrices. -/
-noncomputable def diagMap : Col n →ₗ[ℝ] HermMat ℝ n where
+noncomputable def diagMap : (Fin n → ℝ) →ₗ[ℝ] HermMat ℝ n where
   toFun z := ⟨diagonal z, isHermitian_diagonal_iff.mpr fun _ ↦ IsSelfAdjoint.all _⟩
-  map_add' _ _ := HermMat.ext (diagonal_add ..)
+  map_add' _ _ := HermMat.ext (diagonal_add _ _).symm
   map_smul' _ _ := HermMat.ext (diagonal_smul ..)
 
 /-- The coordinate projection of a subset. -/
-noncomputable def proj (q : Finset (Fin n)) : HermMat ℝ n := diagMap (fun i ↦ if i ∈ q then 1 else 0)
+noncomputable def proj (q : Finset (Fin n)) : HermMat ℝ n :=
+  diagMap (fun i ↦ if i ∈ q then 1 else 0)
 
 /-- Symmetrize a real matrix by adding its transpose. -/
-private def symmMap : Mat n →ₗ[ℝ] HermMat ℝ n where
+def symmMap : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] HermMat ℝ n where
   toFun M := ⟨M + Mᵀ, isHermitian_iff_isSymm.mpr (by simp [Matrix.IsSymm, add_comm])⟩
   map_add' _ _ := HermMat.ext (by simp [add_add_add_comm])
   map_smul' _ _ := HermMat.ext (by simp [smul_add])
 
 /-- The symmetric mask with the selected diagonal retained. -/
-noncomputable def mask (B : Mat n) (q : Finset (Fin n)) : HermMat ℝ n :=
+noncomputable def mask (B : Matrix (Fin n) (Fin n) ℝ) (q : Finset (Fin n)) : HermMat ℝ n :=
   symmMap ((proj qᶜ).val * B * (proj q).val) +
     diagMap (fun j ↦ if j ∈ q then B j j else 0)
 
 /-- Moving a real symmetric factor across a matrix coefficient. -/
-theorem real_dot_mulVec (a : HermMat ℝ n) (u v : Col n) :
+theorem real_dot_mulVec (a : HermMat ℝ n) (u v : (Fin n → ℝ)) :
     u ⬝ᵥ (a.val *ᵥ v) = (a.val *ᵥ u) ⬝ᵥ v := by
   rw [dotProduct_mulVec]
   congr 1
   simpa only [a.isHermitian.isSymm.eq] using vecMul_transpose a.val u
 
 /-- The matrix acts on the Euclidean column space with norm at most its Jordan norm. -/
-theorem norm_mulVec_le (a : HermMat ℝ n) (u : Col n) :
+theorem norm_mulVec_le (a : HermMat ℝ n) (u : Fin n → ℝ) :
     ‖WithLp.toLp 2 (a.val *ᵥ u)‖ ≤ ‖a‖ * ‖WithLp.toLp 2 u‖ := by
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
   have he := (norm_le_iff_realEval (a * a) (norm_nonneg _)).mp le_rfl u
   rw [IsJBNorm.norm_sq] at he
   rw [mul_pow, ← realEval_one]
-  change _ ⬝ᵥ ((1 : Mat n) *ᵥ _) ≤ _
-  rw [one_mulVec, ← real_dot_mulVec, mulVec_mulVec]
-  change _ ≤ _
-  exact (le_abs_self _).trans (by simpa only [realEval, square_val, LinearMap.coe_mk,
-    AddHom.coe_mk] using he)
+  have h2 : realEval (a.val *ᵥ u) 1 = realEval u (a * a) := by
+    simp only [realEval, LinearMap.coe_mk, AddHom.coe_mk, square_val, one_val, one_mulVec]
+    rw [← mulVec_mulVec, real_dot_mulVec a u]
+  rw [h2]
+  exact (le_abs_self _).trans he
 
 /-- The norm bound survives a permutation of the columns. -/
-private theorem norm_permuted_mulVec (a : HermMat ℝ n) (π : Equiv.Perm (Fin n)) (u : Col n) :
+private theorem norm_permuted_mulVec (a : HermMat ℝ n) (π : Equiv.Perm (Fin n))
+    (u : Fin n → ℝ) :
     ‖WithLp.toLp 2 (a.val.submatrix id π *ᵥ u)‖ ≤ ‖a‖ * ‖WithLp.toLp 2 u‖ := by
   rw [submatrix_mulVec_equiv]
   apply (norm_mulVec_le a (u ∘ π.symm)).trans_eq
@@ -82,21 +80,21 @@ private theorem norm_permuted_mulVec (a : HermMat ℝ n) (π : Equiv.Perm (Fin n
     π.symm.sum_comp (fun j ↦ (u j) ^ 2)
 
 /-- The complementary coordinate projections split the squared length. -/
-private theorem norm_proj_split (q : Finset (Fin n)) (u : Col n) :
+private theorem norm_proj_split (q : Finset (Fin n)) (u : Fin n → ℝ) :
     ‖WithLp.toLp 2 ((proj q).val *ᵥ u)‖ ^ 2 +
       ‖WithLp.toLp 2 ((proj qᶜ).val *ᵥ u)‖ ^ 2 = ‖WithLp.toLp 2 u‖ ^ 2 := by
-  simp only [EuclideanSpace.real_norm_sq_eq, PiLp.toLp_apply, ← Finset.sum_add_distrib]
+  simp only [EuclideanSpace.real_norm_sq_eq, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl fun j _ ↦ ?_
   by_cases hj : j ∈ q <;> simp [proj, diagMap, mulVec_diagonal, hj]
 
 /-- Cauchy–Schwarz for the ordinary real dot product of two columns. -/
-theorem abs_dot_le (u v : Col n) :
+theorem abs_dot_le (u v : (Fin n → ℝ)) :
     |u ⬝ᵥ v| ≤ ‖WithLp.toLp 2 u‖ * ‖WithLp.toLp 2 v‖ := by
   simpa [EuclideanSpace.inner_toLp_toLp, dotProduct_comm v u] using
     abs_real_inner_le_norm (WithLp.toLp 2 u) (WithLp.toLp 2 v)
 
 /-- A diagonal matrix has norm at most the maximum absolute diagonal entry. -/
-theorem norm_diag_le (d : Col n) {t : ℝ} (ht : 0 ≤ t) (hd : ∀ i, |d i| ≤ t) :
+theorem norm_diag_le (d : Fin n → ℝ) {t : ℝ} (ht : 0 ≤ t) (hd : ∀ i, |d i| ≤ t) :
     ‖diagMap d‖ ≤ t := by
   apply (norm_le_iff_realEval _ ht).2
   intro u
@@ -104,7 +102,7 @@ theorem norm_diag_le (d : Col n) {t : ℝ} (ht : 0 ≤ t) (hd : ∀ i, |d i| ≤
   rw [EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 u), Finset.mul_sum]
   apply (Finset.abs_sum_le_sum_abs ..).trans
   apply Finset.sum_le_sum fun j _ ↦ ?_
-  simp only [mulVec_diagonal, abs_mul, PiLp.toLp_apply, ← sq_abs (u j)]
+  simp only [mulVec_diagonal, abs_mul, ← sq_abs (u j)]
   calc
     _ ≤ |u j| * (t * |u j|) := by gcongr; exact hd j
     _ = _ := by ring
@@ -126,15 +124,20 @@ private theorem offdiag_bound (a : HermMat ℝ n) (π : Equiv.Perm (Fin n)) (q :
     simp only [Z, ← mulVec_mulVec, real_dot_mulVec (proj qᶜ)]
     rfl
   change |u ⬝ᵥ ((Z + Zᵀ) *ᵥ u)| ≤ _
-  rw [add_mulVec, dotProduct_add, dotProduct_transpose_mulVec, hz, ← two_mul, abs_mul, abs_ofNat]
+  rw [add_mulVec, dotProduct_add, dotProduct_transpose_mulVec, hz, ← two_mul, abs_mul, abs_two]
   calc
     _ ≤ 2 * (‖WithLp.toLp 2 w‖ * (‖a‖ * ‖WithLp.toLp 2 v‖)) := by
       gcongr
       exact (abs_dot_le ..).trans (mul_le_mul_of_nonneg_left (norm_permuted_mulVec ..)
         (norm_nonneg _))
     _ ≤ ‖a‖ * (‖WithLp.toLp 2 v‖ ^ 2 + ‖WithLp.toLp 2 w‖ ^ 2) := by
-      nlinarith [mul_nonneg (norm_nonneg a) (sq_nonneg (‖WithLp.toLp 2 v‖ - ‖WithLp.toLp 2 w‖))]
-    _ = _ := by rw [norm_proj_split q u]
+      have hsq := mul_nonneg (norm_nonneg a) (sq_nonneg (‖WithLp.toLp 2 v‖ - ‖WithLp.toLp 2 w‖))
+      have key : ‖a‖ * (‖WithLp.toLp 2 v‖ ^ 2 + ‖WithLp.toLp 2 w‖ ^ 2) -
+          2 * (‖WithLp.toLp 2 w‖ * (‖a‖ * ‖WithLp.toLp 2 v‖)) =
+          ‖a‖ * (‖WithLp.toLp 2 v‖ - ‖WithLp.toLp 2 w‖) ^ 2 := by ring
+      rw [← sub_nonneg, key]
+      exact hsq
+    _ = _ := congrArg (‖a‖ * ·) (norm_proj_split q u)
 
 /-- The retained-diagonal mask costs a factor of two. -/
 theorem norm_mask_le (a : HermMat ℝ n) (π : Equiv.Perm (Fin n)) (q : Finset (Fin n)) :
@@ -146,53 +149,57 @@ theorem norm_mask_le (a : HermMat ℝ n) (π : Equiv.Perm (Fin n)) (q : Finset (
   split
   · have hh := norm_mulVec_le a (Pi.single (π j) 1)
     rw [PiLp.toLp_single, PiLp.norm_single, norm_one, mul_one] at hh
-    simpa [mulVec_single_one] using (PiLp.norm_apply_le _ j).trans hh
+    exact le_of_eq_of_le (by simp) ((PiLp.norm_apply_le _ j).trans hh)
   · simp
 
 /-- Coordinatewise multiplication by a fixed vector on the diagonal. -/
-private theorem polynomial_selected (d : Col n) :
-    CubePolynomial 1 (fun q : Finset (Fin n) ↦ fun j ↦ if j ∈ q then d j else 0) := by
+private theorem polynomial_selected (c : Fin n → ℝ) :
+    CubePolynomial 1 (fun q : Finset (Fin n) ↦ fun j ↦ if j ∈ q then c j else 0) := by
   have H := CubePolynomial.sum (Finset.univ : Finset (Fin n)) (d := 1)
-    (fun j _ ↦ CubePolynomial.term {j} (Pi.single j (d j)) (by simp))
+    (fun j _ ↦ (CubePolynomial.term (d := 1) {j} (c j) (by simp)).map
+      (LinearMap.single ℝ (fun _ : Fin n ↦ ℝ) j))
   convert H using 1
   funext q j
-  simp [Finset.sum_apply, apply_ite, Pi.single_apply, ite_and]
+  simp [Finset.sum_apply, Pi.single_apply]
 
 /-- A coordinate projection is a degree-one cube polynomial. -/
-theorem polynomial_proj : CubePolynomial 1 (proj (n := n)) :=
-  (polynomial_selected (fun _ ↦ 1)).map diagMap
+theorem polynomial_proj : CubePolynomial 1 (proj (n := n)) := by
+  have H := (polynomial_selected (fun _ : Fin n ↦ (1 : ℝ))).map diagMap
+  exact H
 
 /-- Forgetting the symmetry of a real matrix is linear. -/
-def valMap : HermMat ℝ n →ₗ[ℝ] Mat n where
+def valMap : HermMat ℝ n →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ where
   toFun := HermMat.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 /-- The mask is a cube polynomial of degree at most two. -/
-theorem polynomial_mask (B : Mat n) : CubePolynomial 2 (mask B) := by
+theorem polynomial_mask (B : Matrix (Fin n) (Fin n) ℝ) : CubePolynomial 2 (mask B) := by
   have hQ := polynomial_proj.map (valMap (n := n))
   have hP : CubePolynomial 1 (fun q : Finset (Fin n) ↦ (proj qᶜ).val) := by
-    convert (CubePolynomial.const (1 : Mat n) 1).add (hQ.map (-LinearMap.id)) using 1
+    convert (CubePolynomial.const (1 : Matrix (Fin n) (Fin n) ℝ) 1).add
+      (hQ.map (-LinearMap.id)) using 1
     funext q
     ext k l
-    by_cases h : k = l <;> by_cases hj : k ∈ q <;>
-      simp [h, hj, proj, diagMap, diagonal, Matrix.one_apply, valMap]
-  exact ((hP.map ((LinearMap.mul ℝ (Mat n)).flip B)).bilin hQ (LinearMap.mul ℝ (Mat n))
-    |>.map symmMap).add (((polynomial_selected fun j ↦ B j j).map diagMap).mono (by decide))
+    by_cases h : k = l <;> by_cases hj : l ∈ q <;>
+      simp [h, hj, proj, diagMap, diagonal, valMap]
+  let M := LinearMap.mul ℝ (Matrix (Fin n) (Fin n) ℝ)
+  exact ((hP.map (M.flip B)).bilin hQ M |>.map symmMap).add
+    (((polynomial_selected fun j ↦ B j j).map diagMap).mono (by decide))
 
 /-- The empty mask vanishes. -/
-theorem mask_empty (B : Mat n) : mask B ∅ = 0 := by
+theorem mask_empty (B : Matrix (Fin n) (Fin n) ℝ) : mask B ∅ = 0 := by
   apply HermMat.ext
   simp [mask, proj, symmMap, diagMap]
 
 /-- The singleton mask is exactly the symmetric lift of the selected column. -/
-theorem mask_singleton (B : Mat n) (j : Fin n) :
+theorem mask_singleton (B : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) :
     mask B {j} = lift j (fun k ↦ B k j) := by
   apply HermMat.ext
   ext k l
   by_cases hk : k = j <;> by_cases hl : l = j <;> by_cases hkl : k = l <;>
     subst_vars <;>
     simp_all [mask, proj, diagMap, symmMap, lift, Matrix.mul_diagonal, Matrix.diagonal_mul,
-      Matrix.diagonal_apply, Pi.single_apply, vecMulVec]
+      Pi.single_apply, vecMulVec]
 
 end AlmostIdempotent.Factorization.RealRepair

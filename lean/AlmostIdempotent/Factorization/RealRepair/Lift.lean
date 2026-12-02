@@ -29,7 +29,8 @@ variable {n : ℕ} {s : ModelSpec}
 
 /-- Real block inclusion as a linear map. -/
 noncomputable def insert (i : Fin s.real.length) : HermMat ℝ (s.real.get i) →ₗ[ℝ] JBModel s :=
-  LinearMap.prod 0 ((LinearMap.single ℝ (fun j : Fin s.real.length ↦ HermMat ℝ (s.real.get j)) i).prod 0)
+  LinearMap.prod 0
+    ((LinearMap.single ℝ (fun j : Fin s.real.length ↦ HermMat ℝ (s.real.get j)) i).prod 0)
 
 /-- Projection to a real block as a linear map. -/
 def get (i : Fin s.real.length) : JBModel s →ₗ[ℝ] HermMat ℝ (s.real.get i) where
@@ -46,7 +47,9 @@ theorem norm_insert (i : Fin s.real.length) (a : HermMat ℝ (s.real.get i)) :
     ‖insert i a‖ = ‖a‖ := by
   classical
   change ‖((0, Pi.single i a, 0, 0, 0) : JBModel s)‖ = _
-  simp [Prod.norm_def]
+  simp only [Prod.norm_def, Pi.norm_single, norm_zero]
+  simp only [max_eq_left (norm_nonneg _), max_eq_right (norm_nonneg _), max_self]
+  rfl
 
 /-- The Jordan quadratic representation on real matrices is the associative sandwich. -/
 theorem quadratic_val (a b : HermMat ℝ n) :
@@ -58,18 +61,19 @@ theorem quadratic_val (a b : HermMat ℝ n) :
 /-- Evaluating the supported quadratic representation at the anchor reads the input at `u`. -/
 theorem eval_anchor_quadratic (i : Fin s.real.length) (j : Fin (s.real.get i))
     (u : Fin (s.real.get i) → ℝ) (y : JBModel s) :
-    realEval (Pi.single j 1) (get i (quadratic (insert i (lift j u)) y)) =
+    realEval (Pi.single j (1 : ℝ)) (get i (quadratic (insert i (lift j u)) y)) =
       realEval u (get i y) := by
   classical
   have h : get i (quadratic (insert i (lift j u)) y) = quadratic (lift j u) (get i y) := by
-    change quadratic (Function.update 0 i (lift j u) i) (get i y) = _
-    rw [Function.update_self]
+    change quadratic (Pi.single (M := fun k ↦ HermMat ℝ (s.real.get k)) i (lift j u) i)
+      (get i y) = _
+    rw [Pi.single_eq_same]
   rw [h]
-  change _ ⬝ᵥ ((quadratic _ _).val *ᵥ _) = _
+  change _ ⬝ᵥ ((quadratic (lift j u) (get i y)).val *ᵥ _) = _
   rw [quadratic_val, ← mulVec_mulVec, lift_mulVec, ← mulVec_mulVec, dotProduct_mulVec,
-    show (Pi.single j (1 : ℝ)) ᵥ* (lift j u).val = (lift j u).val *ᵥ Pi.single j 1 by
+    show (Pi.single j (1 : ℝ)) ᵥ* (lift j u).val = (lift j u).val *ᵥ Pi.single j (1 : ℝ) by
       simpa only [(lift j u).isHermitian.isSymm.eq] using
-        vecMul_transpose (lift j u).val (Pi.single j 1), lift_mulVec]
+        vecMul_transpose (lift j u).val (Pi.single j (1 : ℝ)), lift_mulVec]
   rfl
 
 end AlmostIdempotent.Factorization.RealRepair

@@ -30,10 +30,10 @@ noncomputable def sandwichBilin (h : Data Φ η) (L : (Fin n → ℝ) →ₗ[ℝ
     (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] SA E :=
   let f := (onSA h.positive).comp (realPart : Op E →ₗ[ℝ] SA E)
   LinearMap.mk₂ ℝ (fun u w ↦ f ((L u : Op E) * (X : Op E) * (L w : Op E)))
-    (fun a b c ↦ by simp [add_mul])
-    (fun t a b ↦ by simp [smul_mul_assoc])
-    (fun a b c ↦ by simp [mul_add])
-    (fun t a b ↦ by simp [mul_smul_comm])
+    (fun a b c ↦ by simp only [map_add, AddMemClass.coe_add, add_mul])
+    (fun t a b ↦ by simp only [map_smul, selfAdjoint.val_smul, smul_mul_assoc])
+    (fun a b c ↦ by simp only [map_add, AddMemClass.coe_add, mul_add])
+    (fun t a b ↦ by simp only [map_smul, selfAdjoint.val_smul, mul_smul_comm])
 
 /-- On equal columns polarization evaluates the original compression. -/
 theorem sandwichBilin_self (h : Data Φ η) (L : (Fin n → ℝ) →ₗ[ℝ] SA E)
