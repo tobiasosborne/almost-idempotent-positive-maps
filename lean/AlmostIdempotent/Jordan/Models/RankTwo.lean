@@ -75,7 +75,7 @@ private theorem twoPointCoordinates {p q : A} (hp : IsMinimalIdempotent p)
       congr 1
       ring
 
-omit [IsFormallyReal A] in
+omit [IsFormallyReal A] [FiniteDimensional ℝ A] in
 /-- Polarize scalar vector squares and identify their form with Euclidean inner product. -/
 private theorem spinOfCoordinates {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
     (f : (ℝ × V) ≃ₗ[ℝ] A) (hu : f (1, 0) = 1)
@@ -115,8 +115,8 @@ private theorem spinOfCoordinates {V : Type*} [AddCommGroup V] [Module ℝ V] [F
     simp
   refine ⟨j, by simp [hj], fun x y ↦ ?_⟩
   simp only [hj, SpinFactor.mul_scalar, SpinFactor.mul_vec, map_add, map_smul, add_mul, mul_add,
-    smul_mul_assoc, mul_smul_comm, unit.left_id, unit.right_id, prod, hU, smul_smul, add_smul]
-  abel
+    smul_mul_assoc, mul_smul_comm, unit.left_id, unit.right_id, prod, hU, add_smul]
+  module
 
 /-- A unital finite-dimensional formally real Jordan algebra with two primitive complementary
 idempotents is a spin factor. This includes the split two-dimensional algebra. -/

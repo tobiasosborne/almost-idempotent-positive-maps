@@ -40,8 +40,10 @@ theorem glennie_special {A : Type*} [Ring A] [Algebra ℝ A] (x y z : A) :
   have h := JordanPolynomial.eval_glennie_symmMul ![x, y, z]
   simp only [JordanPolynomial.glennie, JordanPolynomial.glennieH,
     JordanPolynomial.eval_add, JordanPolynomial.eval_smul, JordanPolynomial.eval_triple,
-    JordanPolynomial.eval_quadratic, JordanPolynomial.eval_mul, JordanPolynomial.eval_var,
-    neg_one_smul, ← sub_eq_add_neg, JordanPolynomial.symmMul_apply, two_smul] at h
+    JordanPolynomial.eval_quadratic, JordanPolynomial.eval_mul, JordanPolynomial.eval_var] at h
+  simp only [neg_one_smul, ← sub_eq_add_neg, JordanPolynomial.symmMul_apply, two_smul,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons] at h
   simpa only [glennie, two_smul] using h
 
 end AlmostIdempotent.Inputs
