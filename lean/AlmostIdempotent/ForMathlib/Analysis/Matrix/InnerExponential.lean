@@ -85,7 +85,9 @@ private theorem exp_leftMul (M X : Matrix (Fin n) (Fin n) K) :
   change HasSum (fun k : ℕ ↦ (((k.factorial : ℝ)⁻¹) • M ^ k) * X) (exp M * X) at hh
   apply (ContinuousLinearMap.hasSum_exp_apply (leftMul M) X).unique
   change HasSum (fun k : ℕ ↦ ((k.factorial : ℝ)⁻¹) • (of ((leftMul M ^ k) X))) (exp M * X)
-  simpa only [hp, smul_mul_assoc] using hh
+  simp only [hp]
+  simp only [smul_mul_assoc] at hh
+  exact hh
 
 /-- Exponentiating right multiplication gives right multiplication by the exponential. -/
 private theorem exp_rightMul (M X : Matrix (Fin n) (Fin n) K) :
@@ -107,7 +109,9 @@ private theorem exp_rightMul (M X : Matrix (Fin n) (Fin n) K) :
   change HasSum (fun k : ℕ ↦ X * (((k.factorial : ℝ)⁻¹) • M ^ k)) (X * exp M) at hh
   apply (ContinuousLinearMap.hasSum_exp_apply (rightMul M) X).unique
   change HasSum (fun k : ℕ ↦ ((k.factorial : ℝ)⁻¹) • (of ((rightMul M ^ k) X))) (X * exp M)
-  simpa only [hp, mul_smul_comm] using hh
+  simp only [hp]
+  simp only [mul_smul_comm] at hh
+  exact hh
 
 /-- The exponential of an inner derivation acts by conjugation, also for quaternionic
 coefficients. The real-linear realization needs no choice of matrix operator norm. -/
