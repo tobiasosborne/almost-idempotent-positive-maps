@@ -42,6 +42,8 @@
 		document.documentElement.dataset.cover = cover;
 		await tick();
 		await document.fonts.ready;
+		// the title's second impression, drawn from the first once the fonts are in
+		await (window as unknown as { __peTitle?: Promise<void> }).__peTitle?.catch(() => {});
 		// wait for the halftone still of the ball (or its failure, which leaves the vector view)
 		const t0 = performance.now();
 		while (!(ballDone && coverDone) && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 50));
@@ -72,6 +74,6 @@
 		</div>
 		{#if n === 6 && EDITION.statements === 'after6'}<Statements />{/if}
 	{/each}
-	<Appendix />
+	<Appendix {cover} />
 	{#key cover}<Cover study={backOf(cover)} back />{/key}
 </div>

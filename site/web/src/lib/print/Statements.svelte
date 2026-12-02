@@ -36,15 +36,28 @@
 
 	// ── presentation ──
 	const FRAC = /(?<![\d−/·])(\d+|n)\/(\d+|n)(?![\d/])(?![^<]*<\/sup>)/g;
-	const DIGSUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-	const stack = (a: string, b: string) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 	/** running text (Commissioner): its own diagonal fractions and superscript figures, so it copies out as written */
 	const prose = (h: string) => h
 		.replace(FRAC, (m: string, a: string, b: string) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? `<span class="ff">${a}/${b}</span>` : m))
 		.replace(/<span class="frac"><span>1<\/span><span>2<\/span><\/span>/g, '½')
-		.replace(/<sup>(\d+)<\/sup>/g, (_, d: string) => [...d].map((c) => DIGSUP[+c]).join(''));
-	/** displayed mathematics (one maths face): stacked fractions, raised exponents */
-	const disp = (h: string) => h.replace(FRAC, (_m: string, a: string, b: string) => stack(a, b));
+		.replace(/<sup(?: class="pw")?>([^<]*)<\/sup>/g, (m: string, x: string) => supChars(x) ?? m)
+		.replace(/<sub>([^<]*)<\/sub>/g, (m: string, x: string) => subChars(x) ?? m);
+	// The text copied out of the PDF must say what the page says (critique 2, B11). So the displays
+	// print real characters where an embedded face has the glyph: exponents and indices as Unicode
+	// superscripts and subscripts (Commissioner has ⁰–⁹, Noto Sans Mono the rest, by print.css), ½ as
+	// one character, and numeric fractions as diagonal fractions on one baseline (the faces' "frac"
+	// feature), not stacked: a stacked fraction is read out line by line, numerator first.
+	const SUPC: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '−': '⁻', '+': '⁺', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ', T: 'ᵀ', k: 'ᵏ' };
+	const SUBC: Record<string, string> = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', a: 'ₐ', e: 'ₑ', o: 'ₒ', x: 'ₓ', h: 'ₕ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', p: 'ₚ', s: 'ₛ', t: 'ₜ' };
+	/** an exponent as superscript characters; a "/" in it is a small raised fraction slash (⁻¹⁄²) */
+	const supChars = (x: string) => ([...x].every((c) => c in SUPC || c === '/') ? [...x].map((c) => (c === '/' ? '<span class="sl">⁄</span>' : SUPC[c])).join('') : null);
+	const subChars = (x: string) => ([...x].every((c) => c in SUBC) ? [...x].map((c) => SUBC[c]).join('') : null);
+	const chars = (h: string) => h
+		.replace(/<span class="frac"><span>1<\/span><span>2<\/span><\/span>/g, '½')
+		.replace(/<sup(?: class="pw")?>([^<]*)<\/sup>/g, (m: string, x: string) => (supChars(x) ? `<span class="u">${supChars(x)}</span>` : m))
+		.replace(/<sub>([^<]*)<\/sub>/g, (m: string, x: string) => subChars(x) ?? m);
+	/** displayed mathematics (one maths face): real superscripts, ½, diagonal fractions */
+	const disp = (h: string) => chars(h).replace(FRAC, (m: string, a: string, b: string) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? `<span class="ff">${a}/${b}</span>` : m));
 	const mark = (h: string, hyp: string[]) => {
 		for (const s of hyp) {
 			const m = mathInline(s);
@@ -151,7 +164,7 @@
 			no: '5b', id: 'side_simplex', name: l8('sideSimplex'), sub: '',
 			parts: [
 				{ kind: 'text', html: [prose(`For every <span class="hyp">n ≥ 256</span> there is a unital completely positive map (a quantum channel) Ψ on B(H), dim H = n − 1, such that`)] },
-				{ kind: 'display', html: [m('sup<k> ‖id<k> ⊗ (Ψ² − Ψ)‖ ≤ 2/n').replace(/&lt;k&gt;/g, '<sub>k</sub>') + ' and', m('‖Ψ − E‖ₛₐ ≥ 1/64')] },
+				{ kind: 'display', html: [m('sup<k> ‖id<k> ⊗ (Ψ² − Ψ)‖ ≤ 2/n').replace(/&lt;k&gt;/g, 'ₖ') + ' and', m('‖Ψ − E‖ₛₐ ≥ 1/64')] },
 				{ kind: 'text', html: [prose(every + ' The supremum is over all k, id<sub>k</sub> acting on k × k matrices.')] }
 			],
 			rail: {

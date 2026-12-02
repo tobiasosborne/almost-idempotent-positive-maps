@@ -1,9 +1,5 @@
 # Colophon
 
-## Author
-
-{author}
-
 ## Sources
 
 - A. Kitaev, *Almost-idempotent quantum channels and approximate C\*-algebras*, arXiv:2405.02434 (version 2). The completely positive case: Theorem 12.1 (the approximate C\*-algebra), Theorem 2.3 (closeness to a genuine C\*-algebra), Theorem 12.3 (the factorisation); Proposition 3.1 (the exact idempotent near an almost-idempotent element); the question about a nearby idempotent channel, section 1.2.

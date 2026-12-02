@@ -194,7 +194,10 @@ async function make(study, out, proof) {
 	{
 		const bin = fs.readFileSync(out).toString('latin1');
 		const images = (bin.match(/\/Subtype\s*\/Image/g) ?? []).length;
-		if (images > 2) warn(`${images} raster image objects in the PDF (expected only the halftone still of the ball and its mask): something was flattened`);
+		// the ball's halftone still and its mask; on the covers that print the title twice, the title's
+		// second impression, an image of the first (Cover.svelte), so that the title is read out once
+		const allowed = 2 + (study === 'ball' || study === 'twice' ? 1 : 0);
+		if (images > allowed) warn(`${images} raster image objects in the PDF (expected ${allowed}: the halftone still of the ball and its mask${allowed > 2 ? ', the second impression of the title' : ''}): something was flattened`);
 	}
 	const kb = Math.round(fs.statSync(out).size / 1024);
 	if (study === EDITION.cover || !ALL) fs.writeFileSync(path.join(OUTDIR, 'report.json'), JSON.stringify({ cover: study, pages: result.pages, kb, fonts: families, warnings, diagnostics: result.diagnostics, kinds: result.kinds, outline: result.outline }, null, 1));

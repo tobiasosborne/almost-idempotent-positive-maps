@@ -29,8 +29,11 @@
 			const html = el.innerHTML;
 			// split into sentences at ". " / "; " boundaries followed by a capital, keeping markup
 			const parts = html.split(/(?<=[.;])\s+(?=[A-Z])/);
-			const kept = parts.filter((s) => !INTERACTIVE.test(s.replace(/<[^>]+>/g, '').trim()));
-			if (kept.length === parts.length) continue;
+			// a closing clause that sends the reader to a control (": press <em>slanted eigenvectors</em> below.")
+			// is cut at its colon; the sentence before it stands on its own
+			const kept = parts.filter((s) => !INTERACTIVE.test(s.replace(/<[^>]+>/g, '').trim()))
+				.map((s) => s.replace(/:\s+(?:press|drag|tap|click|hover)\b[^.;]*\.(?=(?:\s|<!--[^>]*-->)*$)/i, '.'));
+			if (kept.length === parts.length && kept.every((s, i) => s === parts[i])) continue;
 			if (!kept.length) el.remove();
 			else el.innerHTML = kept.join(' ');
 		}
@@ -69,6 +72,40 @@
 				if (px * k >= floor) continue;
 				const want = Math.min(floor / k, px * 3.2);
 				t.style.fontSize = `${want.toFixed(2)}px`;
+			}
+		}
+	}
+
+	// A label raised to the type floor can grow into the registration cross that ends its row (sheet
+	// 2's defects). It is moved left, clear of the cross, never onto another mark of its figure.
+	function clearCrosses(root) {
+		for (const svg of root.querySelectorAll('.pagedjs_page svg')) {
+			const crosses = [...svg.querySelectorAll('g.regcross')].map((g) => g.getBoundingClientRect());
+			if (!crosses.length) continue;
+			const vb = svg.viewBox.baseVal;
+			const k = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1;
+			const marks = [...svg.querySelectorAll('line, path, circle, rect')].filter((m) => !m.closest('g.regcross, text'));
+			// the shift each clashing label needs; a column of labels (same x) moves together, so it stays flush
+			const need = new Map(), clash = new Set();
+			const texts = [...svg.querySelectorAll('text')];
+			for (const t of texts) {
+				const r = t.getBoundingClientRect();
+				const c = crosses.find((q) => q.top < r.bottom && q.bottom > r.top && q.left < r.right + 2 && q.right > r.left);
+				if (!c) continue;
+				clash.add(t);
+				const x = t.getAttribute('x');
+				need.set(x, Math.max(need.get(x) ?? 0, r.right + 2.5 - c.left));
+			}
+			const blockedBy = (t, d) => {
+				const r = t.getBoundingClientRect(), nl = r.left - d;
+				return marks.some((m) => { const b = m.getBoundingClientRect(); return b.width < 400 && b.top < r.bottom && b.bottom > r.top && b.right > nl - 1.5 && b.left < r.left; });
+			};
+			for (const [x, d] of need) {
+				const col = texts.filter((t) => t.getAttribute('x') === x);
+				const stuck = col.find((t) => clash.has(t) && blockedBy(t, d));
+				if (stuck) { diag.warnings.push(`p. ${svg.closest('.pagedjs_page')?.dataset.pageNumber}: label “${stuck.textContent}” touches a registration cross and has no room to move`); continue; }
+				// the rest of the column follows, where it has room (a label that clears its cross anyway may stay)
+				for (const t of col) if (clash.has(t) || !blockedBy(t, d)) t.setAttribute('transform', `translate(${(-d / k).toFixed(2)} 0)`);
 			}
 		}
 	}
@@ -137,9 +174,70 @@
 		}
 	}
 
+	// The characters that only the mono face has (print.css sends them to Noto Sans Mono) sit in
+	// monospace cells, a fifth of an em of air either side. Each run is drawn in, without changing a
+	// character, so the text reads and copies out as written.
+	const MONO = /[⁻⁺⁼⁽⁾ⁿⁱᵀᵏₐₑₒₓₕₖₗₘₙₚₛₜ]+/g;
+	function tightenMono(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+			MONO.lastIndex = 0;
+			if (MONO.test(t.textContent) && !t.parentElement.closest('pre, code, .pe-nm')) hits.push(t);
+		}
+		for (const t of hits) {
+			const inSvg = !!t.parentElement.closest('svg');
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(MONO)) {
+				frag.append(s.slice(last, m.index));
+				const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
+				el.setAttribute('class', 'pe-nm');
+				if (inSvg) el.setAttribute('dx', '-0.1em');
+				el.textContent = m[0];
+				frag.append(el);
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
+
+	// Unicode superscript figures are drawn at about 60 % of the text; the exponent is the number that
+	// matters (10⁻¹¹⁰⁸), so each run is set larger (print.css .pe-sx), its characters unchanged.
+	const SUPS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁼⁽⁾ⁿⁱᵀᵏ]+/g;
+	function enlargeSups(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+			SUPS.lastIndex = 0;
+			if (SUPS.test(t.textContent) && !t.parentElement.closest('pre, code, .pe-sx')) hits.push(t);
+		}
+		for (const t of hits) {
+			const inSvg = !!t.parentElement.closest('svg');
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(SUPS)) {
+				frag.append(s.slice(last, m.index));
+				const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
+				el.setAttribute('class', 'pe-sx');
+				el.textContent = m[0];
+				frag.append(el);
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
+
 	function prepare(root) {
-		superscripts(root);
-		subscripts(root);
+		enlargeSups(root);
+		tightenMono(root);
+		// superscripts(root) and subscripts(root) are no longer run: print.css gives the characters that
+		// the text faces lack a face of the edition (Noto Sans Mono), so they print, and copy out, as
+		// themselves. They stay here for a face that might need them.
 		stripInteraction(root);
 		// print-only figures declare where they go: data-pe-place="s<n>-<what>"
 		for (const el of root.querySelectorAll('[data-pe-place]')) {
@@ -162,6 +260,13 @@
 			back.className = 'pe-back6';
 			back.innerHTML = `<a href="#results">${plate6.querySelector('#plate-title')?.textContent ?? ''}</a>`;
 			plate6.replaceWith(back);
+		}
+		// sheets 1 and 3: a half page of text, a plate, a half page of text would leave two pages half
+		// empty; the text goes with the opener and the plate (the ball, the four overprints) follows
+		for (const [n, plate] of [[1, '[data-pe-place="s1-ball"]'], [3, '.multiples']]) {
+			const sh = root.querySelector(`.pe-s${n} .sheet`);
+			const prose = sh?.querySelector(':scope > .prose'), fig = sh?.querySelector(`:scope > ${plate}`);
+			if (prose && fig && fig.compareDocumentPosition(prose) & Node.DOCUMENT_POSITION_FOLLOWING) fig.before(prose);
 		}
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
@@ -375,6 +480,7 @@
 			await document.fonts.ready;
 			await Promise.all([...document.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
 			labelFloor(document);
+			clearCrosses(document);
 			audit();
 			return {
 				pages: flow.total,

@@ -17,6 +17,11 @@
 /* ↦ ℂ ⊗ are in the maths fallback face but outside the range tokens.css gives it (Commissioner lacks them) */
 @font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); unicode-range: U+21A6, U+2102, U+2297, U+2022; }
 
+/* Superscript and subscript characters that neither Commissioner nor Cutive Mono has (⁻ ⁺ ᵀ ᵏ ₐ … ₜ,
+   and ⁰ ⁴–⁹ for the number face) come from Noto Sans Mono, already embedded for code, through the text
+   stacks' fallback family. They print as the characters themselves, so they copy out as written. */
+@font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); unicode-range: U+2070-207F, U+2080-209C, U+1D2C-1D6A; }
+
 /* the code face of the page's Lean excerpts (sheet 8): Noto Sans Mono covers every character of them */
 @font-face { font-family: "PE Code"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); }
 
@@ -78,6 +83,8 @@
 .pe pre, .pe code { font-family: "PE Code", "NSMathPre", "Commissioner", monospace; }
 .pe sub.pe-inf { font-size: max(80%, 8.8px); line-height: 0; vertical-align: -.2em; }
 .pe .sheet .foot { break-inside: avoid; }
+/* a foot left with only its slug (the key moved up, the slug is furniture) prints nothing and takes no room */
+.pe .sheet > .foot:not(:has(> :not(.slug))) { display: none; }
 .pe .colourbar { font-size: 9.4px; gap: 2px var(--sp-4); }
 .pe .colourbar .entry { white-space: normal; }
 .pe .colourbar .sw { width: 18px; height: 9px; }
@@ -124,7 +131,8 @@
 .pe .pe-s2 .sheet .distfig { margin-left: 7mm; }
 .pe .pe-s2 .sheet .ballfig { break-before: page; }
 .pe .pe-s2 .sheet .ballfig svg { max-width: 62mm; display: block; margin: 0 auto; }
-.pe .pe-s2 .sheet .gallery { grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+/* the seven maps in two rows, each twice the size of a row of seven: the shapes are what they show */
+.pe .pe-s2 .sheet .gallery { grid-template-columns: repeat(4, 1fr); gap: 5mm 8mm; }
 .pe .pe-s2 .sheet .gallery .nm { font-size: 9.4px; min-height: 3.9em; }
 
 /* 3 · the three named pairs, each a row of the four coefficient columns */
@@ -134,8 +142,16 @@
 /* 4 · the plate of Jordan algebras: a page of its own */
 .pe .pe-s4 .sheet .plate { break-before: page; margin-top: 0; }
 .pe .pe-s4 .sheet .caption, .pe .pe-s4 .sheet > .pe-key { break-before: avoid; break-inside: avoid; }
-.pe .pe-s4 .sheet { --s: .52; }
-.pe .pe-s4 .sheet .plate { --c: 23px !important; }
+/* the plate fills its page: one column, the octonions a row of their own under the three series,
+   their 3×3 in the n = 3 column (the screen's side column does not fit the text block) */
+.pe .pe-s4 .sheet { --s: .62; }
+.pe .pe-s4 .sheet .plate { --c: 26px !important; grid-template-columns: minmax(0, 1fr) !important; }
+.pe .pe-s4 .sheet .plate .apart {
+	display: grid; grid-template-columns: 84px calc(1 * var(--c)) calc(2 * var(--c)) calc(3 * var(--c)); column-gap: 9px; align-items: end;
+	border-left: 0; border-top: var(--hair) solid var(--ink); padding: 2.5mm 0 2mm; margin: 0; justify-content: start;
+}
+.pe .pe-s4 .sheet .plate .apart .rl { grid-column: 1; grid-row: 1; align-self: end; padding-bottom: 1.9em; }
+.pe .pe-s4 .sheet .plate .apart .mem { grid-column: 4; grid-row: 1; }
 .pe .pe-s4 .sheet .plate .row { padding: 2.5mm 0 2mm; }
 .pe .pe-s4 .sheet .plate .row.grid { grid-template-columns: 84px calc(1 * var(--c)) calc(2 * var(--c)) calc(3 * var(--c)) calc(4 * var(--c)) calc(5 * var(--c)); column-gap: 9px; }
 .pe .pe-s4 .sheet .plate .row.flow { grid-template-columns: 84px minmax(0, 1fr); column-gap: 9px; }
@@ -145,13 +161,16 @@
 .pe .pe-s4 .sheet .plate .cap4 .nm { font-size: 9px; }
 
 /* 5 · the named states of the cut */
-.pe .pe-s5 .sheet .multiples .mu + .mu { margin-top: var(--sp-5); }
-.pe .pe-s5 .sheet .multiples .mu:nth-child(2) { break-before: page; }
+/* two matrices to a row, at half the measure: wide enough that the entries, at the type floor, keep to their cells */
+.pe .pe-s5 .sheet .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6mm 8mm !important; }
+.pe .pe-s5 .sheet .multiples .mu { break-inside: avoid; }
+.pe .pe-s5 .sheet .multiples .mu .label { break-after: avoid; }
 
-/* 6 · the ruler of 1,111 decades on a page of its own (the narrow form, 50 decades a row) */
-.pe .pe-s6 .sheet .ruler { break-before: page; break-after: page; }
-.pe .pe-s6 .sheet .rul100 { display: none !important; }
-.pe .pe-s6 .sheet .rul50 { display: block !important; }
+/* 6 · the ruler of 1,111 decades in its wide form (100 decades a row, as on the screen) at the full
+   measure, under the opener: the narrow form on a page of its own used a third of the page's width */
+.pe .pe-s6 .sheet .ruler { break-inside: avoid; }
+.pe .pe-s6 .sheet .rul100 { display: block !important; }
+.pe .pe-s6 .sheet .rul50 { display: none !important; }
 .pe .pe-s6 .sheet .ruler .cap { display: block !important; }
 .pe .pe-s6 .sheet .states { grid-template-columns: repeat(3, 1fr); gap: 5mm; font-size: var(--fs-small); }
 
@@ -194,7 +213,7 @@
 html.pe-paged, html.pe-paged body { overflow: visible !important; }
 
 /* full-page figures: as large as the page allows, never taller than the text block */
-.pe .pe-s6 .sheet .ruler svg { display: block; max-height: 182mm; width: auto; max-width: 100%; margin: 0 auto; }
+.pe .pe-s6 .sheet .ruler svg { display: block; width: 100%; height: auto; }
 .pe .pe-s8 .sheet .fig.map .mapbox svg { display: block; max-height: 150mm; width: auto; max-width: 100%; margin: 0 auto; }
 .pe .pe-s8 .sheet .fig.map .mapbox { width: auto !important; }
 
@@ -215,7 +234,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover-sphere { position: absolute; left: -44mm; top: 52mm; width: 290mm; }
 .pe-cover-sphere .pe-ball { margin: 0; }
 .pe-cover-sphere .pe-ball-art { width: 100%; margin: 0; }
-.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; width: 100%; color: var(--pink); mix-blend-mode: multiply; }
+.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; max-width: none; mix-blend-mode: multiply; }
 .pe-cover-title.twice h1 { font-size: 30px; width: 74mm; }
 .pe-cover-regnote { position: absolute; left: 17mm; top: 7.6mm; margin: 0; font: 400 9.4px/1 var(--f-num); color: var(--muted-text); white-space: nowrap; }
 .pe-ramp-label { font: 400 3.2px var(--f-num); fill: var(--ink); }
@@ -231,8 +250,16 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover-names b { font-weight: 400; background: var(--green); mix-blend-mode: multiply; }
 /* map: the lemma graph, tall form, as large as the sheet allows */
 /* (the section itself is .pe-cover-map: the art has its own name) */
-.pe-cover-mapart { position: absolute; left: 84mm; right: 13mm; top: 17mm; bottom: 17mm; }
-.pe-cover-mapart svg { width: 100%; height: 100%; }
+/* 6 mm in from the right edge of the study, so "side result", which runs past the drawing, keeps its last letters */
+.pe-cover-mapart { position: absolute; left: 78mm; right: 19mm; top: 17mm; bottom: 17mm; }
+.pe-cover-mapart svg { width: 100%; height: 100%; overflow: visible; }
+/* The joins of the proof map are hairlines (0.28 to 0.55 units, 0.07 to 0.15 mm on paper). A PDF
+   viewer or rasteriser draws any stroke thinner than its pixel as one full pixel of solid ink, so on
+   screen they print several times heavier than drawn (the study, a screenshot, anti-aliases them to
+   grey). Printed as a half tint of the ink they read as fine as the study at any zoom. */
+.pe-cover-mapart svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]),
+.pe .pe-s8 .fig.map svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]),
+.pe .pe-s8 .print-states svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]) { stroke-opacity: .5; }
 
 /* ── appendix ──────────────────────────────────────────────────────────────────────────────── */
 .pe-app { break-before: page; }
@@ -275,7 +302,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
    13.9 pt in one maths face (Noto Sans Math), with air; a rail with where the result applies
    (yellow), its constant (the maths face, large) and the Lean theorem (green). */
 @font-face { font-family: "PE Math"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
-.pe-res { page: results; break-before: right; --m: "PE Math", "Commissioner", sans-serif; }
+.pe-res { page: results; break-before: right; hyphens: manual; --m: "PE Math", "Commissioner", "NSMath", sans-serif; } /* no automatic hyphens: a hyphen set at a line end is copied out as part of the word */
 .pe-res-page + .pe-res-page { break-before: page; }
 .pe-res .m, .pe-thm .disp { font-family: var(--m); font-feature-settings: normal; }
 .pe-res-title { font: var(--fw-title) 26px/1.15 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; margin: 26mm 0 6mm; }
@@ -304,8 +331,15 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .62em; font-size: .72em; line-height: 1.08; text-align: center; margin: 0 .12em; }
 .pe-res .frac > span:first-child { border-bottom: .9px solid currentColor; padding: 0 .12em; }
 .pe-res .ff { font-feature-settings: "frac"; }
+.pe-res .u { white-space: nowrap; }
+/* a run of mono-face superscripts or subscripts (paginate.js): drawn in to the width of the text face's */
+.pe .pe-nm { letter-spacing: -.24em; margin-left: -.13em; margin-right: .13em; }
+.pe svg .pe-nm { letter-spacing: -.1em; }
+.pe .pe-sx { font-size: 115%; line-height: 0; }
+.pe svg .pe-sx { font-size: 115%; }
+.pe-res .sl { font-size: .8em; margin: 0 -.06em; } /* on the baseline, so it is read out between ¹ and ² */
 .pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .22em; margin: 0 -.05em; }
-.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
+.pe-thm .rail { hyphens: manual; border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
 .pe-thm .rail .r { margin: 0 0 4.5mm; }
 .pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 1.2mm; }
 .pe-thm .rail .v { display: block; }
@@ -332,3 +366,12 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-back6 a { color: inherit; text-decoration: none; }
 .pe-back6 a::after { content: " (page " target-counter(attr(href), page) ")"; }
 .pe-toc-res .t { font-weight: 600; }
+
+/* sheet 8's three small maps: at a third of the measure the band names, raised to the type floor,
+   overprint one another and run off the panel. The full map just before names the bands; here the
+   numbered squares at the foot carry the reading, and the names and their rules are left out. */
+.pe .pe-s8 .print-states svg text.fig-label:not(.fig-num),
+.pe .pe-s8 .print-states svg text.fig-label:not(.fig-num) + path.outline { display: none; }
+/* its two short paragraphs in the book's two text columns under the maps (the screen's grid puts both
+   in its right-hand column, beside nothing, which on paper is a quarter of the measure) */
+.pe .pe-s8 .sheet .prose { display: block; columns: 2; }
