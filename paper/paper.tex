@@ -622,14 +622,136 @@ Powers--St{\o}rmer inequality, both proved inside the formalisation (Division~\r
 
 % ------------------------------------------------------------------ 10 formalisation
 \division{The formalisation}{What Lean checks, and how its statements differ}\label{div:lean}
-\begin{placeholder}[about three pages]
-The eight theorems of \texttt{Main.lean} and the output of \texttt{\#print axioms}; the modelling
-choices (map norms written pointwise; the model algebras; positivity on $J$ through squares);
-Differences 1--8 of \texttt{lean/STATEMENTS.md} with what each means for the reader; the
-classical inputs proved inside the formalisation (Cohn, Lieb, Powers--St{\o}rmer and others);
-what the formalisation found on the paper side; what is not formalised (the optimality of the
-first rate; entanglement breaking of the second family); how to check it.
-\end{placeholder}
+The results were also formalised in Lean~4, a proof assistant: a program that accepts a proof only
+after checking every inference against the rules of its logic. The formalisation uses Mathlib, the
+shared library of formalised mathematics. This division says which statements the Lean kernel
+has checked, how the formal statements differ from the ones printed in this volume, which
+classical theorems the formalisation had to prove, and how to repeat the check. The formal proofs were written with the lemmas of this volume as their blueprint: a Lean module that ``names a lemma as its blueprint'' follows that lemma's argument, but it may take a different route through a step, and only the eight theorems below are claimed as checked.
+
+\section{The eight checked theorems}
+The file \texttt{lean/AlmostIdempotent/Main.lean} states eight theorems. The Lean command
+\texttt{\#print axioms} reports, for each, the axioms its proof depends on; for all eight the
+answer is the same three standard axioms of Lean's logic, \texttt{propext} (equivalent
+propositions are equal), \texttt{Classical.choice} (the axiom of choice) and \texttt{Quot.sound}
+(the rule for quotients). No file contains an unproved statement (\texttt{sorry}), a new axiom,
+or the command \texttt{native\_decide}. The last full check from an empty build directory ran
+on 2 December 2026 at commit \texttt{52dcdcc}.
+\begin{description}[leftmargin=0pt,itemsep=3pt]
+\item[\leanname{n1}] The first theorem, with the threshold $1/16$ and the constants $4$ and
+  $485$.
+\item[\leanname{n2}] The second theorem, with the threshold $10^{-1105}$ and $C=4096\cdot10^7$.
+\item[\leanname{n3}] The third theorem, with the threshold $10^{-1108}$,
+  $C=3\cdot10^{69}(5+485\cdot4096\cdot10^7)$ and no exceptional summand.
+\item[\leanname{n3\_lower\_bound}, \leanname{n3\_lower\_bound\_abstract}] The lower bound with
+  the constant $1/8$, first for the model algebras below and then for every finite-dimensional
+  unital JB-algebra; the second is the statement printed in the Results division.
+\item[\leanname{side\_spin}, \leanname{side\_simplex}] The two families of the side result,
+  with defect at most $2/n$ and distances $1/3$ and $1/64$.
+\item[\leanname{jbModel\_laws}] Every model algebra used in the statements of \leanname{n2} and
+  \leanname{n3} is a JB-algebra: commutative, with the Jordan identity, complete, and with
+  $\norm{xy}\le\norm x\norm y$, $\norm{x^2}=\norm x^2$ and $\norm{x^2}\le\norm{x^2+y^2}$.
+\end{description}
+
+\section{How the formal statements differ}
+The file \texttt{lean/STATEMENTS.md} compares each formal statement, line by line, with the
+informal one. A reviewer that had not written the formal statements, an AI model, compared them
+with the informal statements and the definitions they rely on, and found no discrepancy. The
+differences are deliberate, and none weakens a theorem of this volume except the last.
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Norms of maps} are written pointwise: $\norm{L(X)}\le c\norm X$ for all $X$, in place
+  of $\norm L\le c$. In finite dimension the two are equivalent.
+\item \emph{The JB-algebra} produced by the second and third theorems is one of explicit
+  \emph{model} algebras: a finite direct sum, with the maximum norm, of spin factors, of hermitian
+  matrices over $\R$, $\C$ and $\Hq$, and of the Albert algebra, with the norm of hermitian
+  matrices defined through the cone of squares. This is stronger than ``a JB-algebra'', and
+  \leanname{jbModel\_laws} checks that each model is one.
+\item \emph{Positivity on $J$} is written through squares: $\Delta(x^2)\ge0$ for every $x$, and
+  every $\Upsilon(X)$ with $X\ge0$ is a square. In a JB-algebra the positive elements are exactly
+  the squares, so this is the usual notion; no order is put on the model algebras.
+\item \emph{The range algebra} of the first theorem is built from the map $X\mapsto
+  P(\frac12(X+X^*))$ with hermitian part taken again, so that the definitions need no proof that
+  $P$ preserves hermiticity; the theorem states that this map equals $P$ on hermitian operators,
+  so the algebra is exactly the one of the Results division. The sharper constants of
+  Lemma~\ref{node:n1-spectral} are replaced by $4\eta$ and $485\eta$.
+\item \emph{Completeness} of the approximate JB-algebras of the second theorem is automatic in
+  finite dimension.
+\item \emph{The third theorem} states the three errors and not the form of the decoder (a positive
+  map after $\Phi$) that Lemma~\ref{node:t3-linear-general} also gives.
+\item \emph{The lower bound} was first stated for the model algebras only; the second theorem
+  \leanname{n3\_lower\_bound\_abstract} states it for every finite-dimensional unital
+  JB-algebra and does not use the classification.
+\item \emph{The simplex family} is not stated to be entanglement breaking. This is the one place
+  where a formal statement is weaker than the corresponding statement here; the side result does
+  not need it.
+\end{enumerate}
+
+\section{Classical theorems proved, not assumed}
+Every published theorem the proofs use was proved inside the formalisation; none is an axiom.
+They are: Cohn's theorem on reversal-symmetric polynomials in three variables
+\cite[Theorem~4.2]{cohn}; the Wigner--Yanase case of Lieb's concavity theorem (E.~H.~Lieb,
+Adv.\ Math.\ 11 (1973), Theorem~1) and the Powers--St{\o}rmer inequality
+$\norm{\sqrt A-\sqrt B}_2^2\le\norm{A-B}_1$ (R.~T.~Powers and E.~St{\o}rmer, Comm.\ Math.\ Phys.\
+16 (1970), Lemma~4.1), whose originals we have not read and whose formal statements were checked
+against their standard form; the facts on JB-algebras of rank two from Hanche-Olsen and
+St{\o}rmer \cite{hos}; the Jordan identity of the Albert algebra; Hurwitz's theorem on normed
+composition algebras, by Cayley--Dickson doubling; Glennie's identity in special Jordan algebras
+and its failure in the Albert algebra \cite[\S B.5]{mccrimmon}; Kadison's inequality for
+positive unital maps between JB-algebras; the real orthogonal normal form; the spectral theorem
+for quaternionic hermitian matrices; the vanishing of tangent fields on spheres that are even;
+and the facts of Effros and St{\o}rmer on positive projections used in the side result
+\cite{es}. The classification of the finite-dimensional JB-algebras is not assumed either: it is
+the case $\varepsilon=0$ of the formal proof of the second theorem.
+
+The formal proof of Lemma~\ref{node:t3-repair-sums}, step $\langle1\rangle5\langle2\rangle2$, uses
+Lieb's theorem and the Powers--St{\o}rmer inequality; the written proof of the same step uses
+neither as a citation (see the introduction to the third theorem). The finite computer
+certificate of Lemma~\ref{node:t2-effective}, 2,545 rows, is replayed row by row by the Lean
+kernel.
+
+\section{What the formalisation found}
+Formalising a step is a strict reading of it, and four things on the written side changed as a
+result. None changed a theorem or a threshold.
+\begin{itemize}
+\item An earlier version of Lemma~\ref{node:t2-effective} used Adams's theorem on vector fields on
+  spheres, a deep result of algebraic topology; a formal library towards it was started and left unfinished. Lemma~\ref{node:t2-approx-hurwitz} replaced it by an elementary argument, which was then formalised.
+\item The interface between the computer certificate of Lemma~\ref{node:t2-effective} and the
+  Lean replay omitted a fact used by the certificate (that certain defining products in the first
+  column are exact); it was added, and every row was then checked.
+\item The Preliminaries stated that a positive unital map has norm one; that needs $H\ne\{0\}$,
+  and the entry now says so.
+\item Several definitions needed small changes at the interface (for instance, an assumption that the conjugate of $1$ is $1$); none changed a result.
+\end{itemize}
+
+\section{What is not formalised}
+Two statements of this volume are proved on paper only: that the first theorem's rate $\eta$
+cannot be improved (Lemma~\ref{node:n1-sharp}), and that the second family of the side result
+is entanglement breaking (Lemma~\ref{node:s-simplex}). Lemmas whose statements are not among the
+eight theorems are formalised only as far as the eight theorems need them, possibly by a
+different argument.
+
+\section{How to check it, and where the sources are}
+The sources of this volume, the formalisation and the lemmas are in the repository
+\texttt{github.com/tobiasosborne/almost-idempotent-positive-maps}. With the Lean installer
+\texttt{elan}, \texttt{git} and \texttt{curl}, the commands
+\begin{quote}\small
+\texttt{git clone https://github.com/tobiasosborne/almost-idempotent-positive-maps.git}\\
+\texttt{cd almost-idempotent-positive-maps}\\
+\texttt{lean/scripts/verify.sh}
+\end{quote}
+download the pinned version of Mathlib with its prebuilt files, build the whole formalisation,
+and print the axioms of each of the eight theorems. The script fails if any file contains
+\texttt{sorry}, a new axiom or \texttt{native\_decide}, or if a theorem depends on any axiom
+beyond the three above. On a laptop with twelve cores this took about fifteen to twenty minutes
+on 2 December 2026. What is trusted is Lean's kernel, the three axioms, and Mathlib, whose
+prebuilt files are downloaded rather than rechecked.
+
+Each lemma of this volume is printed from one file of the directory \texttt{nodes/} of the
+repository; the review verdicts are in \texttt{reviews/}, under the same name (for the two lemmas on explicit thresholds, under \texttt{t2-effective-part1} and \texttt{t2-effective-part2}). The table lists
+the files with the Lean modules that name each lemma as their blueprint (the modules are in
+\texttt{lean/AlmostIdempotent/}).
+
+\medskip
+\sourcetable
 
 % ------------------------------------------------------------------ 11 open problems
 \division{Open problems and what failed}{Routes that were tried and dropped, and what is open}

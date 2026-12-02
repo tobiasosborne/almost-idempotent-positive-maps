@@ -192,7 +192,9 @@
 
 % ---------------------------------------------------------------- route data
 % \routelemma{id}{kind}{Lean modules}{Main.lean theorem}; kind: paper | both
+\newcommand\ps@routelist{}
 \newcommand\routelemma[4]{\expandafter\gdef\csname ps@kind@#1\endcsname{#2}%
+  \g@addto@macro\ps@routelist{\ps@srcrow{#1}}%
   \expandafter\gdef\csname ps@lean@#1\endcsname{#3}%
   \expandafter\gdef\csname ps@main@#1\endcsname{#4}}
 
@@ -208,6 +210,16 @@
 % file paths may break after a slash
 \newcommand\ps@breakslash[1]{\directlua{tex.sprint((string.gsub("\luaescapestring{\detokenize{#1}}",
   "/", "/\string\\allowbreak ")))}}
+
+% ---------------------------------------------------------------- where the sources are
+% one row per lemma of the route: number, source file, Lean modules naming it as blueprint
+\newcommand\ps@srcrow[1]{\par\noindent
+  \hbox to 9mm{\ps@num\ref*{node:#1}\hss}%
+  \hbox to 6mm{\ps@statusmarkshort{#1}\hss}%
+  \hbox to 52mm{\ps@num\detokenize{#1}.tex\hss}%
+  \parbox[t]{\dimexpr\textwidth+\marginparsep+\marginparwidth-67mm\relax}{\raggedright
+    \strut\csname ps@lean@#1\endcsname\strut}\par}
+\newcommand\sourcetable{\begingroup\railsize\setlength\parskip{1.2pt}\ps@routelist\endgroup}
 
 % ---------------------------------------------------------------- the lemma (one node)
 \newif\ifps@innode
