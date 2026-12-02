@@ -74,18 +74,29 @@ def pi {ι : Type} [Fintype ι] [DecidableEq ι] {A : ι → Type*}
   Index := Σ i, (p i).Index
   toLinearMap := {
     toFun := fun x => blockDiagonal' fun i => (p i).toLinearMap (x i)
-    map_add' := fun x y => by simp
+    map_add' := fun x y => by
+      simp only [Pi.add_apply, map_add]
+      exact blockDiagonal'_add (fun i => (p i).toLinearMap (x i)) fun i => (p i).toLinearMap (y i)
     map_smul' := fun t x => by
       simp only [Pi.smul_apply, map_smul, RingHom.id_apply]
-      exact blockDiagonal'_smul _ _ }
+      exact blockDiagonal'_smul (α := ℂ) (R := ℝ) t fun i => (p i).toLinearMap (x i) }
   injective := by
     intro x y h
-    exact funext fun i => (p i).injective (congrFun (blockDiagonal'_injective h) i)
+    have h' : (blockDiagonal' fun i => (p i).toLinearMap (x i)) =
+        blockDiagonal' fun i => (p i).toLinearMap (y i) := h
+    exact funext fun i => (p i).injective (congrFun (blockDiagonal'_injective h') i)
   hermitian := fun x => isHermitian_blockDiagonal'_iff.2 fun i => (p i).hermitian (x i)
-  map_one := by simp [(p _).map_one]
+  map_one := by
+    change (blockDiagonal' fun i => (p i).toLinearMap 1) = 1
+    simp only [(p _).map_one]
+    exact blockDiagonal'_one
   map_mul := fun x y => by
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, Pi.mul_apply, (p _).map_mul, symmProduct]
-    rw [← blockDiagonal'_mul, ← blockDiagonal'_mul, ← blockDiagonal'_add, ← blockDiagonal'_smul]
+    change (blockDiagonal' fun i => (p i).toLinearMap (x i * y i)) =
+      symmProduct (blockDiagonal' fun i => (p i).toLinearMap (x i))
+        (blockDiagonal' fun i => (p i).toLinearMap (y i))
+    simp only [(p _).map_mul, symmProduct]
+    rw [← blockDiagonal'_mul, ← blockDiagonal'_mul, ← blockDiagonal'_add,
+      ← blockDiagonal'_smul (α := ℂ) (R := ℝ)]
     rfl
 
 /-- A zero-dimensional unital algebra acts on the zero-dimensional complex space. -/

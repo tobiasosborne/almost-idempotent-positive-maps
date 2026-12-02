@@ -28,7 +28,7 @@ theorem coordinate_expansion (x : Albert) :
   change ofCoordinates d e = _
   simp only [show coordinates.symm (d, e) = ofCoordinates d e from rfl, diagCoord_of, edgeCoord_of]
   apply HermMat.ext
-  ext i j : 2
+  ext i j : 1
   fin_cases i <;> fin_cases j <;>
     simp [Fin.sum_univ_three, diagonal, edge, ofCoordinates, Matrix.single, Fin.reduceAdd]
 
@@ -37,7 +37,7 @@ private theorem trace_unique (f : Albert →ₗ[ℝ] ℝ)
     f x = cubicTrace x := by
   have hedge (i : Fin 3) (a : Octonion) : f (edge i a) = 0 := by
     have h := hf (diagonal i) (diagonal i) (edge i a)
-    simp only [diagonal_mul_diagonal, if_pos rfl, diagonal_mul_edge, true_or, if_true,
+    simp only [diagonal_mul_diagonal, diagonal_mul_edge, true_or, ite_true,
       mul_smul_comm, map_smul, smul_eq_mul] at h
     linarith
   have hadj (i : Fin 3) : f (diagonal i) = f (diagonal (i + 1)) := by
@@ -50,10 +50,15 @@ private theorem trace_unique (f : Albert →ₗ[ℝ] ℝ)
   have h12 : f (diagonal 1) = f (diagonal 2) := hadj 1
   have hunit : diagonal 0 + diagonal 1 + diagonal 2 = 1 := by
     apply HermMat.ext
-    ext i j : 2
-    fin_cases i <;> fin_cases j <;> simp [diagonal, Matrix.single, Matrix.one_apply]
+    ext i j : 1
+    fin_cases i <;> fin_cases j <;> simp [diagonal, Matrix.single]
   rw [← hunit, map_add, map_add] at hu
-  have hd (i : Fin 3) : f (diagonal i) = 1 := by fin_cases i <;> linarith
+  have h0 : f (diagonal 0) = 1 := by linarith
+  have h1 : f (diagonal 1) = 1 := by linarith
+  have h2 : f (diagonal 2) = 1 := by linarith
+  have hd (i : Fin 3) : f (diagonal i) = 1 := by
+    fin_cases i
+    exacts [h0, h1, h2]
   conv_lhs => rw [coordinate_expansion x]
   simp only [map_add, map_sum, map_smul, hd, smul_eq_mul, mul_one, hedge, Finset.sum_const_zero,
     add_zero]
