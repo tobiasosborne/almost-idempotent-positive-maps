@@ -75,7 +75,8 @@ theorem averageOfOrbitCorrections (G : Subgroup (J ≃ₗ[ℝ] J))
     simpa only [pushCochain_apply, hn, hn'] using C.le_opNorm₂ (g.val.symm x) (g.val.symm y)
   have hnorm (g : G) (C : Cochains J) : ‖pushCochain g.val C‖ = ‖C‖ := by
     apply le_antisymm (hle g C)
-    simpa only [hp, inv_mul_cancel] using hle g⁻¹ (pushCochain g.val C)
+    have hone : pushCochain (1 : G).val C = C := by ext x y; rfl
+    simpa only [hp, inv_mul_cancel, hone] using hle g⁻¹ (pushCochain g.val C)
   obtain ⟨z, hz, hfix⟩ := Convex.exists_fixed_in_lifted_closedHull
     (fun g : G ↦ pushCochain g.val) u v
     (fun g ↦ (hle g _).trans (B.toContinuousBilinearMap.opNorm_le_bound₂ hb hB))
@@ -90,7 +91,8 @@ theorem averageOfOrbitCorrections (G : Subgroup (J ≃ₗ[ℝ] J))
   let m := LinearMap.mul ℝ J
   have bound (L : Z →ₗ[ℝ] J) (w : J) {r : ℝ} (H : ∀ g : G, ‖L (u g, v g) - w‖ ≤ r) :
       ‖L z - w‖ ≤ r :=
-    Convex.norm_sub_le_on_closedHull L w (fun _ ⟨g, hg⟩ ↦ hg ▸ H g) hz
+    Convex.norm_sub_le_on_closedHull (s := range fun g : G ↦ (u g, v g)) L w
+      (fun _ ⟨g, hg⟩ ↦ hg ▸ H g) hz
   have zeroBound (L : Z →ₗ[ℝ] J) {r : ℝ} (H : ∀ g : G, ‖L (u g, v g)‖ ≤ r) : ‖L z‖ ≤ r := by
     simpa only [sub_zero] using bound L 0 (fun g ↦ by simpa only [sub_zero] using H g)
   have vanish (L : Z →ₗ[ℝ] J) (H : ∀ g : G, L (u g, v g) = 0) : L z = 0 :=
@@ -102,6 +104,7 @@ theorem averageOfOrbitCorrections (G : Subgroup (J ≃ₗ[ℝ] J))
     have hk (p : Z) : k p = coboundary p.2.toLinearMap x y := by
       change p.2 (x * y) - y * p.2 x - x * p.2 y = _
       rw [mul_comm y, coboundary]
+      rfl
     have hn' (p : Z) : ‖(e x y - k) p - B x y‖ =
         ‖B x y + coboundary p.2.toLinearMap x y - p.1 x y‖ := by
       rw [← norm_neg]
@@ -109,8 +112,11 @@ theorem averageOfOrbitCorrections (G : Subgroup (J ≃ₗ[ℝ] J))
       change -(p.1 x y - k p - B x y) = _
       rw [hk]
       abel
-    simpa only [hn'] using bound (e x y - k) (B x y) (fun g ↦ by
-      simpa only [hn'] using hr g x y)
+    simpa only [hn', ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply] using
+      bound (e x y - k) (B x y) (fun g ↦ by
+      rw [hn']
+      simp only [v, LinearMap.coe_toContinuousLinearMap, hval]
+      exact hr g x y)
   · apply sub_eq_zero.mp
     apply vanish (e x y - e y x)
     intro g
