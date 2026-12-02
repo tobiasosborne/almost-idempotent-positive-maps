@@ -75,6 +75,77 @@ private theorem plane_of_columns (f : E ≃ₗᵢ[ℝ] E) (w : Fin 2 → E)
   rw [← LinearMap.det_toMatrix b]
   convert hd using 2
   ext i j
-  fin_cases i <;> simp [LinearMap.toMatrix_apply, hb, Finsupp.single_apply]
+  fin_cases i <;> simp [LinearMap.toMatrix_apply, hb]
+
+
+/-- Every orthogonal operator in dimension at least three has an invariant plane
+on which it preserves orientation. -/
+theorem exists_invariant_rotation_plane (f : E ≃ₗᵢ[ℝ] E) (hn : 2 < finrank ℝ E) :
+    ∃ (W : Submodule ℝ E) (h : ∀ x ∈ W, f x ∈ W),
+      finrank ℝ W = 2 ∧ (f.restrictInvariant W h).toLinearMap.det = 1 := by
+  classical
+  let S := f.toLinearMap + f.symm.toLinearMap
+  have hs : S.IsSymmetric := by
+    intro x y
+    change ⟪f x + f.symm x, y⟫_ℝ = ⟪x, f y + f.symm y⟫_ℝ
+    rw [inner_add_left, inner_add_right, f.inner_map_eq_flip, f.symm.inner_map_eq_flip, add_comm]
+    rfl
+  let b := hs.eigenvectorBasis rfl
+  by_cases h : ∀ i, ∃ a : ℝ, a • b i = f (b i)
+  · choose a ha using h
+    have hab (i) : |a i| = 1 := by
+      simpa [norm_smul, b.orthonormal.norm_eq_one] using congrArg norm (ha i)
+    let i : Fin (finrank ℝ E) := ⟨0, by omega⟩
+    let j : Fin (finrank ℝ E) := ⟨1, by omega⟩
+    let k : Fin (finrank ℝ E) := ⟨2, hn⟩
+    have sign (l) : a l = 1 ∨ a l = -1 := abs_eq_abs.mp ((hab l).trans (abs_one.symm))
+    have pair : ∃ u v, u ≠ v ∧ a u = a v := by
+      by_cases hij : a i = a j
+      · exact ⟨i, j, by simp [i, j], hij⟩
+      by_cases hik : a i = a k
+      · exact ⟨i, k, by simp [i, k], hik⟩
+      refine ⟨j, k, by simp [j, k], ?_⟩
+      grind [sign i, sign j, sign k]
+    obtain ⟨u, v, huv, heq⟩ := pair
+    let e : Fin 2 → Fin (finrank ℝ E) := ![u,v]
+    have hinj : Function.Injective e := by
+      intro l m
+      fin_cases l <;> fin_cases m <;> simp [e, huv, huv.symm]
+    apply plane_of_columns f (b ∘ e) (b.toBasis.linearIndependent.comp _ hinj)
+      (diagonal fun _ ↦ a u)
+    · rcases sign u with h | h <;> simp [h]
+    · intro l
+      have hh : a (e l) = a u := by fin_cases l <;> simp [e, heq]
+      simpa [diagonal, ite_smul, hh] using (ha (e l)).symm
+  · push Not at h
+    obtain ⟨i, hi⟩ := h
+    let x := b i
+    let c := hs.eigenvalues rfl i
+    have he : f x + f.symm x = c • x := hs.apply_eigenvectorBasis rfl i
+    have hrec : f (f x) + x = c • f x := by simpa using congrArg f he
+    have hw : LinearIndependent ℝ ![f x, x] :=
+      linearIndependent_fin2.mpr ⟨b.toBasis.ne_zero i, hi⟩
+    apply plane_of_columns f ![f x, x] hw !![c, 1; -1, 0]
+    · simp [det_fin_two]
+    · intro l
+      fin_cases l <;> simp [Fin.sum_univ_two]
+      simpa only [sub_eq_add_neg] using eq_sub_of_add_eq hrec
+
+/-- An orthogonal direct sum multiplies the determinants of the two restrictions. -/
+theorem det_restrictInvariant_mul (f : E ≃ₗᵢ[ℝ] E) (W : Submodule ℝ E)
+    (h : ∀ x ∈ W, f x ∈ W) :
+    (f.restrictInvariant W h).toLinearMap.det *
+      (f.restrictInvariant Wᗮ (f.invariant_orthogonal W h)).toLinearMap.det =
+        f.toLinearMap.det := by
+  let e := W.prodEquivOfIsCompl Wᗮ W.isCompl_orthogonal
+  rw [← LinearMap.det_prodMap, ← LinearMap.det_conj f.toLinearMap e.symm]
+  congr 1
+  apply LinearMap.ext
+  intro x
+  apply e.injective
+  change f x.1 + f x.2 = e (e.symm (f (e x)))
+  rw [e.apply_symm_apply, ← map_add]
+  rfl
+
 
 end LinearIsometryEquiv
