@@ -409,9 +409,10 @@ export function mapPositions(arr: Arrangement = 'wide'): MapPositions {
     quietStart[b] = qh > 0 ? top[q0] : null;
   });
   const last = acc;
-  // theorems: across, at the mean of the lemmas they are joined to, in that order, at least theoremDv apart
+  // theorems: across, in the order of the statements (THEOREMS: first, second, third theorem, the
+  // lower bounds, the side results), each as near the mean of the lemmas it is joined to as that
+  // order allows, at least theoremDv apart. One order everywhere: the statements, the map, its numbers.
   const want = THEOREMS.map((t, i) => ({ t, i, v: t.roots.length ? t.roots.reduce((a, r) => a + pos.get(r)![1], 0) / t.roots.length : last - g.theoremDv / 2 }));
-  want.sort((a, b) => a.v - b.v || a.i - b.i);
   let prev = -Infinity;
   for (const w of want) { w.v = Math.max(w.v, prev + g.theoremDv); prev = w.v; }
   const over = prev - (last - g.square);
@@ -424,7 +425,7 @@ export function mapPositions(arr: Arrangement = 'wide'): MapPositions {
   return { pos, bandStart, bandEnd, bandTop, quietStart, du, extent: [g.theoremU, Math.max(last, ...want.map((w) => w.v + g.square))] };
 }
 
-/** The theorems in the order they stand across the map (top to bottom, or left to right). */
+/** The theorems in the order they stand across the map (top to bottom, or left to right): the order of THEOREMS. */
 export function theoremOrder(arr: Arrangement = 'wide'): Theorem[] {
   const { pos } = mapPositions(arr);
   return [...THEOREMS].sort((a, b) => pos.get(a.name)![1] - pos.get(b.name)![1]);

@@ -221,7 +221,7 @@
 	.disp > div { white-space: normal; }
 	.plate :global(sub) { font-size: .68em; vertical-align: -.28em; line-height: 0; letter-spacing: .02em; }
 	.plate :global(sup) { font-size: .68em; vertical-align: .55em; line-height: 0; }
-	.plate :global(.frac) { display: inline-flex; flex-direction: column; vertical-align: -.5em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .12em; }
+	.plate :global(.frac) { display: inline-flex; flex-direction: column; vertical-align: .62em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .12em; }
 	.plate :global(.frac > span:first-child) { border-bottom: .8px solid currentColor; padding: 0 .12em; }
 
 	.presets { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: var(--sp-3) 0 0; font-size: var(--fs-small); }

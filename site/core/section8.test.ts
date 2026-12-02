@@ -193,6 +193,11 @@ test('figure: labels are at least 12 px at the nominal width, and the wide label
   for (const l of labels) if (l.kind === 'label') assert.ok(l.x + l.text.length * 7.2 <= f.width + 40, `label “${l.text}” runs out of the figure`);
 });
 
+test('one order: the theorems stand across both maps in the order of the statements', () => {
+  for (const arr of ['wide', 'tall'] as const) assert.deepEqual(theoremOrder(arr).map((t) => t.short), THEOREMS.map((t) => t.short));
+  assert.deepEqual(THEOREMS.slice(0, 3).map((t) => t.short), ['n1', 'n2', 'n3']);
+});
+
 test('figure: theorem order across the tall map is the order of its numbers', () => {
   const order = theoremOrder('tall').map((t) => t.name);
   const { pos } = mapPositions('tall');

@@ -72,6 +72,18 @@ export function regLabel(eta: number | null, symbol = 'η', value?: string, clam
   return `pink printed off by ${symbol} = ${v} (1 = ${REG_SCALE} px)` + (clamped ? ', stopped at the far corner' : '');
 }
 
+/**
+ * The same label in at most 48 characters for a phone's top margin (one line in the number face at
+ * 12 px, 7.2 px a character, fits 49 in 358 px): the scale and the long clauses are left out.
+ */
+export function regLabelShort(eta: number | null, symbol = 'η', value?: string, clamped = false): string {
+  if (eta === null) return '';
+  const v = value ?? regNumber(eta);
+  if (eta === 0 && value === undefined) return symbol ? `in register: ${symbol} = 0` : 'in register: exact';
+  if (eta === 0) return `${symbol} = ${v}: too small to see`;
+  return `pink off by ${symbol} = ${v}` + (clamped ? ', stopped' : '');
+}
+
 /** The entries the colour bar can carry: the five inks, and the one overprint that means something. */
 export type KeyId = 'ink' | 'pink' | 'green' | 'cyan' | 'yellow' | 'pink-over-cyan';
 

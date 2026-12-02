@@ -43,4 +43,11 @@ test('corner crosses: the whole pink plate shifts right along the margin by η �
   assert.equal(regLabel(0, ''), 'in register: exact');
   assert.equal(regLabel(0, 'η', '10⁻¹¹⁰⁸'), 'η = 10⁻¹¹⁰⁸: the pink is off by too little to see');
   assert.equal(regLabel(null), '');
+  // the phone's form: one line of at most 48 characters for every sheet's quantity
+  const { regLabelShort } = await import('./furniture.ts');
+  assert.equal(regLabelShort(0.0622, 'hermitian defect'), 'pink off by hermitian defect = 0.0622');
+  for (const [e, sym, v, c] of [[0.0622, 'hermitian defect', undefined, true], [0, 'η', '10⁻¹¹⁰⁸', false], [0, 'hermitian defect', undefined, false], [2, 'η', undefined, true]] as const) {
+    const t = regLabelShort(e, sym, v, c);
+    assert.ok(t.length > 0 && t.length <= 48, t);
+  }
 });

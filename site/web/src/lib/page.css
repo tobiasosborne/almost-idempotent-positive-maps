@@ -19,6 +19,12 @@ main{display:block}
 .reg.tr,.reg.br{clip-path:inset(-60px -8px -60px -4000px)} /* the slipped pink leaves the sheet at its edge */
 .reg-frame{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .reg-note{position:absolute;left:8px;top:52px;margin:0;max-width:calc(100% - 16px);font:var(--fs-label)/1.2 var(--f-num);color:var(--muted-text);pointer-events:none}
+.reg-note .short{display:none}
+/* a phone or a narrow window: the short form, on one line, so it never runs onto the running head */
+@media screen and (max-width:760px){
+  .reg-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reg-note .long{display:none} .reg-note .short{display:inline}
+}
 
 /* sheet 1 */
 .s1{display:grid;grid-template-columns:340px minmax(0,1.25fr) minmax(0,1fr);column-gap:var(--sp-6);
