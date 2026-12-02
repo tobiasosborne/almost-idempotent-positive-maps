@@ -58,6 +58,13 @@
 		e.preventDefault();
 	}
 
+	let plateOpen = $state(true);
+	onMount(() => {
+		if (matchMedia('screen and (max-width: 980px)').matches) plateOpen = false;
+		const open = () => (plateOpen = true);
+		addEventListener('beforeprint', open);
+		return () => removeEventListener('beforeprint', open);
+	});
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
 		const s = parseSci(h.get('s6.eta') ?? '');
@@ -143,11 +150,12 @@
 		{#each text.body as para}<p>{@html para}</p>{/each}
 	</div>
 
-	<section class="plate" aria-labelledby="plate-title">
-		<header class="plate-head">
+	<!-- open on a wide screen and in print; on a phone it is one press away -->
+	<details class="plate" bind:open={plateOpen}>
+		<summary class="plate-head">
 			<h3 id="plate-title">{label('plateTitle')}</h3>
 			<p>{label('plateNote')}</p>
-		</header>
+		</summary>
 		<div class="clauses">
 			{#each clauses as c (c.head)}
 				<div class="clause">
@@ -162,7 +170,7 @@
 				</div>
 			{/each}
 		</div>
-	</section>
+	</details>
 
 	<footer class="foot">
 		<ColourBar entries={key} {present} eta={eta.m * 10 ** eta.e} />
@@ -199,7 +207,12 @@
 
 	/* the statements plate: a different kind of text, set to be read symbol by symbol */
 	.plate { grid-area: plate; margin-top: var(--sp-6); border-top: var(--hair-strong) solid var(--ink); border-bottom: var(--hair-strong) solid var(--ink); padding: var(--sp-3) 0 var(--sp-5); }
-	.plate-head { display: flex; gap: var(--sp-4); align-items: baseline; border-bottom: var(--hair) solid var(--ink); padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); }
+	.plate-head { display: flex; gap: var(--sp-4); align-items: baseline; border-bottom: var(--hair) solid var(--ink); padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); list-style: none; cursor: pointer; }
+	.plate-head::-webkit-details-marker { display: none; }
+	.plate-head h3::before { content: '▸ '; font-size: 10px; vertical-align: .1em; }
+	.plate[open] .plate-head h3::before { content: '▾ '; }
+	.plate:not([open]) .plate-head { margin-bottom: 0; border-bottom: 0; min-height: 44px; align-items: center; }
+	.plate-head:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
 	.plate-head h3 { margin: 0; font: 600 12px/1.3 var(--f-text); letter-spacing: .16em; text-transform: uppercase; }
 	.plate-head p { margin: 0; font-size: var(--fs-small); color: var(--muted-text); }
 	.clauses { columns: 2; column-gap: 56px; column-rule: var(--hair) solid var(--rule); font-size: 15px; line-height: 1.55; font-variant-numeric: lining-nums; }
@@ -227,6 +240,9 @@
 		.prose { columns: 1; }
 		.clauses { columns: 1; font-size: 15px; }
 		.disp { margin-left: var(--sp-3); font-size: 15px; }
+		.plate-head { flex-direction: column; gap: 2px; }
+		.presets { gap: 0 var(--sp-4); }
+		.presets button { min-height: 44px; }
 	}
 	@media print {
 		.s6 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'read' 'ruler' 'states' 'cap' 'prose' 'plate' 'foot'; }
@@ -236,5 +252,6 @@
 		.rul100 :global(.ring), .rul100 :global(.form.ink-pink) { display: none; }
 		.clauses { font-size: 10.5pt; }
 		.plate { break-before: page; }
+		.plate-head h3::before { content: none; }
 	}
 </style>

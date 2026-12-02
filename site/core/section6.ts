@@ -68,15 +68,31 @@ export function sciLe(a: Sci, b: Sci): boolean {
   return a.e < b.e || (a.e === b.e && a.m <= b.m + 1e-12);
 }
 
-/** Parse '5.64e-2', '1e-1108', '0.0564' without passing the value through a double. */
+/**
+ * Reads a value typed or linked by the reader, exactly: the result is a decimal mantissa and an
+ * integer exponent, never a float of the whole value (10⁻¹¹⁰⁸ is far below the smallest double).
+ * Accepted: `0.0564`, `5.64e-2`, `1e-1108`, `10^-1108`, `10^(-1108)`, `10**-1108`, `10⁻¹¹⁰⁸`,
+ * `5.64·10^-2`, `5.64*10^-2`, `5.64×10⁻²`, `5.64x10^-2`, and a bare negative integer `-1108`, read
+ * as the power of ten 10⁻¹¹⁰⁸ (η is never negative, so the reading is unambiguous). The minus sign
+ * may be the ASCII hyphen or U+2212; spaces (a `+` in a URL becomes one) are ignored. Anything else
+ * gives null.
+ */
 export function parseSci(s: string): Sci | null {
-  const t = s.trim().match(/^(\d+(?:\.\d*)?)(?:e([+-]?\d+))?$/i);
+  const SUPS: Record<string, string> = { '⁻': '-', '⁺': '+', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  let u = s.replace(/\s+/g, '').replace(/\u2212/g, '-');
+  // superscript exponents become ^…
+  u = u.replace(/([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (r) => '^' + r.split('').map((c) => SUPS[c]).join(''));
+  if (/^-\d+$/.test(u)) u = '1e' + u;
+  const pow = u.match(/^(?:(\d+(?:\.\d*)?)[·*×xX])?10(?:\^|\*\*)\(?([+-]?\d+)\)?$/);
+  if (pow) u = `${pow[1] ?? '1'}e${pow[2]}`;
+  const t = u.match(/^(\d+(?:\.\d*)?)(?:e([+-]?\d+))?$/i);
   if (!t) return null;
   const [int, frac = ''] = t[1].split('.');
   const digits = (int + frac).replace(/^0+/, '');
   if (!digits) return null;
-  const lead = (int + frac).length - (int + frac).replace(/^0+/, '').length;
+  const lead = (int + frac).length - digits.length;
   const e = Number(t[2] ?? 0) + int.length - 1 - lead;
+  if (!Number.isSafeInteger(e)) return null;
   return { m: Number(digits[0] + '.' + digits.slice(1)), e };
 }
 
@@ -268,6 +284,10 @@ function tape(g: RulerGeom, c0: number, c1: number, y: number, holes: Pt[]): For
  * The ruler at the reader's η. Rows of `perRow` decades; row 0 begins at 485 (column −log 485, left of
  * 10⁰) and the last row ends at 10⁻¹¹⁰⁸.
  */
+/** The end tracks: offsets below the last tape and their height (sheet units). */
+const TRACK_Y = [9, 27] as const;
+const TRACK_H = 11;
+
 export function rulerFigure(eta: Sci, perRow: 100 | 50 = 100, t = 1, words = RULER_WORDS): DisplayList {
   const g = rulerGeom(perRow);
   const rd = reading(eta);
@@ -285,8 +305,9 @@ export function rulerFigure(eta: Sci, perRow: 100 | 50 = 100, t = 1, words = RUL
     const xEnd = rulerXY(g, BOTTOM_LOG)[0];
     const xs = rulerXY(g, SECOND_LOG)[0];
     const tail = TRACK_TAIL * g.pitch;
-    items.push({ kind: 'form', ink: 'yellow', coverage: 1, role: 'second', paths: [rect(xs, yl + g.halfH + 8, xEnd + tail - xs, 5)] });
-    items.push({ kind: 'form', ink: 'yellow', coverage: 1, role: 'third', paths: [rect(xEnd, yl + g.halfH + 24, tail, 5)] });
+    // the two tracks at the very end are what the sheet is about: drawn as wide as the tape
+    items.push({ kind: 'form', ink: 'yellow', coverage: 1, role: 'second', paths: [rect(xs, yl + g.halfH + TRACK_Y[0], xEnd + tail - xs, TRACK_H)] });
+    items.push({ kind: 'form', ink: 'yellow', coverage: 1, role: 'third', paths: [rect(xEnd, yl + g.halfH + TRACK_Y[1], tail, TRACK_H)] });
   }
   for (let r = 0; r < rows; r++) {
     if (t < (0.8 * r) / rows) continue;
@@ -302,14 +323,18 @@ export function rulerFigure(eta: Sci, perRow: 100 | 50 = 100, t = 1, words = RUL
   const yb = top[1] + g.halfH + 3;
   items.push({ kind: 'outline', ink: 'ink', weight: 0.6, role: 'marks', paths: [poly([[p16[0], yb], [p16[0], yb + 14]]), poly([[pw[0], yb], [pw[0], yb + 30]]), poly([[pb[0], yb], [pb[0], yb + 14]])] });
   items.push(lab(p16[0] - 4, yb + 14, words.sixteenth, 'ink', 'end'));
-  items.push(lab(pw[0] + 4, yb + 30, words.worked, 'ink', 'start'));
+  items.push({ ...lab(pw[0] + 4, yb + 30, words.worked, 'ink', 'start'), size: 'small' });
   items.push(lab(pb[0] + 4, yb + 14, words.bite, 'ink', 'start'));
   items.push({ kind: 'ring', ink: 'ink', x: pw[0], y: pw[1], r: 5.5, width: 1.2, role: 'worked' });
   if (t >= 0.8) {
     const yl = rowY(g, rows - 1);
-    const xe = rulerXY(g, BOTTOM_LOG)[0] + TRACK_TAIL * g.pitch + 6;
-    items.push(lab(xe, yl + g.halfH + 13, words.second, 'ink', 'start'));
-    items.push(lab(xe, yl + g.halfH + 29, words.third, 'ink', 'start'));
+    // beside the tracks on the wide ruler; on the narrow one there is no room, so below them
+    const beside = perRow === 100;
+    const xe = beside ? rulerXY(g, BOTTOM_LOG)[0] + TRACK_TAIL * g.pitch + 8 : 0;
+    const y0 = beside ? yl + g.halfH + TRACK_Y[0] + TRACK_H - 1 : yl + g.halfH + TRACK_Y[1] + TRACK_H + 20;
+    const dy = beside ? TRACK_Y[1] - TRACK_Y[0] : 19;
+    items.push({ ...lab(xe, y0, words.second, 'ink', 'start'), size: 'small' });
+    items.push({ ...lab(xe, y0 + dy, words.third, 'ink', 'start'), size: 'small' });
   }
   // the reader's η and the bounds at it
   if (t >= 0.9) {
@@ -335,7 +360,7 @@ export function rulerFigure(eta: Sci, perRow: 100 | 50 = 100, t = 1, words = RUL
     items.push({ kind: 'ring', ink: 'ink', x, y, r: 10, width: 3.6, knockout: true, role: 'eta' } as Ring);
     items.push({ kind: 'form', ink: 'ink', coverage: 1, role: 'eta-dot', paths: [{ kind: 'ellipse', cx: x, cy: y, rx: 2.4, ry: 2.4 }] });
   }
-  const height = rowY(g, rows - 1) + 50;
+  const height = rowY(g, rows - 1) + (perRow === 100 ? 56 : 92);
   const alt = `A ruler of powers of ten from 485 down to 10⁻¹¹⁰⁸, ${holeExponents().length} holes, one per decade, in ${rows} rows. η = ${sciFormat(eta)}.`;
   return { width: g.width, height, items, alt };
 }

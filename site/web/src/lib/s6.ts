@@ -51,17 +51,13 @@ export function keyEntries(): KeyEntry[] {
 const H = (s: Sci, sig = 3) => sciFormat(s, sig, true);
 const T = (s: Sci, sig = 3) => sciFormat(s, sig, false);
 
-/** The live sentences (HTML): the first theorem, the third, the lower bound. */
+/**
+ * The one live sentence (HTML): what the first theorem says at this η. Every number is in the
+ * readout line, whether the second and third apply too; the sentence only reads it.
+ */
 export function sentences(r: Reading): string[] {
-	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
-	const out: string[] = [];
-	if (!r.first) out.push(R('firstOut'));
-	else if (r.bites) out.push(R('first', { fourEta: num(T(r.fourEta, 4)), bound485: num(T(r.bound485, 4), 'err') }));
-	else out.push(R('firstVacuous', { bound485: num(T(r.bound485, 4), 'err') }));
-	if (r.third) out.push(R('third', { boundC: num(T(r.boundC), 'err') }));
-	else out.push(R('thirdOut', { decades: num(r.decades.toFixed(1)) }));
-	out.push(R('lowerBound', { eta: num(T(r.eta)), etaOver8: num(T(r.lower), 'err') }));
-	return out;
+	const R = (k: string) => fill(tpl('Readouts', k), {});
+	return [R(!r.first ? 'firstOut' : r.bites ? 'first' : 'firstVacuous')];
 }
 
 /** The readout line; values are HTML (exponents as <sup>, which the number face sets from its own digits). */
