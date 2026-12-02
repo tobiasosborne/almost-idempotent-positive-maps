@@ -67,7 +67,7 @@ export function memberFromId(id: string): Member | null {
  * all the same length and pitch, in rows of at most four, so a stroke is one unit of count wherever
  * it is printed.
  */
-export const PLATE_GEOM = { CELL: 44, GUTTER: 4, STROKE_LEN: 13, STROKE_PITCH: 6.5, ROW_GAP: 4, STROKE_W: 2.2, PER_ROW: 4 };
+export const PLATE_GEOM = { CELL: 40, GUTTER: 4, STROKE_LEN: 13, STROKE_PITCH: 6.5, ROW_GAP: 4, STROKE_W: 2.2, PER_ROW: 4 };
 
 const TINT = 0.3; // coverage of a square that carries strokes
 const W_OUTLINE = 0.9;
