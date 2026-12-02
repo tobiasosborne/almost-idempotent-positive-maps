@@ -8,6 +8,7 @@ module
 public import AlmostIdempotent.Structure.ModelSpecs
 import AlmostIdempotent.Jordan.JBOrder
 import AlmostIdempotent.Jordan.Models.Instances
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Coordinate identifications of the canonical JB models
@@ -19,6 +20,8 @@ matrix coefficients across index equalities for concatenated lists.
 -/
 
 @[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace AlmostIdempotent.N2
 
@@ -48,7 +51,8 @@ private theorem SameModel.rev (h : SameModel J K) : SameModel K J := by
   exact ⟨f.symm, f.injective (by simpa using hu.symm), fun x y ↦ f.injective (by simp [hm])⟩
 
 /-- Discard a trivial family on the left of a product. -/
-private theorem discardLeft [Unique J] : SameModel (J × K) K := by
+private theorem discardLeft [Subsingleton J] : SameModel (J × K) K := by
+  let : Unique J := uniqueOfSubsingleton 0
   let f : (J × K) ≃ₗᵢ[ℝ] K :=
     { LinearEquiv.uniqueProd with
       norm_map' := fun x ↦ by
@@ -57,7 +61,8 @@ private theorem discardLeft [Unique J] : SameModel (J × K) K := by
   exact ⟨f, rfl, fun _ _ ↦ rfl⟩
 
 /-- Discard a trivial family on the right of a product. -/
-private theorem discardRight [Unique K] : SameModel (J × K) J := by
+private theorem discardRight [Subsingleton K] : SameModel (J × K) J := by
+  let : Unique K := uniqueOfSubsingleton 0
   let f : (J × K) ≃ₗᵢ[ℝ] J :=
     { LinearEquiv.prodUnique with
       norm_map' := fun x ↦ by
@@ -109,7 +114,8 @@ end Presentations
 t2-effective 5.1). -/
 theorem ModelCoordinates.scalar_spin (k : ℕ) :
     SameModel ℝ (JBModel scalarSpec) ∧ SameModel (SpinFactor (1 + k)) (JBModel (spinSpec k)) := by
-  dsimp only [JBModel, scalarSpec, spinSpec, matrixSpec, List.length_nil, List.length_cons]
+  rw [show scalarSpec = ⟨[], [1], [], [], 0⟩ from rfl]
+  dsimp only [JBModel, spinSpec, List.length_nil, List.length_cons]
   constructor
   · apply scalarMatrix.comp
     exact (discardLeft.comp (discardRight.comp
@@ -123,7 +129,11 @@ theorem ModelCoordinates.single_blocks (n : ℕ) :
     SameModel (HermMat ℂ n) (JBModel (matrixSpec 2 n)) ∧
     SameModel (HermMat ℍ[ℝ] n) (JBModel (matrixSpec 4 n)) ∧
     SameModel Albert (JBModel (matrixSpec 8 3)) := by
-  dsimp only [JBModel, matrixSpec, List.length_nil, List.length_cons]
+  rw [show matrixSpec 1 n = ⟨[], [n], [], [], 0⟩ from rfl,
+    show matrixSpec 2 n = ⟨[], [], [n], [], 0⟩ from rfl,
+    show matrixSpec 4 n = ⟨[], [], [], [n], 0⟩ from rfl,
+    show matrixSpec 8 3 = ⟨[], [], [], [], 1⟩ from rfl]
+  dsimp only [JBModel, List.length_nil, List.length_cons]
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact (discardLeft.comp (discardRight.comp
       (evalUnique (fun i : Fin 1 ↦ HermMat ℝ ([n].get i))))).rev
