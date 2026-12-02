@@ -381,10 +381,89 @@ unital real-linear $\Delta,\Upsilon$ as above,
 % ------------------------------------------------------------------ 3 related work
 \division{Related work}{Kitaev's theorems, Jordan structure from positive projections, and
 stability}
-\begin{placeholder}[related work, two to three pages, after the three prior-art reports]
-See the outline in the phase-one report. Not to be written before the reports
-\texttt{scratch/novelty-A.md}, \texttt{-B.md} and \texttt{-C.md} are all in.
-\end{placeholder}
+We searched for earlier proofs of the results of this volume in December 2026. The search covered
+the arXiv listings, Zenodo, zbMATH Open, the papers listed by Semantic Scholar, INSPIRE and OpenAlex
+as citing Kitaev's article or the article of Effros and St{\o}rmer, the Consensus search engine,
+MathOverflow and other Stack Exchange sites, and general web search. It did not cover MathSciNet,
+Google Scholar, full-text search of arXiv, or work in languages other than English. When we say
+below that we are not aware of a result, we mean that this search did not find it.
+
+\section{Kitaev's theorems}
+The three theorems of this volume are Jordan analogues of Kitaev's theorems (K1)--(K3) for unital
+completely positive maps, recalled in the introduction \cite[Theorems~12.1, 2.3 and 12.3]{kitaev}.
+His constants are dimension-free but written with $O(\cdot)$, and his defect is measured in the
+completely bounded norm. In our reading, his theorems imply the first and third theorems for unital
+completely positive maps whose completely bounded defect is small, with constants that are not
+explicit. Symmetrising his product $X\star Y=\tilde\Phi(XY)$ gives $\tilde\Phi(X\circ Y)$, the
+product of the first theorem, and the hermitian part of an approximate C*-algebra satisfies the
+rules of an approximate JB-algebra. The maps of (K3), restricted to hermitian operators, are
+positive and unital, and their product estimate implies the symmetrised one; the hermitian part
+of a C*-algebra is a JB-algebra without exceptional summand. This reading is ours and is not
+stated in \cite{kitaev}. For maps that are only positive we are not aware of an earlier proof of
+any of the three theorems.
+
+The exact idempotent near an almost-idempotent element is not ours. Kitaev constructs it, with
+$\norm{\tilde P-P}\le\norm{2P-I}\,O(\delta)$, for any element $P$ of a Banach algebra with
+$\norm{P^2-P}\le\delta<1/4$ \cite[Proposition~3.1]{kitaev}; applied to $\Phi$ in the algebra of
+linear maps on $B(H)$ it gives the idempotent $P$ of the first theorem and $\norm{P-\Phi}=O(\eta)$,
+with no positivity needed. Li, Lin and Ragone prove $\norm{P_\Phi-\Phi}_{\rm cb}=O(\norm{\Phi^2-\Phi}_{\rm
+cb})$ for unital completely positive $\Phi$ \cite[Proposition~2.1]{llr}, and Ranard, Walter and
+Witteveen round any linear map $F$ with $\norm{F-F^2}\le\varepsilon\le1/8$ in a submultiplicative
+norm to an idempotent $Q$ with $\norm{F-Q}\le O(\varepsilon)(\norm F+1)$, keeping $F(x^*)=F(x)^*$
+\cite[Lemma~6.8]{rww}. What the first theorem adds is the explicit bound $4\eta$ on hermitian
+operators and, above all, the Jordan structure of the range.
+
+\section{Exact positive idempotents}
+For $\eta=0$ the first theorem is a theorem of Effros and St{\o}rmer: the range of a positive
+unital idempotent, with the product $E(a\circ b)$, is a JC-algebra \cite[Theorem~1.4(1)]{es}. They attribute the completely positive case, in which the range is a C*-algebra under $E(ab)$, to Choi and Effros (\emph{Injectivity and operator spaces}, J.\ Funct.\ Anal.\ 24) \cite[Introduction]{es}; we have not read that paper. Lemma~\ref{node:s-corner}
+recasts the theorem of Effros and St{\o}rmer in the form the side result needs.
+
+\section{No exact idempotent nearby}
+Kitaev asked whether every almost-idempotent unital completely positive map is close, uniformly
+in the dimension, to an idempotent one \cite[\S1.2]{kitaev}. Tian answered this in the negative,
+with the simplex channel on $M_d$: its completely bounded defect is $2(d^2-d-1)/d^3$, and its distance to every idempotent unital completely positive map is at least $(d-1)/(d+1)$ in the completely bounded norm and at least $\min\{2/3,(d-1)/(d+1)\}$ in the induced norm
+\cite[Theorem~1.1]{tian}. Li, Lin and Ragone give the same maps, with defect at most $2/m$ and
+distance at least $1-2(2m-3)/(m(m-1))$ in the completely bounded norm, again from every
+idempotent unital completely positive map \cite[Proposition~C.4]{llr}. The second family of
+our side result is this channel: with $n$ as in the Results division, it is the map of Li, Lin and
+Ragone with $m=n$, and Tian's map on $M_{n-1}$. What the side result adds is the comparison
+with every positive unital idempotent, at the smaller distance $1/64$ on hermitian operators. We
+are not aware of a published proof of that, or of the first family, built from spin factors.
+
+\section{The lower bound}
+The lower bound is an elementary converse: if $\Delta\Upsilon$ is close to $\Phi$ and $\Upsilon\Delta$
+close to the identity, then $\Phi$ is almost idempotent, by the four-term identity in the overview
+of the proof. Its special case $\Delta\Upsilon=\Phi$, the identity
+$\Phi^2-\Phi=\Delta(\Upsilon\Delta-I)\Upsilon$, appears in the proof of
+\cite[Proposition~C.4]{llr} and in \cite[Corollary~7.5]{tian}. We state the lower bound because it
+shows that the linear rate of the third theorem cannot be improved, not as a result of interest in
+itself.
+
+\section{Fixed dimension}
+In a fixed dimension, compactness gives versions of the three theorems without a rate, as the
+introduction explains; for the second theorem it is combined with the rigidity of the
+finite-dimensional JB-algebras under small changes of the product, and
+Lemma~\ref{node:t2-bounded-dim} proves that version. Perturbation theory of algebras gives
+statements of this kind for one algebra at a time. Johnson, and Raeburn and Taylor, proved that a
+Banach algebra whose second and third Hochschild cohomology vanish is stable: every product close
+enough to the given one, in a neighbourhood that depends on the algebra, gives an isomorphic
+algebra \cite[Theorem~5.31]{russo}. Dosi proved the analogous result for Banach Lie algebras and,
+according to Russo's survey, ``an entirely similar result for Banach Jordan algebras''
+\cite[\S5.4.2, Theorem~5.33]{russo}; we have not read Dosi's paper \cite{dosi}. Such results fix
+the algebra and assume that the perturbed product is exactly a product of the same kind; the
+second theorem assumes only approximate rules and is uniform over all finite-dimensional
+algebras. Kitaev's theorem (K2) is the associative analogue that is uniform in the dimension.
+
+\section{The commutative ambient}
+A classical theorem of Zippin concerns the commutative shadow of the question. If a
+finite-dimensional real normed space has absolute projection constant at most $1+\varepsilon$ (for
+instance, the range of a projection of norm at most $1+\varepsilon$ on some $\ell_\infty^N$), it is
+$(1+\varphi(\varepsilon))$-isomorphic to $\ell_\infty^k$, with $\varphi(\varepsilon)\to0$ and
+$\varphi$ independent of the dimension \cite{zippin}, as stated in \cite[Introduction]{dereg} and
+\cite[Introduction]{kobos}; we have not read Zippin's papers. Kobos obtains the rate
+$\varepsilon^{1/3}$ in each fixed dimension and describes Zippin's estimate as of order
+$\varepsilon^{1/8}$ \cite[Abstract]{kobos}. Zippin's theorem is dimension-free but has no linear rate
+and says nothing about a product or about noncommutative ranges.
 
 % ------------------------------------------------------------------ 4 overview
 \division{How the proof goes}{The route through the lemmas, and why each step is needed}
