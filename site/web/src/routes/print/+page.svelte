@@ -13,6 +13,7 @@
 	import FrontMatter from '../../lib/print/FrontMatter.svelte';
 	import PrintBall from '../../lib/print/PrintBall.svelte';
 	import Appendix from '../../lib/print/Appendix.svelte';
+	import Statements from '../../lib/print/Statements.svelte';
 	import { EDITION } from '../../lib/print/edition.ts';
 
 	const N = sections.length;
@@ -53,10 +54,11 @@
 	{#each sections as d (d.file)}
 		{@const n = docNumber(d)}
 		{@const Sheet = sheet.get(n)}
-		<div class="pe-sheet pe-s{n}" data-sheet={n} data-title={d.title}>
+		<div class="pe-sheet pe-s{n}" data-sheet={n} data-title={d.title} data-pe-outline={d.title}>
 			{#if n === 1}<PrintBall bind:done={ballDone} />{/if}
 			{#if Sheet}<Sheet {n} {N} />{/if}
 		</div>
+		{#if n === 6}<Statements />{/if}
 	{/each}
 	<Appendix />
 </div>

@@ -158,7 +158,7 @@ const families = (() => {
 	const notEmb = rows.filter((f) => !f.emb);
 	if (notEmb.length) die(`fonts not embedded: ${notEmb.map((f) => f.name).join(', ')}`);
 	const fams = [...new Set(rows.map((f) => f.name.replace(/^[A-Z]{6}\+/, '').replace(/[-,].*$/, '')))].sort();
-	const strays = fams.filter((f) => !/^(Jost|Commissioner|CutiveMono|Cutive|NotoSansMath)/i.test(f));
+	const strays = fams.filter((f) => !/^(Jost|Commissioner|CutiveMono|Cutive|NotoSansMath|NotoSansMono)/i.test(f));
 	if (strays.length) warn(`fonts other than the edition's three faces and the maths fallback: ${strays.join(', ')}`);
 	return fams;
 })();

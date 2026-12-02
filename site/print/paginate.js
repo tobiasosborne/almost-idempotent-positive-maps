@@ -62,9 +62,11 @@
 			for (const t of svg.querySelectorAll('text')) {
 				const px = parseFloat(getComputedStyle(t).fontSize);
 				// a label with a raised index needs room for the index (80 %) to stay at 6.5 pt
-				const floor = t.querySelector('tspan') ? MIN_PX / 0.8 + 0.2 : LABEL_PX;
+				const tss = [...t.querySelectorAll('tspan')].filter((x) => x.textContent.trim());
+				const ratio = Math.min(1, ...tss.map((x) => parseFloat(getComputedStyle(x).fontSize) / px));
+				const floor = ratio < 1 ? MIN_PX / ratio + 0.2 : LABEL_PX;
 				if (px * k >= floor) continue;
-				const want = Math.min(floor / k, px * (t.querySelector("tspan") ? 2.7 : 2.3));
+				const want = Math.min(floor / k, px * 3.2);
 				t.style.fontSize = `${want.toFixed(2)}px`;
 			}
 		}
@@ -148,10 +150,9 @@
 				if (after) after.after(el);
 			}
 		}
-		// sheet 6's plate of statements is set once, as the first part of the appendix
-		const slot = root.querySelector('[data-pe-slot="statements"]');
-		const plate = root.querySelector('.pe-s6 .sheet .plate');
-		if (slot && plate) slot.replaceWith(plate);
+		// sheet 6's plate of statements (the setting, the theorems and the lower bound, verbatim)
+		// is set by Statements.svelte as two spreads of their own, right after sheet 6
+		root.querySelector('.pe-s6 .sheet .plate')?.remove();
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
 		// sheet 4: the prose stays on the opener; the Jordan plate, its caption and its key make one page
@@ -222,7 +223,7 @@
 					box.appendChild(f);
 					return;
 				}
-				if (kind === 'sheet' || kind === 'appendix') {
+				if (kind === 'sheet' || kind === 'appendix' || kind === 'results') {
 					const h = document.createElement('div');
 					h.className = 'pe-runhead';
 					h.style.left = `${L}px`;

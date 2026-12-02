@@ -2,8 +2,7 @@
 	/**
 	 * print: the appendix. Every word and number comes from the content files, the data files, the
 	 * engine's constants or the sheets' own modules; nothing is retyped.
-	 *   A  the exact statements: sheet 6's plate, moved here by paginate.js (data-pe-slot)
-	 *   B  the constants, each with where it comes from (site/engine/constants.ts)
+		 *   B  the constants, each with where it comes from (site/engine/constants.ts)
 	 *   C  the eight Lean statements verbatim, with file and true line numbers (site/data/lean-excerpts.json)
 	 *   D  the axioms and the recorded output of #print axioms
 	 *   E  checking the proofs yourself, and the colophon (site/content/09-colophon.md)
@@ -78,10 +77,6 @@
 	<header class="pe-app-open" data-pe-outline="Appendix">
 		<h2 class="pe-h">Appendix</h2>
 	</header>
-
-	<div class="pe-app-sec" id="app-statements" data-pe-outline="The exact statements">
-		<div data-pe-slot="statements"></div>
-	</div>
 
 	<div class="pe-app-sec" id="app-constants" data-pe-outline="The constants">
 		<h3 class="pe-h">The constants</h3>

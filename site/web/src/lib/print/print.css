@@ -14,8 +14,11 @@
 @page front { margin: 21mm 17mm 22mm 19mm; }
 @page plate { margin: 21mm 15mm 22mm 15mm; }
 
-/* ↦ is in the maths fallback face but outside the range tokens.css gives it */
-@font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); unicode-range: U+21A6; }
+/* ↦ ℂ ⊗ are in the maths fallback face but outside the range tokens.css gives it (Commissioner lacks them) */
+@font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); unicode-range: U+21A6, U+2102, U+2297, U+2022; }
+
+/* the code face of the page's Lean excerpts (sheet 8): Noto Sans Mono covers every character of them */
+@font-face { font-family: "PE Code"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); }
 
 /* the Lean text needs the maths fallback in full (→ ∀ ∧ ℝ ℂ …): Cutive Mono has none of them */
 @font-face { font-family: "NSMathPre"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
@@ -72,7 +75,7 @@
 .pe .sheet .prose:has(.section) { columns: auto; }
 .pe .sheet svg { max-width: 100%; height: auto; }
 .pe .sheet button { cursor: default; font: inherit; color: inherit; }
-.pe pre, .pe code { font-family: "Cutive Mono", "NSMathPre", "Commissioner", monospace; }
+.pe pre, .pe code { font-family: "PE Code", "NSMathPre", "Commissioner", monospace; }
 .pe sub.pe-inf { font-size: max(80%, 8.8px); line-height: 0; vertical-align: -.2em; }
 .pe .sheet .foot { break-inside: avoid; }
 .pe .colourbar { font-size: 9.4px; gap: 2px var(--sp-4); }
@@ -128,9 +131,7 @@
 
 /* 3 · the three named pairs, each a row of the four coefficient columns */
 .pe .pe-s3 .sheet .multiples { break-before: page; }
-.pe .pe-s3 .sheet .multiples .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 3mm; }
-.pe .pe-s3 .sheet .multiples .label { margin: var(--sp-4) 0 0; break-after: avoid; }
-.pe .pe-s3 .sheet .multiples .label:first-child { margin-top: 0; }
+.pe .pe-s3 .sheet .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 10mm !important; }
 
 /* 4 · the plate of Jordan algebras: a page of its own */
 .pe .pe-s4 .sheet .plate { break-before: page; margin-top: 0; }
@@ -226,7 +227,6 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-app-open .pe-h { font-size: 18px; margin-bottom: 6mm; }
 .pe-app-sec { margin-top: 9mm; }
 #app-lean, #app-check { break-before: page; }
-#app-statements { margin-top: 0; }
 .pe-app h4 { font: 600 var(--fs-label)/1.3 var(--f-text); letter-spacing: .02em; margin: 4mm 0 1mm; }
 .pe-app p { margin: 0 0 .55em; }
 .pe-app .pe-note, .pe-app .ttl { font-size: var(--fs-small); line-height: 1.4; color: var(--muted-text); }
@@ -256,3 +256,53 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe .pe-app .plate { break-before: auto !important; margin-top: 0; }
 .pe-const { break-inside: avoid; }
 #app-constants { break-inside: avoid; }
+
+/* ── the exact statements: two spreads after sheet 6, the heart of the edition ─────────────────
+   One result per panel: name, the statement verbatim with its displayed lines, and a rail with
+   where it applies (yellow), its constant (the numbers face) and the Lean theorem (green). */
+@page results { margin-top: 21mm; }
+.pe-res { page: results; break-before: left; }
+.pe-res-page + .pe-res-page { break-before: page; }
+.pe-res-open { margin: 0 0 6mm; }
+.pe-res-open .pe-h { font-size: 18px; margin-bottom: 2.5mm; }
+.pe-res-note { margin: 0; max-width: 118mm; font-size: var(--fs-small); line-height: 1.4; color: var(--muted-text); }
+.pe-res code { font-family: "PE Code", "NSMathPre", monospace; font-size: .9em; }
+.pe-thm { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; margin: 0 0 7mm; break-inside: avoid; }
+.pe-thm-head { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 3mm; }
+.pe-thm-head .no { font: 400 15px/1 var(--f-num); min-width: 6mm; }
+.pe-thm-head h3 { margin: 0; font: var(--fw-title, 500) 14px/1.2 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; }
+.pe-thm-head .sub { font-size: var(--fs-small); color: var(--muted-text); }
+.pe-setting p { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+.pe-setting { border-top-width: var(--hair); }
+.pe-thm-body { display: grid; grid-template-columns: minmax(0, 1fr) 41mm; column-gap: 6mm; }
+.pe-thm .formal { font-size: 12.8px; line-height: 1.5; hyphens: manual; }
+.pe-thm .formal p { margin: 0 0 .6em; }
+.pe-thm .disp { margin: 1.6mm 0 2.6mm 7mm; font-size: 13.4px; line-height: 1.75; }
+.pe-thm .disp > div { white-space: nowrap; }
+.pe-res sup { font-size: max(.7em, 8.8px); vertical-align: .5em; line-height: 0; }
+.pe-res sub { font-size: max(.7em, 8.8px); vertical-align: -.28em; line-height: 0; letter-spacing: .02em; }
+.pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .6em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .1em; }
+.pe-res .frac > span:first-child { border-bottom: .75px solid currentColor; padding: 0 .1em; }
+.pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .2em; margin: 0 -.05em; }
+.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 3.5mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
+.pe-thm .rail .r { margin: 0 0 3.2mm; }
+.pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-text); margin-bottom: .6mm; }
+.pe-thm .rail .v { display: block; }
+.pe-thm .rail .num { font: 400 13px/1.35 var(--f-num); word-spacing: -.4em; }
+.pe-thm .rail .frac { font-size: .86em; }
+.pe-thm .rail .num sup { font-size: .8em; }
+.pe-thm .rail .r-app .v { font-size: 12.4px; }
+.pe-thm .rail .r-lean .v { color: var(--green-text); margin-bottom: .6mm; }
+.pe-thm .rail .r-lean code { color: var(--green-text); font-size: 11px; }
+.pe-thm .rail .r-lean .ln { display: block; font-size: var(--fs-label); color: var(--muted-text); }
+.pe-thm .rail .nf { display: block; margin-top: 1mm; font-size: var(--fs-label); line-height: 1.35; }
+.pe-thm .rail .r-words .v { line-height: 1.4; }
+.pe-side-head { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; }
+.pe-side-lead { margin: 0 0 6mm; max-width: 118mm; }
+.pe-side { border-top-width: var(--hair); }
+.pe-side .pe-thm-head .no { font-size: 12px; }
+.pe-side .pe-thm-head h3 { font-size: 12px; }
+.pe-res-fine, .pe-res-axioms { font-size: var(--fs-small); line-height: 1.42; color: var(--muted-text); max-width: 118mm; margin: 0 0 2.5mm; }
+.pe-res-axioms { border-top: var(--hair) solid var(--ink); padding-top: 2.5mm; margin-top: 10mm; color: var(--ink); }
+.pe-res-axioms code { color: var(--green-text); }
+.pe-toc-res .t { font-weight: 600; }

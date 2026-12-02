@@ -4,11 +4,12 @@
 	import Slug from '#lib/components/Slug.svelte';
 	import { regCrossFigure, toSvg } from '../../../../core/index.ts';
 	import { label } from '../s1.ts';
+	import { label as l6 } from '../s6.ts';
 	import cover from '../../../../print/data/cover.json';
 	const n = (x: number) => x.toLocaleString('en-GB');
 	const N = sections.length;
 	const appendix = [
-		['app-statements', 'The exact statements'], ['app-constants', 'The constants'], ['app-lean', 'The eight theorems in Lean'],
+		['app-constants', 'The constants'], ['app-lean', 'The eight theorems in Lean'],
 		['app-axioms', 'The axioms and the check'], ['app-check', 'Checking the proofs yourself'], ['app-colophon', 'Colophon']
 	];
 </script>
@@ -32,6 +33,7 @@
 		{#each sections as d (d.file)}
 			{@const k = docNumber(d)}
 			<li><a href="#sheet-{k}"><span class="no">{label('sheetOf', { n: String(k), N: String(N) })}</span><span class="t">{d.title}</span></a></li>
+			{#if k === 6}<li class="pe-toc-res"><a href="#results"><span class="no"></span><span class="t">{l6('plateTitle')}</span></a></li>{/if}
 		{/each}
 	</ol>
 	<ol class="pe-toc pe-toc-app">
