@@ -1,4 +1,3 @@
-AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
 AlmostIdempotent/Factorization/TraceRepair.lean
@@ -11,7 +10,6 @@ AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
-AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/ColumnCompression/Source.lean
