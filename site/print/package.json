@@ -1,0 +1,17 @@
+{
+	"name": "twice-is-almost-once-print",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Twice is almost once: the print edition. The page's own print route, paginated by Paged.js in headless Chromium.",
+	"scripts": {
+		"pdf": "node build.mjs",
+		"proof": "node build.mjs --proof",
+		"pdf:reuse": "node build.mjs --skip-build --proof"
+	},
+	"devDependencies": {
+		"pagedjs": "0.4.3",
+		"pdf-lib": "1.17.1",
+		"playwright": "1.64.1"
+	}
+}

@@ -1,0 +1,62 @@
+<script lang="ts">
+	/**
+	 * The print edition: the eight sheets of the page (their own components, in their default
+	 * state), with the front matter, the appendix and the furniture of a proof sheet. The build in
+	 * site/print/ waits for <html data-print-ready="1">, then paginates this page's HTML and CSS
+	 * with Paged.js in headless Chromium. On screen it is a faithful, unpaginated proof.
+	 */
+	import type { Component } from 'svelte';
+	import { onMount, tick } from 'svelte';
+	import '../../lib/print/print.css';
+	import { docNumber, front, sections } from '#lib/content.ts';
+	import Cover from '../../lib/print/Cover.svelte';
+	import FrontMatter from '../../lib/print/FrontMatter.svelte';
+	import PrintBall from '../../lib/print/PrintBall.svelte';
+	import Appendix from '../../lib/print/Appendix.svelte';
+	import { EDITION } from '../../lib/print/edition.ts';
+
+	const N = sections.length;
+	const found = import.meta.glob('../../lib/components/Section*.svelte', { eager: true, import: 'default' }) as Record<
+		string,
+		Component<{ n: number; N: number }>
+	>;
+	const sheet = new Map<number, Component<{ n: number; N: number }>>();
+	for (const [path, component] of Object.entries(found)) {
+		const m = path.match(/Section(\d+)\.svelte$/);
+		if (m) sheet.set(Number(m[1]), component);
+	}
+
+	let ballDone = $state(false);
+	onMount(async () => {
+		await tick();
+		await document.fonts.ready;
+		// wait for the halftone still of the ball (or its failure, which leaves the vector view)
+		const t0 = performance.now();
+		while (!ballDone && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 50));
+		document.documentElement.dataset.printReady = '1';
+	});
+</script>
+
+<svelte:head>
+	<title>{front.title} — print edition</title>
+</svelte:head>
+
+<div
+	class="pe"
+	data-title={front.title}
+	data-subtitle={(front.prose['Subtitle'] ?? [''])[0]}
+	data-trim-w={EDITION.trim.w}
+	data-trim-h={EDITION.trim.h}
+>
+	<Cover />
+	<FrontMatter />
+	{#each sections as d (d.file)}
+		{@const n = docNumber(d)}
+		{@const Sheet = sheet.get(n)}
+		<div class="pe-sheet pe-s{n}" data-sheet={n} data-title={d.title}>
+			{#if n === 1}<PrintBall bind:done={ballDone} />{/if}
+			{#if Sheet}<Sheet {n} {N} />{/if}
+		</div>
+	{/each}
+	<Appendix />
+</div>
