@@ -129,8 +129,11 @@
 				{#each tallOrder as t (t.name)}<li>{words.theorems[t.short]}</li>{/each}
 			</ol>
 		</div>
-		<div class="caption">
+		<div class="caption wide-only">
 			{#each text.caption as para}<p>{@html para}</p>{/each}
+		</div>
+		<div class="caption tall-only">
+			{#each text.captionTall as para}<p>{@html para}</p>{/each}
 		</div>
 	</figure>
 
@@ -305,5 +308,6 @@
 		.lean { grid-template-columns: 1fr 1fr; }
 		.lean .statement { grid-column: 1 / -1; }
 		.hit { display: none; }
+		.mapbox.mw { width: 88%; }
 	}
 </style>

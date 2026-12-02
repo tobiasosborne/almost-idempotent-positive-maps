@@ -18,6 +18,10 @@ Not formalised: that the first theorem's rate η cannot be improved (proved on p
 
 The proof map. Each mark is one of the {lemmas} lemmas of the written proof, one per row of its lemma table, joined to the lemmas it uses, which lie to its left. Rows are grouped by the theorem a lemma is listed under; dead ends lie in the quieter rows. The squares are the {theorems} theorems stated in Lean, each joined to the lemmas that Main.lean cites for its result.
 
+## Caption tall
+
+The proof map. Each mark is one of the {lemmas} lemmas of the written proof, one per row of its lemma table, joined to the lemmas it uses, which lie above it. Columns are grouped by the theorem a lemma is listed under; dead ends lie in the quieter columns. The squares are the {theorems} theorems stated in Lean, numbered as in the list, each joined to the lemmas that Main.lean cites for its result.
+
 ## Key
 
 How to read: square, ink and green in register, a theorem proved in Lean from the three axioms; disc, ink and green in register, a lemma that a Lean docstring or the formalisation's architecture table names, which usually means part of it, not necessarily all, is formalised there; ink ring alone, proved on paper and reviewed, and no Lean file names it; thin ring, written but not reviewed, dropped from the final route, or superseded; dashed ring, a search for a counterexample or a lower bound, no theorem claimed; line, uses; dotted line, uses a whole family of lemmas named together; bowed line, two lemmas that each use part of the other, without a circle at the level of steps (as the lemma table records); crosses in register, the theorems on this sheet are checked by Lean.

@@ -17,13 +17,15 @@ const tpl = (list: string, key: string) => template(D, list, key);
 export const label = (key: string, values?: Record<string, string>) => fillText(tpl('Labels', key), values);
 
 const C = counts();
+const withCounts = (p: string) => p.replace('{lemmas}', String(C.lemmas)).replace('{theorems}', String(C.theorems));
 
 export const text = {
 	heading: D.title,
 	lead: D.prose['Lead'] ?? [],
 	authorship: D.prose['Authorship'] ?? [],
 	body: D.prose['Body'] ?? [],
-	caption: (D.prose['Caption'] ?? []).map((p) => p.replace('{lemmas}', String(C.lemmas)).replace('{theorems}', String(C.theorems)))
+	caption: (D.prose['Caption'] ?? []).map(withCounts),
+	captionTall: (D.prose['Caption tall'] ?? []).map(withCounts)
 };
 
 export const words: ProofMapWords = {

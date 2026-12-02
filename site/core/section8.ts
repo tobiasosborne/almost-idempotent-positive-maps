@@ -256,7 +256,9 @@ export type Arrangement = keyof typeof ARRANGEMENTS;
 /** Kept for tests and the key: the wide geometry. */
 export const MAP_BOX = ARRANGEMENTS.wide;
 
-const W_JOIN = 0.7, W_HEAVY = 1.7, W_RING = 2, W_THIN = 1;
+const W_JOIN = 0.7, W_HEAVY = 1.9, W_RING = 2, W_THIN = 1;
+/** Joins outside the pressed mark's cone are printed lighter, so the cone reads at a glance. */
+const W_REST = 0.4;
 
 /** Sampled cubic Bézier in flow coordinates from p0 to p3, tangent to the flow at both ends, bowed across by `bow`. */
 function join(p0: Pt, p3: Pt, bow = 0): Pt[] {
@@ -413,7 +415,7 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
       ? join([a[0] + g.r, a[1]], [b[0] - g.r, b[1]], -g.dv * 0.9)
       : clearJoin([b[0] + g.r, b[1]], [a[0] - g.r, a[1]], marks, g);
     const dash: [number, number] | undefined = e.kind === 'wildcard' ? [1.2, 2.6] : undefined;
-    const w = heavy ? W_HEAVY : quiet(e.from) || quiet(e.to) ? W_JOIN * 0.8 : W_JOIN;
+    const w = heavy ? W_HEAVY : sel ? W_REST : quiet(e.from) || quiet(e.to) ? W_JOIN * 0.8 : W_JOIN;
     items.push({ kind: 'outline', ink: 'ink', weight: w, paths: [path(pts)], ...(dash ? { dash } : {}), role: heavy ? 'join-lit' : e.inCycle ? 'join-cycle' : 'join' });
   }
   // joins, lemma to theorem
@@ -422,7 +424,7 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
       if (!(ink(r) && ink(th.name))) continue;
       const a = pos.get(r)!, b = pos.get(th.name)!;
       const heavy = litJoin(th.name, r);
-      items.push({ kind: 'outline', ink: 'ink', weight: heavy ? W_HEAVY : W_JOIN, paths: [path(join([a[0] + g.r, a[1]], [b[0] - g.square, b[1]]))], role: heavy ? 'join-lit' : 'join-theorem' });
+      items.push({ kind: 'outline', ink: 'ink', weight: heavy ? W_HEAVY : sel ? W_REST : W_JOIN, paths: [path(join([a[0] + g.r, a[1]], [b[0] - g.square, b[1]]))], role: heavy ? 'join-lit' : 'join-theorem' });
     }
   }
   // marks
