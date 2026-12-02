@@ -29,13 +29,13 @@ How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, 
 - `outOfRange`: `η is above 1/16: the first theorem says nothing about this map.`
 - `presetWorked`: `The worked example: δ = 0.06, η = 0.0564. Positive, unital, not completely positive.`
 - `presetSymmetrisation`: `Symmetrisation, X ↦ (X + Xᵀ)/2, flattens the ball onto the plane y = 0. It is exactly idempotent, and what it keeps are the real symmetric matrices.`
-- `presetTranspose`: `The transpose, X ↦ Xᵀ, reflects the ball in the plane y = 0. It is not almost idempotent: applied twice it is the identity, so η = 2 and nothing on this page applies to it.`
+- `presetTranspose`: `The transpose, X ↦ Xᵀ, reflects the ball in the plane y = 0. It is not almost idempotent: applied twice it is the identity, so η = 2, and none of the three theorems applies to it.`
 - `exactFlat`: `The exact idempotent P nearby flattens the ball onto the disc z = 0.`
 - `exactIdentity`: `The exact idempotent P nearby is the identity.`
 - `exactNoClaim`: `P still exists, because η is below 1/4, but above 1/16 the first theorem makes no claim about its distance from Φ.`
 - `exactUndefined`: `At δ = {delta}, η = 1/4: the eigenvalue δ is as close to 1 as to 0, and P is not defined.`
 - `exactItself`: `Here Φ is itself idempotent: the two impressions register, and P = Φ.`
-- `jordanWeak`: `The first theorem also says that what P keeps multiplies like a Jordan algebra (sheet 3) up to 485η = {bound}. At this η that says nothing. The true error, computed, is {err}.`
+- `jordanWeak`: `The first theorem also says that what P keeps multiplies like a Jordan algebra (sheet 3) up to 485η = {bound}. At this η that allows errors of 100% or more. The true error, computed, is {err}.`
 - `jordanBites`: `The first theorem also says that what P keeps multiplies like a Jordan algebra (sheet 3) up to 485η = {bound}. The true error, computed, is {err}.`
 
 ## Readout line

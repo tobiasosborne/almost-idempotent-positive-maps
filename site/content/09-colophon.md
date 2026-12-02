@@ -12,7 +12,7 @@
 - H. Hanche-Olsen and E. Størmer, *Jordan Operator Algebras*: JB-algebras, spin factors and the finite-dimensional classification of Jordan, von Neumann and Wigner (1934).
 - P. M. Cohn, *On homomorphic images of special Jordan algebras*, Canadian Journal of Mathematics 6 (1954), Theorem 4.2, used for the third theorem and proved in the formalisation.
 - The commutative case, where Φ is a stochastic matrix and an exactly idempotent stochastic matrix within a constant times √η does exist: github.com/tobiasosborne/almost-idempotent-stochastic-maps.
-- The plain-text summary of the results, with every statement in full: `summary/summary.pdf` in the repository.
+- The summary of the results in plain words: `summary/summary.pdf` in the repository.
 
 ## Repository
 
@@ -28,7 +28,7 @@ You need elan, the Lean installer (github.com/leanprover/elan), together with `g
     cd almost-idempotent-positive-maps
     lean/scripts/verify.sh
 
-The script downloads the pinned version of Mathlib, Lean's mathematics library, with its prebuilt files (`lake exe cache get`); builds the whole development with Lean's build tool, Lake (`lake build`); and runs `scripts/PrintAxioms.lean`, which prints the axioms each of the eight main theorems depends on. It fails if any file contains an unproved statement (`sorry`), declares a new axiom, or uses `native_decide`, and it fails unless every main theorem is listed as depending on `propext`, `Classical.choice`, `Quot.sound` and nothing else. If everything passes, its last line is
+The script downloads the pinned version of Mathlib, Lean's mathematics library, with its prebuilt files (`lake exe cache get`); builds the whole development with Lean's build tool, Lake (`lake build`); and runs `scripts/PrintAxioms.lean`, which prints the axioms each of the eight main theorems depends on. It fails if any file contains an unproved statement (`sorry`), declares a new axiom, or uses `native_decide`, and it fails if any main theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. If everything passes, its last line is
 
     VERIFIED: all 8 main theorems built and checked by Lean; each depends only on propext, Classical.choice, Quot.sound.
 

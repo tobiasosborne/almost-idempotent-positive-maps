@@ -8,7 +8,7 @@ Three theorems and a lower bound, each with an explicit constant that does not d
 
 Written out, 10⁻¹¹⁰⁸ is a decimal point, 1107 zeros and a 1. The theorems are true as stated; the constants and thresholds are honest bounds, far from the best possible.
 
-The lower bound shows that the third theorem has the right rate: however Φ is factored through a Jordan algebra by positive unital maps, one of the two errors is at least η/8.
+The lower bound shows that the third theorem has the right rate: however Φ is factored through a Jordan algebra by positive unital maps, one of the two errors is at least ‖Φ² − Φ‖/8.
 
 ## Statements
 
@@ -40,7 +40,7 @@ How to read: near-black, the ruler, the reader's η, and all text; yellow, where
 ## Readouts
 
 - `first`: `Here the first theorem applies and 485η is below 1: its bound says something.`
-- `firstVacuous`: `Here the first theorem applies, but 485η is at least 1, so its bound says nothing. It bites only below η = 1/485.`
+- `firstVacuous`: `Here the first theorem applies, but 485η is at least 1, so its bound allows errors of 100% or more. It bites only below η = 1/485.`
 - `firstOut`: `Above η = 1/16 the first theorem does not apply.`
 
 ## Readout line

@@ -10,7 +10,7 @@ Maps on matrices that are almost idempotent, and the Jordan algebras they nearly
 
 ## Opening
 
-A map is idempotent if doing it twice is the same as doing it once. This page is about positive maps for which twice is only almost once: what such a map nearly keeps multiplies like a Jordan algebra, up to an error proportional to the defect.
+A map is idempotent if doing it twice is the same as doing it once. This page is about positive unital maps for which twice is only almost once: what such a map nearly keeps multiplies like a Jordan algebra, up to an error proportional to the defect.
 
 ## Credit
 

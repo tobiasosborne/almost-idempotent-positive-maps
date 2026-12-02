@@ -6,7 +6,7 @@ A positive map may reverse the order of a product. The product that survives is 
 
 ## Body
 
-For completely positive maps, Kitaev worked with the ordinary matrix product. For a map that is only positive, the general tool is Kadison's inequality, Φ(a)² ≤ Φ(a²) for every hermitian a, which controls squares but not products of two different matrices. The transpose shows why: it is positive, and it turns ab into bᵀaᵀ, the product in the opposite order.
+For completely positive maps, Kitaev worked with the ordinary matrix product. For a unital map that is only positive, the general tool is Kadison's inequality, Φ(a)² ≤ Φ(a²) for every hermitian a, which controls squares but not products of two different matrices. The transpose shows why: it is positive, and it turns ab into bᵀaᵀ, the product in the opposite order.
 
 The Jordan product is commutative and satisfies the Jordan identity ((a∘a)∘b)∘a = (a∘a)∘(b∘a), a weak form of associativity. A real space of hermitian matrices closed under ∘ is a Jordan algebra. In the qubit example the matrices P keeps, t·1 + xX + yY, form one: X∘Y = 0 stays inside, while XY = iZ leaves.
 
