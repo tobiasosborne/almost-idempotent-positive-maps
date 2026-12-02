@@ -43,6 +43,7 @@
     "t3-signed-legs": "Encoder and decoder that need not be positive",
     "t3-product-free": "The product error follows from the round trip",
     "t3-no-albert": "No Albert algebra sits inside the range",
+    "t3-albert-effective": "Explicit threshold for excluding the Albert algebra",
     "t3-repair-comm": "Positive encoder and decoder for commutative algebras",
     "t3-repair-spin-enc": "Positive encoder for a spin factor",
     "t3-repair-spin-dec": "Positive decoder for a spin factor",
