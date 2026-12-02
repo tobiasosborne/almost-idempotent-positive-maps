@@ -67,4 +67,36 @@ theorem Frame.fix_column_coefficient (F : Frame K n l) {a : Fin n} {v : Fin n �
   dsimp only
   rw [hz, HermMat.sub_val, Matrix.mul_sub, hfull, F.fix_edge ha ha]
 
+/-- The orthogonal projection onto a frame, viewed as an old Hermitian matrix. -/
+def Frame.projection (F : Frame K n l) : HermMat K n := ⟨F.proj, F.hermitian⟩
+
+/-- Left fixation of a Hermitian matrix implies fixation in the Jordan product. -/
+theorem jordan_fixed (P Z : HermMat K n) (h : P.val * Z.val = Z.val) : P * Z = Z := by
+  have ha := congrArg conjTranspose h
+  simp only [conjTranspose_mul, Z.isHermitian.eq, P.isHermitian.eq] at ha
+  apply HermMat.ext
+  rw [HermMat.mul_val, h, ha, ← two_smul ℝ, smul_smul]
+  norm_num
+
+/-- Left annihilation of a Hermitian matrix implies Jordan annihilation. -/
+theorem jordan_annihilate (P Z : HermMat K n) (h : P.val * Z.val = 0) : P * Z = 0 := by
+  have ha := congrArg conjTranspose h
+  simp only [conjTranspose_mul, Z.isHermitian.eq, P.isHermitian.eq, conjTranspose_zero] at ha
+  apply HermMat.ext
+  simp [HermMat.mul_val, h, ha]
+
+attribute [local instance 2000] NormedAddCommGroup.toNorm
+
+/-- Every orthogonal frame projection has Hermitian norm at most one. -/
+theorem Frame.norm_projection_le [∀ n, HermMat.StandardCase K n] (F : Frame K n l) :
+    ‖F.projection‖ ≤ 1 := by
+  have he : F.projection * F.projection = F.projection :=
+    jordan_fixed _ _ (by simp [Frame.projection, Frame.proj, Matrix.mul_assoc,
+      ← Matrix.mul_assoc F.matrixᴴ F.matrix, F.orth])
+  have H := (HermMat.unitalJBLaws (𝕜 := K) (n := n)).norm_sq F.projection
+  rw [he] at H
+  by_contra! h
+  have hn := mul_lt_mul_of_pos_left h (by linarith : 0 < ‖F.projection‖)
+  nlinarith
+
 end AlmostIdempotent.N2.ColumnCompression
