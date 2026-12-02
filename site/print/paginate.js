@@ -231,7 +231,11 @@
 				if (kind === 'cover') {
 					const sl = document.createElement('div');
 					sl.className = 'pe-slug';
-					sl.textContent = info.slug;
+					// on a paper ground, so a cover that runs to the foot keeps its slug legible
+					const t = document.createElement('span');
+					t.textContent = info.slug;
+					t.style.cssText = 'background:var(--paper);padding:.6mm 2mm';
+					sl.appendChild(t);
 					sl.style.left = '0'; sl.style.right = '0'; sl.style.bottom = '9mm'; sl.style.textAlign = 'center';
 					f.appendChild(sl);
 					box.style.position = 'relative';
@@ -310,7 +314,7 @@
 				note(px, `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} “${t.textContent.trim().slice(0, 40)}”`, p);
 			}
 			// content that runs off the text block
-			for (const el of content.querySelectorAll('figure, svg, p, pre, table, img')) {
+			if (pg.dataset.peKind !== "cover") for (const el of content.querySelectorAll("figure, svg, p, pre, table, img")) {
 				const r = el.getBoundingClientRect();
 				if (!r.height) continue;
 				if (r.bottom > cb.bottom + 2) diag.warnings.push(`p. ${p}: ${el.tagName.toLowerCase()}.${el.className?.baseVal ?? el.className} runs ${(r.bottom - cb.bottom).toFixed(0)} px below the text block`);

@@ -20,8 +20,8 @@
 	};
 	const p = modelOf({ delta: WORKED_DELTA, point: DEFAULT_POINT });
 	const scene = ball3d(p, DEFAULT_POINT, DEFAULT_VIEW, SCREENS.rows, 1, words);
-	/** the overlay without its words, for the cover */
-	const overlay = bare ? { ...scene.overlay, items: scene.overlay.items.filter((i) => i.kind !== 'text') } : scene.overlay;
+	/** for the cover: the outlines only (Φ once, Φ twice, P), no labels, rings or leader */
+	const overlay = bare ? { ...scene.overlay, items: scene.overlay.items.filter((i) => i.kind === 'outline' && (i as { role?: string }).role !== 'leader') } : scene.overlay;
 	let src = $state('');
 	let host: HTMLElement | undefined = $state();
 

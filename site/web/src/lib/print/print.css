@@ -91,7 +91,8 @@
 .pe-half, .pe-contents { break-before: page; }
 .pe-slugsrc { height: 0; overflow: hidden; }
 .pe-reg-zero { display: none; }
-.pe-covernote { margin: 178mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
+.pe-leanfact { margin-top: 4mm !important; }
+.pe-covernote { margin: 160mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
 .pe-half-title { margin: 52mm 0 7mm; font-size: 26px; }
 .pe-half-title { width: 70mm; }
 .pe-sub { font-size: var(--fs-claim); line-height: 1.4; max-width: 96mm; margin: 0 0 14mm; }
@@ -203,14 +204,24 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 
 /* ── the cover (three studies; see Cover.svelte) ───────────────────────────────────────────── */
 .pe-cover { width: 189mm; height: 245mm; overflow: hidden; background: var(--paper); }
+.pe-cover.pe-back { break-before: left; }
+.pe-back-fact { position: absolute; left: 13mm; top: 34mm; width: 110mm; margin: 0; font-size: 12px; line-height: 1.45; }
 .pe-cover .pe-cover-art { position: absolute; left: 0; top: 0; width: 189mm; height: 245mm; }
 .pe-cover .pe-reg { position: absolute; }
 .pe-cover .pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; }
 .pe-cover-title { position: absolute; left: 19mm; top: 17mm; width: 120mm; }
+.pe-cover-sphere { position: absolute; left: -44mm; top: 52mm; width: 290mm; }
+.pe-cover-sphere .pe-ball { margin: 0; }
+.pe-cover-sphere .pe-ball-art { width: 100%; margin: 0; }
+.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; width: 100%; color: var(--pink); mix-blend-mode: multiply; }
+.pe-cover-title.twice h1 { font-size: 30px; width: 74mm; }
+.pe-cover-regnote { position: absolute; left: 17mm; top: 7.6mm; margin: 0; font: 400 9.4px/1 var(--f-num); color: var(--muted-text); white-space: nowrap; }
+.pe-ramp-label { font: 400 3.2px var(--f-num); fill: var(--ink); }
+.pe-ramp-note { position: absolute; left: 21mm; width: 140mm; top: 220mm; margin: 0; font-size: 9.4px; line-height: 1.35; color: var(--muted-text); }
 .pe-cover-title h1 { position: relative; margin: 0; font: var(--fw-title) 25px/1.1 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; width: 62mm; }
 .pe-cover-title .sub { margin: 5mm 0 0; width: 74mm; font-size: 12px; line-height: 1.4; }
 .pe-cover-title .author { margin: 2mm 0 0; font-size: 12px; color: var(--muted-text); }
-.pe-cover-slug { position: absolute; left: 19mm; right: 19mm; bottom: 9mm; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
+.pe-cover-slug { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8mm; padding: .6mm 2mm; background: var(--paper); white-space: nowrap; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
 /* decls: every theorem and lemma name, as running type */
 .pe-cover-names { position: absolute; left: 13mm; right: 13mm; top: 13mm; bottom: 15mm; overflow: hidden;
 	font: 400 4.3px/1.18 var(--f-num); color: var(--ink); text-align: justify; hyphens: none; word-break: break-all; }

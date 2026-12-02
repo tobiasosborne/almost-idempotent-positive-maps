@@ -5,7 +5,8 @@
 	import { regCrossFigure, toSvg } from '../../../../core/index.ts';
 	import { label } from '../s1.ts';
 	import { label as l6 } from '../s6.ts';
-	import cover from '../../../../print/data/cover.json';
+	import counts from '../../../../data/counts.json';
+	import { WORKED_DELTA, press } from '../../../../core/index.ts';
 	let { statements = 'front' }: { statements?: 'front' | 'after6' } = $props();
 	const n = (x: number) => x.toLocaleString('en-GB');
 	const N = sections.length;
@@ -18,7 +19,8 @@
 <section class="pe-inside" data-pe-page="front">
 	<div class="pe-reg-zero" aria-hidden="true">{@html toSvg(regCrossFigure(0), { decorative: true })}</div>
 	<div class="pe-slugsrc"><Slug /></div>
-	<p class="pe-covernote">Cover: the Lean development as a perforated green form, one paper hole for every 20 non-blank lines of each of its {n(cover.totals.files)} files ({n(cover.totals.nonBlank)} lines), the files in path order with one place unpunched between them, each folder starting a new row. The rules are in the colophon.</p>
+	<p class="pe-covernote">Cover: the ball of the first sheet at the worked example, δ = {WORKED_DELTA}. Cyan dots sit on its surface; the pink dots are the same dots after Φ applied twice; the ink outline is the image of the ball after Φ once. The title and the registration crosses are printed twice, the pink impression off by η = {press(WORKED_DELTA).eta.toFixed(4)} at the page's scale (1 = 37 mm).</p>
+	<p class="pe-covernote pe-leanfact">The Lean development: {n(counts.leanFiles.value)} files, {n(counts.leanLines.nonBlank.value)} non-blank lines, {n(counts.declarations.total)} theorems and lemmas. Back cover: the same development as a perforated form. The counting rules are in the colophon.</p>
 </section>
 
 <section class="pe-half" data-pe-page="front">

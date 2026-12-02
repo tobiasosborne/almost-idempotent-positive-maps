@@ -1,48 +1,55 @@
 <script lang="ts" module>
-	export type Study = 'decls' | 'holes' | 'map';
+	export type Study = 'decls' | 'holes' | 'map' | 'ball' | 'twice';
 </script>
 
 <script lang="ts">
 	/**
-	 * print: the cover, in one of three studies, each made of real data from the development.
+	 * print: the cover, in one of five studies, each made of real data.
 	 *
-	 *  decls  every theorem and lemma name of the Lean development (2,377), in file order, as type;
-	 *         the eight theorems of Main.lean on green.
-	 *  holes  the Lean development as a perforated green form: one paper hole for every 20 non-blank
-	 *         lines of each file, files one after another, each top-level folder starting a new row.
-	 *  map    the lemma graph (the proof map of sheet 8, tall form): 56 lemmas, the 8 Lean theorems.
+	 *  decls  every theorem and lemma name of the Lean development (2,377) as type.
+	 *  holes  the Lean development as a perforated green form, one hole per 20 non-blank lines.
+	 *  map    the lemma graph (the proof map of sheet 8, tall form).
+	 *  ball   the ball of sheet 1 at the worked example (δ = 0.06), a 3D still of the surface dots
+	 *         (cyan; pink: the same dots after Φ twice), large and bleeding off the page.
+	 *  twice  the family of sheet 1 as a press ramp: one row per map Φ = diag(1, 1, δ) on Bloch
+	 *         vectors, δ from 0 to 1; ink, how far Φ leaves the ball's height (δ); pink, Φ applied
+	 *         twice (δ²), printed just below it. The pink falls short by η = δ − δ², at 1 = 150 mm.
 	 *
-	 * Common to all three: the title at a modest size, the placeholder for the author, the slug line,
-	 * and the registration crosses printed twice, the second impression offset by the η of the worked
-	 * example (0.0564), the first thing the book shows.
+	 * In `ball` and `twice` the title is printed twice, the pink impression off by the η of the worked
+	 * example at the page's registration scale (1 = 140 px = 37 mm), as the crosses are.
 	 */
 	import cover from '../../../../print/data/cover.json';
 	import { front } from '#lib/content.ts';
-	import { REG_SCALE, regCrossFigure, toSvg, press, WORKED_DELTA } from '../../../../core/index.ts';
+	import { REG_SCALE, regCrossFigure, regLabel, toSvg, press, WORKED_DELTA } from '../../../../core/index.ts';
 	import { proofMapFigure } from '../../../../core/section8.ts';
 	import { wordsTall } from '../s8.ts';
+	import { label as l1 } from '../s1.ts';
+	import PrintBall from './PrintBall.svelte';
 	import slug from '../slug.json';
 
-	let { study = 'holes' as Study, label = '' }: { study?: Study; label?: string } = $props();
+	let { study = 'holes' as Study, label = '', done = $bindable(true), back = false }: { study?: Study; label?: string; done?: boolean; back?: boolean } = $props();
+	const n = (x: number) => x.toLocaleString('en-GB');
 
 	const W = 189, H = 246; // mm
 	const MM = 96 / 25.4; // px per mm
-	const eta = press(WORKED_DELTA).eta;
-	/** offset of the second impression on each axis, in mm (η × reg-scale px on the diagonal) */
-	const off = ((eta * REG_SCALE) / Math.SQRT2) / MM;
-	const cross = toSvg(regCrossFigure(eta), { decorative: true });
+	const worked = press(WORKED_DELTA);
+	const eta = worked.eta;
+	/** the pink impression's offset, in mm: η × the page's registration scale, to the right */
+	const off = (eta * REG_SCALE) / MM;
+	const cross = toSvg(regCrossFigure(eta, { dir: [1, 0] }), { decorative: true });
+	const regNote = regLabel(eta).replace(/\(1 = (\d+) px\)/, (_, px: string) => `(1 = ${Math.round((Number(px) * 25.4) / 96)} mm)`);
 	const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	const [y, m, d] = slug.checked.split('-').map(Number);
-	const slugLine = `${slug.branch} ${slug.commit} · ${slug.axioms.join(', ')} · ${d} ${MONTHS[m - 1]} ${y}`;
+	const slugLine = `built from ${slug.commit} · Lean check recorded ${d} ${MONTHS[m - 1]} ${y}, ${slug.checkedAt} · ${slug.axioms.join(', ')}`;
 	const author = '{author}';
+	const twiceTitle = study === 'ball' || study === 'twice';
 
 	// ── holes ───────────────────────────────────────────────────────────────────────
 	const PER = 20; // non-blank lines per hole
 	const pitch = 2.45, hr = 0.7; // mm
-	const fx0 = 13, fx1 = W - 13, fy0 = 56, fy1 = H - 21;
+	const fx0 = 13, fx1 = W - 13, fy0 = 56;
 	const cols = Math.floor((fx1 - fx0) / pitch);
-	type Hole = [number, number];
-	const holes: Hole[] = [];
+	const holes: [number, number][] = [];
 	let rowsUsed = 0;
 	{
 		let c = 0, r = 0, dir = '';
@@ -62,14 +69,32 @@
 	const fieldH = rowsUsed * pitch;
 	const holePath = holes.map(([x, yy]) => `M${(x - hr).toFixed(2)} ${yy.toFixed(2)}a${hr} ${hr} 0 1 0 ${2 * hr} 0a${hr} ${hr} 0 1 0 ${-2 * hr} 0Z`).join('');
 
-	// ── decls ───────────────────────────────────────────────────────────────────────
+	// ── decls / map ─────────────────────────────────────────────────────────────────
 	const MAIN = new Set(cover.files.find((f) => f.file === 'Main.lean')?.decls ?? []);
+	const map = study === 'map' ? proofMapFigure({ selected: null }, 1, wordsTall, 'tall') : null;
 
-	// ── map ─────────────────────────────────────────────────────────────────────────
-	const map = proofMapFigure({ selected: null }, 1, wordsTall, 'tall');
+	// ── twice: the family as a press ramp ───────────────────────────────────────────
+	const RX = 21, RLEN = 150; // mm: the bar of δ = 1 is 150 mm long
+	const RY0 = 76, RY1 = 214, ROWS = 56;
+	const ramp = (() => {
+		if (study !== 'twice') return [];
+		const ds = Array.from({ length: ROWS + 1 }, (_, k) => k / ROWS);
+		if (!ds.includes(WORKED_DELTA)) ds.push(WORKED_DELTA);
+		ds.sort((a, b) => a - b);
+		const pitchR = (RY1 - RY0) / (ds.length - 1);
+		return ds.map((dl, i) => {
+			const p = press(dl);
+			return {
+				y: RY0 + i * pitchR, h: pitchR * 0.36,
+				once: p.T[2][2] * RLEN, twice: p.T2[2][2] * RLEN, eta: p.eta,
+				inside: p.inside, exact: p.eta === 0, worked: dl === WORKED_DELTA
+			};
+		});
+	})();
+	const workedRow = ramp.find((r) => r.worked);
 </script>
 
-<section class="pe-cover pe-cover-{study}" data-pe-page="cover" data-pe-outline={label || null}>
+<section class="pe-cover pe-cover-{study}" class:pe-back={back} data-pe-page="cover" data-pe-outline={label || null}>
 	{#if study === 'holes'}
 		<svg class="pe-cover-art" viewBox="0 0 {W} {H}" aria-hidden="true">
 			<path d="M{fx0} {fy0}h{fx1 - fx0}v{fieldH}h{-(fx1 - fx0)}Z{holePath}" fill-rule="evenodd" style="fill:var(--green);fill-opacity:.9;mix-blend-mode:multiply" />
@@ -78,18 +103,42 @@
 		<div class="pe-cover-names" aria-hidden="true">
 			{#each cover.files as f (f.file)}{#each f.decls as n}{#if f.file === 'Main.lean' && MAIN.has(n)}<b>{n}</b>{:else}<span>{n}</span>{/if} {/each}{/each}
 		</div>
-	{:else}
+	{:else if study === 'map' && map}
 		<div class="pe-cover-map" aria-hidden="true">{@html toSvg(map, { decorative: true })}</div>
+	{:else if study === 'ball'}
+		<div class="pe-cover-sphere" aria-hidden="true"><PrintBall bare px={4600} place="cover" bind:done /></div>
+	{:else if study === 'twice'}
+		<svg class="pe-cover-art" viewBox="0 0 {W} {H}" aria-hidden="true">
+			{#each ramp as r}
+				{#if r.inside}<rect x={RX - 6} y={r.y - r.h} width="3.2" height={r.h * 2} style="fill:var(--yellow)" />{/if}
+				{#if r.exact}
+					<rect x={RX} y={r.y - r.h} width={Math.max(r.once, 0.6)} height={r.h * 2} style="fill:var(--green)" />
+				{:else}
+					<rect x={RX} y={r.y - r.h} width={r.once} height={r.h} style="fill:var(--ink)" />
+					<rect x={RX} y={r.y} width={r.twice} height={r.h} style="fill:var(--pink)" />
+				{/if}
+			{/each}
+			{#if workedRow}
+				<path d="M{RX + workedRow.once + 2} {workedRow.y}h6" style="stroke:var(--ink);stroke-width:.2" />
+				<text x={RX + workedRow.once + 9.5} y={workedRow.y + 1.1} class="pe-ramp-label">{l1('presetWorkedName')}: δ = {WORKED_DELTA}, η = {workedRow.eta.toFixed(4)}</text>
+			{/if}
+		</svg>
+		<p class="pe-ramp-note">Each row one map of the family Φ = diag(1, 1, δ) on Bloch vectors, δ from 0 (top) to 1 (bottom), 1 = 150 mm. Ink: Φ once, the ball's height kept, δ. Pink, printed just below: Φ twice, δ². The pink falls short by η = δ − δ². Yellow: η ≤ 1/16, the first theorem applies. Green: η = 0, exactly idempotent.</p>
 	{/if}
 
-	<div class="pe-cover-title" style="--off:{off}mm">
-		<h1>{front.title}</h1>
+	{#if back}
+	<p class="pe-back-fact">The Lean development, one paper hole for every 20 non-blank lines of each file: {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines, {n(cover.totals.decls)} theorems and lemmas. The counting rules are in the colophon.</p>
+	{:else}
+	<div class="pe-cover-title" class:twice={twiceTitle} style="--off:{off}mm">
+		<h1>{front.title}{#if twiceTitle}<span class="imp2" aria-hidden="true">{front.title}</span>{/if}</h1>
 		{#each front.prose['Subtitle'] ?? [] as p}<p class="sub">{@html p}</p>{/each}
 		<p class="author">{author}</p>
 	</div>
+	{/if}
 
 	<!-- the crosses and the slug: page furniture in the book (paginate.js), drawn here for the studies -->
 	<div data-pe-reg hidden>{@html cross}</div>
+	<p class="pe-cover-regnote">{regNote}</p>
 	<div class="pe-cover-furniture">
 		{#each [[9, 9], [W - 9, 9], [9, H - 9], [W - 9, H - 9]] as [x, yy]}
 			<div class="pe-reg" style="left:{x}mm;top:{yy}mm">{@html cross}</div>

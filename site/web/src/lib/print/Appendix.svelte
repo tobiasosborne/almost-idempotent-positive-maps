@@ -132,8 +132,8 @@
 				{#each front.prose['Credit'] ?? [] as p}<p>{@html p}</p>{/each}
 				<h4>Design</h4>
 				{#each colophon['Design'] ?? [] as b}<p>{@html b.html}</p>{/each}
-				<h4>The cover</h4>
-				<p>The Lean development as a perforated green form: one paper hole for every 20 non-blank lines of a file, rounded up, so that a file of 1 to 20 such lines has one hole; the files in the order of their paths, one place left unpunched between two files, each top-level folder starting a new row. {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines.</p>
+				<h4>The covers</h4>
+				<p>Front: the ball of the first sheet at the worked example, a still of the page's own three-dimensional drawing at print resolution, with the title and the registration crosses printed twice. Back: the Lean development as a perforated green form: one paper hole for every 20 non-blank lines of a file, rounded up, so that a file of 1 to 20 such lines has one hole; the files in the order of their paths, one place left unpunched between two files, each top-level folder starting a new row. {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines.</p>
 				<h4>Counts, with their rules</h4>
 				<p>{n(counts.leanFiles.value)} Lean files. {counts.leanFiles.rule}</p>
 				<p>{n(counts.leanLines.nonBlank.value)} non-blank lines. {counts.leanLines.nonBlank.rule}</p>
