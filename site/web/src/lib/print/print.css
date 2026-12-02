@@ -243,8 +243,16 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover-names b { font-weight: 400; background: var(--green); mix-blend-mode: multiply; }
 /* map: the lemma graph, tall form, as large as the sheet allows */
 /* (the section itself is .pe-cover-map: the art has its own name) */
-.pe-cover-mapart { position: absolute; left: 84mm; right: 13mm; top: 17mm; bottom: 17mm; }
-.pe-cover-mapart svg { width: 100%; height: 100%; }
+/* 6 mm in from the right edge of the study, so "side result", which runs past the drawing, keeps its last letters */
+.pe-cover-mapart { position: absolute; left: 78mm; right: 19mm; top: 17mm; bottom: 17mm; }
+.pe-cover-mapart svg { width: 100%; height: 100%; overflow: visible; }
+/* The joins of the proof map are hairlines (0.28 to 0.55 units, 0.07 to 0.15 mm on paper). A PDF
+   viewer or rasteriser draws any stroke thinner than its pixel as one full pixel of solid ink, so on
+   screen they print several times heavier than drawn (the study, a screenshot, anti-aliases them to
+   grey). Printed as a half tint of the ink they read as fine as the study at any zoom. */
+.pe-cover-mapart svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]),
+.pe .pe-s8 .fig.map svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]),
+.pe .pe-s8 .print-states svg path.outline:is([stroke-width="0.55"], [stroke-width="0.3"], [stroke-width="0.28"]) { stroke-opacity: .5; }
 
 /* ── appendix ──────────────────────────────────────────────────────────────────────────────── */
 .pe-app { break-before: page; }
@@ -344,3 +352,12 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-back6 a { color: inherit; text-decoration: none; }
 .pe-back6 a::after { content: " (page " target-counter(attr(href), page) ")"; }
 .pe-toc-res .t { font-weight: 600; }
+
+/* sheet 8's three small maps: at a third of the measure the band names, raised to the type floor,
+   overprint one another and run off the panel. The full map just before names the bands; here the
+   numbered squares at the foot carry the reading, and the names and their rules are left out. */
+.pe .pe-s8 .print-states svg text.fig-label:not(.fig-num),
+.pe .pe-s8 .print-states svg text.fig-label:not(.fig-num) + path.outline { display: none; }
+/* its two short paragraphs in the book's two text columns under the maps (the screen's grid puts both
+   in its right-hand column, beside nothing, which on paper is a quarter of the measure) */
+.pe .pe-s8 .sheet .prose { display: block; columns: 2; }
