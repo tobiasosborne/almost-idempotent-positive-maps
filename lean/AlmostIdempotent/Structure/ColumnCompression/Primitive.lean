@@ -118,4 +118,11 @@ theorem ScalarBasis.coord_entry (B : ScalarBasis K k) (u v : Entry l k) :
     have hne : v ≠ u := fun h' ↦ h (h' ▸ ⟨rfl, rfl⟩)
     simp [hh, hne]
 
+/-- Coordinate projection at a real or imaginary upper entry as a real linear functional. -/
+noncomputable def ScalarBasis.functional (B : ScalarBasis K k) (u : Entry l k) :
+    HermMat K (l + 1) →ₗ[ℝ] ℝ where
+  toFun X := B.coord X u
+  map_add' X Y := by simp [ScalarBasis.coord]
+  map_smul' t X := by simp [ScalarBasis.coord]
+
 end AlmostIdempotent.N2.ColumnCompression
