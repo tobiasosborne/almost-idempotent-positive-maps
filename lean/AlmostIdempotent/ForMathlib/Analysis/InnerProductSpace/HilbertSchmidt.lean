@@ -95,4 +95,42 @@ theorem star_rightMul (a : B) : star (b.rightMul a) = b.rightMul (star a) := by
   simp only [rightMul_columns, inner_columns, star_mul, star_star, ← mul_assoc]
   exact (LinearMap.trace_mul_cycle ℂ (star x).toLinearMap y.toLinearMap a.toLinearMap).symm
 
+/-- The left action preserves addition. -/
+theorem leftMul_add (a c : B) : b.leftMul (a + c) = b.leftMul a + b.leftMul c := by
+  apply b.columns_ext
+  simp [add_mul]
+
+/-- The right action preserves addition. -/
+theorem rightMul_add (a c : B) : b.rightMul (a + c) = b.rightMul a + b.rightMul c := by
+  apply b.columns_ext
+  simp [mul_add]
+
+/-- The left action preserves multiplication. -/
+theorem leftMul_mul (a c : B) : b.leftMul (a * c) = b.leftMul a * b.leftMul c := by
+  apply b.columns_ext
+  intro x
+  change _ = b.leftMul a (b.leftMul c _)
+  simp [mul_assoc]
+
+/-- The right action reverses multiplication. -/
+theorem rightMul_mul (a c : B) : b.rightMul (a * c) = b.rightMul c * b.rightMul a := by
+  apply b.columns_ext
+  intro x
+  change _ = b.rightMul c (b.rightMul a _)
+  simp [mul_assoc]
+
+/-- Left multiplication by a positive operator is positive on column space. -/
+theorem leftMul_nonneg {a : B} (ha : 0 ≤ a) : 0 ≤ b.leftMul a := by
+  have he : star (CFC.sqrt a) * CFC.sqrt a = a := by
+    rw [(CFC.sqrt_nonneg a).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self _ ha]
+  rw [← he, b.leftMul_mul, ← b.star_leftMul]
+  exact star_mul_self_nonneg _
+
+/-- Right multiplication by a positive operator is positive on column space. -/
+theorem rightMul_nonneg {a : B} (ha : 0 ≤ a) : 0 ≤ b.rightMul a := by
+  have he : CFC.sqrt a * star (CFC.sqrt a) = a := by
+    rw [(CFC.sqrt_nonneg a).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self _ ha]
+  rw [← he, b.rightMul_mul, ← b.star_rightMul]
+  exact star_mul_self_nonneg _
+
 end OrthonormalBasis
