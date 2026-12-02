@@ -90,4 +90,44 @@ private theorem incident {i j k : Fin r} (hm : d.Maximal) (hij : i ≠ j) (hjk :
   unfold triangle polarFactor tensorError tensorFactor edgeError edgeFactor at *
   linarith
 
+variable {K : Type} [NonAssocRing K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+variable [HermMat.StandardCase K 3] (F : TriangleCoefficients T.P K)
+
+/-- All three incident ambient products have the Hermitian coefficients: ordinary forward
+multiplication, left conjugate multiplication and right conjugate multiplication. -/
+theorem incident_table (hm : d.Maximal) (a b : V n) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    ‖m (T.image 0 a) (T.image 1 b) - (2⁻¹ : ℝ) • T.image 2 (T.P a b)‖ ≤ 10 * triangle h ∧
+    ‖m (T.image 0 a) (T.image 2 b) - (2⁻¹ : ℝ) • T.image 1
+      (F.coord.symm (star (F.coord a) * F.coord b))‖ ≤ 10 * triangle h ∧
+    ‖m (T.image 1 a) (T.image 2 b) - (2⁻¹ : ℝ) • T.image 0
+      (F.coord.symm (F.coord b * star (F.coord a)))‖ ≤ 10 * triangle h := by
+  have h₀₁ : I 0 ≠ I 1 := I.injective.ne (by decide)
+  have h₁₂ : I 1 ≠ I 2 := I.injective.ne (by decide)
+  have h₀₂ : I 0 ≠ I 2 := I.injective.ne (by decide)
+  let l := F.coord.symm (star (F.coord a) * F.coord b)
+  let r' := F.coord.symm (F.coord b * star (F.coord a))
+  have hl : T.P a l = b := by
+    apply F.coord.injective
+    simp [F.mul, l, F.left, ha]
+  have hr : T.P r' a = b := by
+    apply F.coord.injective
+    simp [F.mul, r', F.right, ha]
+  obtain ⟨hl', hr'⟩ := triangleDivisionEstimates d hm h₀₁ h₁₂ h₀₂ T.af T.ag T.av T.P T.normP
+    T.near a b l r' ha hl hr
+  rw [hb, mul_one] at hl' hr'
+  have ht : 0 ≤ triangle h :=
+    mul_nonneg (by norm_num [polarFactor]) (tensorSmall d.nonneg d.small).1
+  constructor
+  · apply incident hm h₀₁ h₁₂ h₀₂ (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) T.af T.ag T.av
+      a b (T.P a b) ha hb
+    have H := T.near a b
+    rw [ha, hb, mul_one, mul_one] at H
+    linarith
+  constructor
+  · exact incident hm h₀₁.symm h₀₂ h₁₂ (Or.inr rfl) (Or.inl rfl) (Or.inl rfl) T.af T.av T.ag
+      a b l ha hb hl'
+  · apply incident hm h₁₂ h₀₂.symm h₀₁.symm (Or.inl rfl) (Or.inr rfl) (Or.inr rfl) T.ag T.av T.af
+      a b r' ha hb
+    simpa [tensor, d.algebra.comm (T.v b) (T.g a)] using hr'
+
 end AlmostIdempotent.N2.TriangleFrame
