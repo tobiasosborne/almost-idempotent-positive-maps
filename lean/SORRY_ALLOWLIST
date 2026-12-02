@@ -1,4 +1,3 @@
-AlmostIdempotent/Factorization/JordanRequirements.lean
 AlmostIdempotent/Factorization/RealRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
 AlmostIdempotent/Factorization/TraceRepair.lean
@@ -8,12 +7,9 @@ AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutc
 AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
 AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
-AlmostIdempotent/Inputs/HancheOlsenStormer.lean
-AlmostIdempotent/Inputs/McCrimmon.lean
 AlmostIdempotent/Main.lean
 AlmostIdempotent/Resets/Albert.lean
 AlmostIdempotent/Resets/AlbertRotations.lean
-AlmostIdempotent/Resets/JordanRequirements.lean
 AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/Structure/ColumnCompression.lean
 AlmostIdempotent/Structure/ColumnCompression/Source.lean
