@@ -65,7 +65,7 @@ AlmostIdempotent/Structure/CornerBounds.lean
 AlmostIdempotent/Structure/Corners.lean
 AlmostIdempotent/Structure/Grid.lean
 AlmostIdempotent/Structure/GridRule.lean
-AlmostIdempotent/Structure/InitialBlocks.lean
+AlmostIdempotent/Structure/InitialBlocks/TriangleTable.lean
 AlmostIdempotent/Structure/JordanRequirements.lean
 AlmostIdempotent/Structure/Links.lean
 AlmostIdempotent/Structure/Maximal.lean
