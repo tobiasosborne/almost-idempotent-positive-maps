@@ -185,7 +185,7 @@ pad /= 15.0
 # the moving low-pass: opens while forms are printed (the score's press), closes on the cards,
 # breathes slowly (0.04 Hz) otherwise
 press = smooth(at_audio(np.convolve(press_f, np.ones(9) / 9, mode="same")), 0.6)
-cut = 420 + 1100 * np.clip(press * 2.5, 0, 1) + 160 * np.sin(2 * np.pi * 0.04 * ta) - 180 * smooth(at_audio(cards), 0.8)
+cut = 600 + 1100 * np.clip(press * 2.5, 0, 1) + 160 * np.sin(2 * np.pi * 0.04 * ta) - 180 * smooth(at_audio(cards), 0.8)
 cut = np.clip(cut, 220, 1800)
 BLOCK = 1024
 out = np.zeros_like(pad)
@@ -197,10 +197,20 @@ for ch in range(2):
         if zi is None:
             zi = sosfilt_zi(s_) * 0
         out[ch, i:i + BLOCK], zi = sosfilt(s_, pad[ch, i:i + BLOCK], zi=zi)
-pad = out * level
-
-sub = np.sin(2 * np.pi * np.cumsum(freqs[0]) / SR) * 0.09 * level
-backing = pad + sub
+# small speakers (critique 2, W7): the pad's fundamentals below about 90 Hz are thinned, and the
+# bass line is carried an octave up (73-110 Hz) with two upper partials, so it is heard as pitch on
+# a laptop or phone instead of as 42-56 Hz that they cannot play
+pad = sosfilt(sos("high", 130, 2), out) * level
+ph_sub = 2 * np.pi * np.cumsum(2 * freqs[0]) / SR
+sub = (np.sin(ph_sub) + 0.45 * np.sin(2 * ph_sub) + 0.2 * np.sin(3 * ph_sub)) * 0.05 * level
+# air: a quiet glassy shimmer, the chord's three upper voices three and four octaves up (about
+# 2.2-5.9 kHz), slowly breathing; it follows the pad's level and fades out on the cards
+shimmer = np.zeros(N)
+for k, (mult, amp) in enumerate([(8, 1.0), (16, 0.6)]):
+    for v in (3, 4, 5):
+        shimmer += amp * np.sin(2 * np.pi * np.cumsum(freqs[v] * mult) / SR + v) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.07 + 0.013 * v) * ta + k))
+shimmer *= 0.011 * level * (1 - 0.8 * smooth(at_audio(cards), 0.8))
+backing = pad + sub + np.stack([shimmer, np.roll(shimmer, int(0.011 * SR))])
 
 if args.backing == "seq":
     # eighth notes at 120 bpm (4 a second), on the chord's upper voices, an octave up where they sit
@@ -288,7 +298,7 @@ for f, evs in sorted(by_frame.items()):
 n_ir = int(2.8 * SR)
 t_ir = np.arange(n_ir) / SR
 ir = np.stack([rng.standard_normal(n_ir), rng.standard_normal(n_ir)]) * np.exp(-t_ir / 0.55)
-ir = sosfilt(sos("low", 3500), ir)
+ir = sosfilt(sos("low", 9000), ir)
 ir = sosfilt(sos("high", 120), ir)
 ir /= np.sqrt(np.sum(ir ** 2, axis=1, keepdims=True))
 ir[:, : int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
@@ -311,7 +321,7 @@ under = (notch_src - held * 0.95 * bands) * (1 - 0.5 * held)
 mix = tones.stereo() + under
 mix = sosfilt(sos("high", 34, 4), mix)
 end = (TOTAL / FPS)
-mix *= np.clip((end - ta) / 2.5, 0, 1) * np.clip(ta / 0.05, 0, 1)
+mix *= np.clip((end - ta) / 2.5, 0, 1) * np.clip(ta / 0.3, 0, 1) ** 2
 peak = np.max(np.abs(mix))
 mix *= 0.7 / peak
 

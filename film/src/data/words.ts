@@ -65,7 +65,7 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
     "beat": "The round trip through Δ and Υ, and the lower bound.",
     "lines": [
       "Φ ≈ ΔΥ",
-      "for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ 6·10⁸² η",
+      "for η ≤ 10⁻¹¹⁰⁸: all three errors ≤ Cη, C ≈ 6·10⁸²",
       "for every η: the two round-trip errors are never both below η/8"
     ]
   },
@@ -82,7 +82,7 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
     "beat": "The Lean import graph fills in.",
     "lines": [
       "checked by Lean 4",
-      "axioms: propext, Quot.sound, Classical.choice"
+      "axioms: propext, Classical.choice, Quot.sound"
     ]
   },
   {
@@ -104,5 +104,11 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
   }
 ];
 export const SHEET_NAME = "Almost idempotent positive maps";
-export const KEY_TEXT = "near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies.";
+export const KEY_TEXT = "near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map; pink over cyan, an error inside the ball; yellow, where the first theorem applies.";
 export const CROSS_TEXT = "registration crosses: second impression offset by η";
+export const PLATE_WORDS = {"R":"real numbers","C":"complex numbers","H":"quaternions","O":"octonions","spin":"spin factors","exceptional":"the exceptional one"};
+export const ADJUSTED: string[] = [
+  "beat 11: axioms in the order of lean/STATUS.md and the slug (\"axioms: propext, Classical.choice, Quot.sound\"; film.md has \"axioms: propext, Quot.sound, Classical.choice\")",
+  "beat 9: \"≤ Cη, C ≈ 6·10⁸²\" as the page words the constant (film.md has \"≤ 6·10⁸² η\", true as a bound but readable as another constant)",
+  "beat 7: the rows named in the page's words (real numbers, complex numbers, quaternions, octonions, spin factors, the exceptional one); film.md's line \"ℝ  ℂ  ℍ  𝕆\" is not printed"
+];

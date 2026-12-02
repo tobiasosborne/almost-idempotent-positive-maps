@@ -92,8 +92,8 @@ export const key = (id: KeyId2): KeyLine => {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
-/** The slug line: commit · axioms of the Lean check · date of the check. */
-export const SLUG_TEXT = `${SLUG.branch} ${SLUG.commit} · ${SLUG.axioms.join(', ')} · checked ${day(SLUG.checked)}`;
+/** The slug line, word for word as the page prints it (site/web/src/lib/components/Slug.svelte). */
+export const SLUG_TEXT = `built from ${SLUG.commit} · Lean check recorded ${day(SLUG.checked)}, ${SLUG.checkedAt} · ${SLUG.axioms.join(', ')}`;
 
 /** Frame layout. */
 export const M = { left: 128, right: 1792, top: 120, bottom: 960 };

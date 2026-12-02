@@ -14,9 +14,9 @@ import type { Member } from '../../../site/core/section4.ts';
 import { WORKED_ETA, rulerFigure } from '../../../site/core/section6.ts';
 import { WIDE, axisFigure, headFigure, rowFigure } from '../../../site/core/section7.ts';
 import type { SpinRow } from '../../../site/core/section7.ts';
-import { proofMapFigure } from '../../../site/core/section8.ts';
+import { THEOREMS, proofMapFigure } from '../../../site/core/section8.ts';
 import spinFamily from '../../../site/data/spin-family.json' with { type: 'json' };
-import { WORDS } from '../data/words.ts';
+import { PLATE_WORDS, WORDS } from '../data/words.ts';
 
 const words = (n: number) => WORDS[n - 1].lines;
 export const HEAD = 96;
@@ -53,40 +53,47 @@ export const shot5 = (f: number) => jordanSheet(5, f, PRESET_XY);
 export const shot6 = (f: number) => jordanSheet(6, f, PRESET_GENERAL);
 
 // ---- shot 7: sheet 4, the plate ---------------------------------------------------------------------
-/** The members shown and their places: ℝ, ℂ, ℍ for n = 1 … 4 in rows, spin factors S2 … S7, and 𝕆3 large. */
-const PLATE_LAYOUT: { m: Member; x: number; y: number; s: number }[] = (() => {
-  const out: { m: Member; x: number; y: number; s: number }[] = [];
-  const s = 1.35;
-  PLATE.rows.filter((r) => r.id !== 'O').forEach((r, ri) => {
+/**
+ * The members shown and their places: hermitian matrices with real, complex and quaternion entries
+ * for n = 1 … 4, spin factors for m = 2 … 9, each row named in the page's words; the exceptional
+ * algebra (octonions, n = 3) large on the right.
+ */
+type PlateItem = { m: Member; x: number; y: number; s: number; row: string };
+const PLATE_S = 1.1, ROW_Y = { R: 86, C: 328, H: 570, spin: 812 } as const;
+const PLATE_LAYOUT: PlateItem[] = (() => {
+  const out: PlateItem[] = [];
+  const row = (id: keyof typeof ROW_Y, members: Member[]) => {
     let x = M.left;
-    r.members.filter((m) => m.kind === 'matrix' && m.n <= 4).forEach((m) => {
-      out.push({ m, x, y: 170 + ri * 262, s });
-      x += memberFigure(m).width * s + 26;
-    });
-  });
-  const O = PLATE.rows.find((r) => r.id === 'O')!.members[0];
-  out.push({ m: O, x: 1250, y: 170, s: 3.6 });
+    for (const m of members) { out.push({ m, x, y: ROW_Y[id], s: PLATE_S, row: id }); x += memberFigure(m).width * PLATE_S + 26; }
+  };
+  for (const r of PLATE.rows) if (r.id !== 'O') row(r.id as 'R' | 'C' | 'H', r.members.filter((m) => m.kind === 'matrix' && m.n <= 4));
+  row('spin', PLATE.spin.filter((m) => m.kind === 'spin' && m.m <= 9));
+  out.push({ m: PLATE.rows.find((r) => r.id === 'O')!.members[0], x: 1250, y: 100, s: 3.6, row: 'O' });
   return out;
 })();
 const PLATE_TOTAL = PLATE_LAYOUT.reduce((a, p) => a + dimension(p.m), 0);
 
 export function shot7(f: number): Sheet {
-  // strokes are struck one at a time, member after member, from beat 1 to beat 11, the 27 of the
-  // exceptional algebra last and slower (two and a half beats of the ten)
+  // strokes are struck member after member from beat 1, the 27 of the exceptional algebra last and
+  // slower (beats 8.5 to 11); each row's name lands with its first member
   const placed: Placed[] = [];
+  const lines: Line[] = [];
   const n = PLATE_LAYOUT.length;
+  const named = new Set<string>();
   PLATE_LAYOUT.forEach((p, i) => {
     const last = i === n - 1;
     const a = last ? beats(8.5) : beats(1) + (beats(7.5) * i) / (n - 1);
     const b = last ? beats(11) : beats(1) + (beats(7.5) * (i + 1)) / (n - 1);
-    if (f < beats(1) + (last ? beats(7.5) : 0) * 0) {
-      // nothing printed before beat 1
+    if (f >= Math.max(a, beats(1))) {
+      placed.push({ key: `m${i}`, list: memberFigure(p.m, span(f, a, b)), x: p.x, y: p.y, s: p.s });
+      if (!named.has(p.row)) {
+        named.add(p.row);
+        const text = p.row === 'O' ? `${PLATE_WORDS.O} · ${PLATE_WORDS.exceptional}` : PLATE_WORDS[p.row as 'R' | 'C' | 'H' | 'spin'];
+        lines.push({ key: `row-${p.row}`, text, x: p.x, y: p.y - 18, size: 34, face: 'text', ink: 'ink' });
+      }
     }
-    if (f >= beats(1)) placed.push({ key: `m${i}`, list: memberFigure(p.m, span(f, a, b)), x: p.x, y: p.y, s: p.s });
   });
   const ws = words(7);
-  const lines: Line[] = [];
-  if (f >= beats(0.5)) lines.push(head('l1', ws[0], 112, 'green'));
   if (f >= beats(11)) lines.push(line('l2', ws[1], 1010, 'ink'));
   return { id: 's7', shot: 7, balls: [], placed, lines, eta: null, key: [] };
 }
@@ -157,17 +164,24 @@ export function shot10(f: number): Sheet {
 export const S11 = { beats: 14, INK: [beats(0.5), beats(6)], GREEN: [beats(6), beats(9)], REGISTER: [beats(6), beats(7)], W1: beats(9), W2: beats(10), SLUG: beats(11) };
 export function shot11(f: number): Sheet {
   const t = f < S11.GREEN[0] ? 0.6 * span(f, S11.INK[0], S11.INK[1]) : 0.6 + 0.4 * span(f, S11.GREEN[0], S11.GREEN[1]);
-  const map: DisplayList = proofMapFigure({ selected: null }, Math.max(t, 1e-3));
+  const full: DisplayList = proofMapFigure({ selected: null }, Math.max(t, 1e-3));
+  // the lemma layer is texture: its labels (about 10 px on the frame) are left out; the eight
+  // theorems stated in Lean keep their names, set at a size that can be read
+  const NAMES = new Set(THEOREMS.map((th) => th.name.replace(/^AlmostIdempotent\./, '')));
+  const names = full.items.filter((it): it is Extract<typeof it, { kind: 'label' }> => it.kind === 'label' && it.face === 'text' && NAMES.has(it.text));
+  const map: DisplayList = { ...full, items: full.items.filter((it) => it.kind !== 'label') };
   // camera: close (the map's full width) and travelling down the bands while the ink is laid,
   // then pulling back to the whole map, top right, as the green impression lands
   const CLOSE = 1880 / map.width, FAR = 780 / map.height;
   const pan = turning(span(f, S11.INK[0], S11.INK[1]));
   const z = turning(span(f, S11.GREEN[0], S11.GREEN[1]));
   const s = CLOSE * Math.pow(FAR / CLOSE, z);
-  const x = mix(20, 1880 - map.width * FAR, z);
+  // (at the end the names need about 320 px right of the squares' column)
+  const x = mix(20, 1890 - 330 - 1062.5 * FAR, z);
   const y = mix(mix(10, 1070 - map.height * CLOSE, pan), 30, z);
   const ws = words(11);
   const lines: Line[] = [];
+  for (const it of names) lines.push({ key: `thm-${it.text}`, text: it.text, x: x + it.x * s + 4, y: y + it.y * s + 4, size: 26, face: 'text', ink: 'ink' });
   if (f >= S11.W1) lines.push(head('l1', ws[0], 895, 'green', f >= S11.W2 ? { ink: 'green', eta: 0 } : undefined));
   if (f >= S11.W2) lines.push(line('l2', ws[1], 985, 'ink'));
   // the crosses: the last offset shown (the spin family's defect at n = 63) slides into register as the
