@@ -75,6 +75,30 @@
 	// smaller run of the ordinary characters (− T k and the digits), in the edition's own faces.
 	const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', 'ᵀ': 'T', 'ᵏ': 'k', '⁺': '+' };
 	const RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀᵏ⁺]+/g;
+	const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₐ': 'a', 'ₑ': 'e', 'ₒ': 'o', 'ₓ': 'x', 'ₖ': 'k', 'ₗ': 'l', 'ₘ': 'm', 'ₙ': 'n', 'ₚ': 'p', 'ₛ': 's', 'ₜ': 't' };
+	const SUBRUN = /[₀-₉ₐₑₒₓₖₗₘₙₚₛₜ]+/g;
+	const SUBMISSING = /[ₐₑₒₓₖₗₘₙₚₛₜ]/;
+	function subscripts(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) if (SUBMISSING.test(t.textContent) && !t.parentElement.closest('svg')) hits.push(t);
+		for (const t of hits) {
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(SUBRUN)) {
+				if (!SUBMISSING.test(m[0])) continue;
+				frag.append(s.slice(last, m.index));
+				const sub = document.createElement('sub');
+				sub.className = 'pe-sub';
+				sub.textContent = [...m[0]].map((c) => SUB[c]).join('');
+				frag.append(sub);
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
 	function superscripts(root) {
 		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 		const hits = [];
@@ -112,6 +136,7 @@
 
 	function prepare(root) {
 		superscripts(root);
+		subscripts(root);
 		stripInteraction(root);
 		// print-only figures declare where they go: data-pe-place="s<n>-<what>"
 		for (const el of root.querySelectorAll('[data-pe-place]')) {
@@ -123,6 +148,10 @@
 				if (after) after.after(el);
 			}
 		}
+		// sheet 6's plate of statements is set once, as the first part of the appendix
+		const slot = root.querySelector('[data-pe-slot="statements"]');
+		const plate = root.querySelector('.pe-s6 .sheet .plate');
+		if (slot && plate) slot.replaceWith(plate);
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
 		for (const sh of root.querySelectorAll('.pe-sheet .sheet')) {

@@ -59,8 +59,8 @@ const server = http.createServer((req, res) => {
 	const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
 	let f = path.join(BUILD, path.normalize(u).replace(/^(\.\.[/\\])+/, ''));
 	if (!f.startsWith(BUILD)) { res.writeHead(403).end(); return; }
-	if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-	else if (!fs.existsSync(f) && fs.existsSync(`${f}.html`)) f = `${f}.html`;
+	if (fs.existsSync(`${f}.html`)) f = `${f}.html`;
+	else if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
 	if (!fs.existsSync(f)) { res.writeHead(404).end('not found'); return; }
 	res.writeHead(200, { 'content-type': MIME[path.extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
 	fs.createReadStream(f).pipe(res);
