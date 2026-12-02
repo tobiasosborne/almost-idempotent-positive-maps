@@ -146,7 +146,7 @@ File format of the content files: `## Lead`, `## Body`, `## Statements` (section
 | "The classical theorems used were proved in Lean, not assumed." | S§lean ("Classical theorems proved, not assumed"); `lean/STATUS.md` | machine-checked |
 | "Not formalised: … rate η … (proved on paper only); … entanglement breaking … (not needed); Adams's theorem … (not used)." | S§lean "What is not formalised" (i)–(iii); `lean/STATUS.md` | from the literature (the summary's list) |
 | "An AI model that had not written the formal statements compared them with the informal ones." | S§lean ("Are the formal statements the right ones?"); `lean/STATEMENTS.md` (Independent audit) | from the literature (project record) |
-| "The proofs were written and reviewed by AI models and checked by Lean." | S§glance ("How sure we are"); CLAUDE.md (who does what) | from the literature (project record) |
+| "The written proofs were produced and reviewed by AI models. AI models also wrote the formal proofs of the eight theorems, and Lean checked those." | S§glance ("How sure we are"); CLAUDE.md (who does what) | from the literature (project record) |
 | "No human mathematician has checked them yet." | S§glance ("No human mathematician has checked the proofs so far") | from the literature (project record) |
 | Caption: proof map from the lemma graph; slug line with axioms, commit, date | `dag.md`; `lean/STATUS.md` (last check 2026-12-02, 52dcdcc) | computed in the page |
 | Readout `axioms` | `lean/STATUS.md` | machine-checked |

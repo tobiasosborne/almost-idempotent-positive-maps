@@ -6,7 +6,7 @@ The three theorems, the lower bound and both counterexample families were checke
 
 ## Authorship
 
-An AI model that had not written the formal statements compared them with the informal ones. The proofs were written and reviewed by AI models and checked by Lean. No human mathematician has checked them yet.
+An AI model that had not written the formal statements compared them with the informal ones. The written proofs were produced and reviewed by AI models. AI models also wrote the formal proofs of the eight theorems, and Lean checked those. No human mathematician has checked either yet.
 
 ## Body
 

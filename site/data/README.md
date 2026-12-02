@@ -69,12 +69,12 @@ docstring directly above it, or if the axioms block lacks a line for one of the 
 
 - **Two node-level cycles** in `dag.md`: `t2-albert-reset-structural` ↔ `t2-reset-bijective`
   (both rows say "step-level acyclic") and `t2-effective` ↔ `t2-approx-hurwitz` (the second row
-  depends on steps ⟨1⟩2–⟨2⟩1 of `t2-effective`, which lists it as a dependency; not declared
-  step-level acyclic). Edges inside a cycle carry `inCycle: true`; the figure must draw them
+  depends on steps ⟨1⟩2–⟨2⟩1 of `t2-effective`, which lists it as a dependency; both rows now
+  say "step-level acyclic"). Edges inside a cycle carry `inCycle: true`; the figure must draw them
   without assuming a DAG.
-- `t3-albert-effective` has a node file and is cited in six Lean files but has **no row** in
-  `dag.md` (it is named inside the `t2-effective` row). It is not a node of the map; it is
-  listed in `checks.idLikeTokensInLeanCommentsWithoutDagRow`.
+- `t3-albert-effective` (the explicit threshold for the third theorem) uses `t3-theorem` and
+  `t3-linear-general` and is used by no other row of `dag.md`, so it is added by hand as a root
+  of the third theorem, with its evidence recorded in `build-proofmap.ts`.
 - `t3-repair-comm` is cited by Lean docstrings (`Factorization/Commutative.lean`,
   `Factorization/StateRepair.lean`) but no dependency chain in `dag.md` leads from the third
   theorem to it, so the graph marks it off the route.

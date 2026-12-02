@@ -177,7 +177,9 @@ is scheduled around the owner's quiet hours.
 ## 10. Decisions for the owner
 
 1. The direction, after the studies.
-2. The public authorship line: "written and reviewed by AI models, checked by Lean; no human
+2. The public authorship line (made exact on 2 Dec 2026: the written proofs were produced and
+   reviewed by AI models; AI models also wrote the formal proofs of the eight theorems, and Lean
+   checked those; no human mathematician has checked either yet). Earlier wording: "written and reviewed by AI models, checked by Lean; no human
    mathematician has read it yet."
 3. Whether the very large and very small constants (6·10⁸², 10⁻¹¹⁰⁸) go on screen.
 4. Where it lives: in this repository (a `site/` and a `film/` directory) and published from it,
