@@ -169,13 +169,15 @@ set_option maxRecDepth 4096 in
 (t2-effective 5.1). -/
 theorem pairModel (hm : d.Maximal) {i j : Fin r} (hne : i ≠ j) (hl : d.Linked i j) :
     Recognized d {i, j} (spinSpec (d.mixedDim {i} {j})) (spinTest * grid h) := by
+  rcases hl with heq | _
+  · exact (hne heq).elim
   obtain ⟨H, hz, ho⟩ := pairEndpointRanks d hm hne
   obtain ⟨c, _⟩ := rankTwoCoordinates H hz ho
   have hdim := c.finrank_eq
   simp only [Module.finrank_prod, Module.finrank_self, pairFinrank d hm hne] at hdim
-  let p := (d.Q {i, j}).rangeRestrict (d.p {i})
-  have halfDim : Module.finrank ℝ (halfCluster (d.diamond {i, j} p)).range =
-      d.mixedDim {i} {j} := by omega
+  have halfDim : Module.finrank ℝ
+      (halfCluster (d.diamond {i, j} ((d.Q {i, j}).rangeRestrict (d.p {i})))).range =
+        d.mixedDim {i} {j} := by omega
   have spin := rankTwo H hz ho
   rw [halfDim] at spin
   obtain ⟨v, hv⟩ := spin

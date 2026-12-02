@@ -71,7 +71,7 @@ theorem projectedAtomPeirce (S : Finset (Fin r)) {i : Fin r} (hi : i ∈ S) :
       _ ≤ (1 + h) * ‖x‖ * ‖(p : A) - x‖ := d.algebra.norm_mul_le ..
       _ ≤ 2 * 2 * grid h := by gcongr; linarith
       _ = _ := by ring
-  have h₃ := nestedAtom_product d {i} (Finset.mem_singleton_self i)
+  have h₃ := d.residual_le {i}
   change ‖(d.diamond S p p : A) - p‖ ≤ _
   rw [norm_sub_rev] at hmove
   linarith only [h₁, h₂, h₃, hmove, ht, eqG, hr,

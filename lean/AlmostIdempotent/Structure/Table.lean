@@ -13,7 +13,8 @@ public import Mathlib.Data.Matrix.Basic
 # Integer multiplication tables for the anchored tests (t2-effective 7.1–3)
 
 All three tables embed in the quaternions on the ordered basis 1, i, j, k.
-The allowed indices retain just the first k basis elements.
+The allowed indices retain just the first k basis elements. The nonreal first-column
+representatives are defined by the product with the real anchor.
 -/
 
 @[expose] public section
@@ -52,14 +53,18 @@ noncomputable def tableCoeff {n k : ℕ} (a b z : Entry n k) : ℝ :=
 noncomputable def pairError {n k : ℕ} (m : Product A) (V : Entry n k → A) (a b : Entry n k) :=
   (2 : ℝ) • m (V a) (V b) - ∑ z, tableCoeff a b z • V z
 
+/-- Products defining the nonreal first-column representatives (t2-effective 7.2, item 2). -/
+def ExactSeed {n k : ℕ} (a b : Entry n k) : Prop :=
+  let anchor := fun u : Entry n k ↦ u.val.1.val = 0 ∧ u.val.2.1.val = 1 ∧ u.val.2.2.val = 0
+  let imag := fun u : Entry n k ↦ u.val.1.val = 1 ∧ u.val.2.1.val = n ∧ u.val.2.2.val ≠ 0
+  (anchor a ∧ imag b) ∨ (anchor b ∧ imag a)
+
 /-- Pairs certified before the polarized-Jordan replay (t2-effective 7.2).
 Vertex n is the new line and the two old anchors have labels 0 and 1. -/
 def Seed {n k : ℕ} (a b : Entry n k) : Prop :=
   let oldDiag := fun u : Entry n k ↦ u.val.2.1.val < n ∨ u.val.1.val = n
   let link := fun u : Entry n k ↦ u.val.1.val = 0 ∧ u.val.2.1.val = n ∧ u.val.2.2.val = 0
-  let anchor := fun u : Entry n k ↦ u.val.1.val = 0 ∧ u.val.2.1.val = 1 ∧ u.val.2.2.val = 0
-  let imag := fun u : Entry n k ↦ u.val.1.val = 1 ∧ u.val.2.1.val = n ∧ u.val.2.2.val ≠ 0
   (oldDiag a ∧ oldDiag b) ∨ (link a ∧ (oldDiag b ∨ link b)) ∨
-    (link b ∧ oldDiag a) ∨ (anchor a ∧ imag b) ∨ (anchor b ∧ imag a)
+    (link b ∧ oldDiag a) ∨ ExactSeed a b
 
 end AlmostIdempotent.N2

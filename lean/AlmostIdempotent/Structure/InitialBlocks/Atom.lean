@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.BlockTypes
+public import AlmostIdempotent.Structure.Anchor.Estimates
 
 /-!
 # Projected atoms inside a larger corner
@@ -49,44 +50,6 @@ theorem atomScales : 0 ≤ t h ∧ h ≤ t h ∧ resetBound * h ≤ t h ∧ corn
     exact le_mul_of_one_le_left hv hr
   · exact (mul_le_mul_of_nonneg_left hs' (by norm_num : (0 : ℝ) ≤ 31)).trans tests
 
-omit [FiniteDimensional ℝ A] in
-/-- All partial sums have norm close to one from above. -/
-theorem partialSum_norm_le (S : Finset (Fin r)) : ‖d.p S‖ ≤ 1 + resetBound * h := by
-  let a : Diag r := fun j ↦ if j ∈ S then 1 else 0
-  have ha : ‖a‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).mpr (fun j ↦ by
-    by_cases hj : j ∈ S <;> simp [a, hj])
-  have hr : 0 ≤ resetBound := zero_le_one.trans (le_max_left _ _)
-  have hh : 0 ≤ 1 + resetBound * h := by linarith [mul_nonneg hr d.nonneg]
-  change ‖d.map a‖ ≤ _
-  exact (d.incl.norm_le a).trans (by simpa using mul_le_mul_of_nonneg_left ha hh)
-
-omit [FiniteDimensional ℝ A] in
-/-- Lower norm of an individual diagonal atom. -/
-theorem atom_norm_ge (i : Fin r) : 1 - resetBound * h ≤ ‖d.p {i}‖ := by
-  let a : Diag r := fun j ↦ if j ∈ ({i} : Finset _) then 1 else 0
-  have hn : ‖a‖ = 1 := le_antisymm ((pi_norm_le_iff_of_nonneg zero_le_one).mpr (fun j ↦ by
-    by_cases h : j = i <;> simp [a, h])) (by simpa [a] using norm_le_pi_norm a i)
-  change _ ≤ ‖d.map a‖
-  simpa only [hn, mul_one] using d.incl.norm_ge a
-
-omit [FiniteDimensional ℝ A] in
-/-- An atom supported inside a diagonal sum is almost fixed by its multiplier. -/
-theorem nestedAtom_product (S : Finset (Fin r)) {i : Fin r} (hi : i ∈ S) :
-    ‖m (d.p S) (d.p {i}) - d.p {i}‖ ≤ resetBound * h := by
-  let a : Diag r := fun j ↦ if j ∈ S then 1 else 0
-  let b : Diag r := fun j ↦ if j ∈ ({i} : Finset _) then 1 else 0
-  have hn (T : Finset (Fin r)) : ‖(fun j ↦ if j ∈ T then (1 : ℝ) else 0)‖ ≤ 1 :=
-    (pi_norm_le_iff_of_nonneg zero_le_one).mpr (fun j ↦ by
-      by_cases hj : j ∈ T <;> simp [hj])
-  have eq : a * b = b := by ext j; by_cases h : j = i <;> simp [a, b, h, hi]
-  have H := d.incl.map_mul a b
-  rw [eq] at H
-  refine H.trans ?_
-  have hR : 0 ≤ resetBound * h := mul_nonneg (zero_le_one.trans (le_max_left _ _)) d.nonneg
-  calc
-    _ ≤ resetBound * h * 1 * 1 := by gcongr <;> apply hn
-    _ = _ := by ring
-
 /-- Acting by the quadratic projection on a vector already nearly fixed by the multiplier. -/
 theorem cornerProjection_near_fixed (S : Finset (Fin r)) (x : A) (hn : ‖d.p S‖ ≤ 2)
     (hh : h ≤ 1) : ‖d.Q S x - x‖ ≤ projectionComparison * t h * ‖x‖ +
@@ -114,13 +77,13 @@ theorem projectedAtom (S : Finset (Fin r)) {i : Fin r} (hi : i ∈ S) :
   obtain ⟨ht, hh, hr, _, hsmall⟩ := atomScales d
   norm_num [peirceRadius] at hsmall
   have hgrid : grid h = 10 ^ 50 * t h := rfl
-  have hs := partialSum_norm_le d S
-  have hx := partialSum_norm_le d {i}
+  have hs := d.p_norm_le S
+  have hx := d.p_norm_le {i}
   have hs' : ‖d.p S‖ ≤ 2 := by linarith
   have hx' : ‖d.p {i}‖ ≤ 2 := by linarith
   have H := cornerProjection_near_fixed d S (d.p {i}) hs' (by linarith)
   have move : ‖d.Q S (d.p {i}) - d.p {i}‖ ≤ grid h := by
-    have H' := nestedAtom_product d S hi
+    have H' := partialSum_mul_atom d S i hi
     have hn' := mul_le_mul_of_nonneg_left hx' (mul_nonneg
       (by norm_num [projectionComparison]) ht : 0 ≤ projectionComparison * t h)
     unfold projectionComparison at H hn'

@@ -36,6 +36,9 @@ structure TableInput {n k : ℕ} (m : Product A) (V : Entry n k → A) (s : ℝ)
     ((a.val.2.1.val < n ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = n) ∨
      (b.val.2.1.val < n ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = n) → False) →
     ‖pairError m V a b‖ ≤ 2 * relatorBound * s
+  /-- The nonreal first-column representatives are defined by their products with the anchor,
+  so these pair residuals vanish exactly (t2-effective 7.2, item 2). -/
+  exact_seed : ∀ a b, ExactSeed a b → pairError m V a b = 0
 
 /-- Use the two primitive diagonal relations to localize an old letter and the unit link. -/
 private theorem nonincident_seed {m : Product A} {e : A} {h s : ℝ} (ha : IsNormApproxJB h m e)
@@ -133,6 +136,10 @@ theorem tableSeeds {m : Product A} {e : A} {h s : ℝ} (ha : IsNormApproxJB h m 
     {V : Entry n k → A} (hv : TableInput m V s) :
     ∀ a b, Seed a b → ‖pairError m V a b‖ ≤ seedBound * s := by
   intro a b hab
+  have hs₀ : 0 ≤ s := ((abs_nonneg _).trans ha.norm_unit).trans hs
+  by_cases hexact : ExactSeed a b
+  · rw [hv.exact_seed a b hexact, norm_zero]
+    exact mul_nonneg (by norm_num [seedBound]) hs₀
   by_cases hex : (a.val.2.1.val < n ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = n) ∨
       (b.val.2.1.val < n ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = n)
   · rcases hex with ⟨ho, hi, h₀, hn'⟩ | ⟨ho, hi, h₀, hn'⟩
@@ -144,8 +151,7 @@ theorem tableSeeds {m : Product A} {e : A} {h s : ℝ} (ha : IsNormApproxJB h m 
       simp only [Seed] at hab
       grind
   · exact (hv.primitive a b hab hex).trans
-      (mul_le_mul_of_nonneg_right (by norm_num [relatorBound, seedBound])
-        (((abs_nonneg _).trans ha.norm_unit).trans hs))
+      (mul_le_mul_of_nonneg_right (by norm_num [relatorBound, seedBound]) hs₀)
 
 /-- Restore the actual column formula on the first real column unit (t2-effective 7.4).
 The old residual is doubled and the new one is measured for ordinary Jordan products. -/

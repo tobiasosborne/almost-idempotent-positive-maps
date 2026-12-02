@@ -1,0 +1,198 @@
+\nodehead{t2-approx-hurwitz}{The dimension of a linked triangle from three corrected multipliers}{accepted}
+{Dictionary edge spaces. The local estimates of \texttt{t2-effective},
+$\langle1\rangle2$ through $\langle2\rangle1$, are the hypotheses below.}
+
+\begin{statement}
+Let $U=E_{12}$, $V=E_{23}$, $Z=E_{13}$ be the three edges of a linked
+triangle with scalar singleton corners. Use one fixed ordering per edge.
+Suppose the three spaces have the same positive real dimension $n$.
+Take $h=20\varepsilon$, $t=RDh\le10^{-110}$, $s=10^{50}t$,
+$l=10^6s$, with $R=10^{311}$, $D=2\cdot10^{11}(1+192R)$ as in
+\texttt{t2-effective}. Write $B$ for the doubled product projected onto
+the third edge as in $\langle2\rangle1$ there, in each ordering of the
+three spaces. For the ambient norm $\|\cdot\|$ and the Euclidean edge
+norms $|\cdot|$ of (4), suppose
+\[
+\begin{aligned}
+ \big|\,|x|^2-\|x\|^2\,\big|&\le l\|x\|^2,\\
+ \|B(x,y)\|&\le (2(1+h)+1200s)\|x\|\,\|y\|,\\
+ \|B(x,B(x,y))-\|x\|^2 y\|&\le200l\|x\|^2\|y\|.
+\end{aligned}
+\]
+The first bound is (4). The second follows from the dictionary product axiom
+$\|xy\|\le(1+h)\|x\|\,\|y\|$ in the working algebra and the estimate for
+$B(x,y)-2xy$ preceding (5). Bilinearity extends (5) from ambient unit
+vectors to the third bound for arbitrary $x,y$.
+Here $x,y$ belong to any two different edges, and $B(y,x)=B(x,y)$
+since the output projection is fixed on each edge. Then
+$\boxed{n\in\{1,2,4,8\}}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} On Euclidean unit vectors of two incident edges,
+$\big|\,|B(x,y)|^2-1\,\big|\le u$, where $u=10^5l=10^{61}t\le10^{-49}$.
+
+\step{2}{1} The Euclidean bilinear norm of each product is at most $5$,
+and
+\[
+ |B(x,B(x,y))-|x|^2y|\le 1000l\,|x|^2|y|.
+\]
+\pf We have $0\le h\le t$, $s\le10^{-60}$ and $l\le10^{-54}$.
+For the bilinear norm the conversion factor in the second hypothesis is
+$\sqrt{1+l}/(1-l)$. The resulting bound is less than $5$.
+In the last hypothesis changing the scalar $\|x\|^2$ to $|x|^2$
+costs at most $l\|x\|^2\|y\|$ in ambient norm. The resulting
+Euclidean coefficient is $201l\sqrt{1+l}/(1-l)^{3/2}\le1000l$.
+
+\step{2}{2} For $|x|=|y|=1$, set $w=B(x,y)$. Then $\big|\,|w|^2-1\,\big|\le u$.
+\pf We have $|w|\le5$ and
+$|B(w,y)-x|,|B(w,x)-y|\le1000l$ by $\langle2\rangle1$
+and symmetry of each edge product. Applying that step once more gives
+\[
+\begin{aligned}
+ \big|\,|w|^2-1\,\big|
+ &\le \big|\,|w|^2y-B(w,B(w,y))\,\big|
+       +|B(w,B(w,y)-x)|+|B(w,x)-y|\\
+ &\le (25+25+1)1000l\le u .
+\end{aligned}
+\]
+This gives $\langle1\rangle1$ for every unit pair before any dimension test.
+
+\step{1}{2} Identify $Z$ isometrically with $V$. In suitable such
+coordinates the multipliers $A(a)v=B(a,v)$ satisfy, for every
+orthonormal $a,b\in e_1^\perp\subset U$,
+\[
+ \|A(a)+A(a)^*\|\le6u,\qquad
+ \|A(a)A(b)+A(b)A(a)\|\le26u.
+\]
+Here $e_1$ is any fixed unit vector in $U$, and operator norms and
+adjoints below use the Euclidean structures.
+
+\step{2}{1} The identification can be chosen with $\|A(e_1)-I\|\le u$.
+\pf Put $T=B(e_1,\cdot):V\to Z$. By $\langle1\rangle1$,
+$T^*T$ has spectrum in $[1-u,1+u]$ (test its quadratic form on
+unit vectors). Its positive square root has eigenvalues within $u$ of
+one, by $|\sqrt r-1|=|r-1|/(1+\sqrt r)$. Hence
+$O=T(T^*T)^{-1/2}$ satisfies $O^*O=I$ and is onto by equality of
+dimensions. Use $A(a)=O^*B(a,\cdot)$, linear in $a$. We have
+$A(e_1)=(T^*T)^{1/2}$, so $\|A(e_1)-I\|\le u$. For every unit $a$,
+$\langle1\rangle1$ gives
+\[
+ \|A(a)^*A(a)-I\|\le u,\qquad
+ \sqrt{1-u}\,|v|\le |A(a)v|\le\sqrt{1+u}\,|v|\le2|v|.
+\]
+
+\step{2}{2} Polarization gives the two asserted estimates.
+\pf For orthonormal $a,b\in U$, subtract the two operators
+$A(c)^*A(c)-I$ at $c=(a\pm b)/\sqrt2$.
+Their difference is $A(a)^*A(b)+A(b)^*A(a)$, of norm at most $2u$.
+For any unit $a\perp e_1$, take $b=e_1$ and replace $A(e_1)$
+by $I$ at cost at most $2\|A(a)\|u\le4u$. This gives the skew
+estimate for every such $a$. For orthonormal $a,b\perp e_1$,
+replace both adjoints in the polarized estimate by the negatives of
+their operators at total cost at most $2(6u)2$. This gives $26u$.
+
+\step{1}{3} Extend $e_1$ to an orthonormal basis of $U$. For
+$2\le j\le\min(4,n)$ there are pairwise anticommuting skew
+orthogonal operators $J_j$ on $V$ satisfying $\|J_j-A(e_j)\|\le100^j u$.
+
+\step{2}{1} At each induction step one can impose skewness and all earlier
+anticommutations within $5\cdot100^{j-1}u$ of $A(e_j)$.
+\pf Induct on $j$, with an empty earlier family at $j=2$.
+Write $A_j=A(e_j)$, $d'=100^{j-1}u$ and $X=(A_j-A_j^*)/2$.
+By $\langle1\rangle2$, $\|X-A_j\|\le3u$. Write
+$\{C,D\}=CD+DC$. For each earlier $i$ the induction bound gives
+\[
+ \|\{X,J_i\}\|
+ \le 26u+2\|A_j\|d'+2\|X-A_j\|\,\|J_i\|
+ \le32u+4d' .
+\]
+Set $P_i(Y)=(Y+J_iYJ_i)/2$. Since $J_i^2=-I$, this contraction
+projects onto the operators anticommuting with $J_i$. It preserves
+skewness by taking adjoints. The projections commute since interchanging
+$J_i,J_k$ on both sides of $Y$ gives two minus signs.
+Apply their product to $X$, obtaining a skew $S$ anticommuting with
+each $J_i$. Since $P_i(X)-X=J_i\{X,J_i\}/2$, telescoping the
+product of contractions against the identity gives
+\[
+ \|S-A_j\|\le3u+(j-2)(32u+4d')/2\le5d'.
+\]
+The last bound uses $j-2\le2$ and $100u\le d'$.
+
+\step{2}{2} The orthogonal polar factor of $S$ gives the required $J_j$.
+\pf On unit vectors $v$, $|A_jv|$ lies within $u$ of one
+by $\langle1\rangle2$, so $\big|\,|Sv|-1\,\big|\le5d'+u$.
+This is at most $(5\cdot100^3+1)10^{-49}<1/2$.
+In particular $S$ is invertible and all eigenvalues of
+$F=(S^*S)^{1/2}$ are within $5d'+u$ of one.
+Since $S^*S=-S^2$ commutes with $S$ and every earlier $J_i$,
+they preserve its eigenspaces and commute with $F^{-1}$ as well.
+Hence $J_j=SF^{-1}$ is orthogonal, skew and anticommutes with the
+earlier family. From $S=J_jF$ we obtain
+$\|J_j-A_j\|\le(5d'+u)+5d'\le100^ju$, closing the induction.
+For odd $n\ge3$, already at $j=2$ an invertible skew operator $S$ is
+impossible, since $\det S=\det S^*=\det(-S)=-\det S$.
+
+\step{1}{4} The common dimension is at most eight.
+\step{2}{1} For $n\ge5$, $K=J_2J_3J_4$ is a symmetric involution.
+\pf This orthogonal
+operator is symmetric: the three adjoint signs cancel the three
+signs from reversing the factors. Thus $K^2=I$. Write
+$V_\sigma=\ker(K-\sigma I)$ and $P_\sigma=(I+\sigma K)/2$
+for the orthogonal eigenspaces and their projections ($\sigma=\pm1$).
+Choose $\sigma$ with $\dim V_\sigma\ge\dim V_{-\sigma}$ and fix
+a unit $v\in V_\sigma$.
+
+\step{2}{2} The subspace $W=\operatorname{span}(e_1,e_2,e_3,e_4)^\perp$
+of $U$ embeds linearly in $V_{-\sigma}$.
+\pf
+For every unit $a\in W$, $\langle1\rangle2$ applies to the pair
+$a,e_j$ for each $2\le j\le4$. Hence
+\[
+ \|\{A(a),J_j\}\|\le26u+2\|A(a)\|100^ju\le\delta,
+ \qquad \delta=(26+4\cdot100^4)u .
+\]
+Moving $A(a)$ through the three factors of $K$ costs at most
+$3\delta$, since the other factors are orthogonal. Thus
+$2P_\sigma A(a)v=\sigma\{K,A(a)\}v$ has length at most $3\delta$.
+By the lower bound of $\langle1\rangle2$,
+\[
+ |P_{-\sigma}A(a)v|\ge\sqrt{1-u}-3\delta/2>1/2,
+\]
+since $u\le10^{-49}$ gives $\sqrt{1-u}>3/4$ and $3\delta/2<1/4$.
+This holds for the same $v$ and every unit $a\in W$. By linearity
+$a\mapsto P_{-\sigma}A(a)v$ embeds $W$ into $V_{-\sigma}$.
+It follows that $n-4\le\dim V_{-\sigma}\le n/2$, so $n\le8$.
+For $n\le4$ the asserted bound already holds.
+
+\step{1}{5} If $n\ge3$, then $4$ divides $n$.
+\pf By $\langle1\rangle3$, the four operators
+$I,J_2,J_3,J_2J_3$ are orthogonal. For distinct members
+$C,D$ of this list, $C^*D$ is one of
+$\pm J_2,\pm J_3,\pm J_2J_3$ by the squares and anticommutation.
+Each is skew. Thus their four images of any unit $z$ are orthonormal,
+since $\langle z,C^*Dz\rangle=0$ for the distinct pairs. Their span
+is invariant under $J_2,J_3$, which permute the four vectors up to sign.
+Its orthogonal complement is invariant under both by skewness.
+The restrictions of $J_2,J_3$ to this complement are still skew, orthogonal
+and anticommuting. Every nonzero complement therefore supplies another four-plane by
+the same construction. The dimension decreases by four each time,
+so finite dimensionality forces a decomposition into four-planes.
+
+\qedstep{1} \pf The positive dimensions below three are $1,2$.
+By $\langle1\rangle4$ and $\langle1\rangle5$ the only remaining
+possibilities are $4,8$.
+\end{proof}
+
+\begin{remark}[Threshold at the insertion point]
+For $\varepsilon\le10^{-1105}$, $D<4\cdot10^{324}$ gives
+$t=20RD\varepsilon\le8\cdot10^{-469}<10^{-110}$, which suffices
+for every estimate above. The proof corrects at most three operators
+and tests each remaining direction directly. Once $n\le8$ is available,
+the full polar induction in \texttt{t2-effective}, $\langle1\rangle3$,
+$\langle2\rangle1$, can start from the original tensor: its test
+$(14\cdot100^7+1)u<1/2$ holds, and its bilinear correction costs at most
+$\sqrt n\,100^n u\le10^{18}u$. Thus the dimension test uses the
+existing $\varepsilon_*$ and the subsequent tensor correction keeps
+its stated constant.
+\end{remark}
