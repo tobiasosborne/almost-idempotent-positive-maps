@@ -14,17 +14,15 @@ A second family, of quantum channels on n − 1 dimensions with n ≥ 256, stays
 
 ## Caption
 
-Rows k = 4, 5, 6, that is n = 15, 31, 63, all on one scale; the holes of the strip below are {step} apart. Each form has 2ᵏ squares, the dimensions a faithful copy of the spin factor needs; the hole is the one cut away. It is printed once in near-black and again in pink, offset by the defect over hermitian inputs. Under it, solid pink is that defect, computed exactly; the bracket holds the full defect; the outline ends at the proved bound 2/n. The green begins at the proved 1/3: no exactly idempotent positive unital map is closer.
+The same strip printed twice, for n = 15, 31 and 63, on one scale of distance from Φ: the near-black leading edge sits at 0, the pink at the defect over hermitian inputs. The green edge at 1/3 is the proved distance to every exactly idempotent positive unital map. Dashed, at the far end: the one slot more a faithful spin factor needs.
 
 ## Key
 
-How to read: near-black, Φ applied once; pink, Φ applied twice, and the defect; green, exact: every exactly idempotent positive unital map lies in the green; the registration marks are offset by the defect over hermitian inputs of the row pressed.
+How to read: near-black, Φ applied once; pink, Φ applied twice; green, exact positive idempotents.
 
 ## Readouts
 
 - `member`: `k = {k}: {m} anticommuting matrices on n = {n} dimensions, one short of {twoToK}.`
-- `defect`: `Defect at most 2/n = {bound} (proved). Over hermitian inputs, computed exactly: {defectSa}. In the full norm it lies between {lo} (computed) and {hi} (twice the hermitian value, a bound).`
-- `distance`: `Distance to every exactly idempotent positive unital map: at least 1/3 (proved). No finite computation ranges over all of them, so this is a bound, not a computation.`
 - `simplex`: `Second family, quantum channels on n − 1 dimensions, n ≥ 256: defect at most 2/n, distance at least 1/64 (proved).`
 
 ## Readout line
@@ -40,14 +38,9 @@ How to read: near-black, Φ applied once; pink, Φ applied twice, and the defect
 
 ## Labels
 
-- `rowK`: `k = {k}`
-- `rowN`: `n = {n} = {twoToK} − 1`
-- `rowM`: `m = {m}`
-- `legendSa`: `solid: hermitian inputs, exact, {v}`
-- `legendFull`: `bracket: full norm, {lo} to {hi}`
-- `legendBound`: `outline: proved bound 2/n, {v}`
-- `greenEdge`: `1/3`
-- `greenLabel`: `every exactly idempotent positive unital map is at least 1/3 from Φ (proved)`
+- `row`: `n = {n}`
+- `greenLabel`: `exact positive idempotents: 1/3 or further`
 - `axis0`: `0`
-- `rowAria`: `k = {k}, n = {n}: defect over hermitian inputs {v}`
+- `axisThird`: `1/3`
+- `rowAria`: `k = {k}, n = {n}: second impression off by {v}`
 - `figLabel`: `distance from Φ, one common scale`

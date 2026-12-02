@@ -4,7 +4,7 @@
  */
 import { COMPONENTS, dimension } from '../../../core/section4.ts';
 import type { Field, Member } from '../../../core/section4.ts';
-import { docNumber, fill, fillText, num, sections, template } from './content.ts';
+import { docNumber, fillText, sections, template } from './content.ts';
 import type { Doc } from './content.ts';
 
 const D = sections.find((d) => docNumber(d) === 4)!;
@@ -72,19 +72,4 @@ export function readoutLine(x: Member): ReadoutItem[] {
 		{ name: L('rule'), value: `${x.n} + ${k}·${pairs}`, tone: '', highlight: false },
 		{ name: L('dim'), value: d, tone: 'exact', highlight: false }
 	];
-}
-
-/** The live sentences beside the plate (HTML): at most three. */
-export function sentences(x: Member): string[] {
-	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
-	const dim = num(String(dimension(x)), 'exact');
-	if (x.kind === 'spin') {
-		const v = { m: num(String(x.m)), mPlusOne: dim };
-		return [R('spinDimension', v), R('spinRule', v), R('special')];
-	}
-	const k = COMPONENTS[x.field], pairs = (x.n * (x.n - 1)) / 2;
-	const out = [R('dimension', { family: familyName(x), n: num(String(x.n)), dim })];
-	out.push(x.n === 1 ? R('dimensionRuleOne') : R('dimensionRule', { n: num(String(x.n)), k: num(String(k)), pairs: num(String(pairs)), dim }));
-	out.push(x.field === 'O' ? R('albert') : R('special'));
-	return out;
 }
