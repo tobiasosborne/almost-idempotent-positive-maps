@@ -88,8 +88,12 @@
 		<p class="author">{author}</p>
 	</div>
 
-	{#each [[9, 9], [W - 9, 9], [9, H - 9], [W - 9, H - 9]] as [x, yy]}
-		<div class="pe-reg" style="left:{x}mm;top:{yy}mm">{@html cross}</div>
-	{/each}
-	<p class="pe-cover-slug">{slugLine}</p>
+	<!-- the crosses and the slug: page furniture in the book (paginate.js), drawn here for the studies -->
+	<div data-pe-reg hidden>{@html cross}</div>
+	<div class="pe-cover-furniture">
+		{#each [[9, 9], [W - 9, 9], [9, H - 9], [W - 9, H - 9]] as [x, yy]}
+			<div class="pe-reg" style="left:{x}mm;top:{yy}mm">{@html cross}</div>
+		{/each}
+		<p class="pe-cover-slug">{slugLine}</p>
+	</div>
 </section>

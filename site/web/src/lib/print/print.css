@@ -85,12 +85,12 @@
 /* ── pacing, sheet by sheet. A sheet opens on a recto with its readout, lead and first figure;
    the best figure of a sheet gets a page of its own (.pe-plate is added by paginate.js). ──── */
 .pe .pe-plate { break-before: page; break-after: page; }
-.pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); margin-top: var(--sp-5); }
+.pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); margin-top: var(--sp-5); }
 .pe .pe-half-w + .pe-half-w { margin-left: 7mm; }
 
 /* 1 · the ball: halftone still on the opener; side view and window side by side; six states */
 .pe .pe-s1 .sheet > .text .control { display: none; }
-.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); }
+.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
 .pe .pe-s1 .sheet .fig.mag { margin-left: 7mm; }
 .pe .pe-s1 .sheet .six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
 .pe .pe-s1 .sheet .six .sixcap { grid-column: 1 / -1; margin: 0; }
@@ -98,7 +98,7 @@
 .pe .pe-s1 .sheet .prose { break-before: page; }
 
 /* 2 · the snap full width on the opener; ball and distance side by side; the gallery of seven */
-.pe .pe-s2 .sheet .ballfig, .pe .pe-s2 .sheet .distfig { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); }
+.pe .pe-s2 .sheet .ballfig, .pe .pe-s2 .sheet .distfig { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
 .pe .pe-s2 .sheet .distfig { margin-left: 7mm; }
 .pe .pe-s2 .sheet .ballfig { break-before: page; }
 .pe .pe-s2 .sheet .ballfig svg { max-width: 62mm; display: block; margin: 0 auto; }
@@ -189,12 +189,12 @@
 /* ── pacing, sheet by sheet. A sheet opens on a recto with its readout, lead and first figure;
    the best figure of a sheet gets a page of its own (.pe-plate is added by paginate.js). ──── */
 .pe .pe-plate { break-before: page; break-after: page; }
-.pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); margin-top: var(--sp-5); }
+.pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); margin-top: var(--sp-5); }
 .pe .pe-half-w + .pe-half-w { margin-left: 7mm; }
 
 /* 1 · the ball: halftone still on the opener; side view and window side by side; six states */
 .pe .pe-s1 .sheet > .text .control { display: none; }
-.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); }
+.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
 .pe .pe-s1 .sheet .fig.mag { margin-left: 7mm; }
 .pe .pe-s1 .sheet .six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
 .pe .pe-s1 .sheet .six .sixcap { grid-column: 1 / -1; margin: 0; }
@@ -202,7 +202,7 @@
 .pe .pe-s1 .sheet .prose { break-before: page; }
 
 /* 2 · the snap full width on the opener; ball and distance side by side; the gallery of seven */
-.pe .pe-s2 .sheet .ballfig, .pe .pe-s2 .sheet .distfig { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); }
+.pe .pe-s2 .sheet .ballfig, .pe .pe-s2 .sheet .distfig { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
 .pe .pe-s2 .sheet .distfig { margin-left: 7mm; }
 .pe .pe-s2 .sheet .ballfig { break-before: page; }
 .pe .pe-s2 .sheet .ballfig svg { max-width: 62mm; display: block; margin: 0 auto; }
@@ -269,14 +269,6 @@
 .pe-folio { position: absolute; bottom: 11mm; font: 400 10px/1 var(--f-num); }
 .pe-slug { position: absolute; bottom: 11.4mm; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
 
-/* ── front matter ──────────────────────────────────────────────────────────────────────────── */
-.pe-cover { page: cover; break-after: page; height: 245mm; position: relative; }
-.pe-half { page: front; break-before: right; }
-.pe-slugsrc { height: 0; overflow: hidden; }
-.pe-half-title { margin: 40mm 0 8mm; }
-.pe-sub { font-size: var(--fs-claim); max-width: 100mm; }
-.pe-open { max-width: 100mm; }
-
 
 .pe-reg-zero{display:none}
 /* the page's tokens make body a horizontal scroll container, which Chromium prints as one page */
@@ -292,8 +284,8 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe .pe-s8 .sheet .tallnames { columns: 2; font-size: var(--fs-small); margin: var(--sp-2) 0 0; padding-left: 1.4em; }
 
 /* ── the cover (three studies; see Cover.svelte) ───────────────────────────────────────────── */
-.pe-cover { width: 189mm; height: 246mm; overflow: hidden; background: var(--paper); }
-.pe-cover .pe-cover-art { position: absolute; inset: 0; width: 189mm; height: 246mm; }
+.pe-cover { width: 189mm; height: 245mm; overflow: hidden; background: var(--paper); }
+.pe-cover .pe-cover-art { position: absolute; left: 0; top: 0; width: 189mm; height: 245mm; }
 .pe-cover .pe-reg { position: absolute; }
 .pe-cover .pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; }
 .pe-cover-title { position: absolute; left: 19mm; top: 17mm; width: 120mm; }
@@ -340,3 +332,6 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-col2 ul { padding-left: 1em; margin: 0; }
 .pe-col2 li { margin: 0 0 .6em; }
 .pe-colophon h4:first-child { margin-top: 0; }
+
+.pe-cover-furniture { display: none; }
+.pe-covers .pe-cover-furniture { display: block; }

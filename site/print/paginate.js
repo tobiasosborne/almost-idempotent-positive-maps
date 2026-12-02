@@ -188,7 +188,7 @@
 				const kind = area.querySelector('[data-pe-page]')?.dataset.pePage ?? (sheetEl ? 'sheet' : 'blank');
 				const left = pageEl.classList.contains('pagedjs_left_page');
 				pageEl.dataset.peKind = kind;
-				if (kind === 'cover') return;
+				if (kind === 'cover' && !area.querySelector('.pe-cover')) return;
 				const box = pageEl.querySelector('.pagedjs_sheet') ?? pageEl;
 				const f = document.createElement('div');
 				f.className = 'pe-furniture';
@@ -207,6 +207,16 @@
 				const inner = (left ? 19 : 19) * PX_PER_MM;
 				const outer = 15 * PX_PER_MM;
 				const L = left ? outer : inner, R = left ? inner : outer;
+				if (kind === 'cover') {
+					const sl = document.createElement('div');
+					sl.className = 'pe-slug';
+					sl.textContent = info.slug;
+					sl.style.left = '0'; sl.style.right = '0'; sl.style.bottom = '9mm'; sl.style.textAlign = 'center';
+					f.appendChild(sl);
+					box.style.position = 'relative';
+					box.appendChild(f);
+					return;
+				}
 				if (kind === 'sheet' || kind === 'appendix') {
 					const h = document.createElement('div');
 					h.className = 'pe-runhead';
@@ -343,7 +353,7 @@
 				trim: { w: +meta.trimW, h: +meta.trimH },
 				meta: { title: meta.title, subtitle: meta.subtitle },
 				outline: outline(),
-				fills: [...document.querySelectorAll('.pagedjs_page')].map((p) => ({ page: +p.dataset.pageNumber, kind: p.dataset.peKind, fill: +p.dataset.peFill })),
+				fills: [...document.querySelectorAll('.pagedjs_page')].map((p) => ({ page: +p.dataset.pageNumber, kind: p.dataset.peKind, fill: +p.dataset.peFill, cls: p.className.replace(/pagedjs_/g, '') })),
 				diagnostics: diag
 			};
 		} catch (e) {

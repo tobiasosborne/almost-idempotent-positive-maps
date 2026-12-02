@@ -13,9 +13,8 @@
 	];
 </script>
 
-<div class="pe-reg-zero" aria-hidden="true">{@html toSvg(regCrossFigure(0), { decorative: true })}</div>
-
 <section class="pe-inside" data-pe-page="front">
+	<div class="pe-reg-zero" aria-hidden="true">{@html toSvg(regCrossFigure(0), { decorative: true })}</div>
 	<div class="pe-slugsrc"><Slug /></div>
 	<p class="pe-covernote">Cover: the Lean development as a perforated green form, one paper hole for every 20 non-blank lines of each of its {n(cover.totals.files)} files ({n(cover.totals.nonBlank)} lines), the files in path order with one place unpunched between them, each folder starting a new row. The rules are in the colophon.</p>
 </section>
