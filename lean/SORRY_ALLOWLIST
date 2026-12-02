@@ -18,9 +18,6 @@ AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex
 AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean
 AlmostIdempotent/ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean
 AlmostIdempotent/ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean
-AlmostIdempotent/Inputs/EffrosStormer.lean
-AlmostIdempotent/Inputs/HancheOlsenStormer.lean
-AlmostIdempotent/Inputs/McCrimmon.lean
 AlmostIdempotent/Jordan/Frame.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Closure.lean
 AlmostIdempotent/Jordan/FunctionalCalculus/Complexification.lean

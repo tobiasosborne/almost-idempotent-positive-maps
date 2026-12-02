@@ -145,6 +145,8 @@ public import AlmostIdempotent.Resets.PowerCalculus.Recurrence
 public import AlmostIdempotent.Inputs.Cohn
 public import AlmostIdempotent.Inputs.EffrosStormer
 public import AlmostIdempotent.Inputs.HancheOlsenStormer
+public import AlmostIdempotent.Jordan.Models.RankTwo
+public import AlmostIdempotent.Inputs.AlbertWitness
 public import AlmostIdempotent.Inputs.McCrimmon
 public import AlmostIdempotent.Factorization.AlbertExclusion
 public import AlmostIdempotent.Factorization.AlbertTransfer
