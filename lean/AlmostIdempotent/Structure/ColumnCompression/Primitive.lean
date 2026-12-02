@@ -148,4 +148,26 @@ theorem ScalarBasis.pair_eq (B : ScalarBasis K k) (V : Entry l k → A) (a b : E
   change _ = ∑ u, B.coord ((2 : ℝ) • (B.entry a * B.entry b)) u • V u
   simp only [B.coord_double]
 
+omit [FiniteDimensional ℝ A] in
+/-- Before restoration, the representative and the raw map agree whenever the
+altered first-column coordinate vanishes. -/
+theorem ScalarBasis.extend_agree (B : ScalarBasis K k) (V : Entry l k → A)
+    (L : HermMat K (l + 1) →ₗ[ℝ] A) (q : A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then q else L (B.entry u))
+    (X : HermMat K (l + 1)) (hX : X.val 0 (Fin.last l) = 0) : B.extend V X = L X := by
+  have he (u : Entry l k) : B.coord X u • V u = B.coord X u • L (B.entry u) := by
+    rw [hv]
+    split
+    · rename_i h
+      have ha : u.val.1 = 0 := Fin.ext h.1
+      have hb : u.val.2.1 = Fin.last l := Fin.ext h.2.1
+      simp [ScalarBasis.coord, ha, hb, hX]
+    · rfl
+  change (∑ u, (B.functional u).smulRight (V u)) X = _
+  simp only [LinearMap.sum_apply, LinearMap.smulRight_apply]
+  change ∑ u, B.coord X u • V u = _
+  simp_rw [he]
+  simpa only [map_sum, map_smul] using congrArg L (B.sum_entry X)
+
 end AlmostIdempotent.N2.ColumnCompression
