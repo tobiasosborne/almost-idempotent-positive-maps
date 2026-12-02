@@ -136,4 +136,14 @@ omit [Algebra ℝ K] [StarModule ℝ K] in
 theorem Frame.proj_idempotent (F : Frame K n l) : F.proj * F.proj = F.proj := by
   simp [Frame.proj, Matrix.mul_assoc, ← Matrix.mul_assoc F.matrixᴴ F.matrix, F.orth]
 
+/-- The enlarged frame fixes the old input compressed to that frame and padded with zero. -/
+theorem Frame.fix_padded_compression (F : Frame K n l) (x : HermMat K n) :
+    let U := sandwich (oldFrame K n).matrix (F.compress x)
+    F.withLast.proj * U.val * F.withLast.proj = U.val := by
+  apply F.fix_blocks
+  · rw [principal_old, F.compress_val, ← Matrix.mul_assoc, ← Matrix.mul_assoc, F.proj_idempotent]
+  · have he : columnVector (sandwich (oldFrame K n).matrix (F.compress x)) = 0 :=
+      funext fun _ ↦ old_column_zero _ _
+    simp [Frame.Contains, he]
+
 end AlmostIdempotent.N2.ColumnCompression
