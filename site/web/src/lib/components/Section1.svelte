@@ -129,7 +129,7 @@
 		<p class="sixcap">{label('sixCaption', { K: String(steps.sixK), step: steps.across, pitch: steps.height(steps.sixK) })}</p>
 		{#each six as s (s.delta)}
 			{@const q = press(s.delta)}
-			<button type="button" class="st" aria-pressed={Math.abs(s.delta - delta) < 1e-12} onclick={() => (delta = s.delta)}>
+			<button type="button" class="st" aria-label={`δ ${fmt(s.delta, 3)}, η ${fmt(q.eta, 4)}`} aria-pressed={Math.abs(s.delta - delta) < 1e-12} onclick={() => (delta = s.delta)}>
 				{@html toSvg(s.list, { decorative: true })}
 				<span class="n6">δ {fmt(s.delta, 3)}<br />{#if q.inside}<i></i>{/if}η {fmt(q.eta, 4)}</span>
 			</button>

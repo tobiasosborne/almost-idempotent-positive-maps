@@ -77,7 +77,7 @@ main{display:block}
 .empty{min-height:360px}
 .empty h2{margin:var(--sp-5) 0 0}
 
-@media (max-width:980px){
+@media screen and (max-width:980px){
   .sheet{padding:52px 16px 52px}
   .s1{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "text" "true" "mag" "six" "cap" "prose" "foot"}
   .six{grid-template-columns:repeat(3,1fr);row-gap:var(--sp-4)}
@@ -108,6 +108,8 @@ main{display:block}
   .six .sixcap{font-size:11px}
   .st[aria-pressed=true]::after{display:none}
   .fig .cap{min-height:0}
+  .prose{grid-template-columns:1fr}
   .prose .section{columns:2}
+  .fig,.six,.st{break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }

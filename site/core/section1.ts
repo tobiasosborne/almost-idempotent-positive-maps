@@ -82,7 +82,7 @@ export const BALL_WORDS = {
 export const BALL_BOX = { width: 420, height: 400, cx: 210, cy: 200, R: 180 };
 
 /** Geometry of the magnified view: U sheet units per Bloch unit across, window half-height in units. */
-export const MAG_BOX = { width: 420, height: 400, cx: 210, cy: 196, U: 180, halfH: 170 };
+export const MAG_BOX = { width: 420, height: 426, cx: 210, cy: 220, U: 180, halfH: 170 };
 
 /** The magnified view's box at stretch K: at K = 1 the window holds the whole ball. */
 export function magBox(K: number): typeof MAG_BOX {
@@ -192,7 +192,7 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
   }
   const top = M.cy - M.halfH, bot = M.cy + M.halfH;
   items.push(label(M.cx - M.U, top - 8, words.once(fmt(p.T[2][2], 3))));
-  if (p.eta > 0) items.push(label(M.cx + M.U, top - 8, words.bracket(fmt(p.eta, 4)), 'ink', 'end'));
+  if (p.eta > 0) items.push(label(M.cx - M.U, top - 30, words.bracket(fmt(p.eta, 4))));
   items.push(label(M.cx - M.U, bot + 22, words.twice(fmt(p.T2[2][2], 4)), 'pink'));
   if (p.TP) items.push(label(M.cx + M.U, bot + 22, words.exact(fmt(p.TP[2][2], 0)), 'green', 'end'));
   const alt = `The same view with heights stretched ${K} times: the pink band between once and twice is ${fmt(p.eta, 4)} high at the pole.`;
