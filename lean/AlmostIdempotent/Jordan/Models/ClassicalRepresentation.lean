@@ -30,14 +30,14 @@ open Matrix
 namespace AlmostIdempotent.MatrixRepresentation
 
 /-- Restrict an injective associative matrix representation to Hermitian inputs. -/
-private def ofMatrixMap {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
+def ofMatrixMap {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
     {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
     (f : Matrix (Fin n) (Fin n) K →ₐ[ℝ] Matrix ι ι ℂ) (hf : Function.Injective f)
     (hh : ∀ x : HermMat K n, (f x.val).IsHermitian) : MatrixRepresentation (HermMat K n) where
   Index := ι
   toLinearMap := { toFun := fun x => f x.val
                    map_add' := fun x y => f.map_add x.val y.val
-                   map_smul' := fun t x => f.map_smul t x.val }
+                   map_smul' := fun t x => map_smul f t x.val }
   injective := fun _ _ h => HermMat.ext (hf h)
   hermitian := hh
   map_one := f.map_one
@@ -64,7 +64,7 @@ def quaternionMatrix : ℍ[ℝ] →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ where
   toFun q := !![⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩; ⟨-q.imJ, q.imK⟩, ⟨q.re, -q.imI⟩]
   map_one' := by
     ext i j : 2
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
   map_zero' := by ext i j : 2; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
   map_mul' := by
     intro x y
@@ -74,11 +74,12 @@ def quaternionMatrix : ℍ[ℝ] →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ where
   map_add' := by
     intro x y
     ext i j : 2
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
+    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp <;> ring
   commutes' := by
     intro r
     ext i j : 2
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [Matrix.algebraMap_matrix_apply, QuaternionAlgebra.algebraMap_eq]
+    fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      simp [Matrix.algebraMap_matrix_apply]
 
 private theorem quaternionMatrix_star (q : ℍ[ℝ]) :
     quaternionMatrix (star q) = (quaternionMatrix q).conjTranspose := by
@@ -89,7 +90,8 @@ private theorem quaternionMatrix_star (q : ℍ[ℝ]) :
 def quaternionFactor (n : ℕ) : MatrixRepresentation (HermMat ℍ[ℝ] n) :=
   ofMatrixMap ((compAlgEquiv (Fin n) (Fin 2) ℂ ℝ).toAlgHom.comp quaternionMatrix.mapMatrix)
     (fun a b h => by
-      have h' := (compAlgEquiv (Fin n) (Fin 2) ℂ ℝ).injective h
+      have h' : quaternionMatrix.mapMatrix a = quaternionMatrix.mapMatrix b :=
+        (compAlgEquiv (Fin n) (Fin 2) ℂ ℝ).injective h
       exact Matrix.ext fun i j => quaternionMatrix.injective (congrFun (congrFun h' i) j))
     (fun x => by
       apply Matrix.IsHermitian.ext

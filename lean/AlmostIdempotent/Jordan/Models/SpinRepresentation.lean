@@ -26,22 +26,32 @@ open Matrix
 namespace AlmostIdempotent.MatrixRepresentation
 
 /-- A complex Hermitian Clifford system with zero diagonal. -/
-private structure Generators (m : ℕ) where
+structure Generators (m : ℕ) where
+  /-- Row and column indices of the generator matrices. -/
   Index : Type
+  /-- The matrices have finite size. -/
   [finiteIndex : Fintype Index]
+  /-- Index equality is decidable, for identity matrices. -/
   [decIndex : DecidableEq Index]
+  /-- A chosen index, used to read off diagonal coordinates. -/
   origin : Index
+  /-- The generator matrices. -/
   gen : Fin m → Matrix Index Index ℂ
+  /-- Every generator is Hermitian. -/
   herm : ∀ i, (gen i).IsHermitian
+  /-- Every generator has zero diagonal. -/
   diag : ∀ i a, gen i a a = 0
+  /-- Every generator squares to the identity. -/
   square : ∀ i, gen i * gen i = 1
+  /-- Distinct generators anticommute. -/
   anti : ∀ i j, i ≠ j → gen i * gen j = -(gen j * gen i)
 
 attribute [instance] Generators.finiteIndex Generators.decIndex
 
-private def generators : (m : ℕ) → Generators m
-  | 0 => { Index := Unit, origin := (), gen := Fin.elim0, herm := Fin.elim0,
-           diag := Fin.elim0, square := Fin.elim0, anti := Fin.elim0 }
+/-- The recursive block construction of a Clifford system with `m` generators. -/
+def generators : (m : ℕ) → Generators m
+  | 0 => { Index := Unit, origin := (), gen := Fin.elim0, herm := fun i => i.elim0,
+           diag := fun i => i.elim0, square := fun i => i.elim0, anti := fun i => i.elim0 }
   | m + 1 => by
     let p := generators m
     let g : Fin (m + 1) → Matrix (p.Index ⊕ p.Index) (p.Index ⊕ p.Index) ℂ :=
@@ -58,32 +68,37 @@ private def generators : (m : ℕ) → Generators m
       cases i using Fin.cases <;> cases j using Fin.cases <;>
         simp_all [g, fromBlocks_multiply, fromBlocks_neg, p.anti]
 
-private abbrev Mat {m : ℕ} (p : Generators m) := Matrix p.Index p.Index ℂ
+/-- The complex matrices on which a Clifford system acts. -/
+abbrev Mat {m : ℕ} (p : Generators m) := Matrix p.Index p.Index ℂ
 
-private def Generators.vector {m : ℕ} (p : Generators m) :
+/-- The Clifford image of a Euclidean vector. -/
+def Generators.vector {m : ℕ} (p : Generators m) :
     EuclideanSpace ℝ (Fin m) →ₗ[ℝ] Mat p where
   toFun v := ∑ i, v i • p.gen i
   map_add' v w := by simp [add_smul, Finset.sum_add_distrib]
   map_smul' t v := by simp [Finset.smul_sum, smul_smul]
 
-private def symmBilin {m : ℕ} (p : Generators m) : Mat p →ₗ[ℝ] Mat p →ₗ[ℝ] Mat p :=
+/-- Symmetrized matrix product as a real bilinear map. -/
+def symmBilin {m : ℕ} (p : Generators m) : Mat p →ₗ[ℝ] Mat p →ₗ[ℝ] Mat p :=
   (2⁻¹ : ℝ) • (LinearMap.mul ℝ (Mat p) + (LinearMap.mul ℝ (Mat p)).flip)
 
 private theorem symmBilin_gen {m : ℕ} (p : Generators m) (i j : Fin m) :
     symmBilin p (p.gen i) (p.gen j) = if i = j then 1 else 0 := by
-  change (2⁻¹ : ℝ) • (_ * _ + _ * _) = _
+  change (2⁻¹ : ℝ) • (p.gen i * p.gen j + p.gen j * p.gen i) = _
   split_ifs with h
   · subst j
     rw [p.square, ← two_smul ℝ, smul_smul, inv_mul_cancel₀ (by norm_num), one_smul]
   · simp [p.anti i j h]
 
-private theorem symmBilin_vector {m : ℕ} (p : Generators m) (v w : EuclideanSpace ℝ (Fin m)) :
+/-- Symmetrized products of Clifford vectors give the Euclidean inner product. -/
+theorem symmBilin_vector {m : ℕ} (p : Generators m) (v w : EuclideanSpace ℝ (Fin m)) :
     symmBilin p (p.vector v) (p.vector w) = inner ℝ v w • 1 := by
   simp only [Generators.vector, LinearMap.coe_mk, AddHom.coe_mk, map_sum, LinearMap.sum_apply,
     map_smul, LinearMap.smul_apply, Finset.smul_sum, symmBilin_gen]
-  simp [PiLp.inner_apply, Real.inner_apply, smul_ite, Finset.sum_smul, smul_smul, mul_comm]
+  simp [PiLp.inner_apply, smul_ite, Finset.sum_smul, smul_smul, mul_comm]
 
-private theorem symmBilin_one {m : ℕ} (p : Generators m) (x : Mat p) :
+/-- The identity is a unit for the symmetrized product. -/
+theorem symmBilin_one {m : ℕ} (p : Generators m) (x : Mat p) :
     symmBilin p 1 x = x ∧ symmBilin p x 1 = x := by
   change (2⁻¹ : ℝ) • (1 * x + x * 1) = x ∧ (2⁻¹ : ℝ) • (x * 1 + 1 * x) = x
   simp [← two_smul ℝ, smul_smul]
@@ -106,10 +121,10 @@ def spinFactor (m : ℕ) : MatrixRepresentation (SpinFactor m) := by
     have hscalar : x.scalar = 0 := by simpa [f, entry] using ha
     have hv : p.vector x.vec = 0 := by simpa [f, hscalar] using h
     have hi := symmBilin_vector p x.vec x.vec
-    rw [hv, map_zero, LinearMap.zero_apply] at hi
+    simp only [hv, map_zero] at hi
     have hinner := congrArg (fun M : Mat p => M p.origin p.origin) hi.symm
     apply SpinFactor.ext hscalar
-    exact inner_self_eq_zero.mp (by simpa using hinner)
+    exact inner_self_eq_zero (𝕜 := ℝ).mp (by simpa using hinner)
   · intro x
     change IsSelfAdjoint (x.scalar • (1 : Mat p) + ∑ i, x.vec i • p.gen i)
     simp only [IsSelfAdjoint, star_add, star_sum, star_smul, star_trivial, star_one]
@@ -119,6 +134,7 @@ def spinFactor (m : ℕ) : MatrixRepresentation (SpinFactor m) := by
     simp only [f, LinearMap.coe_mk, AddHom.coe_mk, SpinFactor.mul_scalar, SpinFactor.mul_vec,
       map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, (symmBilin_one p _).1,
       (symmBilin_one p _).2, symmBilin_vector, add_smul, smul_smul, smul_add]
+    rw [mul_comm y.scalar x.scalar]
     abel
 
 end AlmostIdempotent.MatrixRepresentation
