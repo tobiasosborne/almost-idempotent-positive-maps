@@ -104,6 +104,7 @@ private theorem apply_reflect_unit (p : E) (hp : ‖p‖ = 1) (x : E) :
   simp only [two_smul, neg_sub]
   module
 
+omit [FiniteDimensional ℝ E] in
 /-- Two nonzero hyperplane normals give either the identity or a single plane rotation
 through an angle of absolute value at most pi. -/
 theorem reflection_pair_principal {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :

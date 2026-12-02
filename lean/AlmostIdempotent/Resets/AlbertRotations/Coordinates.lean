@@ -42,7 +42,7 @@ theorem octEuclidean_norm (c : Octonion) : ‖octEuclidean c‖ ^ 2 = c.normSq :
     rfl
   rw [EuclideanSpace.real_norm_sq_eq]
   simp [coords, Fin.sum_univ_succ, Octonion.normSq, Quaternion.normSq_def']
-  <;> ring
+  ring
 
 /-- The Euclidean inner product gives the pairing in the edge multiplication formula. -/
 theorem octEuclidean_inner (c d : Octonion) :
@@ -91,14 +91,14 @@ theorem octConjugation_apply (c : Octonion) : octConjugation (octEuclidean c) =
   have h : star c = (2 * c.fst.re) • 1 - c := by
     apply Octonion.ext
     · change star c.fst = (2 * c.fst.re) • (1 : Quaternion ℝ) - c.fst
-      apply Quaternion.ext <;> simp <;> ring
+      apply Quaternion.ext <;> simp; ring
     · change -c.snd = (2 * c.fst.re) • (0 : Quaternion ℝ) - c.snd
       simp
   rw [h, map_sub, map_smul]
   change (ℝ ∙ octEuclidean 1).reflection (octEuclidean c) = _
   rw [Submodule.reflection_singleton_apply, octUnit_norm, octEuclidean_inner]
   simp [octPair, two_smul]
-  <;> module
+  module
 
 /-- Conjugation negates all seven imaginary coordinates. -/
 theorem octConjugation_det : LinearMap.det octConjugation.toLinearMap = -1 := by
