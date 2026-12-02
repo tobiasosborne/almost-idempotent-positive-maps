@@ -2,11 +2,10 @@
  * Section 3, "Why the product turns Jordan": every word comes from site/content/03-jordan.md, every
  * number from the engine through site/core/section3.ts. This module only puts the two together.
  */
-import { COLUMN_WORDS, HOLE3, jordanModel } from '../../../core/section3.ts';
-import type { Coeffs, JordanModel, Section3State } from '../../../core/section3.ts';
+import { MATRIX_WORDS, DISC_WORDS, jordanModel } from '../../../core/section3.ts';
+import type { DiscPt, JordanModel, Section3State } from '../../../core/section3.ts';
 import type { KeyId } from '../../../core/index.ts';
-import type { Complex } from '../../../engine/index.ts';
-import { docNumber, fill, fillText, num, sections, template } from './content.ts';
+import { docNumber, fill, fillText, sections, template } from './content.ts';
 
 const D = sections.find((d) => docNumber(d) === 3)!;
 const tpl = (list: string, key: string) => template(D, list, key);
@@ -23,7 +22,6 @@ export const text = {
 
 export type KeyEntry = { id: KeyId | 'note'; text: string };
 const KEY_NAMES: [string, KeyId][] = [
-	['pink over cyan', 'pink-over-cyan'],
 	['near-black', 'ink'],
 	['pink', 'pink'],
 	['green', 'green'],
@@ -41,65 +39,6 @@ export function keyEntries(): KeyEntry[] {
 	});
 }
 
-const NAMES = ['1', 'X', 'Y', 'Z'];
-
-/** A signed number with a true minus sign. */
-const sgn = (x: number, n = 2) => {
-	const s = Math.abs(x).toFixed(n);
-	return Number(s) === 0 ? '0' : (x < 0 ? '−' : '') + s;
-};
-
-/** c₀·1 + c₁X + c₂Y + c₃Z, dropping terms that round to 0; '0' if all do. */
-export function expansion(c: number[], n = 2): string {
-	let out = '';
-	c.forEach((x, k) => {
-		const s = Math.abs(x).toFixed(n);
-		if (Number(s) === 0) return;
-		const term = k === 0 ? `${s}·1` : `${s}${NAMES[k]}`;
-		out += out ? (x < 0 ? ` − ${term}` : ` + ${term}`) : (x < 0 ? `−${term}` : term);
-	});
-	return out || '0';
-}
-
-/** A complex combination j + i·t (j, t real coefficient lists), written compactly. */
-export function product(z: Complex[]): string {
-	const j = expansion(z.map((w) => w.re)), t = expansion(z.map((w) => w.im));
-	if (t === '0') return j;
-	if (j === '0') return `i(${t})`;
-	return `${j} + i(${t})`;
-}
-
-const vec = (c: number[]) => `(${c.map((x) => sgn(x)).join(', ')})`;
-
-/** The two models: the pair as given, and the pair the figure shows (transposed or not). */
-export function models(st: Section3State): { given: JordanModel; shown: JordanModel } {
-	const given = jordanModel({ ...st, transpose: false });
-	return { given, shown: st.transpose ? jordanModel(st) : given };
-}
-
-const sameCoeffs = (x: Coeffs, y: Coeffs) => x.every((v, k) => Math.abs(v - y[k]) < 1e-12);
-
-/** The live sentences beside the figure (HTML). */
-export function sentences(st: Section3State, xy: { a: Coeffs; b: Coeffs }): string[] {
-	const { given, shown } = models(st);
-	const R = (k: string, v: Record<string, string> = {}) => fill(tpl('Readouts', k), v);
-	const out = [R('products', {
-		j: num(product(given.jordan), 'exact'),
-		comm: num(product(given.comm), 'err')
-	})];
-	if (st.transpose) {
-		out.push(R('transposeOn', {
-			rev: num(small(shown.reversed), 'exact'),
-			kept: num(small(shown.kept), 'err'),
-			jk: num(small(shown.jordanKept), 'exact')
-		}));
-	} else out.push(R('transposeOff'));
-	if (sameCoeffs(st.a, xy.a) && sameCoeffs(st.b, xy.b)) out.push(R('qubitRange'));
-	return out;
-}
-
-export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exact'; highlight: boolean };
-
 /** Small numbers (rounding residuals) in scientific notation; others fixed. */
 export function small(x: number, plain = false): string {
 	if (x === 0) return '0';
@@ -109,21 +48,34 @@ export function small(x: number, plain = false): string {
 	return `${m}·10${e.replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).replace('+', '')}`;
 }
 
+const same = (p: DiscPt, q: DiscPt) => Math.abs(p[0] - q[0]) < 1e-12 && Math.abs(p[1] - q[1]) < 1e-12;
+
+/** The one live sentence beside the figure (HTML), chosen by the state. */
+export function sentence(st: Section3State, m: JordanModel, xy: { a: DiscPt; b: DiscPt }): string {
+	const R = (k: string) => fill(tpl('Readouts', k));
+	if (st.transpose) return R('transposeOn');
+	if (same(st.a, xy.a) && same(st.b, xy.b)) return R('qubitRange');
+	if (m.commNorm < 1e-9) return R('commuting');
+	return R('general');
+}
+
+export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exact'; highlight: boolean };
+
+/** Rounding to zero is shown as 0: these identities are exact. */
+const exact = (x: number) => (x < 1e-12 ? '0' : x.toFixed(3));
+
 /** The readout line at the head of the sheet. */
-export function readoutLine(st: Section3State): ReadoutItem[] {
-	const { given, shown } = models(st);
+export function readoutLine(st: Section3State, m: JordanModel): ReadoutItem[] {
 	const L = (k: string) => fillText(tpl('Readout line', k));
 	return [
-		{ name: L('jordan'), value: vec(given.jordan.map((z) => z.re)), tone: 'exact', highlight: false },
-		{ name: L('half'), value: 'i' + vec(given.comm.map((z) => z.im / 2)), tone: 'err', highlight: false },
-		{ name: L('commNorm'), value: given.commNorm.toFixed(3), tone: 'err', highlight: false },
+		{ name: L('commNorm'), value: exact(m.commNorm), tone: m.commNorm < 1e-12 ? 'exact' : 'err', highlight: false },
 		{ name: L('map'), value: L(st.transpose ? 'transpose' : 'none'), tone: '', highlight: false },
-		{ name: L('defect'), value: String(shown.defect), tone: 'err', highlight: false },
-		{ name: L('reversed'), value: small(shown.reversed), tone: shown.reversed < 1e-12 ? 'exact' : 'err', highlight: false },
-		{ name: L('jordanKept'), value: small(shown.jordanKept), tone: 'exact', highlight: false }
+		{ name: L('defect'), value: String(m.defect), tone: m.defect > 0 ? 'err' : 'exact', highlight: false },
+		{ name: L('reversed'), value: exact(m.reversed), tone: m.reversed < 1e-12 ? 'exact' : 'err', highlight: false },
+		{ name: L('jordanKept'), value: exact(m.jordanKept), tone: 'exact', highlight: false }
 	];
 }
 
-export const steps = { hole: String(HOLE3) };
-
-export const columnWords = { ...COLUMN_WORDS, coefficient: (name: string) => label('coefficient', { name }) };
+export { jordanModel };
+export const matrixWords = MATRIX_WORDS;
+export const discWords = DISC_WORDS;
