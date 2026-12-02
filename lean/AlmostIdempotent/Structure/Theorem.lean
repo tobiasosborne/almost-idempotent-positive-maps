@@ -26,9 +26,6 @@ theorem n2_main {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     ∃ (s : ModelSpec) (v : JBModel s ≃ₗ[ℝ] A),
       IsApproxIncl (resetConstB * ε) (fun x y : JBModel s ↦ x * y) (1 : JBModel s)
         (fun x y ↦ m x y) e v.toLinearMap := by
-  by_cases hz : ε = 0
-  · subst ε
-    simpa [Models] using exactClassification m e hA
   obtain ⟨hεu, hh, hδ₀, hδ⟩ := finalTests hε₀ hε
   let := hA.finiteDimensional
   obtain ⟨_, hu, hn⟩ := normalizeUnit hA hεu
