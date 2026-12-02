@@ -10,7 +10,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
-public import AlmostIdempotent.Structure.ColumnCompression.BlockEntries
+public import AlmostIdempotent.Structure.ColumnCompression.Relators
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
@@ -190,12 +190,10 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
         have hdiag : u.val.1.val = l := by tauto
         rw [B.last_entry u hdiag, raw_framed_last D re hr F]
         exact partialSum_norm d _
-  have hprimitive :
-      (∀ a b, Seed a b →
-        ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
-         (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
-        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) := by
-    sorry
+  let p : Fin l := ⟨0, by omega⟩
+  have hp (t : Fin D.n) : F.matrix t p = if t = D.a then 1 else 0 := by
+    by_cases ht : t = D.a <;> simpa [ht] using hanchors 0 p rfl t
+  have hprimitive := primitive_relators D hm re hr F B p rfl hp V hV hexact
   have hrestore := frameRepresentative_restore (C := tableCost * grid h) m hl hk.1 hk.2
     (D.link : A) G
     (firstColumnWord D re F hl hanchors B hk.1)
