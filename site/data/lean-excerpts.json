@@ -93,9 +93,9 @@
   ],
   "printAxioms": {
     "file": "lean/STATUS.md",
-    "commit": "f44e62a84749f79f631dbff02c068eac98a6a5bd",
-    "firstLine": 13,
-    "lastLine": 21,
+    "commit": "9560255936196e802333c345b32549caf6da63f7",
+    "firstLine": 14,
+    "lastLine": 22,
     "text": "'AlmostIdempotent.n1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.n2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.n3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.n3_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.side_spin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.side_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.n3_lower_bound_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlmostIdempotent.jbModel_laws' depends on axioms: [propext, Classical.choice, Quot.sound]\nCHECK PASSED",
     "caveat": "Copied from lean/STATUS.md, which records the output of scripts/check.sh; it was not re-run by this script."
   }
