@@ -125,4 +125,15 @@ noncomputable def ScalarBasis.functional (B : ScalarBasis K k) (u : Entry l k) :
   map_add' X Y := by simp [ScalarBasis.coord]
   map_smul' t X := by simp [ScalarBasis.coord]
 
+/-- Extend the representatives by the exact real coordinates of the source. -/
+noncomputable def ScalarBasis.extend (B : ScalarBasis K k) (V : Entry l k → A) :
+    HermMat K (l + 1) →ₗ[ℝ] A := ∑ u, (B.functional u).smulRight (V u)
+
+omit [FiniteDimensional ℝ A] in
+/-- The extension takes the prescribed value on each basis element. -/
+theorem ScalarBasis.extend_entry (B : ScalarBasis K k) (V : Entry l k → A) (a : Entry l k) :
+    B.extend V (B.entry a) = V a := by
+  simp [ScalarBasis.extend, LinearMap.sum_apply, ScalarBasis.functional,
+    LinearMap.smulRight_apply, B.coord_entry, ite_smul]
+
 end AlmostIdempotent.N2.ColumnCompression
