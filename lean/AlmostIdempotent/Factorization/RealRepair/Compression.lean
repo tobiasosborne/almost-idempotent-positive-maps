@@ -27,10 +27,37 @@ variable {Φ : Op E →ₗ[ℂ] Op E} {η : ℝ} {n : ℕ}
 
 /-- Real scalars commute on self-adjoint operators. Instance search for this times out through
 the generic route, which blocks scalar multiples of linear maps into `SA E`. -/
-instance smulCommClass_SA : SMulCommClass ℝ ℝ (SA E) :=
+scoped instance smulCommClass_SA : SMulCommClass ℝ ℝ (SA E) :=
   ⟨fun a b X ↦ Subtype.ext (by
     change a • b • (X : Op E) = b • a • (X : Op E)
     rw [smul_smul, smul_smul, mul_comm])⟩
+
+/-- The operator norm is absolutely homogeneous on self-adjoint operators. -/
+theorem norm_smul_SA (c : ℝ) (X : SA E) : ‖c • X‖ = |c| * ‖X‖ := by
+  change ‖c • (X : Op E)‖ = |c| * ‖(X : Op E)‖
+  rw [norm_smul, Real.norm_eq_abs]
+
+/-- A nonnegative real multiple scales the operator norm. -/
+theorem norm_smul_le_SA (c : ℝ) (X : SA E) (hc : 0 ≤ c) : ‖c • X‖ ≤ c * ‖X‖ :=
+  (norm_smul_SA c X).trans_le (by rw [abs_of_nonneg hc])
+
+/-- Real scalars pass through the inclusion of self-adjoint operators. -/
+theorem coe_smul_SA (c : ℝ) (X : SA E) : ((c • X : SA E) : Op E) = c • (X : Op E) := rfl
+
+/-- Differences pass through the inclusion of self-adjoint operators. -/
+theorem coe_sub_SA (X Y : SA E) : ((X - Y : SA E) : Op E) = (X : Op E) - (Y : Op E) := rfl
+
+/-- Finite sums pass through the inclusion of self-adjoint operators. -/
+theorem coe_sum_SA {ι : Type*} (s : Finset ι) (f : ι → SA E) :
+    ((∑ i ∈ s, f i : SA E) : Op E) = ∑ i ∈ s, (f i : Op E) :=
+  map_sum (selfAdjoint (Op E)).subtype f s
+
+/-- Real scalars distribute over finite sums of self-adjoint operators. -/
+theorem smul_sum_SA {ι : Type*} (s : Finset ι) (c : ℝ) (f : ι → SA E) :
+    c • ∑ i ∈ s, f i = ∑ i ∈ s, c • f i := by
+  apply Subtype.ext
+  rw [coe_smul_SA, coe_sum_SA, coe_sum_SA, Finset.smul_sum]
+  rfl
 
 /-- Polarization of a sandwich in its two column arguments. -/
 noncomputable def sandwichBilin (h : Data Φ η) (L : (Fin n → ℝ) →ₗ[ℝ] SA E) (X : SA E) :

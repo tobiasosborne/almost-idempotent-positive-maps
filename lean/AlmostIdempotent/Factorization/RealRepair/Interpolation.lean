@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Factorization.RealRepair.Singleton
+public import AlmostIdempotent.Jordan.Models.Instances
 
 /-!
 # Bernoulli expansion of the real singleton error
@@ -86,13 +87,16 @@ private theorem discrepancy_bound (h : Small v η δ) (p : Signed v) (i : Fin s.
       _ ≤ ‖p.D A‖ ^ 2 * ‖(1 : SA E)‖ := this
       _ ≤ ‖p.D A‖ ^ 2 := mul_le_of_le_one_right (sq_nonneg _) ContinuousLinearMap.norm_id_le
       _ ≤ _ := by gcongr
+  have hδ : δ / 2 ≤ budget η δ / 2 := by linarith [h.budget_bounds.2.1]
+  have hδ₀ : 0 ≤ δ / 2 := div_nonneg h.delta_nonneg (by norm_num)
   change ‖C (p.D Q + (δ / 2) • 1) - p.D (insert i (quadratic a (proj q)))‖ ≤ _
   rw [insert_quadratic, map_add, map_smul, add_sub_right_comm]
   apply (norm_add_le ..).trans
-  rw [norm_smul, Real.norm_of_nonneg (div_nonneg h.delta_nonneg (by norm_num))]
+  have hs : ‖(δ / 2) • C 1‖ ≤ budget η δ / 2 * (4 * ‖y‖) ^ 2 := by
+    rw [norm_smul_SA, abs_of_nonneg hδ₀]
+    exact mul_le_mul hδ hC (norm_nonneg _) (by linarith)
   calc
-    _ ≤ 1360 * budget η δ * ‖y‖ ^ 2 + (budget η δ / 2) * (4 * ‖y‖) ^ 2 := by gcongr <;>
-      exact h.budget_bounds.2.1
+    _ ≤ 1360 * budget η δ * ‖y‖ ^ 2 + (budget η δ / 2) * (4 * ‖y‖) ^ 2 := add_le_add he hs
     _ = _ := by ring
 
 /-- At each singleton the surviving model sandwich is the outer square of one column. -/
@@ -103,14 +107,14 @@ private theorem singleton_quadratic (B : Matrix (Fin n) (Fin n) ℝ) (j : Fin n)
   have he : (proj {j}).val = vecMulVec e e := by
     ext k l
     by_cases hk : k = j <;> by_cases hl : l = j <;> by_cases hkl : k = l <;>
-      simp_all [proj, diagMap, diagonal_apply, vecMulVec, Pi.single_apply, e]
+      simp_all [proj, diagMap, vecMulVec, Pi.single_apply, e]
   rw [mask_singleton, quadratic_val, he, mul_vecMulVec, vecMulVec_mul]
   let a := lift j (fun k ↦ B k j)
   have hv : e ᵥ* a.val = a.val *ᵥ e := by
     simpa only [a.isHermitian.isSymm.eq] using vecMul_transpose a.val e
   change vecMulVec (a.val *ᵥ e) (e ᵥ* a.val) = _
   rw [hv]
-  simp [a, e, lift_mulVec]
+  simp only [a, e, lift_mulVec]
 
 /-- Summing model singleton sandwiches recovers the covariance exactly. -/
 private theorem sum_quadratic (y : HermMat ℝ n) (π : Equiv.Perm (Fin n)) :
@@ -121,7 +125,8 @@ private theorem sum_quadratic (y : HermMat ℝ n) (π : Equiv.Perm (Fin n)) :
   ext k l
   simp only [Matrix.sum_apply, valMap, LinearMap.coe_mk, AddHom.coe_mk, singleton_quadratic,
     Matrix.vecMulVec_apply, Matrix.submatrix_apply, id_eq, Matrix.mul_apply]
-  simpa only [y.isHermitian.isSymm.apply l] using π.sum_comp (fun j ↦ y.val k j * y.val l j)
+  simpa only [y.isHermitian.isSymm.apply l] using
+    Equiv.sum_comp π (fun j ↦ y.val k j * y.val l j)
 
 /-- Coefficients and node bounds for a square input. -/
 private theorem square_coefficients (h : Small v η δ) (p : Signed v) (i : Fin s.real.length)
@@ -137,24 +142,52 @@ private theorem square_coefficients (h : Small v η δ) (p : Signed v) (i : Fin 
       ((Fintype.card (Fin (s.real.get i)) : ℝ)⁻¹ • LinearMap.id)
   have hf₀ (z) : f z ∅ = 0 := by
     apply Subtype.ext
-    simp [f, discrepancy, mask_empty, quadratic, compress, signedBlock]
+    simp only [List.get_eq_getElem, Equiv.coe_addRight, discrepancy, compress, signedBlock,
+      mask_empty, LinearMap.coe_comp, Function.comp_apply, map_zero, ZeroMemClass.coe_zero,
+      zero_mul, mul_zero, LinearMap.coe_mk, AddHom.coe_mk, quadratic, nsmul_zero, sub_self,
+      sub_zero, ZeroMemClass.coe_eq_zero, f]
+    exact map_zero _
   have hF₀ : F ∅ = 0 := by simp [F, hf₀, Fintype.realMean_const]
   obtain ⟨a, ha₀, ha₁, ha⟩ := hpoly.coefficients
   refine ⟨a, ha₀.trans hF₀, ?_, fun j ↦ ?_⟩
-  · rw [ha₁, hF₀]
-    simp only [sub_zero, F, f, discrepancy, Fintype.realMean_sub, singleton_mean,
-      Finset.sum_sub_distrib, singletonSum, LinearMap.sum_apply]
-    congr 1
-    have he (z : Fin (s.real.get i)) := congrArg (signedBlock p i) (sum_quadratic y (Equiv.addRight z))
-    simp only [map_sum] at he
-    simp only [Fintype.realMean, ← Finset.smul_sum]
-    rw [Finset.sum_comm]
-    simp [he, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, NeZero.ne (s.real.get i)]
+  · let G (z j : Fin (s.real.get i)) := signedBlock p i
+      (quadratic (mask (y.val.submatrix id (Equiv.addRight z)) {j}) (proj {j}))
+    have h1 (j : Fin (s.real.get i)) :
+        F {j} = singleton h p i j (y * y) - Fintype.realMean (fun z ↦ G z j) := by
+      rw [← singleton_mean, ← Fintype.realMean_sub]
+      rfl
+    have hG (z : Fin (s.real.get i)) : ∑ j, G z j = signedBlock p i (y * y) := by
+      simp only [G, ← map_sum, sum_quadratic]
+    have h2 : ∑ j, Fintype.realMean (fun z ↦ G z j) = signedBlock p i (y * y) := by
+      calc
+        _ = Fintype.realMean (fun z ↦ ∑ j, G z j) := by
+          simp only [Fintype.realMean]
+          rw [← smul_sum_SA, Finset.sum_comm]
+        _ = _ := by simp only [hG]; exact Fintype.realMean_const _
+    rw [ha₁, hF₀]
+    simp only [sub_zero, h1, Finset.sum_sub_distrib, h2]
+    simp only [singletonSum, LinearMap.sum_apply]
   · rw [ha]
-    apply norm_subsetMean_le (by positivity) (by
+    have hj : (0 : ℝ) ≤ (j : ℝ) / 5 := by positivity
+    have hj' : (j : ℝ) / 5 ≤ 1 := by
       apply (div_le_one (by norm_num : (0 : ℝ) < 5)).2
-      exact_mod_cast (show j.val ≤ 5 by omega))
-    exact fun q ↦ Fintype.norm_realMean_le _ fun z ↦ discrepancy_bound h p i y _ q
+      exact_mod_cast (show j.val ≤ 5 by omega)
+    have hcoe : ((subsetMean ((j : ℝ) / 5) F : SA E) : Op E) =
+        subsetMean ((j : ℝ) / 5) (fun q ↦ (F q : Op E)) := by
+      change ((∑ q, subsetWeight ((j : ℝ) / 5) q • F q : SA E) : Op E) = _
+      rw [coe_sum_SA]
+      rfl
+    have hF (q : Finset (Fin (s.real.get i))) : ‖(F q : Op E)‖ ≤ 1368 * budget η δ * ‖y‖ ^ 2 := by
+      have hm : (F q : Op E) = Fintype.realMean (fun z ↦ (f z q : Op E)) := by
+        change (((Fintype.card (Fin (s.real.get i)) : ℝ)⁻¹ • ∑ z, f z q : SA E) : Op E) = _
+        rw [coe_smul_SA, coe_sum_SA]
+        rfl
+      rw [hm]
+      exact Fintype.norm_realMean_le _ fun z ↦ discrepancy_bound h p i y _ q
+    change ‖((subsetMean ((j : ℝ) / 5) F : SA E) : Op E)‖ ≤ _
+    rw [hcoe]
+    exact norm_subsetMean_le (fun r X hr ↦ by rw [norm_smul, Real.norm_of_nonneg hr]) hj hj' _
+      hF
 
 /-- Splitting a general input as the difference of two scaled squares costs a factor two. -/
 theorem singleton_polynomial (h : Small v η δ) (p : Signed v) (i : Fin s.real.length)
@@ -163,49 +196,74 @@ theorem singleton_polynomial (h : Small v η δ) (p : Signed v) (i : Fin s.real.
       ∀ x, ∃ a : Fin 6 → SA E, a 0 = 0 ∧ a 1 = D x - p.D (realInsert i x) ∧
         ∀ j : Fin 6, ‖∑ k : Fin 6, (((j : ℝ) / 5) ^ (k : ℕ)) • a k‖ ≤
           2736 * budget η δ * ‖x‖ := by
-  letI : NeZero (s.real.get i) := ⟨hi.ne'⟩
+  have : NeZero (s.real.get i) := ⟨hi.ne'⟩
   refine ⟨singletonSum h p i, singletonSum_pos h p i, fun x ↦ ?_⟩
   let z := NormedSpace.normalize x
   let b := (2⁻¹ : ℝ) • (1 + z)
   let c := (2⁻¹ : ℝ) • (1 - z)
   have hz : ‖z‖ ≤ 1 := by
     by_cases hx : x = 0
-    · simp [hx, z]
+    · rw [show z = 0 by simp [z, hx]]
+      exact norm_zero.le.trans zero_le_one
     · exact (NormedSpace.norm_normalize hx).le
-  have hunit : ‖(1 : HermMat ℝ (s.real.get i))‖ ≤ 1 := by
-    have hh := IsJBNorm.norm_sq (1 : HermMat ℝ (s.real.get i))
-    rw [one_mul] at hh
-    nlinarith
+  have hunit : ‖(1 : HermMat ℝ (s.real.get i))‖ ≤ 1 :=
+    (norm_le_iff_realEval 1 zero_le_one).2 fun u ↦ by
+      rw [realEval_one, abs_of_nonneg (sq_nonneg _), one_mul]
   have hb : ‖b‖ ≤ 1 := by
-    dsimp [b]
-    rw [norm_smul]
-    norm_num
-    linarith [norm_add_le (1 : HermMat ℝ (s.real.get i)) z]
+    have h1 : ‖b‖ ≤ 2⁻¹ * ‖1 + z‖ := by
+      have := norm_smul_le (2⁻¹ : ℝ) (1 + z)
+      rw [Real.norm_of_nonneg (by norm_num)] at this
+      exact this
+    have h2 : ‖1 + z‖ ≤ ‖(1 : HermMat ℝ (s.real.get i))‖ + ‖z‖ := norm_add_le _ _
+    linarith
   have hc : ‖c‖ ≤ 1 := by
-    dsimp [c]
-    rw [norm_smul]
-    norm_num
-    linarith [norm_sub_le (1 : HermMat ℝ (s.real.get i)) z]
+    have h1 : ‖c‖ ≤ 2⁻¹ * ‖1 - z‖ := by
+      have := norm_smul_le (2⁻¹ : ℝ) (1 - z)
+      rw [Real.norm_of_nonneg (by norm_num)] at this
+      exact this
+    have h2 : ‖1 - z‖ ≤ ‖(1 : HermMat ℝ (s.real.get i))‖ + ‖z‖ := norm_sub_le _ _
+    linarith
   have hx : x = ‖x‖ • (b * b - c * c) := by
     simp only [b, c, smul_mul_smul_comm, add_mul, mul_add, sub_mul, mul_sub, one_mul, mul_one]
     have he : (2⁻¹ * 2⁻¹ : ℝ) • (1 + z + (z + z * z)) -
         (2⁻¹ * 2⁻¹ : ℝ) • (1 - z - (z - z * z)) = z := by module
-    rw [he, NormedSpace.norm_smul_normalize]
+    rw [he]
+    exact (NormedSpace.norm_smul_normalize x).symm
   obtain ⟨a, a₀, a₁, ha⟩ := square_coefficients h p i b
   obtain ⟨d, d₀, d₁, hd⟩ := square_coefficients h p i c
-  refine ⟨fun k ↦ ‖x‖ • (a k - d k), by simp [a₀, d₀], ?_, fun j ↦ ?_⟩
-  · change _ = _ - signedBlock p i x
-    conv_rhs => rw [hx, map_smul, map_smul, map_sub, map_sub]
+  refine ⟨fun k ↦ ‖x‖ • (a k - d k), ?_, ?_, fun j ↦ ?_⟩
+  · apply Subtype.ext
+    change ‖x‖ • ((a 0 : Op E) - (d 0 : Op E)) = 0
+    rw [a₀, d₀, sub_self]
+    exact smul_zero _
+  · let L := singletonSum h p i - signedBlock p i
+    change ‖x‖ • (a 1 - d 1) = L x
     rw [a₁, d₁]
-    module
-  · simp only [smul_comm _ ‖x‖, smul_sub, ← Finset.smul_sum, Finset.sum_sub_distrib, norm_smul,
-      norm_norm]
+    conv_rhs => rw [hx, map_smul, map_sub]
+    rfl
+  · let t : ℝ := (j : ℝ) / 5
+    have hsum : ∑ k : Fin 6, t ^ (k : ℕ) • (‖x‖ • (a k - d k)) =
+        ‖x‖ • (∑ k : Fin 6, t ^ (k : ℕ) • a k - ∑ k : Fin 6, t ^ (k : ℕ) • d k) := by
+      apply Subtype.ext
+      simp only [coe_sum_SA, coe_smul_SA, coe_sub_SA]
+      simp only [Finset.smul_sum, smul_sub, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun k _ ↦ by
+        rw [smul_comm (t ^ (k : ℕ)) ‖x‖ (a k : Op E), smul_comm (t ^ (k : ℕ)) ‖x‖ (d k : Op E)]
     have ht := h.delta_nonneg.trans h.budget_bounds.2.1
+    have hab : ‖∑ k : Fin 6, t ^ (k : ℕ) • a k - ∑ k : Fin 6, t ^ (k : ℕ) • d k‖ ≤
+        1368 * budget η δ * ‖b‖ ^ 2 + 1368 * budget η δ * ‖c‖ ^ 2 :=
+      (norm_sub_le _ _).trans (add_le_add (ha j) (hd j))
+    have hb2 : ‖b‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hb
+    have hc2 : ‖c‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hc
+    change ‖∑ k : Fin 6, t ^ (k : ℕ) • (‖x‖ • (a k - d k))‖ ≤ _
+    rw [hsum]
     calc
-      _ ≤ ‖x‖ * (1368 * budget η δ * ‖b‖ ^ 2 + 1368 * budget η δ * ‖c‖ ^ 2) := by
-        gcongr
-        exact (norm_sub_le ..).trans (add_le_add (ha j) (hd j))
-      _ ≤ ‖x‖ * (1368 * budget η δ * 1 ^ 2 + 1368 * budget η δ * 1 ^ 2) := by gcongr
+      _ ≤ ‖x‖ * (1368 * budget η δ * ‖b‖ ^ 2 + 1368 * budget η δ * ‖c‖ ^ 2) :=
+        (norm_smul_le_SA _ _ (norm_nonneg _)).trans
+          (mul_le_mul_of_nonneg_left hab (norm_nonneg _))
+      _ ≤ ‖x‖ * (1368 * budget η δ * 1 + 1368 * budget η δ * 1) := by
+        apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+        nlinarith
       _ = _ := by ring
 
 end AlmostIdempotent.Factorization.RealRepair

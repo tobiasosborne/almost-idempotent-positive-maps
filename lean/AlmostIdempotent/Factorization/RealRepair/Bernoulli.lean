@@ -126,7 +126,8 @@ theorem subsetMean_term (t : ℝ) (s : Finset ι) (v : V) :
   exact sum_congr rfl fun q _ ↦ by by_cases h : s ⊆ q <;> simp [h]
 
 /-- A Bernoulli mean preserves a uniform norm bound for every probability in the interval. -/
-theorem norm_subsetMean_le {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+theorem norm_subsetMean_le {B : Type*} [SeminormedAddCommGroup B] [Module ℝ B]
+    (hB : ∀ (r : ℝ) (x : B), 0 ≤ r → ‖r • x‖ ≤ r * ‖x‖)
     {t c : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) (f : Finset ι → B) (hf : ∀ q, ‖f q‖ ≤ c) :
     ‖subsetMean t f‖ ≤ c := by
   have hw (q : Finset ι) : 0 ≤ subsetWeight t q := by
@@ -134,9 +135,8 @@ theorem norm_subsetMean_le {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B
     exact mul_nonneg (prod_nonneg fun _ _ ↦ ht) (prod_nonneg fun _ _ ↦ sub_nonneg.mpr ht')
   calc
     _ ≤ ∑ q, ‖subsetWeight t q • f q‖ := norm_sum_le _ _
-    _ ≤ ∑ q : Finset ι, subsetWeight t q * c := sum_le_sum fun q _ ↦ by
-      rw [norm_smul, Real.norm_of_nonneg (hw q)]
-      exact mul_le_mul_of_nonneg_left (hf q) (hw q)
+    _ ≤ ∑ q : Finset ι, subsetWeight t q * c := sum_le_sum fun q _ ↦
+      (hB _ _ (hw q)).trans (mul_le_mul_of_nonneg_left (hf q) (hw q))
     _ = c := by rw [← sum_mul]; simpa using congrArg (· * c) (subsetWeight_moment t (∅ : Finset ι))
 
 /-- The degree-five expectation and its two lowest power coefficients. -/
