@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+import AlmostIdempotent.Jordan.Polynomial.Cohn
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Basic.Real.Basic
 
@@ -43,12 +44,26 @@ def Represents {ι : Type} (w : List ι) (ts : List (ℝ × Monomial ι)) : Prop
 /-- Cohn, Thm 4.2 (p. 259), nonempty homogeneous reversible-word specialization over ℝ,
 `refs/cohn-1954/paper.pdf`: for every nonempty word `w` in three letters, `w + rev(w)` is a
 homogeneous Jordan polynomial of degree `|w|`. Used (for words of every length) in
-`Factorization/CycleReadout/Polynomial.lean`, `t3-linear-general` ⟨1⟩4. The quantitative form
-for `|w| ≤ 11` is proved in `Jordan/Polynomial/CohnRepresents.lean`; this general form is a
-literature input still to be proved (restored 2026-12-01 after it was wrongly removed as unused).
-Scholium 4.3 (the tetrad) is not used and is not stated. -/
+`Factorization/CycleReadout/Polynomial.lean`, `t3-linear-general` ⟨1⟩4. The three-letter induction
+supplies a homogeneous certificate with the word's own length as its cutoff. -/
 theorem cohn_reversal (w : List (Fin 3)) (hw : w ≠ []) :
     ∃ ts, Represents w ts ∧ ∀ t ∈ ts, t.2.degree = w.length := by
-  sorry
+  obtain ⟨p, hd, _, he⟩ := JordanPolynomial.Cohn.bounded w (List.length_pos_iff.mpr hw) le_rfl
+  -- Evaluating a polynomial tree at the input constructors just relabels its nodes.
+  let tree (t : JordanMonomial (Fin 3)) := t.eval Monomial.fork Monomial.var
+  refine ⟨p.terms.map (fun t ↦ (t.1, tree t.2)), ?_, ?_⟩
+  · intro A _ _ a
+    let m (x y : A) := (2⁻¹ : ℝ) • (x * y + y * x)
+    have eval_tree (t : JordanMonomial (Fin 3)) : (tree t).eval m a = t.eval m a :=
+      JordanMonomial.map_eval _ m Monomial.var (Monomial.eval m a) (fun _ _ ↦ rfl) t
+    have hv := JordanPolynomial.eval_eq_wordEval_add_reverse a he
+    change _ = (List.map (fun (t : ℝ × Monomial (Fin 3)) ↦ t.1 • t.2.eval m a) _).sum
+    simp only [List.map_map, Function.comp_def, eval_tree]
+    exact hv.symm
+  · intro t ht
+    obtain ⟨s, hs, rfl⟩ := List.mem_map.mp ht
+    have degree_tree (u : JordanMonomial (Fin 3)) : (tree u).degree = u.degree := by
+      induction u <;> simp_all [tree, JordanMonomial.eval, Monomial.degree, JordanMonomial.degree]
+    exact (degree_tree _).trans (hd s hs)
 
 end AlmostIdempotent.Inputs

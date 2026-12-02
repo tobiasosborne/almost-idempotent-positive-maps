@@ -43,7 +43,7 @@ CHECK PASSED
 * **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract`; `jbModel_laws` (every `JBModel s`
   satisfies the unital JB laws, so N2/N3 certify a genuine JB-algebra); `n3_lower_bound` (model
   version); `side_spin`; `n2` (2026-12-02).
-* **Not yet:** `n3`, which rests only on the 3 classical inputs (Phase B).
+* **Not yet:** `n3`, which rests only on 2 classical inputs (Lieb, Powers–Størmer; Phase B).
 
 ## Open leaves (`scripts/SorryLeaves.lean`, 2026-12-02 11:40) and the resume list
 
@@ -53,7 +53,7 @@ CHECK PASSED
 | ~~`N2.localFrame` table bounds~~ | — | Phase A | — | PROVED 2026-12-02, merged |
 | ~~`N2.movingPair`~~ | — | Phase A | — | PROVED 2026-12-02 (231, 6·10¹⁸ s, localCost + 10¹⁹ close as stated), merged |
 | ~~`Factorization.singletonPolynomial`, `realAnchorReadout`~~ | — | Phase A | — | PROVED 2026-12-02 (constants close: 2736, 205200 ≤ 206000, 344, 3096), merged |
-| `Inputs.cohn_reversal` | n3 | classical | — | Phase B |
+| ~~`Inputs.cohn_reversal`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; from the existing three-letter induction `JordanPolynomial.Cohn.bounded` with cutoff `|w|`) |
 | `Inputs.lieb_skewInformation_add` | n3 | classical | — | Phase B |
 | `Inputs.powersStormer_sqrt_sub` | n3 | classical | — | Phase B |
 
