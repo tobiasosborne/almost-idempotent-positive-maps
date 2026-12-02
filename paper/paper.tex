@@ -493,17 +493,28 @@ need not be positive. The rest of the proof makes them positive.
 
 % ------------------------------------------------------------------ 5 preliminaries
 \division{Preliminaries}{Every notation and definition, each stated once}
-\begin{placeholder}[one paragraph]
-A sentence on conventions, then the definitions below, which are the project's dictionary read
-in place (the text is not retyped).
-\end{placeholder}
+This division fixes every notation and definition used in the proofs, each stated once; the
+lemmas use them without restating them, and refer to an entry as ``the dictionary entry'' on
+its subject. Hilbert spaces are complex and finite-dimensional, algebras are finite-dimensional
+unless said otherwise, and $\norm\cdot$ without a subscript is the operator norm on operators
+and the induced norm on maps. Where an entry rests on the literature, it names the source and
+the numbered statement used.
 \dictionarybody
 
 % ------------------------------------------------------------------ 6 first theorem
 \division{The first theorem}{An almost-idempotent positive map nearly keeps a Jordan algebra}
-\begin{placeholder}[part introduction, half a page]
-What the five lemmas do and in which order.
-\end{placeholder}
+This part proves the first theorem. Lemma~\ref{node:n1-spectral} proves Kadison's inequality,
+builds the spectral idempotent $P$, bounds $\norm{P-\Phi}_{sa}$, and proves the three rules of the
+range algebra that involve one element. Lemmas~\ref{node:n1-weighted-kadison}
+and~\ref{node:n1-holes} prepare the estimate on the holes $r\circ s-P(r\circ s)$, and
+Lemma~\ref{node:n1-jordan} proves the Jordan identity up to a multiple of $\eta$ and collects the
+constants into the first theorem: $4\eta$ and $485\eta$ for $\eta\le1/16$. The constants proved in
+Lemma~\ref{node:n1-spectral} are sharper than these; the theorem, and its Lean statement, use the
+rounder ones. Lemma~\ref{node:n1-sharp} shows that the order $\eta$ cannot be improved; it is
+proved on paper only.
+
+The only property of $\Phi$ used in this part is that it is positive and unital. Complete
+positivity is never used, and nothing here depends on the dimension of $H$.
 \nodefile{n1-spectral}
 \nodefile{n1-weighted-kadison}
 \nodefile{n1-holes}
@@ -512,14 +523,51 @@ What the five lemmas do and in which order.
 
 % ------------------------------------------------------------------ 7 side result
 \division{The side result}{No exact positive idempotent nearby}
-\begin{placeholder}[part introduction, half a page]\end{placeholder}
+This part proves the side result. Lemma~\ref{node:s-corner} gives the faithful corner of an exact
+positive unital idempotent, following Effros and St{\o}rmer \cite[Lemma~1.2, Theorem~1.4]{es}.
+Lemmas~\ref{node:s-spin} and~\ref{node:s-simplex} build the two families and show, by counting
+dimensions in that corner, that no exact positive unital idempotent comes close to them. The maps
+of Lemma~\ref{node:s-simplex} are those of Tian \cite[Theorem~1.1]{tian} and of Li, Lin and
+Ragone \cite[Proposition~C.4]{llr}, who compared them with completely positive idempotents;
+we are not aware of a published comparison with all positive unital idempotents, or of the spin family of Lemma~\ref{node:s-spin} (the related work says how we searched). That the simplex
+maps are entanglement breaking is proved on paper and not checked in Lean.
+
+The families show that the first and third theorems cannot be strengthened to the statement
+that $\Phi$ is close to an exactly idempotent positive map, uniformly in the dimension. The
+constant $1/64$ is not claimed to be sharp.
 \nodefile{s-corner}
 \nodefile{s-spin}
 \nodefile{s-simplex}
 
 % ------------------------------------------------------------------ 8 second theorem
 \division{The second theorem}{Approximate JB-algebras are close to genuine ones}
-\begin{placeholder}[part introduction, one page]\end{placeholder}
+This part proves the second theorem. Its objects are abstract: a finite-dimensional real normed
+space with a commutative product, satisfying the norm rules of a JB-algebra up to a defect.
+The approximate JB-algebras of the Results division form the \emph{norm-only} class of the Preliminaries. Lemma~\ref{node:t2-class-unit} shows that the ordered class, to which the algebras of the first theorem belong, lies in it with the same defect, and that the unit can be made exact at a cost of a constant factor in the defect. From then on only the norm-only class is used.
+
+The lemmas come in four groups.
+\begin{enumerate}[label=(\roman*)]
+\item Lemmas~\ref{node:t2-idempotent}--\ref{node:t2-rank2}: an exact idempotent, the Peirce
+  splitting at an approximate idempotent, and recognition of a spin factor from one splitting.
+  Lemma~\ref{node:t2-bounded-dim} is the theorem in bounded dimension, by compactness, with no
+  rate. On the route to the explicit theorem it is not needed: its one use, in
+  Lemma~\ref{node:t2-blocks} (step $\langle1\rangle1\langle2\rangle3$, the three-vertex initial
+  model), is replaced in Lemma~\ref{node:t2-effective} (step $\langle1\rangle5\langle2\rangle2$)
+  by an explicit construction. It is printed because the qualitative proof uses it.
+\item Lemmas~\ref{node:t2-reset-linf}--\ref{node:t2-albert-reset-structural}: the coordinate and
+  bijective resets, with constants independent of the size of the algebra.
+\item Lemmas~\ref{node:t2-uniformity}--\ref{node:t2-assembly}: corners of a maximal diagonal,
+  links, blocks and binary assembly. These lemmas prove the theorem with a threshold that exists
+  but has no value: several steps argue in a norm ultraproduct of a sequence of algebras whose
+  defects tend to zero (the uniformity principle of Lemma~\ref{node:t2-uniformity}).
+\item Lemmas~\ref{node:t2-effective} and~\ref{node:t2-approx-hurwitz}: every use of the
+  uniformity principle is replaced by an explicit estimate, which gives the threshold
+  $10^{-1105}$. One step of Lemma~\ref{node:t2-effective} rests on a computer certificate that
+  the Lean formalisation replays row by row; a remark there says where it is. Lemma~\ref{node:t2-approx-hurwitz} gives, by an elementary argument, a restriction on dimensions that Adams's theorem on vector fields on spheres \cite[Theorem~1.1]{adams} would also give; the remark in Lemma~\ref{node:t2-effective} that mentions Adams's theorem is marked as not used.
+\end{enumerate}
+The lemmas cross-refer to one another out of order in two places: the bijective reset and the
+Albert reset, and the explicit threshold and the approximate Hurwitz lemma, each use a step of
+the other. In both cases a later step of one lemma uses earlier steps of the other, so the argument is not circular.
 \nodefile{t2-class-unit}
 \nodefile{t2-idempotent}
 \nodefile{t2-peirce}
@@ -537,7 +585,28 @@ What the five lemmas do and in which order.
 
 % ------------------------------------------------------------------ 9 third theorem
 \division{The third theorem}{Factorisation through a JB-algebra at the linear rate}
-\begin{placeholder}[part introduction, one page]\end{placeholder}
+This part proves the third theorem and the lower bound. It combines the first two theorems: the
+second theorem, applied to the range algebra of the first, gives a JB-algebra $J$ and an almost
+multiplicative bijection $v:J\to R$, and the task is to replace $v$ and $v^{-1}P$ by
+\emph{positive} unital maps without losing more than a constant factor.
+
+Lemma~\ref{node:t3-signed-legs} gives the factorisation without positivity, and
+Lemma~\ref{node:t3-product-free} shows that, for positive maps, the product error is controlled by
+the other two. Lemma~\ref{node:t3-no-albert} excludes Albert summands from $J$, with a threshold
+that Lemma~\ref{node:t3-albert-effective} makes explicit. Lemma~\ref{node:t3-repair-sums} builds
+positive legs for any finite sum of matrix blocks, spin factors and scalars, and
+Lemma~\ref{node:t3-theorem} assembles these into the third theorem at the rate $\sqrt\eta$; it
+also fixes the threshold and constants that the linear version reuses.
+Lemma~\ref{node:t3-linear-general} proves the linear rate, in part (a), and the lower bound, in
+part (b). Lemma~\ref{node:t3-albert-effective} gives the explicit threshold $10^{-1108}$.
+
+Two classical inequalities appear in Lemma~\ref{node:t3-repair-sums}, step
+$\langle1\rangle5\langle2\rangle2$, in a form proved there from scratch. The written proof bounds a
+commutator with a square root through the Lipschitz property of the absolute value of a
+hermitian block matrix, and it proves inline that $\operatorname{Tr}(\sqrt M-\sqrt N)^2\le\norm{M-N}_1$
+for positive $M,N$, which is the Powers--St{\o}rmer inequality. The Lean proof of the same step
+takes a different route, through the Wigner--Yanase case of Lieb's concavity theorem and the
+Powers--St{\o}rmer inequality, both proved inside the formalisation (Division~\ref{div:lean}).
 \nodefile{t3-signed-legs}
 \nodefile{t3-product-free}
 \nodefile{t3-no-albert}
