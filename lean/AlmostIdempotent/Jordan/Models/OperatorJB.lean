@@ -46,7 +46,7 @@ noncomputable scoped instance : UnitalJBAlgebra J := .ofLaws {
   mul_smul := fun t x y => by
     apply Subtype.ext
     change symmProduct (x : B) (t • (y : B)) = t • symmProduct (x : B) y
-    simp [symmProduct, smul_mul_assoc, mul_smul_comm, ← smul_add, smul_comm t (2⁻¹ : ℝ)]
+    simp [symmProduct, ← smul_add, smul_comm t (2⁻¹ : ℝ)]
   one_mul := fun x => by
     apply Subtype.ext
     change symmProduct (1 : B) x = x

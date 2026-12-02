@@ -38,7 +38,7 @@ theorem norm_map_of_injective {A B : Type*} [UnitalJBAlgebra A] [UnitalJBAlgebra
     [FiniteDimensional ℝ A] (f : A →ₗ[ℝ] B) (hf : Function.Injective f) (h₁ : f 1 = 1)
     (hm : ∀ a b, f (a * b) = f a * f b) (x : A) : ‖f x‖ = ‖x‖ := by
   apply le_antisymm (norm_map_le f (fun _ ⟨z, hz⟩ => hz ▸ ⟨f z, hm z z⟩) h₁ x)
-  letI : IsFormallyReal A := jb_formallyReal
+  let : IsFormallyReal A := jb_formallyReal
   obtain ⟨n, F, c, rfl⟩ := exists_spectral_frame x
   rw [norm_eq_jordanNorm (diagonal _ _), jordanNorm_diagonal]
   change ‖c‖ ≤ _
@@ -81,7 +81,7 @@ theorem exists_isometric_operator {A : Type*} [UnitalJBAlgebra A] (p : MatrixRep
     apply Subtype.ext
     change e (p.toLinearMap (x * y)) = symmProduct _ _
     simp [p.map_mul, symmProduct, ← Complex.coe_smul, j]
-  letI := FiniteDimensional.of_injective p.toLinearMap p.injective
+  let := FiniteDimensional.of_injective p.toLinearMap p.injective
   exact ⟨n, j, h1, RealJordanAlgebra.norm_map_of_injective j
     (fun _ _ h => p.injective (e.injective (congrArg Subtype.val h))) h1 hm, hm⟩
 

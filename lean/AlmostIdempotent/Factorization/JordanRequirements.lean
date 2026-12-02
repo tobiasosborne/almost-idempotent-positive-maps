@@ -59,14 +59,14 @@ theorem decoderContractive (T : SA E →ₗ[ℝ] JBModel s) (hp : DecPos T) (h�
 /-- Finite-dimensional JB Kadison for encoders, `t3-product-free` ⟨1⟩1. -/
 theorem encoderKadison (D : JBModel s →ₗ[ℝ] SA E) (hp : EncPos D) (h₁ : D 1 = 1)
     (x : JBModel s) : jordanMul (D x) (D x) ≤ D (x * x) := by
-  letI := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
   exact sub_nonneg.mp ((OperatorJB.isSquare_iff_nonneg _).1
     (RealJordanAlgebra.kadison_square D (encoder_squarePositive D hp) h₁ x))
 
 /-- Finite-dimensional JB Kadison for decoders, `t3-product-free` ⟨1⟩1. -/
 theorem decoderKadison (T : SA E →ₗ[ℝ] JBModel s) (hp : DecPos T) (h₁ : T 1 = 1)
     (x : SA E) : Square (T (jordanMul x x) - T x * T x) := by
-  letI := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
   exact RealJordanAlgebra.kadison_square T (decoder_squarePositive T hp) h₁ x
 
 end AlmostIdempotent.Factorization
