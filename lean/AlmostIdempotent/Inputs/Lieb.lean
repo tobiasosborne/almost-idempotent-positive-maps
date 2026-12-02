@@ -53,6 +53,28 @@ private theorem sqrt_actions_add_le {ι : Type*} [Fintype ι] (e : OrthonormalBa
   rw [hll _ (add_nonneg ha hb), hrr _ (add_nonneg ha hb), e.leftMul_add, e.rightMul_add]
   convert H using 1 <;> simp only [mul_add, add_mul] <;> abel
 
+local notation "tr" => ContinuousLinearMap.reTraceLinear (E := E)
+
+/-- The squared commutator is twice the difference between the linear moment and the
+quadratic form of the Hilbert–Schmidt square-root action. -/
+private theorem skew_trace_eq (r k : B) (hr : 0 ≤ r) (hk : IsSelfAdjoint k) :
+    let s := CFC.sqrt r
+    tr (star (s * k - k * s) * (s * k - k * s)) =
+      2 * tr (k * r * k) - 2 * tr (k * (s * (k * s))) := by
+  let s := CFC.sqrt r
+  have rotate (x y : B) : tr (x * y) = tr (y * x) :=
+    congrArg Complex.re (LinearMap.trace_mul_comm ℂ x.toLinearMap y.toLinearMap)
+  have hs : star s = s := (CFC.sqrt_nonneg r).isSelfAdjoint.star_eq
+  have hss : s * s = r := CFC.sqrt_mul_sqrt_self _ hr
+  have h₁ : k * s * (s * k) = k * r * k := by rw [← hss]; simp only [mul_assoc]
+  have h₂ : tr (s * k * (k * s)) = tr (k * r * k) := by rw [rotate (s * k), h₁]
+  have h₃ : tr (s * k * (s * k)) = tr (k * (s * (k * s))) := by
+    rw [mul_assoc s k, rotate s, mul_assoc, mul_assoc]
+  change tr (star (s * k - k * s) * (s * k - k * s)) = _
+  simp only [star_sub, star_mul, hs, hk.star_eq, sub_mul, mul_sub, map_sub, h₁, h₂, h₃]
+  simp only [mul_assoc]
+  ring
+
 /-- Lieb, *Convex trace functions and the Wigner–Yanase–Dyson conjecture* (1973),
 Theorem 1 with exponents one half, in its skew-information formulation. -/
 theorem lieb_skewInformation_add (a b k : E →L[ℂ] E) (ha : 0 ≤ a) (hb : 0 ≤ b)
