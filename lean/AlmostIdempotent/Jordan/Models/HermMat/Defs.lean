@@ -79,9 +79,13 @@ instance : SMul ℝ (HermMat 𝕜 n) :=
 instance : Module ℝ (HermMat 𝕜 n) :=
   Function.Injective.module ℝ (valAddHom 𝕜 n) val_injective (fun _ _ ↦ rfl)
 
+omit [Module ℝ 𝕜] [StarModule ℝ 𝕜] in
 @[simp] theorem add_val (x y : HermMat 𝕜 n) : (x + y).val = x.val + y.val := rfl
+omit [Module ℝ 𝕜] [StarModule ℝ 𝕜] in
 @[simp] theorem sub_val (x y : HermMat 𝕜 n) : (x - y).val = x.val - y.val := rfl
+omit [Module ℝ 𝕜] [StarModule ℝ 𝕜] in
 @[simp] theorem neg_val (x : HermMat 𝕜 n) : (-x).val = -x.val := rfl
+omit [Module ℝ 𝕜] [StarModule ℝ 𝕜] in
 @[simp] theorem zero_val : (0 : HermMat 𝕜 n).val = 0 := rfl
 @[simp] theorem smul_val (t : ℝ) (x : HermMat 𝕜 n) : (t • x).val = t • x.val := rfl
 
@@ -109,6 +113,7 @@ instance : One (HermMat 𝕜 n) := ⟨⟨1, Matrix.isHermitian_one⟩⟩
 
 @[simp] theorem mul_val (x y : HermMat 𝕜 n) :
     (x * y).val = (2⁻¹ : ℝ) • (x.val * y.val + y.val * x.val) := rfl
+omit [Module ℝ 𝕜] [StarModule ℝ 𝕜] in
 @[simp] theorem one_val : (1 : HermMat 𝕜 n).val = 1 := rfl
 
 /-- The norm of a hermitian matrix: the order-unit norm for the cone of squares. -/
