@@ -34,12 +34,12 @@ variable {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K] {n 
 
 /-- Every unitary gives a member of the conjugation group. -/
 theorem action_mem (U : unitary (Matrix (Fin n) (Fin n) K)) :
-    hermitianAction (Unitary.conjStarAlgAut ℝ _ U) ∈ matrixActions K n :=
+    hermitianAction (Unitary.conjStarAlgAut ℝ _ U) ∈ matrixActionGroup K n :=
   ⟨U, Unitary.coe_mul_star_self U, Unitary.coe_star_mul_self U, fun _ ↦ rfl⟩
 
 /-- All four invariances of the spectral diagonal hold for every matrix conjugation. -/
 theorem action_properties (re : K →ₗ[ℝ] ℝ) (hc : ∀ a b, re (a * b) = re (b * a))
-    {g : HermMat K n ≃ₗ[ℝ] HermMat K n} (hg : g ∈ matrixActions K n) :
+    {g : HermMat K n ≃ₗ[ℝ] HermMat K n} (hg : g ∈ matrixActionGroup K n) :
     g 1 = 1 ∧ (∀ x y, g (x * y) = g x * g y) ∧ (∀ x, ‖g x‖ = ‖x‖) ∧
       ∀ x, re (g x).val.trace = re x.val.trace := by
   obtain ⟨U, hU, hU', hg⟩ := hg
@@ -75,7 +75,7 @@ lemma signAt_mem (i : Fin n) : signAt (K := K) i ∈ unitary _ := by
 /-- A diagonal is fixed by the sign changes, which negate each off-diagonal entry in turn. -/
 theorem diagonal_fixed [Nontrivial K] (re : K →ₗ[ℝ] ℝ)
     (hreal : ∀ a : K, star a = a → algebraMap ℝ K (re a) = a)
-    (x : HermMat K n) (hx : ∀ g ∈ matrixActions K n,
+    (x : HermMat K n) (hx : ∀ g ∈ matrixActionGroup K n,
       (∀ z, g (scalarDiagonal K n z) = scalarDiagonal K n z) → g x = x) :
     scalarDiagonal K n (readDiagonal re x) = x := by
   apply HermMat.ext
@@ -111,7 +111,7 @@ theorem diagonal_fixed [Nontrivial K] (re : K →ₗ[ℝ] ℝ)
 
 /-- Any permutation matrix implements the corresponding permutation of diagonal entries. -/
 theorem diagonal_perm (π : Equiv.Perm (Fin n)) :
-    ∃ g ∈ matrixActions K n, ∀ z, g (scalarDiagonal K n z) = scalarDiagonal K n (z ∘ π) := by
+    ∃ g ∈ matrixActionGroup K n, ∀ z, g (scalarDiagonal K n z) = scalarDiagonal K n (z ∘ π) := by
   let U : unitary (Matrix (Fin n) (Fin n) K) := ⟨π.permMatrix K, by
     constructor <;> simp [star_eq_conjTranspose, ← permMatrix_mul]⟩
   refine ⟨_, action_mem U, fun z ↦ HermMat.ext ?_⟩
@@ -128,7 +128,7 @@ def unitaryDiagonal [Nontrivial K] (re : K →ₗ[ℝ] ℝ)
     (hc : ∀ a b, re (a * b) = re (b * a))
     (hs : ∀ x : HermMat K n, ∃ U : unitary (Matrix (Fin n) (Fin n) K), ∃ z : Diag n,
       x.val = U.val * (scalarDiagonal K n z).val * U.val.conjTranspose) :
-    SpectralDiagonal (matrixActions K n) n where
+    SpectralDiagonal (matrixActionGroup K n).carrier n where
   incl := ⟨scalarDiagonal K n, scalarDiagonal_norm⟩
   one_eq := scalarDiagonal_one
   mul_eq := scalarDiagonal_mul
@@ -147,13 +147,14 @@ def unitaryDiagonal [Nontrivial K] (re : K →ₗ[ℝ] ℝ)
     exact ⟨_, action_mem U, z, HermMat.ext hz⟩
 
 /-- Complex Hermitian matrices have a spectral diagonal for unitary conjugations. -/
-def complexSpectralDiagonal (n : ℕ) : SpectralDiagonal (matrixActions ℂ n) n :=
+def complexSpectralDiagonal (n : ℕ) : SpectralDiagonal (matrixActionGroup ℂ n).carrier n :=
   unitaryDiagonal Complex.reLm (by simp) (fun _ h ↦ Complex.conj_eq_iff_re.mp h)
     (fun a b ↦ by rw [mul_comm]) fun x ↦
     ⟨x.isHermitian.eigenvectorUnitary, x.isHermitian.eigenvalues, x.isHermitian.spectral_theorem⟩
 
 /-- Quaternionic Hermitian matrices have a spectral diagonal for symplectic conjugations. -/
-def quaternionSpectralDiagonal (n : ℕ) : SpectralDiagonal (matrixActions ℍ[ℝ] n) n := by
+def quaternionSpectralDiagonal (n : ℕ) :
+    SpectralDiagonal (matrixActionGroup ℍ[ℝ] n).carrier n := by
   refine unitaryDiagonal (QuaternionAlgebra.reₗ _ _ _) (fun _ ↦ rfl)
     (fun _ h ↦ (Quaternion.star_eq_self.mp h).symm) (fun a b ↦ ?_) (fun x ↦ ?_)
   · change (a * b).re = (b * a).re
@@ -166,7 +167,7 @@ def quaternionSpectralDiagonal (n : ℕ) : SpectralDiagonal (matrixActions ℍ[�
 /-- For orthogonal conjugations, adjust the determinant by a diagonal sign. The corrected
 action agrees on every diagonal simultaneously. -/
 theorem correct_orientation (hn : 0 < n) {g : HermMat ℝ n ≃ₗ[ℝ] HermMat ℝ n}
-    (hg : g ∈ matrixActions ℝ n) :
+    (hg : g ∈ matrixActionGroup ℝ n) :
     ∃ h ∈ specialOrthogonalActions n, ∀ z, h (scalarDiagonal ℝ n z) = g (scalarDiagonal ℝ n z) := by
   obtain ⟨U, hU, hU', hg⟩ := hg
   let i : Fin n := ⟨0, hn⟩
@@ -245,7 +246,8 @@ theorem two_by_two_closed (C : Product (HermMat ℝ 2))
 /-- A real orthogonal conjugation can be implemented with determinant one on a diagonal.
 The sign-test in the fixed subspace needs a third index. -/
 def realSpectralDiagonal (hn : 2 ≤ n) : SpectralDiagonal (specialOrthogonalActions n) n := by
-  let d : SpectralDiagonal (matrixActions ℝ n) n := unitaryDiagonal (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+  let d : SpectralDiagonal (matrixActionGroup ℝ n).carrier n :=
+    unitaryDiagonal (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
     (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun a b ↦ mul_comm a b) fun x ↦
     ⟨x.isHermitian.eigenvectorUnitary, x.isHermitian.eigenvalues, x.isHermitian.spectral_theorem⟩
   refine { d with action := ?_, closed := ?_, perm := ?_, spectral := ?_ }
