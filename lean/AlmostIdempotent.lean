@@ -9,6 +9,8 @@ public import AlmostIdempotent.Constants
 public import AlmostIdempotent.N1.Defs
 public import AlmostIdempotent.Approx.Defs
 public import AlmostIdempotent.Jordan.Models.Model
+public import AlmostIdempotent.Jordan.Models.MatrixReflections
+public import AlmostIdempotent.Jordan.Models.MatrixSpectrum
 public import AlmostIdempotent.Main
 public import AlmostIdempotent.ForMathlib.Analysis.Convex.Sign
 public import AlmostIdempotent.ForMathlib.Algebra.Order.Star.Variance
@@ -137,6 +139,7 @@ public import AlmostIdempotent.Structure.NormTest
 public import AlmostIdempotent.Structure.Table
 public import AlmostIdempotent.Structure.Theorem
 public import AlmostIdempotent.Structure.Threshold
+public import AlmostIdempotent.Structure.ModelCoordinates
 public import AlmostIdempotent.Structure.ModelSpecs
 public import AlmostIdempotent.Resets.Infinitesimal
 public import AlmostIdempotent.Resets.PowerCalculus
@@ -213,6 +216,7 @@ public import AlmostIdempotent.Jordan.OneGenerated
 public import AlmostIdempotent.Jordan.Spectral.Refinement
 public import AlmostIdempotent.Jordan.Spectral
 public import AlmostIdempotent.Jordan.SquareCone
+public import AlmostIdempotent.Jordan.FiniteSpectralTests
 public import AlmostIdempotent.Jordan.FiniteOrderNorm
 public import AlmostIdempotent.Jordan.Products
 public import AlmostIdempotent.Jordan.FunctionalCalculus
