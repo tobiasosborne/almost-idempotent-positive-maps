@@ -9,6 +9,9 @@ public import AlmostIdempotent.Jordan.JBAlgebra
 public import AlmostIdempotent.Jordan.Models.HermMat
 public import AlmostIdempotent.Jordan.Models.SpinFactor
 public import AlmostIdempotent.Jordan.Models.SpinJB
+import AlmostIdempotent.Jordan.Models.Albert
+import AlmostIdempotent.Jordan.FiniteOrderNorm
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Unital JB structures of the concrete models
@@ -39,7 +42,16 @@ variable {𝕜 : Type} {n : ℕ} [NonAssocRing 𝕜] [StarRing 𝕜] [Module ℝ
 /-- For each standard matrix model the order-unit norm and the fixed matrix product satisfy
 the unital JB laws. -/
 theorem unitalJBLaws [h : StandardCase 𝕜 n] : UnitalJBAlgebra.Laws (HermMat 𝕜 n) := by
-  cases h <;> sorry
+  cases h <;> exact
+    { toCompleteSpace := FiniteDimensional.completeSpace ℝ _
+      norm_mul_le := RealJordanAlgebra.jordanNorm_mul_le
+      norm_sq := RealJordanAlgebra.jordanNorm_sq
+      norm_sq_le := RealJordanAlgebra.jordanNorm_sq_le
+      mul_comm := mul_comm
+      mul_add := mul_add
+      mul_smul := mul_smul_comm
+      one_mul := one_mul
+      jordan_identity := SatisfiesJordanIdentity.jordan }
 
 noncomputable instance [StandardCase 𝕜 n] : UnitalJBAlgebra (HermMat 𝕜 n) :=
   .ofLaws unitalJBLaws
