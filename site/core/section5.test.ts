@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { adjoint, get, identity, isHermitian, maxAbsDiff, mul, opNorm } from '../engine/index.ts';
 import {
-  DEFAULT5, GRID, HOLE5, HOLE_R5, PAD, adaptedBasis, blockOf, cellEntries, gridFigure, padFigure, padV, peirceModel, rotationTo, unitV,
+  DEFAULT5, GRID, HOLE5, HOLE_R5, PAD, adaptedBasis, blockOf, cellEntries, cutAt, cutHandles, gridFigure, padFigure, padV, peirceModel, rankNear, rotationTo, unitV,
 } from './section5.ts';
 import type { Section5State } from './section5.ts';
 import { formsWithRole, inksUsed, withRole } from './display.ts';
@@ -59,29 +59,50 @@ test('section 5: Peirce rules hold to rounding; the pieces sit exactly in their 
   }
 });
 
-test('section 5: green bars are 1, ½ and 0 of the cyan bars, holes on the stated pitch', () => {
+test('section 5: green bars are 1, ½ and 0 of the cyan bars, from the same edge and on the same holes', () => {
   for (const st of states.slice(0, 4).concat(states.slice(10, 14))) {
     const m = peirceModel(st);
-    const A = gridFigure(st, 'a', 1, undefined, m), PA = gridFigure(st, 'pa', 1, undefined, m);
+    const G = gridFigure(st, 1, undefined, m);
     for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
       const e = cellEntries(m, st.rank, i, j);
       const mod = Math.hypot(e.a.re, e.a.im);
-      const cyan = formsWithRole(A, `a-${i}${j}`)[0];
-      const green = formsWithRole(PA, `pa-${i}${j}`);
-      // bar lengths: the side from the cell centre outward is the modulus times L
-      const lc = Math.hypot(cyan.paths[0].kind === 'poly' ? cyan.paths[0].pts[1][0] - cyan.paths[0].pts[0][0] : 0, cyan.paths[0].kind === 'poly' ? cyan.paths[0].pts[1][1] - cyan.paths[0].pts[0][1] : 0);
+      const cyan = formsWithRole(G, `a-${i}${j}`)[0];
+      const green = formsWithRole(G, `pa-${i}${j}`);
+      const lc = len(cyan);
       close(lc, mod * GRID.L, 1e-9);
+      assert.equal(withRole(G, `outline-${i}${j}`).length, 1);
       if (e.block === 0) assert.equal(green.length, 0);
-      else close(len(green[0]) / lc, e.block, 1e-9);
+      else {
+        close(len(green[0]) / lc, e.block, 1e-9);
+        const p0 = (green[0].paths[0] as { pts: [number, number][] }).pts[0], q0 = (cyan.paths[0] as { pts: [number, number][] }).pts[0];
+        close(p0[0], q0[0]); close(p0[1], q0[1]);
+        // the green's holes are the cyan's first holes: counting them reads the factor
+        green[0].holes!.centres.forEach((c, k) => { close(c[0], cyan.holes!.centres[k][0]); close(c[1], cyan.holes!.centres[k][1]); });
+      }
       close(cyan.holes!.pitch[0], HOLE5 * GRID.L);
-      // holes lie on the bar, one per step
       assert.equal(cyan.holes!.centres.length, Math.floor((mod * GRID.L - HOLE_R5) / (HOLE5 * GRID.L) + 0.5));
     }
-    assert.deepEqual(inksUsed(PA).sort(), ['cyan', 'green', 'ink']);
+    // one figure, no pink: the identities are exact
+    assert.deepEqual(inksUsed(G).sort(), ['cyan', 'green', 'ink']);
     // a bar never leaves its cell: modulus at most ‖a‖ = 1, and L + margins fit in C
-    assert.ok(GRID.L + 10 < GRID.C);
-    assert.ok(!inksUsed(A).includes('pink'));
+    assert.ok(GRID.L + 2 * 14 <= GRID.C);
   }
+});
+
+test('section 5: the cuts sit after the first rank rows and columns; the knobs set the rank', () => {
+  for (const rank of [1, 2] as const) {
+    const G = gridFigure({ ...DEFAULT5, rank });
+    const cut = withRole(G, 'cut')[0] as { paths: { pts: [number, number][] }[] };
+    close(cut.paths[0].pts[0][0], GRID.x0 + rank * GRID.C);
+    close(cut.paths[1].pts[0][1], GRID.y0 + rank * GRID.C);
+    const h = cutHandles(rank);
+    const knobs = formsWithRole(G, 'cut-handle')[0].paths as { cx: number; cy: number }[];
+    close(knobs[0].cx, h.top[0]); close(knobs[1].cy, h.left[1]);
+    assert.equal(rankNear(h.top[0], h.top[1]), rank);
+    assert.equal(rankNear(h.left[0], h.left[1]), rank);
+  }
+  assert.equal(rankNear(cutAt(1) + 0.4 * GRID.C, 0), 1);
+  assert.equal(rankNear(cutAt(1) + 0.6 * GRID.C, 0), 2);
 });
 
 test('section 5: the pad marks v; the plane of rank two is the great circle at right angles to v', () => {
@@ -103,32 +124,14 @@ test('section 5: the pad marks v; the plane of rank two is the great circle at r
   close(back[0], 0.42); close(back[1], 0.3);
 });
 
-test('section 5: the phase dials point at the phase; p∘a keeps the phase', () => {
-  const st = { ...DEFAULT5, rank: 2 as const };
-  const m = peirceModel(st);
-  const A = gridFigure(st, 'a', 1, undefined, m), PA = gridFigure(st, 'pa', 1, undefined, m);
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
-    const e = cellEntries(m, 2, i, j);
-    const hand = withRole(A, `a-${i}${j}-hand`)[0];
-    assert.ok(hand.kind === 'outline' && hand.paths[0].kind === 'poly');
-    const [[x0, y0], [x1, y1]] = (hand.paths[0] as { pts: [number, number][] }).pts;
-    close(Math.atan2(y0 - y1, x1 - x0), Math.atan2(e.a.im, e.a.re), 1e-9);
-    if (e.block !== 0) {
-      const gh = withRole(PA, `pa-${i}${j}-hand`)[0] as { paths: { pts: [number, number][] }[] };
-      const [[u0, v0], [u1, v1]] = gh.paths[0].pts;
-      close(Math.atan2(v0 - v1, u1 - u0), Math.atan2(e.a.im, e.a.re), 1e-9);
-    } else assert.equal(withRole(PA, `pa-${i}${j}-hand`).length, 0);
-  }
-});
-
 test('section 5: t: the basis turns for t ≤ ½, the green prints after', () => {
   const st = DEFAULT5;
-  assert.equal(formsWithRole(gridFigure(st, 'pa', 0.5), 'pa-00').length, 0);
-  assert.equal(withRole(gridFigure(st, 'a', 0.25), 'cut').length, 0);
-  assert.equal(withRole(gridFigure(st, 'a', 1), 'cut').length, 1);
+  assert.equal(formsWithRole(gridFigure(st, 0.5), 'pa-00').length, 0);
+  assert.equal(withRole(gridFigure(st, 0.25), 'cut').length, 0);
+  assert.equal(withRole(gridFigure(st, 1), 'cut').length, 1);
   // at t = 0 the basis is the standard one, reordered: a's diagonal entries appear as they are
   const m = peirceModel(st);
-  const l0 = gridFigure(st, 'a', 0, undefined, m);
+  const l0 = gridFigure(st, 0, undefined, m);
   const f = formsWithRole(l0, 'a-00')[0];
   const lc = len(f);
   close(lc, Math.abs(get(m.a, 2, 2).re) * GRID.L, 1e-9);

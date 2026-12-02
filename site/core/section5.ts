@@ -9,12 +9,11 @@
  * so the range comes first), where R is the rotation about the axis e₃ × v that takes e₃ to v;
  * it depends continuously on v on the whole upper half-sphere.
  *
- * Each entry is drawn by its modulus and its phase: a flat bar from the left edge of its cell, as
- * long as the modulus, and a dial whose hand points at the angle of the entry in the complex plane
- * (to the right for positive reals, up for positive imaginary). Cyan is the matrix a. In the second grid, the outline of a's bar is printed in
- * cyan hairline and p∘a is printed in green over it: multiplying by p scales each block's bars by
- * 1, ½ or 0, so the green covers the outline fully, by exactly half, or not at all. Holes are
- * punched on a fixed pitch along every bar, so counting them measures it.
+ * Each entry is drawn by its modulus: a flat bar from the left edge of its cell, as long as the
+ * modulus, with the entry printed above it. Cyan is the matrix a; p∘a is printed in green over it:
+ * the Jordan product with p scales each block by 1, ½ or 0, so the green covers the cyan fully, by
+ * exactly half, or not at all. Holes are punched on a fixed pitch along every bar, so counting them
+ * measures it. One figure; the cuts along p carry handles, and dragging them sets the rank.
  *
  * Meaning of t (build-up for the film; the page draws t = 1): t ∈ [0, ½] the basis turns from the
  * standard one (reordered) to the adapted one, through the rotations by the fraction 2t of the
@@ -119,40 +118,29 @@ export function cellEntries(m: PeirceModel, rank: number, i: number, j: number):
 }
 
 /**
- * Geometry of a grid: cells of side C; in each cell the modulus is a bar from the cell's left edge,
- * L sheet units per unit of modulus (L < C, and every entry has modulus at most ‖a‖ = 1, so a bar
- * never leaves its cell), and the phase is a dial of radius D with a hand at the entry's angle.
+ * Geometry of the grid: cells of side C; in each cell the modulus of the entry is a bar from the
+ * cell's left edge, L sheet units per unit of modulus and W high. Every entry has modulus at most
+ * ‖a‖ = 1 and L + 2·12 < C, so a bar never leaves its cell (tested).
  */
-export const GRID = { width: 480, height: 486, x0: 26, y0: 44, C: 140, L: 120, W: 28, D: 13 };
+export const GRID = { width: 700, height: 690, x0: 46, y0: 62, C: 200, L: 172, W: 54 };
 
 /** The hole step along every bar: one hole every 0.125 of modulus. */
 export const HOLE5 = 0.125;
-export const HOLE_R5 = 3.4;
+export const HOLE_R5 = 4.2;
 
-/** Cell geometry: top-left corner, the bar's start and centre line, the dial's centre, the value's baseline. */
+/** Cell geometry: top-left corner, the bar's start and centre line, the entry's baseline. */
 export function cellGeometry(i: number, j: number) {
   const X = GRID.x0 + GRID.C * j, Y = GRID.y0 + GRID.C * i;
-  return { X, Y, barX: X + 10, barY: Y + 98, dial: [X + GRID.C - 26, Y + 30] as Pt, text: [X + 10, Y + 68] as Pt };
+  return { X, Y, barX: X + 14, barY: Y + 118, text: [X + 14, Y + 72] as Pt };
 }
 
-/** The bar of modulus |z| in a cell: its outline and its holes. */
-function modulusBar(i: number, j: number, z: Complex): { pts: Pt[]; holes: Pt[]; len: number } {
+/** The bar of modulus |z| in a cell: its corners, its holes and its length. */
+export function modulusBar(i: number, j: number, z: Complex): { pts: Pt[]; holes: Pt[]; len: number } {
   const g = cellGeometry(i, j), l = Math.hypot(z.re, z.im) * GRID.L, w = GRID.W / 2;
   const pts: Pt[] = [[g.barX, g.barY - w], [g.barX + l, g.barY - w], [g.barX + l, g.barY + w], [g.barX, g.barY + w]];
   const pitch = HOLE5 * GRID.L, holes: Pt[] = [];
   for (let k = 0; (k + 0.5) * pitch + HOLE_R5 <= l; k++) holes.push([g.barX + (k + 0.5) * pitch, g.barY]);
   return { pts, holes, len: l };
-}
-
-/** The dial of the phase of z: a hairline circle and a hand at arg z (none for z = 0). */
-function phaseDial(i: number, j: number, z: Complex, ink: 'cyan' | 'green', role: string): Item[] {
-  const [cx, cy] = cellGeometry(i, j).dial, D = GRID.D;
-  const out: Item[] = [{ kind: 'outline', ink, weight: 1, role: `${role}-dial`, paths: [ellipse(cx, cy, D, D)] }];
-  if (Math.hypot(z.re, z.im) > 5e-4) {
-    const th = Math.atan2(z.im, z.re);
-    out.push({ kind: 'outline', ink, weight: 2.4, role: `${role}-hand`, paths: [poly([[cx, cy], [cx + D * Math.cos(th), cy - D * Math.sin(th)]])] });
-  }
-  return out;
 }
 
 /** An entry as text: "0.42 − 0.13i", with true minus signs. */
@@ -166,50 +154,61 @@ export function entryText(z: Complex): string {
   return `${re} ${z.im < 0 ? '−' : '+'} ${im}`;
 }
 
-/** The words of the grids; the page passes its own from the content file. */
+/** The words of the grid; the page passes its own from the content file. */
 export const GRID_WORDS = {
-  a: 'a, in a basis adapted to p',
-  pa: 'p∘a, over the outline of a',
   factor: (f: string) => `×${f}`,
-  piece: (name: string) => name,
 };
 
-function label(x: number, y: number, text: string, ink: TextInk = 'ink', anchor: Label['anchor'] = 'start', face: Label['face'] = 'text'): Label {
-  return { kind: 'label', x, y, text, ink, anchor, face, size: 'label' };
+function label(x: number, y: number, text: string, ink: TextInk = 'ink', anchor: Label['anchor'] = 'start', face: Label['face'] = 'text', size: Label['size'] = 'label'): Label {
+  return { kind: 'label', x, y, text, ink, anchor, face, size };
 }
 
-/** The cuts along p (green), and the brackets of the matrix (near-black), shared by both grids. */
+/** Where the cut after the first `rank` rows and columns runs (sheet units). */
+export const cutAt = (rank: number) => GRID.x0 + rank * GRID.C;
+
+/** The cut handles: at the top of the vertical cut and the left of the horizontal one. */
+export function cutHandles(rank: number): { top: Pt; left: Pt } {
+  const c = cutAt(rank), r = GRID.y0 + rank * GRID.C;
+  return { top: [c, GRID.y0 - 30], left: [GRID.x0 - 30, r] };
+}
+
+/** The rank whose cut is nearer a sheet position (dragging a handle). */
+export function rankNear(x: number, y: number): 1 | 2 {
+  const d = (k: number) => Math.min(Math.abs(x - cutAt(k)), Math.abs(y - (GRID.y0 + k * GRID.C)));
+  return d(1) <= d(2) ? 1 : 2;
+}
+
+/** The brackets of the matrix (near-black), and the cuts along p with their handles (green). */
 function frame(rank: number, show: boolean): Item[] {
   const { x0, y0, C } = GRID, s = 3 * C, items: Item[] = [];
-  const br = (x: number, dir: number) => poly([[x + dir * 7, y0], [x, y0], [x, y0 + s], [x + dir * 7, y0 + s]]);
-  items.push({ kind: 'outline', ink: 'ink', weight: 1.2, role: 'brackets', paths: [br(x0 - 4, 1), br(x0 + s + 4, -1)] });
+  const br = (x: number, dir: number) => poly([[x + dir * 9, y0], [x, y0], [x, y0 + s], [x + dir * 9, y0 + s]]);
+  items.push({ kind: 'outline', ink: 'ink', weight: 1.4, role: 'brackets', paths: [br(x0 - 4, 1), br(x0 + s + 4, -1)] });
   if (show) {
-    const c = x0 + rank * C, r = y0 + rank * C;
-    items.push({ kind: 'outline', ink: 'green', weight: 1.6, role: 'cut', paths: [poly([[c, y0 - 10], [c, y0 + s + 10]]), poly([[x0 - 10, r], [x0 + s + 10, r]])] });
+    const c = cutAt(rank), r = y0 + rank * C, h = cutHandles(rank);
+    items.push({ kind: 'outline', ink: 'green', weight: 2.6, role: 'cut', paths: [poly([[c, h.top[1]], [c, y0 + s + 12]]), poly([[h.left[0], r], [x0 + s + 12, r]])] });
+    // the handles: a filled knob at the outer end of each cut, the thing to take hold of
+    items.push({ kind: 'form', ink: 'green', coverage: 1, role: 'cut-handle', paths: [ellipse(h.top[0], h.top[1], 11, 11), ellipse(h.left[0], h.left[1], 11, 11)] });
   }
   return items;
 }
 
 const HALF = '½';
-const pieceName = (b: 1 | 0.5 | 0) => (b === 1 ? 'a₁' : b === 0 ? 'a₀' : `a${HALF}`);
 const factorName = (b: 1 | 0.5 | 0) => (b === 1 ? '1' : b === 0 ? '0' : HALF);
 
-/** Label positions of the blocks: the top-left cell of each block, and the factor at its corner. */
-function blockLabels(rank: number, words: typeof GRID_WORDS, product: boolean): Item[] {
+/** The factor of each block, in green at its top-left corner. */
+function blockLabels(rank: number, words: typeof GRID_WORDS): Item[] {
   const { x0, y0, C } = GRID, items: Item[] = [];
   const corners: [number, number, 1 | 0.5 | 0][] = [[0, 0, 1], [0, rank, 0.5], [rank, 0, 0.5], [rank, rank, 0]];
-  for (const [i, j, b] of corners) {
-    const x = x0 + C * j + 5, y = y0 + C * i + 15;
-    items.push(label(x, y, product ? words.factor(factorName(b)) : words.piece(pieceName(b)), 'green', 'start'));
-  }
+  for (const [i, j, b] of corners) items.push(label(x0 + C * j + 14, y0 + C * i + 30, words.factor(factorName(b)), 'green', 'start', 'text', 'small'));
   return items;
 }
 
 /**
- * One grid: which = 'a' draws a in the adapted basis (cyan bars); which = 'pa' draws a's bars as cyan
- * outlines and p∘a over them in green.
+ * The figure: a in the adapted basis, each entry a pale cyan bar with a cyan outline as long as its
+ * modulus, its value printed above; p∘a printed in green over it, from the same edge and with the
+ * same holes, so the green covers the cyan fully in the block a₁, by half in a½ and not at all in a₀.
  */
-export function gridFigure(st: Section5State, which: 'a' | 'pa', t = 1, words = GRID_WORDS, model = peirceModel(st)): DisplayList {
+export function gridFigure(st: Section5State, t = 1, words = GRID_WORDS, model = peirceModel(st)): DisplayList {
   const items: Item[] = [];
   const s1 = phase(t, 0, 0.5), s2 = phase(t, 0.5, 1);
   // the basis shown: the partial rotation while t < ½
@@ -219,38 +218,28 @@ export function gridFigure(st: Section5State, which: 'a' | 'pa', t = 1, words = 
     const g = cellGeometry(i, j);
     const z = get(aU, i, j);
     const bar = modulusBar(i, j, z);
-    if (which === 'a') {
-      if (bar.len > 0.5) {
-        items.push({ kind: 'form', ink: 'cyan', coverage: 0.6, role: `a-${i}${j}`, paths: [poly(bar.pts, true)],
-          holes: { pitch: [HOLE5 * GRID.L, 0], measures: [HOLE5, 0], r: HOLE_R5, centres: bar.holes } });
-      }
-      items.push(...phaseDial(i, j, z, 'cyan', `a-${i}${j}`));
-      items.push(label(g.text[0], g.text[1], entryText(z), 'ink', 'start'));
-    } else {
-      if (bar.len > 0.5) items.push({ kind: 'outline', ink: 'cyan', weight: 1.2, role: `outline-${i}${j}`, paths: [poly(bar.pts, true)] });
-      if (s2 > 0) {
-        const e = cellEntries(model, st.rank, i, j);
-        const w = { re: e.product.re * s2, im: e.product.im * s2 };
-        const gb = modulusBar(i, j, w);
-        if (gb.len > 0.5) {
-          items.push({ kind: 'form', ink: 'green', coverage: 0.9, role: `pa-${i}${j}`, paths: [poly(gb.pts, true)],
-            holes: { pitch: [HOLE5 * GRID.L, 0], measures: [HOLE5, 0], r: HOLE_R5, centres: gb.holes } });
-          items.push(...phaseDial(i, j, w, 'green', `pa-${i}${j}`));
-        }
-        items.push(label(g.text[0], g.text[1], entryText(w), 'green', 'start'));
+    if (bar.len > 0.5) {
+      items.push({ kind: 'form', ink: 'cyan', coverage: 0.4, role: `a-${i}${j}`, paths: [poly(bar.pts, true)],
+        holes: { pitch: [HOLE5 * GRID.L, 0], measures: [HOLE5, 0], r: HOLE_R5, centres: bar.holes } });
+      items.push({ kind: 'outline', ink: 'cyan', weight: 1.6, role: `outline-${i}${j}`, paths: [poly(bar.pts, true)] });
+    }
+    items.push(label(g.text[0], g.text[1], entryText(z), 'ink', 'start', 'text', 'small'));
+    if (s2 > 0) {
+      const e = cellEntries(model, st.rank, i, j);
+      const gb = modulusBar(i, j, { re: e.product.re * s2, im: e.product.im * s2 });
+      if (gb.len > 0.5) {
+        items.push({ kind: 'form', ink: 'green', coverage: 0.9, role: `pa-${i}${j}`, paths: [poly(gb.pts, true)],
+          holes: { pitch: [HOLE5 * GRID.L, 0], measures: [HOLE5, 0], r: HOLE_R5, centres: gb.holes } });
       }
     }
   }
-  if (s1 >= 1) items.push(...blockLabels(st.rank, words, which === 'pa'));
-  items.push(label(GRID.x0 - 4, 18, which === 'a' ? words.a : words.pa, 'ink', 'start'));
-  const alt = which === 'a'
-    ? `The matrix a in a basis adapted to p, rank ${st.rank}: blocks a₁, a½, a₀.`
-    : `p∘a over the outline of a: the 1-block is covered fully, the ½-blocks by half, the 0-block not at all.`;
+  if (s1 >= 1) items.push(...blockLabels(st.rank, words));
+  const alt = `The matrix a in a basis adapted to p of rank ${st.rank}, and p∘a in green over it: the block a₁ is covered fully, the blocks a½ by half, a₀ not at all.`;
   return { width: GRID.width, height: GRID.height, items, alt };
 }
 
 /** The direction pad: unit vectors seen from above (x across, y up), the line or plane of p in green. */
-export const PAD = { width: 220, height: 220, cx: 110, cy: 110, R: 92 };
+export const PAD = { width: 240, height: 240, cx: 120, cy: 120, R: 100 };
 
 export const PAD_WORDS = { e1: 'e₁', e2: 'e₂', e3: 'e₃', v: 'v' };
 
@@ -263,7 +252,8 @@ export function padFigure(st: Section5State, words = PAD_WORDS): DisplayList {
   const { cx, cy, R } = PAD, items: Item[] = [];
   const v = unitV(st.v);
   const at = (x: number, y: number): Pt => [cx + R * x, cy - R * y];
-  items.push({ kind: 'outline', ink: 'ink', weight: 0.8, role: 'sphere', paths: [ellipse(cx, cy, R, R)] });
+  items.push({ kind: 'outline', ink: 'ink', weight: 1, role: 'sphere', paths: [ellipse(cx, cy, R, R)] });
+  items.push({ kind: 'outline', ink: 'ink', weight: 0.5, role: 'axes', paths: [poly([[cx - R, cy], [cx + R, cy]]), poly([[cx, cy - R], [cx, cy + R]])] });
   if (st.rank === 1) {
     items.push({ kind: 'outline', ink: 'green', weight: 3, role: 'range', paths: [poly([at(-v[0], -v[1]), at(v[0], v[1])])] });
   } else {
@@ -275,8 +265,8 @@ export function padFigure(st: Section5State, words = PAD_WORDS): DisplayList {
     items.push({ kind: 'outline', ink: 'green', weight: 3, role: 'range', paths: [poly(pts, true)] });
   }
   const V = at(v[0], v[1]);
-  items.push({ kind: 'ring', ink: 'green', x: V[0], y: V[1], r: 9.4, width: 3.9, role: 'v' });
-  items.push(label(V[0] + 13, V[1] - 9, words.v, 'green'));
+  items.push({ kind: 'ring', ink: 'green', x: V[0], y: V[1], r: 12, width: 5, role: 'v' });
+  items.push(label(V[0] + 17, V[1] - 12, words.v, 'green', 'start', 'text', 'small'));
   items.push(label(cx + R + 4, cy + 4, words.e1, 'muted'));
   items.push(label(cx, cy - R - 6, words.e2, 'muted', 'middle'));
   // e₃ is the centre; its name sits beside it, at right angles to the direction of v (off the line ±v)
