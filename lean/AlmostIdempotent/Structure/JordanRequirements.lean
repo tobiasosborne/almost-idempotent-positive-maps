@@ -52,12 +52,6 @@ theorem spectralAtom (s : ModelSpec) (x : JBModel s) (hx : ‖x‖ = 1) :
     ∃ f : JBModel s, ‖f‖ = 1 ∧ f * f = f ∧ (x * f = f ∨ x * f = -f) := by
   exact RealJordanAlgebra.exists_norming_idempotent x hx
 
-/-- Exact defect zero is precisely finite-dimensional JB classification
-(HOS Def. 3.1.4 and §2.9; t2-effective preamble). -/
-theorem exactClassification (m : Product A) (e : A) (ha : IsNormApproxJB 0 m e) :
-    ∃ s : ModelSpec, Models (JBModel s) 0 m e := by
-  sorry
-
 open scoped Quaternion
 
 /-- Classification of a unital real Euclidean composition product (HOS 2.2.6;

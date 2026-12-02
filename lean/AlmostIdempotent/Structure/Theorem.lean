@@ -36,4 +36,13 @@ theorem n2_main {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   obtain ⟨w, hw, _⟩ := bijectiveReset hA s v hv hδ hδ₀
   exact ⟨s, w, hw⟩
 
+/-- Exact defect zero: every finite-dimensional norm-only `0`-JB-algebra is isometrically
+isomorphic to a model (HOS Def. 3.1.4 and §2.9; t2-effective preamble). Proved as the case
+`ε = 0` of `n2_main`, not from the classification theorem. -/
+theorem N2.exactClassification {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (m : Product A) (e : A) (ha : IsNormApproxJB 0 m e) :
+    ∃ s : ModelSpec, Models (JBModel s) 0 m e := by
+  obtain ⟨s, v, hv⟩ := n2_main m e le_rfl (by unfold n2Threshold; positivity) ha
+  exact ⟨s, v, by simpa using hv⟩
+
 end AlmostIdempotent
