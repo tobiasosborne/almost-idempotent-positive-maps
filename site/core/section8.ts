@@ -565,12 +565,15 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
     for (const b of L.bandOrder) {
       const text = words.bands[b];
       const w = text.length * 6.6;
+      // a name that would run off the sheet's right edge is pulled back to end at the edge
+      const x = Math.max(0, Math.min(bandStart[b], Math.max(g.width, extent[1] + 4) - w));
       let line = 0;
-      while ((lines[line] ?? -Infinity) > bandStart[b] - 4) line++;
-      lines[line] = bandStart[b] + w;
+      while ((lines[line] ?? -Infinity) > x - 4) line++;
+      // the next name on this line must clear this band's rule as well as its name
+      lines[line] = Math.max(x + w, bandEnd[b]);
       const y = 12 + line * 15;
-      items.push(label(bandStart[b], y, text, { ink: 'muted' }));
-      items.push({ kind: 'outline', ink: 'ink', weight: 0.6, paths: [poly([[bandStart[b], y + 4], [bandEnd[b], y + 4]])], role: 'band-rule' });
+      items.push(label(x, y, text, { ink: 'muted' }));
+      items.push({ kind: 'outline', ink: 'ink', weight: 0.6, paths: [poly([[x, y + 4], [bandEnd[b], y + 4]])], role: 'band-rule' });
     }
   }
   const path = (pts: Pt[]): SubPath => poly(pts.map(xy));
