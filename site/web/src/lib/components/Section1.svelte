@@ -11,6 +11,7 @@
 	import type { BlochPt3, Section1State, View } from '../../../../core/index.ts';
 	import { SYMMETRISATION_T, TRANSPOSE_T } from '../../../../engine/index.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { figureWords, keyEntries, label, pointLine, readoutLine, sentences, steps, text } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
 	import SheetHead from './SheetHead.svelte';
@@ -29,7 +30,6 @@
 	let preset: Preset = $state(null);
 	let point: BlochPt3 = $state(DEFAULT_POINT);
 	let view: View = $state(DEFAULT_VIEW);
-	let screenKind: keyof typeof SCREENS = $state('rows');
 
 	const st: Section1State = $derived(preset ? { delta: NaN, point, T: PRESET_T[preset], axis: 1 } : { delta, point });
 	const p = $derived(modelOf(st));
@@ -41,7 +41,9 @@
 		point: label('figPoint'), pDisc: label('figPDisc'), pAll: label('figPAll'), pOther: label('figPOther'),
 		axes: ['x', 'y', 'z'] as [string, string, string]
 	};
-	const scene = $derived(ball3d(p, point, view, SCREENS[screenKind], 1, words3d));
+	// on a phone the figure meets the page gutter: its labels are kept inside the box
+	let fit = $state(false);
+	const scene = $derived(ball3d(p, point, view, SCREENS.rows, 1, words3d, fit));
 	// the key: inks printed by the overlay and the strip, plus those of the 3D solids
 	const present = $derived.by(() => {
 		const k = keyFor([scene.overlay, strip]);
@@ -63,10 +65,17 @@
 	const axisName = $derived(preset ? 'y' : 'z');
 	let ball3dReady = $state(false);
 	const sideCaption = $derived(label('ballCaptionSide', { step: steps.across, axis: axisName }));
-	const CAPTION_KEY = { perforation: 'ballCaptionPerforation', halftone: 'ballCaptionHalftone', lattice: 'ballCaptionLattice', rows: 'ballCaptionRows', flat: 'ballCaptionFlat' } as const;
-	const ballCaption = $derived(label(CAPTION_KEY[screenKind], { step: steps.across }));
+	const ballCaption = label('ballCaptionRows', { step: steps.across });
 
-	// a state can be linked: #delta=0.94&point=0.3,0.2,0.5&map=transpose&view=-0.6,0.38&screen=halftone
+	// a state can be linked: #delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38, or #map=transpose
+	let ready = $state(false);
+	onMount(() => {
+		const mq = matchMedia('screen and (max-width: 980px)');
+		const setFit = () => (fit = mq.matches);
+		setFit();
+		mq.addEventListener('change', setFit);
+		return () => mq.removeEventListener('change', setFit);
+	});
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
 		const d = Number(h.get('delta'));
@@ -77,8 +86,18 @@
 		if (pt.length === 3 && pt.every(Number.isFinite) && Math.hypot(...pt) <= 1) point = pt as BlochPt3;
 		const v = (h.get('view') ?? '').split(',').map(Number);
 		if (v.length === 2 && v.every(Number.isFinite)) view = { azimuth: v[0], elevation: v[1] };
-		const sc = h.get('screen');
-		if (sc && sc in SCREENS) screenKind = sc as keyof typeof SCREENS;
+		ready = true;
+	});
+	// every control writes its keys back: the strip and the presets (delta, map), the ball (view, point)
+	$effect(() => {
+		const keys = {
+			delta: preset ? null : String(delta),
+			map: preset,
+			// the point and the view only once moved, so a plain visit keeps a short address
+			point: point === DEFAULT_POINT ? null : point.join(','),
+			view: view === DEFAULT_VIEW ? null : `${view.azimuth.toFixed(3)},${view.elevation.toFixed(3)}`
+		};
+		if (ready) writeHash(keys);
 	});
 </script>
 

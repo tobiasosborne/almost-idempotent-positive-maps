@@ -7,6 +7,7 @@
 	import { ETA_MAX_LOG, ETA_MIN_LOG, WORKED_ETA, logAt, parseSci, rulerFigure, rulerGeom, sciFromLog, sciLog, sciToString } from '../../../../core/section6.ts';
 	import type { Sci } from '../../../../core/section6.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { clauses, fmtText, keyEntries, label, readoutLine, reading, rulerWords, sentences, text } from '../s6.ts';
 	import { label as label1 } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -75,10 +76,7 @@
 	$effect(() => {
 		const v = sciToString(eta);
 		if (!mounted) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.delete('s6.eta');
-		const rest = h.toString();
-		history.replaceState(null, '', '#' + (rest ? rest + '&' : '') + 's6.eta=' + v);
+		writeHash({ 's6.eta': v });
 	});
 	const valuetext = $derived(`η = ${fmtText(eta)}`);
 </script>

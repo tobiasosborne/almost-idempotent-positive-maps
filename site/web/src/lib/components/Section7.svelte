@@ -10,6 +10,7 @@
 	import { toSvg } from '../../../../core/svg.ts';
 	import { regCrossFigure } from '../../../../core/furniture.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { axisMarks, key, label, readoutLine, rowWords, rows, sentence, simplexLine, text, third } from '../s7.ts';
 	import { label as s1label } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -29,9 +30,7 @@
 	const axis = { wide: svg(axisFigure(WIDE, third, axisMarks)), narrow: svg(axisFigure(NARROW, third, axisMarks)) };
 
 	function setHash(key: string, v: string) {
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set(key, v);
-		history.replaceState(null, '', '#' + h.toString());
+		writeHash({ [key]: v });
 	}
 	function choose(x: number) {
 		k = x;

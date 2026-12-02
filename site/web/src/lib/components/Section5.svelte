@@ -9,6 +9,7 @@
 	import type { Section5State } from '../../../../core/section5.ts';
 	import { keyFor, toSvg } from '../../../../core/index.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { gridWords, keyEntries, label, padWords, readoutLine, sentences, text, worst } from '../s5.ts';
 	import { label as sheetLabel } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -107,11 +108,7 @@
 	$effect(() => {
 		const s = `${v.join(',')}|${rank}|${seed}`;
 		if (!ready || !s) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set('s5.v', v.join(','));
-		h.set('s5.rank', String(rank));
-		h.set('s5.seed', String(seed));
-		history.replaceState(history.state, '', '#' + h.toString().replace(/%2C/g, ','));
+		writeHash({ 's5.v': v.join(','), 's5.rank': String(rank), 's5.seed': String(seed) });
 	});
 	const vt = $derived(unitV(v).map((x) => x.toFixed(2)).join(', '));
 </script>

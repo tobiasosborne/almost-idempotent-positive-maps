@@ -12,6 +12,7 @@
 		SNAP, linValue, linX, smallMapFigure, snapDecadesFigure, snapLineFigure, snapRowY
 	} from '../../../../core/section2.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { figureWords, keyEntries, label, model, presets, readoutLine, sentences, text } from '../s2.ts';
 	import { label as label1 } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -82,11 +83,7 @@
 	$effect(() => {
 		const s = `s2.map=${st.preset}&s2.l=${st.lambdas.join(',')}`;
 		if (!mounted) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.delete('s2.map');
-		h.delete('s2.l');
-		const rest = h.toString();
-		history.replaceState(null, '', '#' + (rest ? rest + '&' : '') + s);
+		writeHash({ 's2.map': st.preset, 's2.l': st.lambdas.join(',') });
 	});
 </script>
 

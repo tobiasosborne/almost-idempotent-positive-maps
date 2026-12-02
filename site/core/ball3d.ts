@@ -36,30 +36,22 @@ export const Y_VIEW: View = { azimuth: -0.25, elevation: 0.32 };
 
 export const BALL3D_BOX = { width: 420, height: 400, cx: 210, cy: 200, R: 165 };
 
-/** The screens a solid can carry. */
+/**
+ * The screens a solid can carry. The page, the PDF and the film print the ball in one screen, `rows`:
+ * it lives on the surface, so the map carries it and the second impression can be printed in pink.
+ * (The optional screens were removed on 2 Dec 2026: two lived in the plane and could not carry the
+ * second impression, the third showed nothing `rows` does not.)
+ */
 export type Screen =
-  /** Flat ink at the coverage: no texture. */
+  /** Flat ink at the coverage: no texture (the masks of the pink shell). */
   | { kind: 'flat' }
-  /** Paper holes where the solid's own coordinates (x, y) lie on a lattice of the given pitch. */
-  | { kind: 'perforation'; pitch: number; holeRadius: number }
-  /** A halftone in screen space: in each cell of `cell` sheet units, a dot of area fraction |z|. */
-  | { kind: 'halftone-z'; cell: number }
-  /**
-   * A dot screen on the surface itself: rows of dots along circles of latitude `step` radians apart,
-   * each row with dots `step` apart along it, so every dot owns a patch of about step² of the
-   * sphere; a dot covers the fraction |z| of its patch (z the height of the dot's centre). Dots are
-   * round on the surface, so they foreshorten towards the limb. On an image of the ball the same
-   * dots are carried by the map.
-   */
-  | { kind: 'lattice'; step: number }
   /**
    * A dot screen on the surface: rows of dots at the heights z = ±dz/2, ±3dz/2, … (contour lines of
    * the height, `dz` apart), dots `ds` apart along each row, each of radius `r` (all Bloch units).
    */
   | { kind: 'rows'; dz: number; ds: number; r: number };
 
-/** Whether a screen lives on the surface (and so is carried by the map onto the images). */
-export const onSurface = (s: Screen) => s.kind === 'lattice' || s.kind === 'rows';
+export const onSurface = (s: Screen) => s.kind === 'rows';
 
 export type Solid = {
   role: 'ball' | 'once' | 'twice';
@@ -150,19 +142,26 @@ export const BALL3D_WORDS = {
   axes: ['x', 'y', 'z'] as [string, string, string],
 };
 
-/** The screens of the three studies. */
-export const SCREENS: Record<'perforation' | 'halftone' | 'lattice' | 'rows' | 'flat', Screen> = {
-  perforation: { kind: 'perforation', pitch: 0.1, holeRadius: 0.024 },
-  halftone: { kind: 'halftone-z', cell: 7 },
-  lattice: { kind: 'lattice', step: Math.PI / 30 },
+/** The ball's one screen (`rows`), and flat ink (the masks of the pink shell). */
+export const SCREENS: Record<'rows' | 'flat', Screen> = {
   rows: { kind: 'rows', dz: ROW_DZ, ds: ROW_DS, r: 0.03 },
   flat: { kind: 'flat' },
 };
 
 /**
- * The scene for a map (its engine model), a point, a view and a screen for the ball, at progress t.
+ * Width of a label of the overlay in sheet units, an over-estimate: on a phone the overlay's labels
+ * are set at 16 px in a box about 360 px wide (420 sheet units), and the text face averages under
+ * half an em per character.
  */
-export function ball3d(p: Press, point: BlochPt3, view: View, screen: Screen = SCREENS.perforation, t = 1, words = BALL3D_WORDS): Ball3D {
+export const labelWidth = (text: string) => text.length * 10;
+
+/**
+ * The scene for a map (its engine model), a point, a view and a screen for the ball, at progress t.
+ * With `fit` every label stays inside the box (a phone, where the figure meets the page gutter):
+ * P's label goes to the free corner below the ball's left side, with a dotted green leader to the
+ * leftmost point of P, and the point's label turns to the left when it would leave the box.
+ */
+export function ball3d(p: Press, point: BlochPt3, view: View, screen: Screen = SCREENS.rows, t = 1, words = BALL3D_WORDS, fit = false): Ball3D {
   const box = BALL3D_BOX;
   const first = phase(t, 0, 0.5), second = phase(t, 0.5, 1);
   const T = first < 1 ? mix3(I3, p.T, first) : p.T;
@@ -199,14 +198,21 @@ export function ball3d(p: Press, point: BlochPt3, view: View, screen: Screen = S
   }
   if (late) items.push({ kind: 'ring', ink: 'ink', x: P1[0], y: P1[1], r: 4.2, width: 1.8, role: 'once-image' } as Ring);
   items.push({ kind: 'ring', ink: 'cyan', x: P0[0], y: P0[1], r: 9.4, width: 3.9, role: 'point' } as Ring);
-  items.push(lab(P0[0] + 14, P0[1] + 5, words.point, 'ink'));
+  const pointLeft = fit && P0[0] + 14 + labelWidth(words.point) > box.width;
+  items.push(lab(P0[0] + (pointLeft ? -14 : 14), P0[1] + 5, words.point, 'ink', pointLeft ? 'end' : 'start'));
   if (late && p.TP) {
     const flat = Math.abs(p.TP[2][2]) < 1e-12 && Math.abs(p.TP[0][0] - 1) < 1e-12 && Math.abs(p.TP[1][1] - 1) < 1e-12;
     const all = same(p.TP, I3);
     // at the leftmost point of P's outline
     const o = outline(p.TP, view);
     const left = o.kind === 'poly' ? o.pts.reduce((a, b) => (b[0] < a[0] ? b : a)) : [box.cx - box.R, box.cy];
-    items.push(lab(left[0] - 6, left[1] + 4, flat ? words.pDisc : all ? words.pAll : words.pOther, 'green', 'end'));
+    const name = flat ? words.pDisc : all ? words.pAll : words.pOther;
+    if (fit && left[0] - 6 - labelWidth(name) < 0) {
+      // below the ball, in the corner the ball leaves free, with a leader up to P's leftmost point
+      const lx = 4, ly = box.height - 8, foot: Pt = [lx + 14, ly - 18];
+      items.push({ kind: 'outline', ink: 'green', weight: 0.8, dash: [1.5, 3], role: 'exact-leader', paths: [poly([foot, [left[0] - 3, left[1] + 3]])] });
+      items.push(lab(lx, ly, name, 'green', 'start'));
+    } else items.push(lab(left[0] - 6, left[1] + 4, name, 'green', 'end'));
   }
   const overlay: DisplayList = { width: box.width, height: box.height, items, alt: 'The ball of qubit states in three dimensions, and its images under the map once and twice.' };
   return { box, view, basis: viewBasis(view), solids, overlay, pointAt: [P0[0], P0[1]] };

@@ -11,6 +11,7 @@
 	import type { DiscPt, Section3State } from '../../../../core/section3.ts';
 	import { keyFor, toSvg } from '../../../../core/index.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { discWords, keyEntries, label, matrixWords, readoutLine, sentence, text } from '../s3.ts';
 	import { label as sheetLabel } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -102,12 +103,7 @@
 	$effect(() => {
 		const s = `${a.join(',')}|${b.join(',')}|${T}`;
 		if (!ready || !s) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set('s3.a', a.join(','));
-		h.set('s3.b', b.join(','));
-		if (T) h.set('s3.T', '1');
-		else h.delete('s3.T');
-		history.replaceState(history.state, '', '#' + h.toString().replace(/%2C/g, ','));
+		writeHash({ 's3.a': a.join(','), 's3.b': b.join(','), 's3.T': T ? '1' : null });
 	});
 </script>
 

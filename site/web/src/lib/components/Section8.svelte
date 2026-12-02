@@ -5,6 +5,7 @@
 	 * site/core/section8.ts; the words from site/content/08-how-sure.md through s8.ts.
 	 */
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { toSvg } from '../../../../core/svg.ts';
 	import { isMark, keyGlyph, proofMapFigure, resolveMark, theoremOrder, THEOREMS } from '../../../../core/section8.ts';
 	import type { Hit, ProofMap } from '../../../../core/section8.ts';
@@ -35,13 +36,8 @@
 
 	function select(id: string | null) {
 		selected = id && isMark(id) ? id : null;
-		try {
-			const h = new URLSearchParams(location.hash.slice(1));
-			// a theorem is written by its short Lean name (n1, side_spin), a lemma by its id
-			if (selected) h.set('s8.mark', THEOREMS.find((t) => t.name === selected)?.short ?? selected); else h.delete('s8.mark');
-			const s = h.toString();
-			history.replaceState(null, '', s ? `#${s}` : location.pathname + location.search);
-		} catch { /* no history in this context */ }
+		// a theorem is written by its short Lean name (n1, side_spin), a lemma by its id
+		writeHash({ 's8.mark': selected ? THEOREMS.find((t) => t.name === selected)?.short ?? selected : null });
 	}
 	// the verbatim statement and the #print axioms output: open on a wide screen and in print, one
 	// press away on a phone

@@ -9,6 +9,7 @@
 	import type { Member } from '../../../../core/section4.ts';
 	import { toSvg } from '../../../../core/svg.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { familyName, key, label, memberCaption, readoutLine, rowName, text } from '../s4.ts';
 	import { label as s1label } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -34,9 +35,7 @@
 	const HASH = 's4.member';
 	function choose(x: Member) {
 		current = x;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set(HASH, memberId(x));
-		history.replaceState(null, '', '#' + h.toString());
+		writeHash({ [HASH]: memberId(x) });
 	}
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
