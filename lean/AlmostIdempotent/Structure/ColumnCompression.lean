@@ -6,6 +6,13 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.ColumnFormula
+public import AlmostIdempotent.Structure.ColumnCompression.Adapted
+public import AlmostIdempotent.Structure.ColumnCompression.Approximation
+public import AlmostIdempotent.Structure.ColumnCompression.Presentation
+public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
+public import AlmostIdempotent.Structure.ColumnCompression.Seed
+public import AlmostIdempotent.Structure.ColumnCompression.Source
+public import AlmostIdempotent.Structure.ColumnCompression.Target
 
 /-!
 # Moving compressions and the whole-column bound (t2-effective 6.2, 7.5)
@@ -19,10 +26,361 @@ namespace AlmostIdempotent.N2
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
-open scoped Quaternion
+open scoped Matrix Quaternion
 
 variable [FiniteDimensional ℝ A] {m : Product A} {e : A} {h : ℝ} {r : ℕ}
 variable (d : Diagonal m e h r)
+
+section Parts
+
+variable {K : Type} [Ring K] [StarRing K]
+
+/-- Index the principal block, final diagonal and off-diagonal column. -/
+private def partIndex {n : ℕ} (i j : Fin (n + 1)) : Fin 3 :=
+  if i = Fin.last n ∧ j = Fin.last n then 1
+  else if i ≠ Fin.last n ∧ j ≠ Fin.last n then 0 else 2
+
+/-- An input restricted to one of the three parts of the column extension. -/
+private def part {n : ℕ} (X : HermMat K (n + 1)) (k : Fin 3) : HermMat K (n + 1) :=
+  ⟨fun i j ↦ if partIndex i j = k then X.val i j else 0, by
+    apply Matrix.ext
+    intro i j
+    change star (if partIndex j i = k then X.val j i else 0) = _
+    have hh : partIndex j i = partIndex i j := by
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;> simp [partIndex, hi, hj]
+    by_cases hk : partIndex i j = k <;> simp [hh, hk, X.isHermitian.apply]⟩
+
+/-- The underlying matrix of a sum is the sum of the underlying matrices. -/
+private theorem sum_val {ι : Type*} [Fintype ι] {n : ℕ} (f : ι → HermMat K n) :
+    (∑ i, f i).val = ∑ i, (f i).val := map_sum (HermMat.valAddHom K n) _ _
+
+/-- The three disjoint parts sum to the original input. -/
+private theorem sum_part {n : ℕ} (X : HermMat K (n + 1)) : ∑ k, part X k = X := by
+  apply HermMat.ext
+  ext i j
+  rw [sum_val, Matrix.sum_apply]
+  simp [part]
+
+variable [Algebra ℝ K] [StarModule ℝ K]
+
+/-- The sum of the nine products of parts is the full Jordan product. -/
+private theorem sum_part_mul {n : ℕ} (X Y : HermMat K (n + 1)) :
+    ∑ i, ∑ j, part X i * part Y j = X * Y := by
+  apply HermMat.ext
+  have hh (Z : HermMat K (n + 1)) : (∑ i, (part Z i).val) = Z.val := by rw [← sum_val, sum_part]
+  simp only [sum_val, HermMat.mul_val, ← Finset.smul_sum, Finset.sum_add_distrib,
+    ← Finset.mul_sum, ← Finset.sum_mul, hh]
+
+end Parts
+
+section Classical
+
+-- Use the inherited norm, as in the signatures of the linear isometries and inclusion bounds.
+attribute [local instance 2000] NormedAddCommGroup.toNorm
+
+variable {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
+variable [∀ n, HermMat.StandardCase K n] [Nontrivial K]
+
+omit [FiniteDimensional ℝ A] [Nontrivial K] in
+open ColumnCompression in
+/-- Expand an ambient product defect in the coordinates of the doubled source table. -/
+private theorem basisDefect {l k : ℕ} (B : ScalarBasis K k)
+    (L : HermMat K (l + 1) →ₗ[ℝ] A) (X Y : HermMat K (l + 1)) :
+    m (L X) (L Y) - L (X * Y) =
+      ∑ a, ∑ b, (B.coord X a * B.coord Y b) •
+        ((2⁻¹ : ℝ) • pairError m (L ∘ B.entry) a b) := by
+  classical
+  have hp (a b : Entry l k) : ((2⁻¹ : ℝ) • pairError m (L ∘ B.entry) a b) =
+      m (L (B.entry a)) (L (B.entry b)) - L (B.entry a * B.entry b) := by
+    have H := congrArg L (B.sum_entry ((2 : ℝ) • (B.entry a * B.entry b)))
+    simp only [map_sum, map_smul, B.coord_double] at H
+    rw [pairError, Function.comp_apply, Function.comp_apply]
+    change (2⁻¹ : ℝ) • ((2 : ℝ) • m (L (B.entry a)) (L (B.entry b)) -
+      ∑ z, tableCoeff a b z • L (B.entry z)) = _
+    rw [H, smul_sub, smul_smul, smul_smul]
+    norm_num
+  have hx : L X = ∑ a, B.coord X a • L (B.entry a) := by
+    simpa only [map_sum, map_smul] using (congrArg L (B.sum_entry X)).symm
+  have hy : L Y = ∑ b, B.coord Y b • L (B.entry b) := by
+    simpa only [map_sum, map_smul] using (congrArg L (B.sum_entry Y)).symm
+  have hmul : X * Y = ∑ a, ∑ b, (B.coord X a * B.coord Y b) • (B.entry a * B.entry b) := by
+    conv_lhs => rw [← B.sum_entry X, ← B.sum_entry Y]
+    simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, Finset.smul_sum,
+      smul_smul]
+    rw [Finset.sum_comm]
+    simp only [mul_comm]
+  have hLmul := congrArg L hmul
+  simp only [map_sum, map_smul] at hLmul
+  simp_rw [hp, smul_sub, Finset.sum_sub_distrib]
+  rw [hx, hy, hLmul]
+  simp only [map_sum, map_smul, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply,
+    Pi.smul_apply, Finset.smul_sum, smul_smul, sub_left_inj]
+  rw [Finset.sum_comm]
+  simp only [mul_comm]
+
+open ColumnCompression in
+/-- Unprojected representatives in the common source frame (effective 7.1, 7.2 and 7.4).
+The parameterized restoration bound allows the real first column entry to be changed only
+after its doubled product has been certified. -/
+private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1)) (hxy : LocalPair D.a D.b X Y) :
+    ∃ (l k : ℕ) (V G : Entry l k → A) (u v : Entry l k → ℝ),
+      3 ≤ l ∧ k ∈ [1, 2, 4] ∧ TableInput m V (grid h) ∧ (∀ b, ‖G b‖ ≤ basisNorm) ∧
+      ((∀ a b, ‖pairError m V a b‖ ≤ tableCost * grid h) →
+        ∀ b, ‖G b - V b‖ ≤ tableCost * grid h) ∧
+      (∑ a, |u a|) ≤ 231 * ‖X‖ ∧ (∑ b, |v b|) ≤ 231 * ‖Y‖ ∧
+      m (D.raw re X) (D.raw re Y) - D.raw re (X * Y) =
+        ∑ a, ∑ b, (u a * v b) • ((2⁻¹ : ℝ) • pairError m G a b) := by
+  classical
+  obtain ⟨l, F, hl, hl', hanchors, hX, hY⟩ := localPresentation D.a D.b D.distinct X Y hxy
+  obtain ⟨k, ⟨B⟩⟩ := existsScalarBasis (inferInstance : HermMat.StandardCase K 0)
+  have hk : 0 < k ∧ k ≤ 4 := by
+    have H := B.size
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at H
+    omega
+  let L := (D.raw re).comp (sandwich F.withLast.matrix)
+  let G : Entry l k → A := L ∘ B.entry
+  let V := frameRepresentative m hl hk.1 D.link G
+  let X' := sandwich F.withLast.matrixᴴ X
+  let Y' := sandwich F.withLast.matrixᴴ Y
+  have hu : (∑ a, |B.coord X' a|) ≤ 231 * ‖X‖ :=
+    (B.sum_abs_coord_le hl' X').trans
+      (mul_le_mul_of_nonneg_left (F.withLast.norm_pull_le re hr X) (by norm_num))
+  have hv : (∑ b, |B.coord Y' b|) ≤ 231 * ‖Y‖ :=
+    (B.sum_abs_coord_le hl' Y').trans
+      (mul_le_mul_of_nonneg_left (F.withLast.norm_pull_le re hr Y) (by norm_num))
+  have hsum : m (D.raw re X) (D.raw re Y) - D.raw re (X * Y) =
+      ∑ a, ∑ b, (B.coord X' a * B.coord Y' b) • ((2⁻¹ : ℝ) • pairError m G a b) := by
+    simpa only [L, X', Y', LinearMap.comp_apply, F.withLast.sandwich_mul, hX, hY] using
+      basisDefect (m := m) B L X' Y'
+  have hexact : ∀ a b, ExactSeed a b → pairError m V a b = 0 :=
+    frameRepresentative_exact_seed m d.algebra.comm hl hk.1 hk.2 D.link G
+  have hbounds :
+      (∀ a, ‖V a‖ ≤ basisNorm) ∧
+      (∀ a, (a.val.2.1.val < l ∨ a.val.1.val = l ∨
+        (a.val.1.val = 0 ∧ a.val.2.2.val = 0)) → ‖V a‖ ≤ 2) ∧
+      (∀ a b, Seed a b →
+        ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
+         (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
+        ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) ∧
+      (∀ b, ‖G b‖ ≤ basisNorm) ∧
+      ((∀ a b, ‖pairError m V a b‖ ≤ tableCost * grid h) →
+        ∀ b, ‖G b - V b‖ ≤ tableCost * grid h) := by
+    sorry
+  exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
+    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2.1, hbounds.2.2.2.2, hu, hv, hsum⟩
+
+/-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
+common support, the entries obey the relators of TableInput. After replay and restoration,
+expansion of each contraction has at most 231 coefficients of size one. -/
+private theorem localRawTable (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1)) (hxy : LocalPair D.a D.b X Y) :
+    ‖m (D.raw re X) (D.raw re Y) - D.raw re (X * Y)‖ ≤
+      231 ^ 2 * certM * grid h * ‖X‖ * ‖Y‖ := by
+  obtain ⟨l, k, V, G, u, v, hl, hk, hv, hg, hmove, hux, hvy, hsum⟩ :=
+    localFrame d hm re hr D X Y hxy
+  have H := anchorBounds d
+  have hh : h ≤ 1 := by linarith [H.ambient]
+  have hscale : h ≤ grid h := by
+    have hc := H.diagonal
+    rw [resetParameters.1] at hc
+    set_option exponentiation.threshold 312 in
+      norm_num [coordinateBound] at hc
+    linarith [d.nonneg]
+  have replay : Replay m (grid h) l k := by
+    by_cases h5 : 5 ≤ l
+    · exact replayRestriction h5 hk H.nonneg (replaySmall d.algebra hh hscale (by decide) hk)
+    · apply replaySmall d.algebra hh hscale _ hk
+      simp
+      omega
+  have hpair := replay V hv.norm_le (tableSeeds d.algebra hh hscale hl hk hv) hv.exact_seed
+  have hrest := restoredTable d.algebra hh H.nonneg hk V G hv.norm_le hg (hmove hpair) hpair
+  rw [hsum]
+  have hC : 0 ≤ certM * grid h := mul_nonneg (by norm_num [certM, tableCost]) H.nonneg
+  calc
+    _ ≤ ∑ a, ∑ b, (|u a| * |v b|) * (certM * grid h) := by
+      refine (norm_sum_le ..).trans (Finset.sum_le_sum fun a _ ↦ ?_)
+      refine (norm_sum_le ..).trans (Finset.sum_le_sum fun b _ ↦ ?_)
+      rw [norm_smul, Real.norm_eq_abs, abs_mul]
+      gcongr
+      exact hrest a b
+    _ = (∑ a, |u a|) * (∑ b, |v b|) * (certM * grid h) := by
+      simpa only [Finset.sum_mul, Finset.mul_sum] using Finset.sum_comm
+    _ ≤ (231 * ‖X‖) * (231 * ‖Y‖) * (certM * grid h) := by
+      apply mul_le_mul_of_nonneg_right _ hC
+      exact mul_le_mul hux hvy (Finset.sum_nonneg fun _ _ ↦ abs_nonneg _) (by positivity)
+    _ = _ := by ring
+
+/-- The four old-image coefficients of a contraction have bounded norm. The principal block
+is a compression, and the two old coefficient matrices are obtained by extracting the last
+column and multiplying by real matrix units. -/
+private theorem sourceColumnCoefficients (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (X : HermMat K (D.n + 1)) :
+    ∃ (x z a b : d.B D.S) (μ : ℝ), ‖x‖ ≤ 8 * ‖X‖ ∧ ‖z‖ ≤ 20 * ‖X‖ ∧
+      ‖a‖ ≤ 20 * ‖X‖ ∧ ‖b‖ ≤ 2 ∧ |μ| ≤ 3 * ‖X‖ ∧
+      D.raw re X = columnValue (d.B D.S).subtype x z a b μ (d.p {D.j}) D.link m := by
+  let last := Fin.last D.n
+  let z := ∑ b ∈ Finset.univ.erase D.a, edgeEntry b D.a (X.val b.castSucc last)
+  let a := edgeEntry D.b D.a (X.val D.a.castSucc last)
+  let b := edgeEntry (K := K) D.a D.b 1
+  obtain ⟨hx, hz, ha, hb, hμ⟩ := columnCoefficientNorms re hr D.a D.b D.distinct X
+  have H := anchorBounds d
+  have ht : 1 + t h ≤ 2 := by linarith [H.small, H.inclusion]
+  have bound (y : HermMat K D.n) : ‖D.α y‖ ≤ 2 * ‖y‖ :=
+    (D.incl.norm_le y).trans (mul_le_mul_of_nonneg_right ht (norm_nonneg y))
+  refine ⟨D.α (principalBlockLinear X), D.α z, D.α a, D.α b, re (X.val last last),
+    ?_, ?_, ?_, ?_, hμ, rawColumnLinear_apply ..⟩
+  · exact (bound _).trans (by linarith)
+  · exact (bound _).trans (by change 2 * ‖z‖ ≤ _; change ‖z‖ ≤ _ at hz; linarith)
+  · exact (bound _).trans (by change 2 * ‖a‖ ≤ _; change ‖a‖ ≤ _ at ha; linarith)
+  · exact (bound _).trans (by change 2 * ‖b‖ ≤ _; change ‖b‖ ≤ _ at hb; linarith)
+
+/-- Bounds for projection of the two arguments and their product, before restoring the corner
+product (effective 6.2 and 7.5). The same support contains all three source matrices. -/
+private theorem localProjectionErrors (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (X Y : HermMat K (D.n + 1))
+    (hmul : ‖X * Y‖ ≤ ‖X‖ * ‖Y‖) :
+    let w := D.map re
+    let G := D.raw re
+    ‖(w X : A) - G X‖ ≤ 2 * 10 ^ 15 * grid h * ‖X‖ ∧
+    ‖(w Y : A) - G Y‖ ≤ 2 * 10 ^ 15 * grid h * ‖Y‖ ∧
+    ‖(w (X * Y) : A) - G (X * Y)‖ ≤ 2 * 10 ^ 15 * grid h * ‖X‖ * ‖Y‖ ∧
+    ‖w X‖ ≤ 10 ^ 4 * ‖X‖ ∧ ‖w Y‖ ≤ 10 ^ 4 * ‖Y‖ ∧ ‖G X‖ ≤ 10 ^ 4 * ‖X‖ := by
+  have H := anchorBounds d
+  have hs₀ := H.nonneg
+  have bounds (Z : HermMat K (D.n + 1)) :
+      ‖D.raw re Z‖ ≤ 8000 * ‖Z‖ ∧ ‖(D.map re Z : A) - D.raw re Z‖ ≤
+        2 * 10 ^ 15 * grid h * ‖Z‖ := by
+    obtain ⟨x, z, a, b, μ, hx, hz, ha, hb, hμ, he⟩ := sourceColumnCoefficients d re hr D Z
+    change ‖D.raw re Z‖ ≤ _ ∧ ‖d.Q _ (D.raw re Z) - D.raw re Z‖ ≤ _
+    rw [he]
+    exact columnPolynomialProjection d _ _ _ D.oldVertex D.newVertex _ D.norm_link _ _ _ _ _ _
+      hx hz ha hb hμ
+  have hs : 2 * 10 ^ 15 * grid h ≤ 1 := by
+    have hh := d.small
+    have hr := resetParameters.1
+    -- Exact evaluation of the endpoint uses the headline exponent 1105.
+    set_option exponentiation.threshold 1106 in
+      norm_num [grid, gridFactor, t, cornerD, modFactor, cornerFactor, hr, coordinateBound,
+        workingDefect, workFactor, n2Threshold] at hh ⊢
+      linarith
+  have normw (Z : HermMat K (D.n + 1)) : ‖D.map re Z‖ ≤ 10 ^ 4 * ‖Z‖ := by
+    change ‖(D.map re Z : A)‖ ≤ _
+    refine (norm_le_norm_sub_add _ (D.raw re Z)).trans ?_
+    grw [(bounds Z).2, (bounds Z).1, hs]
+    have hn : 0 ≤ ‖Z‖ := norm_nonneg Z
+    linarith only [hn]
+  refine ⟨(bounds X).2, (bounds Y).2, ?_, normw X, normw Y, ?_⟩
+  · calc
+      _ ≤ 2 * 10 ^ 15 * grid h * ‖X * Y‖ := (bounds _).2
+      _ ≤ 2 * 10 ^ 15 * grid h * (‖X‖ * ‖Y‖) := by gcongr
+      _ = _ := by ring
+  · exact (bounds X).1.trans (by gcongr; norm_num)
+
+/-- Restoring both factors, the output and the corner product costs the additive term in
+the local constant. -/
+private theorem localEstimate (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (models : ∀ n, ∃ s, SameModel (HermMat K n) (JBModel s)) :
+    ColumnEstimate d K re true localCost := by
+  apply columnEstimate_of_bound re hr
+  intro D X Y hxy
+  have H := anchorBounds d
+  have hs₀ := H.nonneg
+  obtain ⟨_, coords⟩ := models (D.n + 1)
+  obtain ⟨hx, hy, hp, nx, ny, ngx⟩ := localProjectionErrors d re hr D X Y
+    ((classicalModelTests coords).1 X Y)
+  let w := D.map re
+  let G := D.raw re
+  have hcor := (cornerAlgebra d (insert D.j D.S) (Finset.insert_nonempty ..)).2.2 (w X) (w Y)
+  have he := localRawTable d hm re hr D X Y (hxy rfl)
+  have heq : m (w X) (w Y) - m (G X) (G Y) =
+      m ((w X : A) - G X) (w Y) + m (G X) ((w Y : A) - G Y) := by
+    simp [map_sub]
+  have herr : ‖m (w X) (w Y) - m (G X) (G Y)‖ ≤
+      (2 * 10 ^ 20) * grid h * ‖X‖ * ‖Y‖ := by
+    rw [heq]
+    have nyA : ‖(w Y : A)‖ ≤ 10 ^ 4 * ‖Y‖ := ny
+    grw [norm_add_le, d.algebra.norm_mul_le, d.algebra.norm_mul_le, H.ambient, hx, hy, nyA, ngx]
+    calc
+      _ = ((1 + (1 : ℝ) / 100) * (4 * 10 ^ 19)) * grid h * ‖X‖ * ‖Y‖ := by ring
+      _ ≤ _ := by
+        apply mul_le_mul_of_nonneg_right _ (norm_nonneg Y)
+        apply mul_le_mul_of_nonneg_right _ (norm_nonneg X)
+        apply mul_le_mul_of_nonneg_right _ hs₀
+        norm_num
+  change ‖(d.diamond _ (w X) (w Y) : A) - (w (X * Y) : A)‖ ≤ _
+  rw [norm_sub_rev] at hp
+  grw [norm_sub_le_norm_sub_add_norm_sub _ (m (w X) (w Y)), hcor, H.corner, nx, ny,
+    norm_sub_le_norm_sub_add_norm_sub (m (w X) (w Y)) (m (G X) (G Y)), herr,
+    norm_sub_le_norm_sub_add_norm_sub (m (G X) (G Y)) (G (X * Y)), he, hp]
+  calc
+    _ = (231 ^ 2 * certM + (10 ^ 4 : ℝ) ^ 2 / 100 + 2 * 10 ^ 20 + 2 * 10 ^ 15) *
+        grid h * ‖X‖ * ‖Y‖ := by ring
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_right _ (norm_nonneg Y)
+      apply mul_le_mul_of_nonneg_right _ (norm_nonneg X)
+      apply mul_le_mul_of_nonneg_right _ hs₀
+      unfold localCost
+      linarith
+
+/-- Estimate for one pair of parts in the moving-compression argument. For an old part against
+a column, compress to the two anchors and the column vector, enlarge by the image of this span
+under the old part, and charge the product with the discarded orthogonal compression.
+Two columns are already contained in a single local test. -/
+private theorem movingPair (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (hn : 10 < D.n)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (X Y : HermMat K (D.n + 1)) (i j : Fin 3) :
+    ‖d.diamond _ (D.map re (part X i)) (D.map re (part Y j)) -
+      D.map re (part X i * part Y j)‖ ≤ (localCost + 10 ^ 19) * grid h * ‖X‖ * ‖Y‖ := by
+  sorry
+
+/-- Large-rank moving compression estimate (effective 6.2). Compress to the span of the two
+anchors and the column vectors, then enlarge by its image under the old test matrix.
+The product with the discarded old part has zero source value. -/
+private theorem discardedColumn (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (hn : 10 < D.n)
+    (hl : ∀ X Y, LocalPair D.a D.b X Y → D.Bound re localCost X Y)
+    (X Y : HermMat K (D.n + 1)) :
+    D.Bound re (9 * localCost + 10 ^ 20) X Y := by
+  let w := D.map re
+  let C := d.diamond (insert D.j D.S)
+  have heq : C (w X) (w Y) - w (X * Y) =
+      ∑ i, ∑ j, (C (w (part X i)) (w (part Y j)) - w (part X i * part Y j)) := by
+    simp [Finset.sum_sub_distrib, ← map_sum, ← LinearMap.sum_apply, sum_part, sum_part_mul]
+  change ‖C (w X) (w Y) - w (X * Y)‖ ≤ _
+  rw [heq]
+  calc
+    _ ≤ ∑ _i : Fin 3, ∑ _j : Fin 3, (localCost + 10 ^ 19) * grid h * ‖X‖ * ‖Y‖ := by
+      exact (norm_sum_le ..).trans (Finset.sum_le_sum fun i _ ↦
+        (norm_sum_le ..).trans (Finset.sum_le_sum fun j _ ↦ movingPair d hm re hr D hn hl X Y i j))
+    _ ≤ _ := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+      calc
+        _ = (9 * localCost + 9 * 10 ^ 19) * grid h * ‖X‖ * ‖Y‖ := by ring
+        _ ≤ _ := by
+          apply mul_le_mul_of_nonneg_right _ (norm_nonneg Y)
+          apply mul_le_mul_of_nonneg_right _ (norm_nonneg X)
+          apply mul_le_mul_of_nonneg_right _ (anchorBounds d).nonneg
+          linarith
+
+/-- Convert the local test and the large-rank discard estimate to the whole-column coefficient. -/
+private theorem globalEstimate (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (hl : ColumnEstimate d K re true localCost) : ColumnEstimate d K re false columnFactor := by
+  apply columnEstimate_of_bound re hr
+  intro D X Y _
+  have small (X Y : HermMat K (D.n + 1)) (hxy : LocalPair D.a D.b X Y) :=
+    bound_of_columnEstimate hl D X Y (fun _ ↦ hxy)
+  have hs := (anchorBounds d).nonneg
+  by_cases hn : D.n ≤ 10
+  · apply (small X Y (D.localPair_of_rank_le hn ..)).trans
+    gcongr
+    norm_num [localCost, columnFactor, certM, tableCost]
+  · apply (discardedColumn d hm re hr D (lt_of_not_ge hn) small X Y).trans
+    gcongr
+    norm_num [localCost, columnFactor, certM, tableCost]
+
+end Classical
 
 /-- Projection of the certified table and expansion in at most 231 entries
 (t2-effective 7.1 and 7.5). -/
@@ -30,7 +388,9 @@ theorem localColumnProduct (hm : d.Maximal) :
     ColumnEstimate d ℝ LinearMap.id true localCost ∧
     ColumnEstimate d ℂ Complex.reCLM.toLinearMap true localCost ∧
     ColumnEstimate d ℍ[ℝ] (QuaternionAlgebra.reₗ (-1) 0 (-1)) true localCost := by
-  sorry
+  exact ⟨localEstimate d hm _ rfl (fun n ↦ ⟨_, (matrixModelCoords n).1⟩),
+    localEstimate d hm _ rfl (fun n ↦ ⟨_, (matrixModelCoords n).2.1⟩),
+    localEstimate d hm _ rfl (fun n ↦ ⟨_, (matrixModelCoords n).2.2.1⟩)⟩
 
 /-- Remove the discarded old compression and sum the nine terms for old part, diagonal and
 column (t2-effective 6.2). Applies to the same formula before and after the restriction. -/
@@ -38,6 +398,7 @@ theorem columnProduct (hm : d.Maximal) :
     ColumnEstimate d ℝ LinearMap.id false columnFactor ∧
     ColumnEstimate d ℂ Complex.reCLM.toLinearMap false columnFactor ∧
     ColumnEstimate d ℍ[ℝ] (QuaternionAlgebra.reₗ (-1) 0 (-1)) false columnFactor := by
-  sorry
+  obtain ⟨hr, hc, hq⟩ := localColumnProduct d hm
+  exact ⟨globalEstimate d hm _ rfl hr, globalEstimate d hm _ rfl hc, globalEstimate d hm _ rfl hq⟩
 
 end AlmostIdempotent.N2

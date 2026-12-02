@@ -49,7 +49,7 @@ private theorem spinBlockEncoder (h : Small v η δ) (p : Signed v)
     (i : Fin s.spin.length) :
     ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
       Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (part (.inl i) x)) := by
-  have ht := h.repairBudgetBounds.1
+  have ht := h.repairBudget_bounds.1
   have hb : 0 ≤ blockEncodeConst * budget η δ :=
     mul_nonneg (by norm_num [blockEncodeConst, sandwichConst]) ht
   have hsmall : 1 * budget η δ ≤ blockEncodeConst * budget η δ :=
@@ -65,7 +65,7 @@ private theorem realBlockEncoder (h : Small v η δ) (p : Signed v)
     (i : Fin s.real.length) :
     ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
       Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (part (.inr (.inl i)) x)) := by
-  have ht := h.repairBudgetBounds.1
+  have ht := h.repairBudget_bounds.1
   have hb : 0 ≤ blockEncodeConst * budget η δ :=
     mul_nonneg (by norm_num [blockEncodeConst, sandwichConst]) ht
   let G : JBModel s →ₗ[ℝ] HermMat ℝ (s.real.get i) :=
@@ -81,7 +81,7 @@ private theorem complexBlockEncoder (h : Small v η δ) (hs : s.albert = 0) (p :
     (i : Fin s.complex.length) :
     ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
       Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (part (.inr (.inr (.inl i))) x)) := by
-  have ht := h.repairBudgetBounds.1
+  have ht := h.repairBudget_bounds.1
   have hb : 0 ≤ blockEncodeConst * budget η δ :=
     mul_nonneg (by norm_num [blockEncodeConst, sandwichConst]) ht
   have hsmall : 1 * budget η δ ≤ blockEncodeConst * budget η δ :=
@@ -104,7 +104,7 @@ private theorem quaternionBlockEncoder (h : Small v η δ) (hs : s.albert = 0) (
     (i : Fin s.quaternion.length) :
     ∃ D : JBModel s →ₗ[ℝ] SA E, EncPos D ∧
       Close (blockEncodeConst * budget η δ) D (fun x ↦ p.D (part (.inr (.inr (.inr i))) x)) := by
-  have ht := h.repairBudgetBounds.1
+  have ht := h.repairBudget_bounds.1
   have hb : 0 ≤ blockEncodeConst * budget η δ :=
     mul_nonneg (by norm_num [blockEncodeConst, sandwichConst]) ht
   have hsmall : 1 * budget η δ ≤ blockEncodeConst * budget η δ :=
@@ -191,7 +191,7 @@ private theorem sandwichSumBound (h : Small v η δ) (hs : s.albert = 0) (p : Si
   let z (i : Block s) := L i x - p.D (part i x)
   let w := ∑ i, C i (z i)
   let g := ∑ i, C i 1
-  have hbudget := h.repairBudgetBounds.1
+  have hbudget := h.repairBudget_bounds.1
   have hc : 0 ≤ c := mul_nonneg (mul_nonneg (by norm_num [blockEncodeConst, sandwichConst])
     hbudget) (norm_nonneg x)
   have hbound (i) : ‖z i‖ ≤ c := hL i x

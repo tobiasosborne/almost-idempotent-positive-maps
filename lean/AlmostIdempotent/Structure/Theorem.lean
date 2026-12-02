@@ -26,9 +26,6 @@ theorem n2_main {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     ∃ (s : ModelSpec) (v : JBModel s ≃ₗ[ℝ] A),
       IsApproxIncl (resetConstB * ε) (fun x y : JBModel s ↦ x * y) (1 : JBModel s)
         (fun x y ↦ m x y) e v.toLinearMap := by
-  by_cases hz : ε = 0
-  · subst ε
-    simpa [Models] using exactClassification m e hA
   obtain ⟨hεu, hh, hδ₀, hδ⟩ := finalTests hε₀ hε
   let := hA.finiteDimensional
   obtain ⟨_, hu, hn⟩ := normalizeUnit hA hεu
@@ -38,5 +35,14 @@ theorem n2_main {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   obtain ⟨v, hv⟩ := restoreOriginal hA hεu s (rootReset d hr s root)
   obtain ⟨w, hw, _⟩ := bijectiveReset hA s v hv hδ hδ₀
   exact ⟨s, w, hw⟩
+
+/-- Exact defect zero: every finite-dimensional norm-only `0`-JB-algebra is isometrically
+isomorphic to a model (HOS Def. 3.1.4 and §2.9; t2-effective preamble). Proved as the case
+`ε = 0` of `n2_main`, not from the classification theorem. -/
+theorem N2.exactClassification {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (m : Product A) (e : A) (ha : IsNormApproxJB 0 m e) :
+    ∃ s : ModelSpec, Models (JBModel s) 0 m e := by
+  obtain ⟨s, v, hv⟩ := n2_main m e le_rfl (by unfold n2Threshold; positivity) ha
+  exact ⟨s, v, by simpa using hv⟩
 
 end AlmostIdempotent
