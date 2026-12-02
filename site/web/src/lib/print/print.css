@@ -1,0 +1,310 @@
+/* Twice is almost once: the print edition (189 × 246 mm, the PicoGPT book's trim).
+   Loaded by the /print route only. Paged.js renders in screen media, so these rules are scoped to
+   .pe, not to @media print. Units: 1 CSS px = 0.2646 mm = 0.75 pt. Type floor: 6.5 pt = 8.67 px.
+   The sheets keep their own markup and print rules (@media print in their components, which
+   Paged.js applies); this file sets the page, the print type scale and the pacing. */
+
+@page {
+	size: 189mm 246mm;
+	margin: 21mm 17mm 22mm 17mm;
+}
+@page :left { margin-left: 15mm; margin-right: 19mm; }
+@page :right { margin-left: 19mm; margin-right: 15mm; }
+@page cover { margin: 0; }
+@page front { margin: 21mm 17mm 22mm 19mm; }
+@page plate { margin: 21mm 15mm 22mm 15mm; }
+
+/* ↦ ℂ ⊗ are in the maths fallback face but outside the range tokens.css gives it (Commissioner lacks them) */
+@font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); unicode-range: U+21A6, U+2102, U+2297, U+2022; }
+
+/* the code face of the page's Lean excerpts (sheet 8): Noto Sans Mono covers every character of them */
+@font-face { font-family: "PE Code"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); }
+
+/* the Lean text needs the maths fallback in full (→ ∀ ∧ ℝ ℂ …): Cutive Mono has none of them */
+@font-face { font-family: "NSMathPre"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
+
+/* the print type scale (the page's tokens, re-sized for paper) */
+.pe {
+	--fs-text: 12.4px;   /* 9.3 pt */
+	--lh-text: 1.42;
+	--fs-claim: 15px;    /* 11.25 pt */
+	--fs-small: 10.8px;  /* 8.1 pt */
+	--fs-label: 10px;    /* 7.5 pt */
+	--fs-num: 12px; --fs-num-s: 10px;
+	--fs-title: 26px; --ls-title: .13em;
+	--sp-1: 3px; --sp-2: 5px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 22px; --sp-7: 40px;
+	--reg-scale: 140px;
+	font-size: var(--fs-text);
+	line-height: var(--lh-text);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+	hyphens: auto;
+	font-kerning: normal;
+}
+.pe p { orphans: 3; widows: 3; }
+.pe h1, .pe h2, .pe h3, .pe h4 { break-after: avoid; }
+.pe figure, .pe .fig, .pe svg, .pe .st, .pe .readout, .pe .colourbar { break-inside: avoid; }
+
+/* screen proof of /print: pages are not drawn, so show the flow at the text-block width */
+@media screen {
+	html:not(.pe-paged) .pe { max-width: 155mm; margin: 0 auto; padding: 20px 0; }
+}
+
+/* ── the sheets: one column of blocks, in the order of their markup ───────────────────────── */
+.pe .pe-sheet { break-before: page; }
+.pe sup.pe-sup { font-size: max(80%, 8.8px); line-height: 0; vertical-align: .38em; font-variant-numeric: lining-nums; }
+.pe .sheet.sheet {
+	display: block;
+	max-width: none;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	position: static;
+}
+.pe .sheet .reg { display: none; }           /* the crosses are page furniture here */
+.pe .sheet .head .sheethead { display: none; } /* … and so is the sheet header (the running head) */
+.pe .sheet .slug { display: none; }          /* the slug runs at the foot of every page */
+.pe .sheet > * + * { margin-top: var(--sp-5); }
+.pe .sheet .head .readout { margin-top: 0; }
+.pe .sheet .claim, .pe .sheet .lead { font-size: var(--fs-claim); line-height: 1.38; max-width: none; }
+.pe .sheet .text h2.label { font-size: 10px; margin: 0 0 var(--sp-3); }
+.pe .sheet .fig .cap, .pe .sheet .caption, .pe .sheet .cap { font-size: var(--fs-small); line-height: 1.4; }
+.pe .sheet .prose { columns: 2; column-gap: 7mm; }
+.pe .sheet .prose p { margin: 0 0 .6em; }
+.pe .sheet .prose .section { columns: 2; column-gap: 7mm; margin: 0; max-width: none; }
+.pe .sheet .prose:has(.section) { columns: auto; }
+.pe .sheet svg { max-width: 100%; height: auto; }
+.pe .sheet button { cursor: default; font: inherit; color: inherit; }
+.pe pre, .pe code { font-family: "PE Code", "NSMathPre", "Commissioner", monospace; }
+.pe sub.pe-inf { font-size: max(80%, 8.8px); line-height: 0; vertical-align: -.2em; }
+.pe .sheet .foot { break-inside: avoid; }
+.pe .colourbar { font-size: 9.4px; gap: 2px var(--sp-4); }
+.pe .colourbar .entry { white-space: normal; }
+.pe .colourbar .sw { width: 18px; height: 9px; }
+.pe .readout dt { font-size: 9px; }
+.pe .readout dd { font-size: var(--fs-num); }
+.pe .readout > div { padding: 0 var(--sp-3) 0 var(--sp-2); }
+
+/* ── front matter ──────────────────────────────────────────────────────────────────────────── */
+.pe-cover { page: cover; break-after: page; position: relative; }
+.pe-inside, .pe-half, .pe-contents { page: front; }
+.pe-half, .pe-contents { break-before: page; }
+.pe-slugsrc { height: 0; overflow: hidden; }
+.pe-reg-zero { display: none; }
+.pe-covernote { margin: 178mm 0 0; max-width: 88mm; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-text); }
+.pe-half-title { margin: 52mm 0 7mm; font-size: 26px; }
+.pe-half-title { width: 70mm; }
+.pe-sub { font-size: var(--fs-claim); line-height: 1.4; max-width: 96mm; margin: 0 0 14mm; }
+.pe-open { max-width: 96mm; border-top: var(--hair) solid var(--ink); padding-top: 3mm; }
+.pe-open p { margin: 0 0 .6em; }
+.pe-toc { list-style: none; padding: 0; margin: 40mm 0 0; border-top: var(--hair) solid var(--ink); }
+.pe-toc-app { margin-top: 9mm; }
+.pe-toc li { border-bottom: var(--hair) solid var(--rule); }
+.pe-toc a { display: grid; grid-template-columns: 34mm 1fr 14mm; align-items: baseline; padding: 2.2mm 0; color: inherit; text-decoration: none; }
+.pe-toc .no { font-size: var(--fs-label); letter-spacing: .03em; color: var(--muted-text); }
+.pe-toc .t { font-size: var(--fs-claim); }
+.pe-toc-app .t { font-size: var(--fs-text); }
+.pe-toc a::after { content: target-counter(attr(href), page); font: 400 var(--fs-num)/1 var(--f-num); text-align: right; }
+
+/* ── pacing, sheet by sheet. A sheet opens on a recto with its readout, lead and first figure;
+   the best figure of a sheet gets a page of its own (.pe-plate is added by paginate.js). ──── */
+.pe .pe-plate { break-before: page; break-after: page; }
+.pe .pe-half-w { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); margin-top: var(--sp-5); }
+.pe .pe-half-w + .pe-half-w { margin-left: 7mm; }
+
+/* 1 · the ball: halftone still on the opener; side view and window side by side; six states */
+.pe .pe-s1 .sheet > .text .control { display: none; }
+.pe .pe-s1 .sheet .fig.true, .pe .pe-s1 .sheet .fig.mag { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
+.pe .pe-s1 .sheet .fig.mag { margin-left: 7mm; }
+.pe .pe-s1 .sheet .six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.pe .pe-s1 .sheet .six .sixcap { grid-column: 1 / -1; margin: 0; }
+.pe .pe-s1 .sheet .pointline { font-size: var(--fs-small); }
+.pe .pe-s1 .sheet .prose { margin-top: 8mm; }
+
+/* 2 · the snap full width on the opener; ball and distance side by side; the gallery of seven */
+.pe .pe-s2 .sheet .ballfig, .pe .pe-s2 .sheet .distfig { display: inline-block; vertical-align: top; width: calc(50% - 4.6mm); }
+.pe .pe-s2 .sheet .distfig { margin-left: 7mm; }
+.pe .pe-s2 .sheet .ballfig { break-before: page; }
+.pe .pe-s2 .sheet .ballfig svg { max-width: 62mm; display: block; margin: 0 auto; }
+.pe .pe-s2 .sheet .gallery { grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+.pe .pe-s2 .sheet .gallery .nm { font-size: 9.4px; min-height: 3.9em; }
+
+/* 3 · the three named pairs, each a row of the four coefficient columns */
+.pe .pe-s3 .sheet .multiples { break-before: page; }
+.pe .pe-s3 .sheet .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 10mm !important; }
+
+/* 4 · the plate of Jordan algebras: a page of its own */
+.pe .pe-s4 .sheet .plate { break-before: page; margin-top: 0; }
+.pe .pe-s4 .sheet .caption, .pe .pe-s4 .sheet > .pe-key { break-before: avoid; break-inside: avoid; }
+.pe .pe-s4 .sheet { --s: .52; }
+.pe .pe-s4 .sheet .plate { --c: 23px !important; }
+.pe .pe-s4 .sheet .plate .row { padding: 2.5mm 0 2mm; }
+.pe .pe-s4 .sheet .plate .row.grid { grid-template-columns: 84px calc(1 * var(--c)) calc(2 * var(--c)) calc(3 * var(--c)) calc(4 * var(--c)) calc(5 * var(--c)); column-gap: 9px; }
+.pe .pe-s4 .sheet .plate .row.flow { grid-template-columns: 84px minmax(0, 1fr); column-gap: 9px; }
+.pe .pe-s4 .sheet .plate .spins { gap: 3mm 4mm; }
+.pe .pe-s4 .sheet .plate .rl { font-size: 10.5px; }
+.pe .pe-s4 .sheet .plate .cap4 .d { font-size: 11px; }
+.pe .pe-s4 .sheet .plate .cap4 .nm { font-size: 9px; }
+
+/* 5 · the named states of the cut */
+.pe .pe-s5 .sheet .multiples .mu + .mu { margin-top: var(--sp-5); }
+.pe .pe-s5 .sheet .multiples .mu:nth-child(2) { break-before: page; }
+
+/* 6 · the ruler of 1,111 decades on a page of its own (the narrow form, 50 decades a row) */
+.pe .pe-s6 .sheet .ruler { break-before: page; break-after: page; }
+.pe .pe-s6 .sheet .rul100 { display: none !important; }
+.pe .pe-s6 .sheet .rul50 { display: block !important; }
+.pe .pe-s6 .sheet .ruler .cap { display: block !important; }
+.pe .pe-s6 .sheet .states { grid-template-columns: repeat(3, 1fr); gap: 5mm; font-size: var(--fs-small); }
+
+/* 7 · the counterexample family, narrow form (labels beside the rows fit the column) */
+.pe .pe-s7 .sheet .fig7 .w { display: block !important; }
+.pe .pe-s7 .sheet .fig7 .nw { display: none !important; }
+
+/* 8 · the proof map, tall form, on a page of its own; the Lean block is set in full in the appendix */
+.pe .pe-s8 .sheet .wide-only { display: none !important; }
+.pe .pe-s8 .sheet .tall-only { display: block !important; }
+.pe .pe-s8 .sheet .fig.map { break-before: page; break-after: page; }
+.pe .pe-s8 .sheet .lean { display: none !important; }
+
+/* ── the halftone ball (sheet 1) ───────────────────────────────────────────────────────────── */
+.pe-ball { margin: 0; }
+.pe-ball.empty { display: none; }
+.pe-ball-art { position: relative; width: 96mm; margin: var(--sp-3) auto 0; }
+.pe-ball-art img, .pe-ball-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pe-ball-art img { mix-blend-mode: normal; }
+.pe-ball-art svg { overflow: visible; }
+.pe-ball figcaption { max-width: 110mm; }
+
+/* ── page furniture drawn by paginate.js ───────────────────────────────────────────────────── */
+.pe-furniture { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.pe-reg { position: absolute; width: 0; height: 0; overflow: visible; }
+.pe-reg svg { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; overflow: visible; }
+.pe-runhead {
+	position: absolute; top: 11mm; display: flex; justify-content: space-between;
+	font: 400 9px/1.2 var(--f-text); letter-spacing: .03em; color: var(--ink);
+	border-bottom: var(--hair) solid var(--ink); padding-bottom: 2px;
+}
+.pe-folio { position: absolute; bottom: 11mm; font: 400 10px/1 var(--f-num); }
+.pe-slug { position: absolute; bottom: 11.4mm; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
+
+
+.pe-reg-zero{display:none}
+/* the page's tokens make body a horizontal scroll container, which Chromium prints as one page */
+html.pe-paged, html.pe-paged body { overflow: visible !important; }
+
+/* full-page figures: as large as the page allows, never taller than the text block */
+.pe .pe-s6 .sheet .ruler svg { display: block; max-height: 182mm; width: auto; max-width: 100%; margin: 0 auto; }
+.pe .pe-s8 .sheet .fig.map .mapbox svg { display: block; max-height: 150mm; width: auto; max-width: 100%; margin: 0 auto; }
+.pe .pe-s8 .sheet .fig.map .mapbox { width: auto !important; }
+
+/* the key, moved after the first figure of its sheet */
+.pe .sheet > .pe-key { margin-top: var(--sp-4); border-top: var(--hair) solid var(--ink); padding-top: var(--sp-2); }
+.pe .pe-s8 .sheet .tallnames { columns: 2; font-size: var(--fs-small); margin: var(--sp-2) 0 0; padding-left: 1.4em; }
+
+/* ── the cover (three studies; see Cover.svelte) ───────────────────────────────────────────── */
+.pe-cover { width: 189mm; height: 245mm; overflow: hidden; background: var(--paper); }
+.pe-cover .pe-cover-art { position: absolute; left: 0; top: 0; width: 189mm; height: 245mm; }
+.pe-cover .pe-reg { position: absolute; }
+.pe-cover .pe-reg svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; overflow: visible; }
+.pe-cover-title { position: absolute; left: 19mm; top: 17mm; width: 120mm; }
+.pe-cover-title h1 { position: relative; margin: 0; font: var(--fw-title) 25px/1.1 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; width: 62mm; }
+.pe-cover-title .sub { margin: 5mm 0 0; width: 74mm; font-size: 12px; line-height: 1.4; }
+.pe-cover-title .author { margin: 2mm 0 0; font-size: 12px; color: var(--muted-text); }
+.pe-cover-slug { position: absolute; left: 19mm; right: 19mm; bottom: 9mm; margin: 0; text-align: center; font: 400 8.7px/1 var(--f-text); letter-spacing: .03em; color: var(--muted-text); }
+/* decls: every theorem and lemma name, as running type */
+.pe-cover-names { position: absolute; left: 13mm; right: 13mm; top: 13mm; bottom: 15mm; overflow: hidden;
+	font: 400 4.3px/1.18 var(--f-num); color: var(--ink); text-align: justify; hyphens: none; word-break: break-all; }
+.pe-cover-decls .pe-cover-title { background: var(--paper); padding: 5mm 6mm 5mm 6mm; left: 13mm; top: auto; bottom: 22mm; width: 86mm; }
+.pe-cover-names b { font-weight: 400; background: var(--green); mix-blend-mode: multiply; }
+/* map: the lemma graph, tall form, as large as the sheet allows */
+.pe-cover-map { position: absolute; left: 84mm; right: 13mm; top: 17mm; bottom: 17mm; }
+.pe-cover-map svg { width: 100%; height: 100%; }
+
+/* ── appendix ──────────────────────────────────────────────────────────────────────────────── */
+.pe-app { break-before: page; }
+.pe .pe-h { font: var(--fw-title) 13px/1.2 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; margin: 0 0 4mm; }
+.pe-app-open .pe-h { font-size: 18px; margin-bottom: 6mm; }
+.pe-app-sec { margin-top: 9mm; }
+#app-lean, #app-check { break-before: page; }
+.pe-app h4 { font: 600 var(--fs-label)/1.3 var(--f-text); letter-spacing: .02em; margin: 4mm 0 1mm; }
+.pe-app p { margin: 0 0 .55em; }
+.pe-app .pe-note, .pe-app .ttl { font-size: var(--fs-small); line-height: 1.4; color: var(--muted-text); }
+.pe-app code { font-size: .92em; }
+.pe-const { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.35; margin-top: 3mm; }
+.pe-const th { text-align: left; font: 600 var(--fs-label)/1.3 var(--f-text); border-bottom: var(--hair) solid var(--ink); padding: 0 3mm 1.5mm 0; }
+.pe-const td { border-bottom: var(--hair) solid var(--rule); padding: 1.8mm 3mm 1.8mm 0; vertical-align: baseline; }
+.pe-const td.v { font: 400 var(--fs-num)/1.2 var(--f-num); white-space: nowrap; }
+.pe-const td code { font-size: 9.6px; }
+.pe-lean { break-inside: avoid; margin: 0 0 5mm; }
+.pe-lean h4 { margin: 0 0 .5mm; }
+.pe-lean h4 code { font-weight: 400; color: var(--muted-text); }
+.pe-app pre { font-size: 9px; line-height: 1.42; white-space: pre-wrap; margin: 1.5mm 0 0; padding: 2mm 0; border-top: var(--hair) solid var(--rule); border-bottom: var(--hair) solid var(--rule); }
+.pe-app pre .line { display: block; padding-left: 9mm; text-indent: -9mm; }
+.pe-app pre .ln { display: inline-block; width: 9mm; text-indent: 0; color: var(--muted-text); }
+.pe-app pre.pe-code { padding-left: 4mm; font-size: 9.4px; }
+.pe-ax { display: grid; grid-template-columns: 34mm 1fr; margin: 0 0 4mm; font-size: var(--fs-small); }
+.pe-ax > div { display: contents; }
+.pe-ax dt, .pe-ax dd { margin: 0; padding: 1.5mm 0; border-bottom: var(--hair) solid var(--rule); }
+.pe-col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; font-size: var(--fs-small); line-height: 1.42; }
+.pe-col2 ul { padding-left: 1em; margin: 0; }
+.pe-col2 li { margin: 0 0 .6em; }
+.pe-colophon h4:first-child { margin-top: 0; }
+
+.pe-cover-furniture { display: none; }
+.pe-covers .pe-cover-furniture { display: block; }
+.pe .pe-app .plate { break-before: auto !important; margin-top: 0; }
+.pe-const { break-inside: avoid; }
+#app-constants { break-inside: avoid; }
+
+/* ── the exact statements: two spreads after sheet 6, the heart of the edition ─────────────────
+   One result per panel: name, the statement verbatim with its displayed lines, and a rail with
+   where it applies (yellow), its constant (the numbers face) and the Lean theorem (green). */
+@page results { margin-top: 21mm; }
+.pe-res { page: results; break-before: left; }
+.pe-res-page + .pe-res-page { break-before: page; }
+.pe-res-open { margin: 0 0 6mm; }
+.pe-res-open .pe-h { font-size: 18px; margin-bottom: 2.5mm; }
+.pe-res-note { margin: 0; max-width: 118mm; font-size: var(--fs-small); line-height: 1.4; color: var(--muted-text); }
+.pe-res code { font-family: "PE Code", "NSMathPre", monospace; font-size: .9em; }
+.pe-thm { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; margin: 0 0 7mm; break-inside: avoid; }
+.pe-thm-head { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 3mm; }
+.pe-thm-head .no { font: 400 15px/1 var(--f-num); min-width: 6mm; }
+.pe-thm-head h3 { margin: 0; font: var(--fw-title, 500) 14px/1.2 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; }
+.pe-thm-head .sub { font-size: var(--fs-small); color: var(--muted-text); }
+.pe-setting p { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+.pe-setting { border-top-width: var(--hair); }
+.pe-thm-body { display: grid; grid-template-columns: minmax(0, 1fr) 41mm; column-gap: 6mm; }
+.pe-thm .formal { font-size: 12.8px; line-height: 1.5; hyphens: manual; }
+.pe-thm .formal p { margin: 0 0 .6em; }
+.pe-thm .disp { margin: 1.6mm 0 2.6mm 7mm; font-size: 13.4px; line-height: 1.75; }
+.pe-thm .disp > div { white-space: nowrap; }
+.pe-res sup { font-size: max(.7em, 8.8px); vertical-align: .5em; line-height: 0; }
+.pe-res sub { font-size: max(.7em, 8.8px); vertical-align: -.28em; line-height: 0; letter-spacing: .02em; }
+.pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .6em; font-size: .74em; line-height: 1.05; text-align: center; margin: 0 .1em; }
+.pe-res .frac > span:first-child { border-bottom: .75px solid currentColor; padding: 0 .1em; }
+.pe-res .ff { font-family: var(--f-text); font-feature-settings: "frac"; }
+.pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .2em; margin: 0 -.05em; }
+.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 3.5mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
+.pe-thm .rail .r { margin: 0 0 3.2mm; }
+.pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-text); margin-bottom: .6mm; }
+.pe-thm .rail .v { display: block; }
+.pe-thm .rail .num { font: 400 13px/1.35 "Cutive Mono", "NSMath", "Commissioner", monospace; word-spacing: -.4em; }
+.pe-thm .rail .frac { font-size: .86em; }
+.pe-thm .rail .num sup { font-size: .8em; }
+.pe-thm .rail .r-app .v { font-size: 12.4px; }
+.pe-thm .rail .r-lean .v { color: var(--green-text); margin-bottom: .6mm; }
+.pe-thm .rail .r-lean code { color: var(--green-text); font-size: 11px; }
+.pe-thm .rail .r-lean .ln { display: block; font-size: var(--fs-label); color: var(--muted-text); }
+.pe-thm .rail .nf { display: block; margin-top: 1mm; font-size: var(--fs-label); line-height: 1.35; }
+.pe-thm .rail .r-words .v { line-height: 1.4; }
+.pe-side-head { border-top: 1.1px solid var(--ink); padding-top: 2.6mm; }
+.pe-side-lead { margin: 0 0 6mm; max-width: 118mm; }
+.pe-side { border-top-width: var(--hair); }
+.pe-side .pe-thm-head .no { font-size: 12px; }
+.pe-side .pe-thm-head h3 { font-size: 12px; }
+.pe-res-fine, .pe-res-axioms { font-size: var(--fs-small); line-height: 1.42; color: var(--muted-text); max-width: 118mm; margin: 0 0 2.5mm; }
+.pe-res-axioms { border-top: var(--hair) solid var(--ink); padding-top: 2.5mm; margin-top: 10mm; color: var(--ink); }
+.pe-res-axioms code { color: var(--green-text); }
+.pe-toc-res .t { font-weight: 600; }
+.pe-thm .rail .num .ff, .pe-thm .rail .hyp .ff { font-size: 1.25em; line-height: 1; }
