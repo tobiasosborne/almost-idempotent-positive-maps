@@ -7,6 +7,7 @@ module
 
 public import AlmostIdempotent.Jordan.JBAlgebra
 public import AlmostIdempotent.Jordan.OneGenerated
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 
@@ -29,14 +30,18 @@ variable {A : Type*} [UnitalJBAlgebra A]
 
 /-- Joint continuity of the JB product, HOS 3.1.4. -/
 theorem continuous_jordan_mul : Continuous (fun p : A × A => p.1 * p.2) := by
-  sorry
+  exact ((LinearMap.mul ℝ A).mkContinuous₂ 1 fun x y => by
+    simpa using IsJBNorm.norm_mul_le x y).continuous₂
 
 /-- The submodule closure is multiplicatively closed, HOS 3.2.3. -/
 theorem mul_mem_closedGenerated (a : A) {x y : A}
     (hx : x ∈ (generated a).toSubmodule.topologicalClosure)
     (hy : y ∈ (generated a).toSubmodule.topologicalClosure) :
     x * y ∈ (generated a).toSubmodule.topologicalClosure := by
-  sorry
+  exact map_mem_closure₂ (f := fun x y : A => x * y)
+    (s := (generated a : Set A)) (t := (generated a : Set A))
+    (u := (generated a : Set A)) continuous_jordan_mul hx hy
+    (fun _ hx _ hy => (generated a).mul_mem hx hy)
 
 /-- The norm-closed Jordan algebra C(a), HOS 3.2.3. -/
 def closedGenerated (a : A) : NonUnitalSubalgebra ℝ A where
@@ -50,7 +55,17 @@ theorem generated_le_closed (a : A) : generated a ≤ closedGenerated a :=
 /-- Associativity extends to the threefold product of closures, HOS 3.2.3. -/
 theorem closedGenerated_assoc (a : A) (x y z : closedGenerated a) :
     (x * y) * z = x * (y * z) := by
-  sorry
+  let S : Set A := generated a
+  let : ContinuousMul A := ⟨continuous_jordan_mul⟩
+  have heq : Set.EqOn (fun p : A × A × A => (p.1 * p.2.1) * p.2.2)
+      (fun p => p.1 * (p.2.1 * p.2.2)) (S ×ˢ (S ×ˢ S)) := by
+    intro ⟨u, v, w⟩ ⟨hu, hv, hw⟩
+    exact congrArg Subtype.val (generated_assoc a ⟨u, hu⟩ ⟨v, hv⟩ ⟨w, hw⟩)
+  apply Subtype.ext
+  apply heq.closure (by fun_prop) (by fun_prop) (x := (x.val, y.val, z.val))
+  simpa only [closure_prod_eq] using
+    (show (x.val, y.val, z.val) ∈ closure S ×ˢ (closure S ×ˢ closure S) from
+      ⟨x.property, y.property, z.property⟩)
 
 /-- The inherited associative multiplication and unit of C(a), HOS 3.2.3. -/
 instance (a : A) : CommRing (closedGenerated a) :=

@@ -180,12 +180,12 @@ theorem mixedProjection (S T : Finset (Fin r)) (hst : Disjoint S T) :
         exact (norm_mul_le ..).trans (mul_le_mul hx hy (norm_nonneg _) (by norm_num))
       _ = _ := by norm_num
   have ⟨hid, hmove⟩ := roundOp_bounds (4 • (m (d.p S) * m (d.p T))) F rfl (by linarith)
-  have hmove' : ‖rounded F - F‖ ≤ 132 * (roundResidual * t h) := by
+  have hmove' : ‖cornerRounded F - F‖ ≤ 132 * (roundResidual * t h) := by
     calc
       _ ≤ _ := hmove
       _ ≤ 4 * (2 * 16 + 1) * (roundResidual * t h) := by gcongr
       _ = _ := by ring
-  have hunit : ‖rounded F - F‖ ≤ 1 := by
+  have hunit : ‖cornerRounded F - F‖ ≤ 1 := by
     -- The budget test also gives the stronger displacement bound used for the norm.
     have hτ : tau ≤ 1 / 4 := min_le_left ..
     have hcert : 1 ≤ certM + 1 := by norm_num [certM, tableCost]
@@ -194,13 +194,13 @@ theorem mixedProjection (S T : Finset (Fin r)) (hst : Disjoint S T) :
     norm_num [budgetScale] at hle
     norm_num [roundResidual] at hmove'
     linarith
-  have hnorm : ‖rounded F‖ ≤ mixNorm := by
-    have ht := norm_add_le (rounded F - F) F
+  have hnorm : ‖cornerRounded F‖ ≤ mixNorm := by
+    have ht := norm_add_le (cornerRounded F - F) F
     rw [sub_add_cancel] at ht
     unfold mixNorm
     linarith
-  refine ⟨hid, fun x ↦ ((rounded F).le_opNorm x).trans (mul_le_mul_of_nonneg_right hnorm
-    (norm_nonneg x)), fun x ↦ ((rounded F - F).le_opNorm x).trans ?_⟩
+  refine ⟨hid, fun x ↦ ((cornerRounded F).le_opNorm x).trans (mul_le_mul_of_nonneg_right hnorm
+    (norm_nonneg x)), fun x ↦ ((cornerRounded F - F).le_opNorm x).trans ?_⟩
   gcongr ?_ * _
   refine hmove'.trans ?_
   unfold mixMove roundResidual
