@@ -95,4 +95,24 @@ theorem movingFrame [∀ m, HermMat.StandardCase K m] (hn : 3 ≤ n)
   exact ⟨l, G, hl, by simpa using hh, hG _ (hold 0), hG _ (hold 1),
     hx _ (by simp), hx _ (by simp)⟩
 
+/-- Adjoining the image of the frame under the old test matrix leaves a discarded
+difference which annihilates every column of the initial frame. -/
+theorem Frame.enlargeByImage [∀ m, HermMat.StandardCase K m] (F : Frame K n l)
+    (X : HermMat K n) : ∃ (k : ℕ) (G : Frame K n k), l ≤ k ∧ k ≤ 2 * l ∧
+      (∀ v, F.Contains v → G.Contains v) ∧ (X - G.compress X).val * F.matrix = 0 := by
+  let M := X.val * F.matrix
+  let xs := List.ofFn M.col
+  obtain ⟨k, G, hk, hk', _, hinc, hX, _⟩ := F.extend xs
+  have fixF : G.proj * F.matrix = F.matrix := by
+    ext x y
+    have H := hinc _ (F.contains_mulVec (Pi.single y 1))
+    rw [Matrix.mulVec_single_one] at H
+    exact congrFun H x
+  have fixX : G.proj * M = M := by
+    ext x y
+    exact congrFun (hX (M.col y) (List.mem_ofFn.mpr ⟨y, rfl⟩)) x
+  refine ⟨k, G, hk, by simpa [xs, two_mul] using hk', hinc, ?_⟩
+  rw [HermMat.sub_val, Matrix.sub_mul, G.compress_val, Matrix.mul_assoc, fixF,
+    Matrix.mul_assoc, show G.proj * (X.val * F.matrix) = _ from fixX, sub_self]
+
 end AlmostIdempotent.N2.ColumnCompression
