@@ -117,7 +117,7 @@
 </script>
 
 <section class="sheet s5" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks {eta} />
+	<RegMarks eta={eta > 1e-12 ? eta : 0} symbol="" />
 	<header class="head">
 		<SheetHead name={sheetLabel('sheetName')} of={sheetLabel('sheetOf', { n: String(n), N: String(N) })} />
 		<Readout items={readoutLine(st, model)} />

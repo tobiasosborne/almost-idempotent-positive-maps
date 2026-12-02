@@ -18,7 +18,7 @@ The 2×2 matrix ab printed twice, entry by entry: ab outlined in black, ba = (ab
 
 ## Key
 
-How to read: cyan, a and b; near-black, ab, and all text; pink, ba and the commutator; green, a∘b, in register; the offset between the black and pink registration marks is the defect ‖Φ² − Φ‖ of the map applied.
+How to read: cyan, a and b; near-black, ab, and all text; pink, ba and the commutator; green, a∘b, in register.
 
 ## Readouts
 

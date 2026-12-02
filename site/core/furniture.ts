@@ -59,14 +59,17 @@ export function regNumber(eta: number): string {
 
 /**
  * The one label beside the top-left pair: what the offset between the ink and the pink cross is.
- * `symbol` names the sheet's quantity (η by default); `value` replaces the printed number when the
- * sheet holds it in a form a double cannot (a number like 10⁻¹¹⁰⁸).
+ * `symbol` names the sheet's quantity (η by default; empty on a sheet with no map, where the crosses
+ * are simply in register); `value` replaces the printed number when the sheet holds it in a form a
+ * double cannot (a number like 10⁻¹¹⁰⁸): with `eta` 0 the crosses are then drawn in register and the
+ * label says the true offset is too small to see.
  */
 export function regLabel(eta: number | null, symbol = 'η', value?: string, clamped = false): string {
   if (eta === null) return '';
   const v = value ?? regNumber(eta);
-  if (eta === 0 && value === undefined) return `in register: ${symbol} = 0, exact`;
-  return `pink offset = ${symbol} × ${REG_SCALE} px; ${symbol} = ${v}` + (clamped ? ' (pink stopped at the far corner)' : '');
+  if (eta === 0 && value === undefined) return symbol ? `in register: ${symbol} = 0, exact` : 'in register: exact';
+  if (eta === 0) return `${symbol} = ${v}: the pink is off by too little to see`;
+  return `pink printed off by ${symbol} = ${v} (1 = ${REG_SCALE} px)` + (clamped ? ', stopped at the far corner' : '');
 }
 
 /** The entries the colour bar can carry: the five inks, and the one overprint that means something. */

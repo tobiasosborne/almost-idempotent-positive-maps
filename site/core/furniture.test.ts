@@ -39,6 +39,8 @@ test('corner crosses: the whole pink plate shifts right along the margin by η �
   const far = cornerCrosses(3, 390);
   assert.ok(far.clamped && toSvg(far[0].list).includes(`translate(${390 - 2 * (REG_INSET + REG_BOX / 2)} 0)`));
   assert.equal(regLabel(0), 'in register: η = 0, exact');
-  assert.equal(regLabel(0.0564), 'pink offset = η × 140 px; η = 0.0564');
+  assert.equal(regLabel(0.0564), 'pink printed off by η = 0.0564 (1 = 140 px)');
+  assert.equal(regLabel(0, ''), 'in register: exact');
+  assert.equal(regLabel(0, 'η', '10⁻¹¹⁰⁸'), 'η = 10⁻¹¹⁰⁸: the pink is off by too little to see');
   assert.equal(regLabel(null), '');
 });

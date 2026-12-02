@@ -18,7 +18,7 @@ The ball of qubit states. Cyan is the ball before the map; the near-black outlin
 
 ## Key
 
-How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies; the offset between the black and pink registration marks is the defect η.
+How to read: near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies.
 
 ## Readouts
 

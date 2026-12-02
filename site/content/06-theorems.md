@@ -37,7 +37,7 @@ A ruler in powers of ten, one hole per decade, {holes} holes, from 485 at the to
 
 ## Key
 
-How to read: near-black, the ruler, the reader's η, and all text; yellow, where a theorem applies; pink, the size of the error it allows, and the lower bound η/8; the offset between the black and pink registration marks is the reader's η.
+How to read: near-black, the ruler, the reader's η, and all text; yellow, where a theorem applies; pink, the size of the error it allows, and the lower bound η/8.
 
 ## Readouts
 

@@ -109,7 +109,7 @@
 {/snippet}
 
 <section class="sheet s8" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks eta={0} />
+	<RegMarks eta={0} symbol="" />
 	<header class="head">
 		<SheetHead name={label1('sheetName')} of={label1('sheetOf', { n: String(n), N: String(N) })} />
 		<Readout items={readoutLine()} />

@@ -60,7 +60,7 @@
 {/snippet}
 
 <section class="sheet s4" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks eta={0} />
+	<RegMarks eta={0} symbol="" />
 	<header class="head">
 		<SheetHead name={s1label('sheetName')} of={s1label('sheetOf', { n: String(n), N: String(N) })} />
 		<Readout items={readoutLine(current)} />

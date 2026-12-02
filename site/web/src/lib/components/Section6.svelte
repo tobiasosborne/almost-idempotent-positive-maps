@@ -84,7 +84,7 @@
 </script>
 
 <section class="sheet s6" id="sheet-{n}" aria-label={text.heading}>
-	<RegMarks eta={sciLog(eta) < -6 ? 0 : eta.m * 10 ** eta.e} />
+	<RegMarks eta={sciLog(eta) < -6 ? 0 : eta.m * 10 ** eta.e} value={sciLog(eta) < -6 ? fmtText(eta) : undefined} />
 	<header class="head">
 		<SheetHead name={label1('sheetName')} of={label1('sheetOf', { n: String(n), N: String(N) })} />
 		<dl class="readout" aria-live="polite">

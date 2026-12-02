@@ -20,7 +20,7 @@ A hermitian 3×3 matrix a of norm 1, in a basis in which p is diagonal. Each ent
 
 ## Key
 
-How to read: cyan, the matrix a before anything acts on it; near-black, the brackets of the matrix, and all text; green, exact: the projection p, the cuts along it, the product p∘a, and the label of each block, 1, ½ or 0, which is what the Jordan product with p does to that block; the offset between the black and pink registration marks is the largest rounding error in the identities checked.
+How to read: cyan, the matrix a before anything acts on it; near-black, the brackets of the matrix, and all text; green, exact: the projection p, the cuts along it, the product p∘a, and the label of each block, 1, ½ or 0, which is what the Jordan product with p does to that block.
 
 ## Readouts
 
