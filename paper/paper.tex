@@ -14,6 +14,11 @@
   local b = s:find("\string\\end{document}", 1, true)
   local body = s:sub(a, b - 1)
   body = body:gsub("node \string\\texttt", "\string\\texttt")
+  % presentation only: the paper's names for the three theorems
+  body = body:gsub("The structure theorem N2 is", "The second theorem is")
+  body = body:gsub("is the output of N1 and the", "is the output of the first theorem and the")
+  body = body:gsub("setting of N3;", "setting of the third theorem;")
+  body = body:gsub("are nodes, not definitions", "are lemmas, not definitions")
   for line in (body .. "\string\n"):gmatch("(.-)\string\n") do tex.print(line) end}}
 \makeatother
 % the title, held once
