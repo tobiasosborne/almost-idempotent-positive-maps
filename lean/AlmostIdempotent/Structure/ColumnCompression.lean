@@ -10,7 +10,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
-public import AlmostIdempotent.Structure.ColumnCompression.Seed
+public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
 
@@ -163,12 +163,14 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
         ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
          (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
         ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h) ∧
-      (∀ b, ‖G b‖ ≤ basisNorm) ∧
-      ((∀ a b, ‖pairError m V a b‖ ≤ tableCost * grid h) →
-        ∀ b, ‖G b - V b‖ ≤ tableCost * grid h) := by
+      (∀ b, ‖G b‖ ≤ basisNorm) := by
     sorry
+  have hrestore := frameRepresentative_restore (C := tableCost * grid h) m hl hk.1 hk.2
+    (D.link : A) G
+    (firstColumnWord D re F hl hanchors B hk.1)
+    (mul_nonneg (by norm_num [tableCost]) (anchorBounds d).nonneg)
   exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
-    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2.1, hbounds.2.2.2.2, hu, hv, hsum⟩
+    ⟨hbounds.1, hbounds.2.1, hbounds.2.2.1, hexact⟩, hbounds.2.2.2, hrestore, hu, hv, hsum⟩
 
 /-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
 common support, the entries obey the relators of TableInput. After replay and restoration,
