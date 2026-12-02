@@ -6,6 +6,9 @@ Authors: Tobias Osborne
 module
 
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.RingTheory.Complex
@@ -85,7 +88,7 @@ theorem exp_rotationPlanes {n : ℕ} (p : Fin n → Fin n) (t : Fin n → ℝ)
   let c (i j : Fin n) : ℂ := ⟨(1 : Matrix (Fin n) (Fin n) ℝ) i j, (1 : Matrix _ _ ℝ) (p i) j⟩
   let w (i : Fin n) : ℂ := ⟨0, -t i⟩
   have act (Y : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
-      (M * Y) i j = t i * Y (p i) j := by simp [M, mul_apply, ite_mul]
+      (M * Y) i j = t i * Y (p i) j := by simp [M, Matrix.mul_apply, ite_mul]
   have powers (k : ℕ) (i j : Fin n) :
       (⟨(M ^ k) i j, (M ^ k) (p i) j⟩ : ℂ) = w i ^ k * c i j := by
     induction k with
@@ -106,7 +109,8 @@ theorem exp_rotationPlanes {n : ℕ} (p : Fin n → Fin n) (t : Fin n → ℝ)
     have hL (z : ℂ) : L z = (z * c i j).re := rfl
     simp only [Function.comp_def, map_smul] at hh
     simp only [hL, ← powers, phase] at hh
-    simpa only [rotationPlanes, of_apply, Complex.mul_re, c, neg_mul, sub_neg_eq_add] using hh
+    simpa only [Matrix.smul_apply, rotationPlanes, of_apply, Complex.mul_re, c, neg_mul,
+      sub_neg_eq_add] using hh
   exact (congrFun (NormedSpace.exp_eq_tsum (𝔸 := Matrix (Fin n) (Fin n) ℝ) ℝ) M).trans hs.tsum_eq
 
 /-- In dimension at least three, split off invariant two-planes and pair axes in
@@ -136,9 +140,11 @@ theorem exists_rotation_plane_logarithm {n : ℕ} (U : Matrix (Fin n) (Fin n) �
   · refine ⟨1, id, 0, fun _ ↦ rfl, by simp, by simp [Real.pi_pos.le], ?_⟩
     have hU : U = 1 := by
       ext i j
-      fin_cases i <;> fin_cases j
-      simpa only [det_fin_one, one_apply_eq] using hd
-    simpa [hU, NormedSpace.exp_zero]
+      rw [Subsingleton.elim i 0, Subsingleton.elim j 0, Matrix.one_apply_eq]
+      simpa only [det_fin_one] using hd
+    simp only [hU, OneMemClass.coe_one, id_eq, Pi.zero_apply, ite_self, one_mul,
+      conjTranspose_eq_transpose_of_trivial, transpose_one, mul_one]
+    exact (NormedSpace.exp_zero (𝔸 := Matrix (Fin 1) (Fin 1) ℝ)).symm
   · obtain ⟨a, hb, he⟩ := exists_rotation_angle U hu hd
     let p : Fin 2 → Fin 2 := fun i ↦ 1 - i
     let t : Fin 2 → ℝ := ![-a, a]
