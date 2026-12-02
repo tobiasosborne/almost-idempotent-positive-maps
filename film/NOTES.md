@@ -79,25 +79,58 @@ impression lands in ink on a beat, and its second impression lands a beat later.
 
 ## The sound
 
-`tools/score.ts` diffs, frame by frame, the marks printed by the display lists, the 3D solids
-(projected area of M·ball in the current view) and the words. `tools/sound.py` turns the result
-into sound:
+Rewritten after the owner's note: "i like how the audio comes in phase in the video as the
+registration marks get closer. could you make the backing track more 'sci fi' synth, and less
+annoying scratchy noises for the builds".
 
-- **Two impressions are two tones.** Ink sounds 220 Hz; pink sounds 220 + 30·η Hz. At η = 0.0564
-  the two beat 1.7 times a second; when the thing shown is exact, they sound in unison.
-  - The tone pair is held while the crosses' pink is printed, and swells with what is printed
-    (decay 1.2 s).
-  - A second impression of words (new in session 2) strikes both tones together. A pink second
-    beats; a green second sounds in unison.
-- **An impression** is a felted platen strike weighted by area, plus a struck tone in the ink's
-  pitch. A small mark (one stroke of the plate) is a pitched tick, not a strike.
-- **A press** is pressure noise, either while a ball's t moves or while printed area grows (bars,
-  tape, strips). It ends in a landing strike weighted by how much was pressed. Camera turns make
-  no sound.
-- **Words** sound as a type clack. The ruler's holes tick, one tick per 40 holes. A key entry is a
-  small tick.
-- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. Cut 4 measures −15.9 LUFS
-  integrated with true peak −3.7 dBTP.
+`tools/score.ts` diffs, frame by frame, the marks printed by the display lists, the 3D solids
+(the projected area of M·ball in the current view) and the words. `tools/sound.py` turns the
+result into three layers. **Only the first is data.**
+
+1. **The tones (data, kept as they were).**
+   - While the crosses' pink impression is printed, two tones are held: 220 Hz for ink and
+     220 + 30·η Hz for pink, where η is the crosses' offset at that frame.
+   - They beat 30·η times a second (1.7 at η = 0.0564), slow as the offset shrinks (shot 10), and
+     fall into unison when the crosses register (shots 3 and 11).
+   - The second and third partials (440 Hz, 660 Hz) are stronger than before, because they carry
+     the beating on laptop speakers.
+   - A second impression of words strikes the same pair once: pink beats, green sounds in unison.
+   - The tones are dry (no reverb), so the beating stays clean.
+2. **The backing (atmosphere, not data).** An analogue-style synthesiser:
+   - three detuned saws per voice, five voices, through a four-pole low-pass filter;
+   - a sine sub-bass and a 2.8 s reverb;
+   - portamento (about 0.4 s) carrying each voice into the next chord.
+   - The mappings are dramaturgy and do not encode any number:
+     - The chord is A sus4 while the ball is measured, and resolves to A major (D falls to C♯) on
+       the beat where P lands and again when the Lean impression registers.
+     - It moves to F maj7 for the algebra, D minor 9 for the poster and E minor 9 for the ruler.
+     - The filter opens while forms are being printed (the score's press column) and closes on
+       the statement cards, where the backing drops by about 9 dB.
+   - **While the tones are held** the backing is cut out of the bands around 220, 440 and 660 Hz
+     and lowered by 6 dB. Measured on the stems over the held frames, the tones stand about
+     12.5 dB above the backing in 200–700 Hz, and about 9.5 dB above everything else with the
+     sound below 300 Hz removed (a stand-in for laptop speakers).
+   - **The sequence** (the chosen version, `--backing seq`):
+     - quiet eighth notes at 120 bpm on the chord's upper voices, as filtered plucks with a
+       dotted-eighth ping-pong delay;
+     - it plays while figures are built (shots 1, 2, 5, 6, 7, 9 and 11);
+     - it stops on the beat where P lands and when the Lean impression registers.
+3. **The builds (soft, tonal, few).** All the noise sounds are gone: no platen thump noise, type
+   clack, pressure noise or ticks.
+   - A large form landing is a short pluck in its ink's register (cyan E3, ink E4, yellow B4,
+     green E5). A pink form's pluck is detuned by the crosses' η, as the tones are.
+   - There is at most one pluck per half beat.
+   - Words landing are a soft sine bloom (120 → 70 Hz). A press coming to rest is a deeper bloom.
+   - Strokes, ruler holes, key entries and cuts are silent.
+   - Every event fades in (≥ 4 ms) and out. The mix has nothing above −75 dB beyond 4 kHz.
+- **Mastering**: compressor, two-pass linear gain, limiter at 0.62. The chosen mix measures
+  −16.0 LUFS integrated, true peak −5.4 dBTP, loudness range 4.6 LU.
+- **The other version** (`--backing pad`, pad and drone without the sequence) measures −16.0 LUFS
+  and −5.1 dBTP. Its tones stand about 10.7 dB above the backing in their band (8 dB on the
+  laptop stand-in). It is kept as a render for comparison (`out/twice-is-almost-once-pad.mp4`,
+  not committed).
+- **Not heard.** Both were judged from measurements, spectrograms and stems. No one has listened
+  to them yet; the owner's ear decides.
 
 ## What was seen and changed (session 2)
 

@@ -1,240 +1,334 @@
 #!/usr/bin/env python3
-"""The soundtrack, synthesised from the score (out/score.json, written by tools/score.ts from the
-same sheets and display lists that draw the picture), so every sound has a mark on screen that
-causes it. numpy and scipy only; no samples, no music library.
+"""The soundtrack, synthesised with numpy and scipy from the score (out/score.json, written by
+tools/score.ts from the same sheets that draw the picture). No samples, no music library.
 
-The idea carried by the sound: two impressions are two tones.
-- The first impression (near-black, Phi once) sounds a tone at F0. The second impression (pink,
-  Phi twice) sounds a tone at F0 + DETUNE * eta, where eta is the offset of the registration crosses
-  on screen at that frame. The two beat against each other at DETUNE * eta beats a second (and twice
-  that in the second partial): the misregistration heard. When the thing shown is exact (eta = 0, the
-  crosses register), the two tones are in unison and the beating stops: twice sounds as once.
-- An impression (a flat form or mark arriving) is a platen strike: a low, felted thump whose weight
-  follows the printed area, and a short struck tone in the ink's pitch (cyan a fourth below, green
-  exactly F0, yellow a fifth above, pink detuned by eta).
-- Words arrive as a stamp: a short dry clack of type, no pitch.
-- A press (a figure's t moving) is a rising, filtered pressure; it lands with a heavier strike.
-- The perforation is the ruler: every row or column of holes that opens under the press is a tick.
-- A pass (a form printed from the left by a roller) is a short band of roller noise (unused since the
-  second cut: forms now arrive whole).
-- The tones are held only while the crosses' two impressions are on the sheet; elsewhere the sound
-  rests between impressions.
-Usage: sound.py score.json out.wav
+Three layers, and only the first is data:
+
+1. THE TONES (data). While the registration crosses' pink impression is printed, two tones are
+   held: 220 Hz for the ink impression and 220 + 30·eta Hz for the pink, where eta is the crosses'
+   offset at that frame. They beat at 30·eta per second (twice and three times that in the upper
+   partials, which carry the beating on small speakers) and fall into unison when the crosses
+   register. A second impression of words strikes the same pair once (pink beats, green is in
+   unison). Nothing else in the mix is a number.
+2. THE BACKING (atmosphere, not data). An analogue-style synthesiser: detuned saw pads through a
+   slowly moving low-pass filter, a sine sub-bass, long reverb, and portamento between chords.
+   Dramaturgy only: the chord is suspended while something is being measured and resolves
+   (sus4 -> major) when the exact map P lands and when the checked theorems register; the filter
+   opens while forms are being printed (the score's press column) and closes on the statement
+   cards. Version "seq" adds a quiet eighth-note sequence locked to the 120 bpm grid that plays
+   while figures are built and stops when P lands and when the Lean impression registers.
+   While the tones are held, the backing is cut out of the bands around 220 Hz and 440 Hz and
+   lowered, so nothing masks or detunes the beating.
+3. THE BUILDS (soft, tonal, few). A large form landing is a short filtered pluck in its ink's
+   register; words landing are a soft sub bloom; a press coming to rest is a deeper bloom. Strokes,
+   key entries and cuts make no sound. No noise bursts; every event fades in and out.
+
+Usage: sound.py score.json out.wav [--backing pad|seq] [--stems DIR]
 """
+import argparse
 import json
-import sys
 import wave
 
 import numpy as np
-from scipy.signal import butter, lfilter, sosfilt
+from scipy.signal import butter, fftconvolve, sosfilt, sosfilt_zi
+
+ap = argparse.ArgumentParser()
+ap.add_argument("score")
+ap.add_argument("out")
+ap.add_argument("--backing", choices=["pad", "seq"], default="seq")
+ap.add_argument("--stems")
+args = ap.parse_args()
 
 SR = 48000
-F0 = 220.0          # the first impression's tone (A3)
+F0 = 220.0          # the ink impression's tone (A3)
 DETUNE = 30.0       # Hz of detune per unit of eta: eta = 0.0564 beats at 1.69 Hz
 rng = np.random.default_rng(1108)
 
-score = json.load(open(sys.argv[1]))
+score = json.load(open(args.score))
 FPS = score["fps"]
 spf = SR / FPS
 TOTAL = score["total"]
 N = int(TOTAL / FPS * SR) + SR // 2
-L = np.zeros(N)
-R = np.zeros(N)
 fr = score["frames"]
+shot = np.array([r[0] + 1 for r in fr])            # 1-based shot number per frame
 eta = np.array([(-1.0 if r[2] is None else r[2]) for r in fr])
-pink = np.array([r[3] for r in fr], dtype=float)
-press = np.array([r[4] for r in fr], dtype=float)
-passing = np.array([r[5] for r in fr], dtype=float)
-shot = np.array([r[0] for r in fr])
+held_f = np.array([r[3] for r in fr], dtype=float)  # the crosses' pink is printed: tones held
+press_f = np.array([r[4] for r in fr], dtype=float)
+starts = {s["n"]: s["start"] for s in score["shots"]}
+tf = np.arange(TOTAL) / FPS
+ta = np.arange(N) / SR
 
 
-def add(sig, at, pan=0.5, gain=1.0):
-    at = int(at)
-    if at >= N or at < 0:
-        return
-    sig = sig[: N - at] * gain
-    L[at:at + len(sig)] += sig * np.sqrt(1 - pan)
-    R[at:at + len(sig)] += sig * np.sqrt(pan)
+def at_audio(x):
+    return np.interp(ta, tf, x)
 
 
-def env(n, attack, decay):
-    t = np.arange(n) / SR
-    return np.clip(t / max(attack, 1e-4), 0, 1) * np.exp(-t / decay)
+def smooth(x, seconds):
+    """One-pole smoothing of a control signal at audio rate (no steps, no clicks)."""
+    a = np.exp(-1 / (seconds * SR))
+    from scipy.signal import lfilter
+    return lfilter([1 - a], [1, -a], x)
 
 
-def bp(x, lo, hi, order=2):
-    return sosfilt(butter(order, [lo, hi], btype="band", fs=SR, output="sos"), x)
+def sos(kind, f, order=2):
+    return butter(order, f, btype=kind, fs=SR, output="sos")
 
 
-def lp(x, f, order=2):
-    return sosfilt(butter(order, f, btype="low", fs=SR, output="sos"), x)
+def fade(x, a=0.004, b=0.02):
+    """Fade an event in and out so it never starts or ends on a step."""
+    n = len(x)
+    na, nb = min(int(a * SR), n // 2), min(int(b * SR), n // 2)
+    x = x.copy()
+    x[:na] *= np.linspace(0, 1, na)
+    x[n - nb:] *= np.linspace(1, 0, nb)
+    return x
 
 
-def hp(x, f, order=2):
-    return sosfilt(butter(order, f, btype="high", fs=SR, output="sos"), x)
+class Bus:
+    def __init__(self):
+        self.L = np.zeros(N)
+        self.R = np.zeros(N)
+
+    def add(self, sig, at, pan=0.5, gain=1.0):
+        at = int(at)
+        if at >= N or at < 0:
+            return
+        sig = sig[: N - at] * gain
+        self.L[at:at + len(sig)] += sig * np.sqrt(1 - pan)
+        self.R[at:at + len(sig)] += sig * np.sqrt(pan)
+
+    def stereo(self):
+        return np.stack([self.L, self.R])
 
 
 def pan_of(x):
-    return float(np.clip(0.5 + (x / score["width"] - 0.5) * 0.7, 0.1, 0.9))
+    return float(np.clip(0.5 + (x / score["width"] - 0.5) * 0.6, 0.15, 0.85))
 
 
-def eta_at(f):
-    e = eta[min(max(int(f), 0), len(eta) - 1)]
-    return max(e, 0.0)
+held = np.clip(smooth(at_audio(held_f), 0.04), 0, 1)
+
+# ---------- 1. the tones (data) -------------------------------------------------------------------------
+def voice(freq_t, phase0=0.0):
+    ph = 2 * np.pi * np.cumsum(freq_t) / SR + phase0
+    # upper partials stronger than a pure tone: the beating is carried at 440 and 660 Hz on laptops
+    return np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
 
 
-# ---------- sounds -------------------------------------------------------------------------------------
-def thump(weight):
-    """The platen meets the sheet: a felted low strike, heavier for a larger printed area."""
-    n = int(0.45 * SR)
+e_a = at_audio(np.maximum(eta, 0))
+tones = Bus()
+a = voice(np.full(N, F0))
+b = voice(F0 + DETUNE * e_a)
+pair = (a + b) * held * 0.095
+tones.L += pair
+tones.R += pair
+
+
+def struck(freq, decay=2.0):
+    n = int(decay * 3 * SR)
     t = np.arange(n) / SR
-    f = 58 + 70 * np.exp(-t / 0.02)
-    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.06 + 0.06 * weight)
-    felt = lp(rng.standard_normal(n), 420) * env(n, 0.001, 0.025) * 1.4
-    paper = bp(rng.standard_normal(n), 900, 3800) * env(n, 0.0005, 0.008) * 0.35
-    return body + felt + paper
+    x = np.sin(2 * np.pi * freq * t) + 0.45 * np.sin(4 * np.pi * freq * t) * np.exp(-t / (decay * 0.5))
+    return fade(x * np.clip(t / 0.006, 0, 1) * np.exp(-t / decay), 0.006, 0.05)
 
 
-def struck(freq, decay=1.4):
-    """A short struck tone: the impression's pitch, two partials, plate-like but soft."""
-    n = int(decay * 3.2 * SR)
+for e in score["events"]:
+    if e["kind"] == "second":
+        at = e["f"] * spf
+        p = pan_of(e["x"])
+        tones.add(struck(F0), at, p, 0.09)
+        tones.add(struck(F0 + DETUNE * e.get("eta", 0.0)), at, p, 0.09)
+
+# ---------- 2. the backing (atmosphere) -----------------------------------------------------------------
+# chords: a sub root and five voices; portamento carries each voice to its place in the next chord
+SUS = [55.0, 82.41, 110.0, 164.81, 293.66, 329.63]      # A sus4
+MAJ = [55.0, 82.41, 110.0, 164.81, 277.18, 329.63]      # A major (the fourth falls to the third)
+FMAJ7 = [43.65, 87.31, 130.81, 164.81, 261.63, 329.63]  # F maj7
+DM9 = [36.71, 73.42, 110.0, 174.61, 261.63, 329.63]     # D minor 9
+EM9 = [41.20, 82.41, 123.47, 196.0, 293.66, 369.99]     # E minor 9
+P_LANDS = starts[3] + 15          # shot 3, beat 1 (src/scenes/opening.ts S3.P)
+REGISTERED = starts[11] + 105     # shot 11, beat 7: the crosses come into register (figures.ts S11.REGISTER)
+plan = []                         # (frame, chord)
+plan.append((0, SUS))
+plan.append((P_LANDS, MAJ))
+plan.append((starts[5], FMAJ7))
+plan.append((starts[8], DM9))
+plan.append((starts[9], EM9))
+plan.append((starts[10], SUS))
+plan.append((REGISTERED, MAJ))
+chord_f = np.zeros((TOTAL, 6))
+for i, (f0, ch) in enumerate(plan):
+    f1 = plan[i + 1][0] if i + 1 < len(plan) else TOTAL
+    chord_f[f0:f1] = ch
+freqs = np.stack([smooth(at_audio(chord_f[:, k]), 0.18) for k in range(6)])  # portamento ~0.4 s
+
+cards = np.isin(shot, [4, 8, 12, 13]).astype(float)
+level_f = 1.0 - 0.65 * cards
+level_f[: int(1.5 * FPS)] *= np.linspace(0, 1, int(1.5 * FPS)) ** 2
+level = smooth(at_audio(level_f), 0.5)
+
+
+def saw(freq_t, phase0):
+    ph = (np.cumsum(freq_t) / SR + phase0) % 1.0
+    return 2 * ph - 1
+
+
+pad = np.zeros((2, N))
+for k in range(1, 6):
+    for d, side in ((-0.07, 0), (0.0, None), (0.07, 1)):  # three saws detuned by ±7 cents-ish (×1.004)
+        f = freqs[k] * (1 + d * 0.06)
+        s = saw(f, rng.random()) * (0.85 if d else 1.0)
+        if side is None:
+            pad += s * 0.5
+        else:
+            pad[side] += s
+pad /= 15.0
+
+# the moving low-pass: opens while forms are printed (the score's press), closes on the cards,
+# breathes slowly (0.04 Hz) otherwise
+press = smooth(at_audio(np.convolve(press_f, np.ones(9) / 9, mode="same")), 0.6)
+cut = 420 + 1100 * np.clip(press * 2.5, 0, 1) + 160 * np.sin(2 * np.pi * 0.04 * ta) - 180 * smooth(at_audio(cards), 0.8)
+cut = np.clip(cut, 220, 1800)
+BLOCK = 1024
+out = np.zeros_like(pad)
+for ch in range(2):
+    zi = None
+    for i in range(0, N, BLOCK):
+        c = float(np.mean(cut[i:i + BLOCK]))
+        s_ = sos("low", c, 4)
+        if zi is None:
+            zi = sosfilt_zi(s_) * 0
+        out[ch, i:i + BLOCK], zi = sosfilt(s_, pad[ch, i:i + BLOCK], zi=zi)
+pad = out * level
+
+sub = np.sin(2 * np.pi * np.cumsum(freqs[0]) / SR) * 0.09 * level
+backing = pad + sub
+
+if args.backing == "seq":
+    # eighth notes at 120 bpm (4 a second), on the chord's upper voices, an octave up where they sit
+    # low; plays while figures are built; stops when P lands and when the Lean impression registers
+    active = np.zeros(TOTAL)
+    for n_ in (1, 2, 5, 6, 7, 9, 11):
+        a0 = starts[n_]
+        a1 = starts[n_ + 1] if n_ + 1 in starts else TOTAL
+        active[a0:a1] = 1
+    active[P_LANDS:starts[4]] = 0
+    active[REGISTERED:starts[12]] = 0
+    PATTERN = [3, 5, 4, 5, 2, 5, 4, 3]
+    seq = np.zeros((2, N))
+    eighth = FPS * 0.25
+    n_note = int(0.9 * SR)
+    t = np.arange(n_note) / SR
+    j = 0
+    f = 0.0
+    while f < TOTAL:
+        fi = int(f)
+        if active[fi]:
+            v = PATTERN[j % len(PATTERN)]
+            hz = chord_f[fi, v] * (2 if chord_f[fi, v] < 200 else 1)
+            # a filtered pluck: harmonics that die away faster the higher they are
+            x = sum((1 / h) * np.sin(2 * np.pi * hz * h * t) * np.exp(-t / (0.32 / h ** 0.8)) for h in range(1, 7))
+            x = fade(x * np.clip(t / 0.005, 0, 1), 0.005, 0.1)
+            g = 0.026 * (1.0 if j % 4 == 0 else 0.7)
+            p = 0.35 if j % 2 else 0.65
+            seq[0, int(fi * spf):int(fi * spf) + n_note] += (x * g * np.sqrt(1 - p))[: N - int(fi * spf)]
+            seq[1, int(fi * spf):int(fi * spf) + n_note] += (x * g * np.sqrt(p))[: N - int(fi * spf)]
+        j += 1
+        f += eighth
+    # a dotted-eighth delay, ping-pong, three repeats
+    D = int(0.375 * SR)
+    dl = np.zeros_like(seq)
+    for r in range(1, 4):
+        dl[r % 2, D * r:] += 0.5 * (seq[0] + seq[1])[: N - D * r] * (0.42 ** r)
+    backing = backing * 0.8 + seq + sosfilt(sos("low", 2500), dl)
+
+# ---------- 3. the builds (soft, tonal, few) ------------------------------------------------------------
+builds = Bus()
+PITCH = {"cyan": 164.81, "ink": 329.63, "green": 659.26, "yellow": 493.88, "pink": 329.63, "muted": 329.63}
+
+
+def pluck(hz, decay=0.5, detune=0.0):
+    n = int(decay * 4 * SR)
     t = np.arange(n) / SR
-    tone = np.sin(2 * np.pi * freq * t) + 0.32 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t / (decay * 0.4))
-    tone += 0.12 * np.sin(2 * np.pi * 3.01 * freq * t) * np.exp(-t / (decay * 0.2))
-    return tone * env(n, 0.004, decay)
+    x = sum((1 / h ** 1.3) * np.sin(2 * np.pi * (hz + detune) * h * t) * np.exp(-t / (decay / h)) for h in range(1, 5))
+    if detune:
+        x = 0.5 * x + 0.5 * sum((1 / h ** 1.3) * np.sin(2 * np.pi * hz * h * t) * np.exp(-t / (decay / h)) for h in range(1, 5))
+    return fade(x * np.clip(t / 0.006, 0, 1), 0.006, 0.08)
 
 
-def stamp():
-    """Type meeting paper: a short dry clack."""
-    n = int(0.08 * SR)
+def bloom(f_hi, f_lo, decay):
+    """A soft sine whose pitch settles (a felt mallet on a synthesiser drum, without the click)."""
+    n = int(decay * 4 * SR)
     t = np.arange(n) / SR
-    click = bp(rng.standard_normal(n), 1600, 7000) * env(n, 0.0003, 0.006)
-    knock = np.sin(2 * np.pi * 190 * t) * env(n, 0.001, 0.018) * 0.6
-    return click + knock
+    f = f_lo + (f_hi - f_lo) * np.exp(-t / 0.05)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(t / 0.012, 0, 1) * np.exp(-t / decay)
+    return fade(x, 0.012, 0.05)
 
 
-def tick():
-    """A row of holes opening: the ruler."""
-    n = int(0.03 * SR)
-    t = np.arange(n) / SR
-    return np.sin(2 * np.pi * 2350 * t) * env(n, 0.0003, 0.004) + 0.4 * hp(rng.standard_normal(n), 5000) * env(n, 0.0002, 0.002)
-
-
-def ink_freq(ink, f):
-    if ink == "cyan":
-        return F0 * 3 / 4
-    if ink == "pink":
-        return F0 + DETUNE * eta_at(f)
-    if ink == "yellow":
-        return F0 * 3 / 2
-    return F0  # near-black and green: the first impression's pitch; green is the exact one
-
-
-# ---------- events -------------------------------------------------------------------------------------
+last_pluck = -99
 by_frame = {}
 for e in score["events"]:
     by_frame.setdefault(e["f"], []).append(e)
-
-energy = np.zeros(TOTAL)  # printed area per frame, for the drone's swell
 for f, evs in sorted(by_frame.items()):
     at = f * spf
-    imp = [e for e in evs if e["kind"] == "impress"]
-    small = imp and sum(e["area"] for e in imp) < 1500
-    if small:
-        # a stroke or a small mark (the plate's strokes counted one by one): a pitched tick, no platen
-        x = imp[0]["x"]
-        add(tick(), at, pan_of(x), 0.12)
-        add(struck(ink_freq(imp[0]["ink"], f + 1), 0.35), at, pan_of(x), 0.035)
-        energy[f] += 0.05
-    elif imp:
+    imp = [e for e in evs if e["kind"] == "impress" and e["area"] >= 1500]
+    if imp and f - last_pluck >= 7:  # at most one pluck per half beat
+        big = max(imp, key=lambda e: e["area"])
         area = sum(e["area"] for e in imp)
-        w = float(np.clip(np.log10(1 + area) / 5, 0.1, 1.0))
-        x = sum(e["area"] * e["x"] for e in imp) / max(area, 1)
-        add(thump(w), at, pan_of(x), 0.55 * w ** 0.8)
-        # one struck tone per ink, weighted by that ink's area
-        inks = {}
-        for e in imp:
-            inks[e["ink"]] = inks.get(e["ink"], 0) + e["area"]
-        for ink, a in inks.items():
-            if ink == "rule":
-                continue
-            g = 0.05 + 0.13 * float(np.clip(np.log10(1 + a) / 5, 0, 1))
-            add(struck(ink_freq(ink, f + 1)), at, pan_of(x), g)
-        energy[f] += w
-    stamps = [e for e in evs if e["kind"] == "stamp"]
-    if stamps:
-        big = max(e["area"] for e in stamps)
-        g = 0.18 + 0.22 * float(np.clip(np.log10(1 + big) / 5, 0, 1))
-        add(stamp(), at, pan_of(stamps[0]["x"]), g)
-        energy[f] += 0.3
+        g = 0.035 + 0.035 * float(np.clip(np.log10(1 + area) / 5 - 0.6, 0, 1))
+        det = DETUNE * max(eta[min(f, TOTAL - 1)], 0) * 1.5 if big["ink"] == "pink" else 0.0
+        builds.add(pluck(PITCH.get(big["ink"], 329.63), 0.45, det), at, pan_of(big["x"]), g)
+        last_pluck = f
+    if any(e["kind"] == "stamp" for e in evs):
+        builds.add(bloom(120, 70, 0.22), at, 0.5, 0.10)
     for e in evs:
-        if e["kind"] == "tick":
-            for k in range(e["n"]):
-                add(tick(), at + k * spf / max(e["n"], 1), 0.5 + 0.15 * ((k % 2) * 2 - 1), 0.07)
-        elif e["kind"] == "land":
+        if e["kind"] == "land":
             w = float(np.clip(e["area"] / 6, 0.3, 1.0))
-            add(thump(w), at, pan_of(e["x"]), 0.75 * w)
-            energy[f] += w
-        elif e["kind"] == "second":
-            # the second impression of words: struck with the first impression's tone, so a pink
-            # second (offset by eta) beats against it and a green one (dead on) sounds in unison
-            x = pan_of(e["x"])
-            add(thump(0.35), at, x, 0.3)
-            add(struck(F0, 2.2), at, x, 0.11)
-            add(struck(F0 + DETUNE * e.get("eta", 0.0), 2.2), at, x, 0.11)
-            energy[f] += 0.4
-        elif e["kind"] == "key":
-            add(stamp(), at, 0.3, 0.06)
-            add(tick(), at, 0.3, 0.04)
+            builds.add(bloom(90, 48, 0.45), at, pan_of(e["x"]), 0.16 * w)
 
-# ---------- the press: pressure while a figure's t moves; the pass: the roller -------------------------
-tf = np.arange(TOTAL) / FPS
-ta = np.arange(N) / SR
-pr = np.interp(ta, tf, np.convolve(press, np.ones(3) / 3, mode="same"))
-noise = rng.standard_normal(N)
-pressure = lp(noise, 160, 4) * np.clip(pr * 30, 0, 1.0) * 0.9
-L += pressure * 0.7
-R += pressure * 0.7
-pa = np.interp(ta, tf, (passing > 0).astype(float))
-roller = bp(noise[::-1].copy(), 250, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 37 * ta)) * pa * 0.12
-L += roller * 0.8
-R += roller * 0.6
-
-# ---------- the two tones -------------------------------------------------------------------------------
-# swell: rises with what is printed and decays over about two and a half seconds to silence; while the
-# crosses' two impressions are on the sheet (a measured offset, or registered) the pair is held, so the
-# beating lasts exactly as long as the misregistration is shown, and the shots with nothing to measure rest
-sw = lfilter([1.0], [1, -np.exp(-1 / (FPS * 1.2))], energy)
-sw = 0.7 * np.tanh(sw / 2.0) + 0.5 * pink
-swell = np.interp(ta, tf, sw)
-swell = lfilter([0.0015], [1, -0.9985], swell) / 1.0  # 14 ms smoothing
-e_a = np.interp(ta, tf, np.maximum(eta, 0))
-on_b = lfilter([0.0005], [1, -0.9995], np.interp(ta, tf, pink))  # the pink tone enters over ~40 ms
+# ---------- reverb (backing and builds; the tones stay dry so their beating stays clean) -----------------
+n_ir = int(2.8 * SR)
+t_ir = np.arange(n_ir) / SR
+ir = np.stack([rng.standard_normal(n_ir), rng.standard_normal(n_ir)]) * np.exp(-t_ir / 0.55)
+ir = sosfilt(sos("low", 3500), ir)
+ir = sosfilt(sos("high", 120), ir)
+ir /= np.sqrt(np.sum(ir ** 2, axis=1, keepdims=True))
+ir[:, : int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
 
 
-def voice(freq_t, phase0=0.0):
-    ph = 2 * np.pi * np.cumsum(freq_t) / SR + phase0
-    return np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+def verb(x, wet):
+    w = np.stack([fftconvolve(x[c], ir[c])[:N] for c in range(2)])
+    return x + wet * w
 
 
-a = voice(np.full(N, F0))
-b = voice(F0 + DETUNE * e_a, 0.0)
-drone = lp(a + on_b * b, 1800) * swell * 0.055
-L += drone * 0.95
-R += drone * 1.0
+back = verb(backing, 0.5)
+bld = verb(builds.stereo(), 0.35)
 
-# ---------- master --------------------------------------------------------------------------------------
-mix = np.stack([L, R], axis=1)
-mix = hp(mix.T, 30).T
-fade_out = (TOTAL / FPS) - 2.5
-fade = np.clip((fade_out + 2.5 - ta) / 2.5, 0, 1)[:, None]
-fade *= np.clip(ta / 0.05, 0, 1)[:, None]
-mix *= fade
-mix *= 0.7 / np.max(np.abs(mix))
-out = (np.clip(mix, -1, 1) * 32767).astype("<i2")
-with wave.open(sys.argv[2], "wb") as w:
-    w.setnchannels(2)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes(out.tobytes())
-print("wrote", sys.argv[2], f"{len(mix) / SR:.1f} s", file=sys.stderr)
+# ---------- keep the tones clear: cut the backing around 220 and 440 Hz while they are held --------------
+notch_src = back + bld
+bands = sosfilt(sos("band", [185, 265], 3), notch_src) + sosfilt(sos("band", [400, 495], 3), notch_src) \
+    + sosfilt(sos("band", [620, 700], 2), notch_src)
+under = (notch_src - held * 0.95 * bands) * (1 - 0.5 * held)
+
+mix = tones.stereo() + under
+mix = sosfilt(sos("high", 34, 4), mix)
+end = (TOTAL / FPS)
+mix *= np.clip((end - ta) / 2.5, 0, 1) * np.clip(ta / 0.05, 0, 1)
+peak = np.max(np.abs(mix))
+mix *= 0.7 / peak
+
+
+def write(path, x):
+    y = (np.clip(x.T, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(y.tobytes())
+
+
+write(args.out, mix)
+if args.stems:
+    k = 0.7 / peak
+    write(f"{args.stems}/tones.wav", tones.stereo() * k)
+    write(f"{args.stems}/backing.wav", (back - held * 0.95 * (sosfilt(sos("band", [185, 265], 3), back) + sosfilt(sos("band", [400, 495], 3), back) + sosfilt(sos("band", [620, 700], 2), back))) * (1 - 0.5 * held) * k)
+    write(f"{args.stems}/builds.wav", bld * k)
+print("wrote", args.out, f"{len(ta) / SR:.1f} s, backing {args.backing}")
