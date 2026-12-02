@@ -11,6 +11,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
 public import AlmostIdempotent.Structure.ColumnCompression.Relators
+public import AlmostIdempotent.Structure.ColumnCompression.MovingFrame
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
@@ -353,6 +354,44 @@ private theorem localEstimate (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re
       apply mul_le_mul_of_nonneg_right _ hs₀
       unfold localCost
       linarith
+
+open ColumnCompression in
+omit [∀ n, HermMat.StandardCase K n] [Nontrivial K] in
+/-- The old part is the padded principal submatrix. -/
+private theorem oldPart {n : ℕ} (X : HermMat K (n + 1)) :
+    part X 0 = sandwich (oldFrame K n).matrix (principalBlockLinear X) := by
+  apply HermMat.ext
+  ext i j
+  rw [oldFrame_sandwich]
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+    simp [part, partIndex, Fin.castSucc_ne_last, principalBlockLinear]
+  rfl
+
+open ColumnCompression in
+omit [Nontrivial K] in
+/-- The old block, the last diagonal and the pure column are all contractions of the input. -/
+private theorem part_norm {n : ℕ} (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (X : HermMat K (n + 1)) (i : Fin 3) : ‖part X i‖ ≤ ‖X‖ := by
+  fin_cases i
+  · change ‖part X 0‖ ≤ _
+    rw [oldPart]
+    exact ((oldFrame K n).norm_sandwich_le re hr _).trans
+      (norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective n))
+  · let F : Frame K (n + 1) 1 := Frame.coordinates (fun _ ↦ Fin.last n)
+        (fun a b _ ↦ Subsingleton.elim a b)
+    have he : part X 1 = F.compress X := by
+      apply HermMat.ext
+      ext i j
+      rw [show (F.compress X).val i j = _ from last_compress X i j]
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;>
+        simp [part, partIndex, hi, hj]
+    exact he ▸ F.compress_norm_le re hr X
+  · have he : part X 2 = across (Fin.last n) X := by
+      apply HermMat.ext
+      ext i j
+      by_cases hi : i = Fin.last n <;> by_cases hj : j = Fin.last n <;>
+        simp [part, partIndex, across, hi, hj]
+    exact he ▸ norm_across_le re hr _ X
 
 /-- Estimate for one pair of parts in the moving-compression argument. For an old part against
 a column, compress to the two anchors and the column vector, enlarge by the image of this span
