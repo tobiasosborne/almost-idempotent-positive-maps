@@ -8,6 +8,7 @@ module
 public import AlmostIdempotent.Resets.Matrix.Generator
 public import AlmostIdempotent.Resets.Matrix.OrbitIntegration
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
@@ -86,6 +87,8 @@ theorem cochainPathOfFlow (B : Product J) (E V : Module.End ℝ J) (g : J ≃ₗ
   have h := (dP t).clm_apply <| ContinuousLinearMap.hasDerivAt_of_bilinear
     (B := B.toContinuousBilinearMap) (fun _ ↦ dQ t x) (fun _ ↦ dQ t y)
   convert h using 1
+  · funext s
+    simp
   change P t (R (P (-t) x) (P (-t) y)) - coboundary (W t) x y =
     P t (E (B (P (-t) x) (P (-t) y))) +
       P t (B (P (-t) x) (-E (P (-t) y)) + B (-E (P (-t) x)) (P (-t) y))
