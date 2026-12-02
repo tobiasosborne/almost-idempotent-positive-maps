@@ -33,12 +33,12 @@ private theorem state_bound (σ : SA E →ₗ[ℝ] ℝ) (hu : σ 1 = 1)
     (hp : ∀ X, 0 ≤ X → 0 ≤ σ X) (X : SA E) : |σ X| ≤ ‖X‖ := by
   have h₁ : 0 ≤ ‖X‖ • (1 : SA E) - X := by
     apply sub_nonneg.mpr
-    change (X : Op E) ≤ ‖X‖ • (1 : Op E)
+    change (X : Op E) ≤ ‖(X : Op E)‖ • (1 : Op E)
     simpa only [Algebra.algebraMap_eq_smul_one] using X.property.le_algebraMap_norm_self
   have h₂ : 0 ≤ X + ‖X‖ • (1 : SA E) := by
     apply neg_le_iff_add_nonneg.mp
-    change -(‖X‖ • (1 : Op E)) ≤ X
-    simpa [Algebra.algebraMap_eq_smul_one] using X.property.neg_algebraMap_norm_le_self
+    change -(‖(X : Op E)‖ • (1 : Op E)) ≤ X
+    simpa only [Algebra.algebraMap_eq_smul_one] using X.property.neg_algebraMap_norm_le_self
   have hl := hp _ h₁
   have hr := hp _ h₂
   simp only [map_sub, map_smul, map_add, hu, smul_eq_mul, mul_one] at hl hr
@@ -47,7 +47,7 @@ private theorem state_bound (σ : SA E →ₗ[ℝ] ℝ) (hu : σ 1 = 1)
 /-- The diagonal of the polarized compressed vector evaluation. -/
 private noncomputable def compressedForm (h : Data Φ η) (σ : SA E →ₗ[ℝ] ℝ)
     (L : (Fin n → ℝ) →ₗ[ℝ] SA E) (X : SA E) : QuadraticForm ℝ (Fin n → ℝ) :=
-  σ.compQuadraticMap (sandwichBilin h L X).toQuadraticMap
+  σ.compQuadraticMap (LinearMap.BilinMap.toQuadraticMap (sandwichBilin h L X))
 
 /-- On the diagonal the compressed form evaluates the positive sandwich. -/
 private theorem compressedForm_apply (h : Data Φ η) (σ : SA E →ₗ[ℝ] ℝ)
@@ -81,7 +81,11 @@ private theorem readout_error (h : Small v η δ) (p : Signed v) (f : JBModel s 
   have ht := h.delta_nonneg.trans h.budget_bounds.2.1
   have hb : budget η δ ≤ 1 / 1000 := h.small.trans (by norm_num [normalizeThreshold, sandwichConst])
   have he : ‖Z - Y‖ ≤ 340 * budget η δ * m := by
-    simpa only [m, ← mul_assoc, quadraticConst] using quadraticTransfer h p a y
+    have hq := quadraticTransfer h p a y
+    unfold quadraticConst at hq
+    calc
+      _ ≤ 340 * budget η δ * ‖a‖ ^ 2 * ‖y‖ := hq
+      _ = _ := by simp only [m]; ring
   have hZ : ‖Z‖ ≤ (101 / 100) ^ 3 * m := by
     apply (norm_compress_le ..).trans
     calc
@@ -89,8 +93,10 @@ private theorem readout_error (h : Small v η δ) (p : Signed v) (f : JBModel s 
         gcongr <;> apply h.forward_bound
       _ = _ := by dsimp [m]; ring
   have hY : ‖Y‖ ≤ 2 * m := by
-    have := norm_le_norm_sub_add Y Z
-    rw [norm_sub_rev] at this
+    have h1 : ‖Y‖ ≤ ‖Z‖ + ‖Z - Y‖ := by
+      calc
+        ‖Y‖ = ‖Z - (Z - Y)‖ := by rw [sub_sub_cancel]
+        _ ≤ ‖Z‖ + ‖Z - Y‖ := norm_sub_le _ _
     nlinarith [mul_le_mul_of_nonneg_right hb hm]
   have hrep := hc Y
   change |σ Y - f (p.T (p.D (quadratic a y)))| ≤ _ at hrep
@@ -131,7 +137,10 @@ theorem anchored (h : Small v η δ) (p : Signed v) (i : Fin s.real.length)
   have hL (u) : ‖L u‖ ≤ 6 * ‖WithLp.toLp 2 u‖ := by
     calc
       _ ≤ (1 + δ) * ‖A u‖ := hD _
-      _ ≤ 2 * (3 * ‖WithLp.toLp 2 u‖) := by gcongr <;> linarith [h.delta_lt]
+      _ ≤ (1 + δ) * (3 * ‖WithLp.toLp 2 u‖) :=
+        mul_le_mul_of_nonneg_left (hA u) (by linarith [h.delta_nonneg])
+      _ ≤ 2 * (3 * ‖WithLp.toLp 2 u‖) :=
+        mul_le_mul_of_nonneg_right (by linarith [h.delta_lt]) (by positivity)
       _ = _ := by ring
   refine ⟨readout h.data σ L, fun X hX ↦ (isSquare_iff_realEval _).2 fun u ↦ ?_, ?_, ?_⟩
   · rw [readout_eval]
@@ -148,7 +157,8 @@ theorem anchored (h : Small v η δ) (p : Signed v) (i : Fin s.real.length)
   · intro y
     apply (norm_le_iff_realEval _ (by positivity)).2
     intro u
-    rw [map_sub, readout_eval, ← eval_anchor_quadratic i j u y]
+    rw [map_sub, readout_eval, show realGet i y = get i y from rfl,
+      ← eval_anchor_quadratic i j u y]
     calc
       _ ≤ 344 * budget η δ * (‖A u‖ ^ 2 * ‖y‖) :=
         readout_error h p f σ (state_bound σ hu hp) hc _ _
