@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.ColumnCompression.Coordinates
+import AlmostIdempotent.Structure.Replay.Presentation
 public import Mathlib.Analysis.Quaternion
 
 /-!
@@ -68,10 +69,12 @@ theorem existsScalarBasis {K : Type} [NonAssocRing K] [StarRing K] [Module ℝ K
   · let f := Quaternion.ofComplex.toLinearMap
     refine ⟨2, ⟨⟨by decide, f, Quaternion.ofComplex.injective, rfl, Quaternion.ofComplex.map_mul,
       fun x ↦ ?_, ![1, Complex.I], fun a ↦ ?_, fun x ↦ ?_⟩⟩⟩
-    · ext <;> simp [f, Quaternion.ofComplex, Quaternion.coeComplex]
+    · change Quaternion.coeComplex (star x) = star (Quaternion.coeComplex x)
+      ext <;> simp [Quaternion.coeComplex]
     · fin_cases a <;> rfl
-    · apply Complex.ext <;>
-        simp [Fin.sum_univ_two, f, axis, Quaternion.ofComplex, Quaternion.coeComplex,
+    · have hf (z : ℂ) : f z = Quaternion.coeComplex z := rfl
+      apply Complex.ext <;>
+        simp [Fin.sum_univ_two, hf, axis, Quaternion.coeComplex,
           QuaternionAlgebra.reₗ, QuaternionAlgebra.imIₗ]
   · refine ⟨4, ⟨⟨by decide, LinearMap.id, Function.injective_id, rfl, fun _ _ ↦ rfl,
       fun _ ↦ rfl, fun a ↦ basisScalar a.val, fun _ ↦ rfl, fun x ↦ ?_⟩⟩⟩
@@ -90,17 +93,39 @@ noncomputable def ScalarBasis.entry (a : Entry n k) : HermMat K (n + 1) :=
 noncomputable def ScalarBasis.coord (X : HermMat K (n + 1)) (a : Entry n k) : ℝ :=
   axis a.val.2.2.val (B.embed (X.val a.val.1 a.val.2.1))
 
+omit [StarModule ℝ K] in
 /-- The basis matrices become the matrices used to define the integer table. -/
 theorem ScalarBasis.embed_entry (a : Entry n k) (i j : Fin (n + 1)) :
     B.embed ((B.entry a).val i j) = entryMatrix a i j := by
   rcases a with ⟨⟨u, v, t⟩, ht⟩
-  rcases ht with huv | ⟨rfl, ht⟩
-  · by_cases hi : u = i <;> by_cases hj : v = j <;> by_cases hi' : v = i <;> by_cases hj' : u = j <;>
-      simp_all [ScalarBasis.entry, entryMatrix, edgeEntry, Matrix.single_apply, huv.ne,
-        Matrix.conjTranspose_apply, B.image, B.conj]
-  · by_cases hi : u = i <;> by_cases hj : u = j <;> by_cases hij : i = j <;>
-      simp_all [ScalarBasis.entry, entryMatrix, diagonalEntry, diagonal_apply, B.unit, basisScalar]
+  rcases ht with huv | ⟨huv, ht⟩
+  · change u < v at huv
+    have hu : u ≠ v := huv.ne
+    have hforward : (i = u ∧ j = v) ↔ (u = i ∧ v = j) := by
+      exact ⟨fun h ↦ ⟨h.1.symm, h.2.symm⟩, fun h ↦ ⟨h.1.symm, h.2.symm⟩⟩
+    have hreverse : (j = u ∧ i = v) ↔ (u = j ∧ v = i) := by
+      exact ⟨fun h ↦ ⟨h.1.symm, h.2.symm⟩, fun h ↦ ⟨h.1.symm, h.2.symm⟩⟩
+    simp only [ScalarBasis.entry, entryMatrix, ite_eq_right hu, edgeEntry,
+      Matrix.add_apply, Matrix.conjTranspose_apply, Matrix.single_apply, hforward, hreverse]
+    by_cases ha : u = i ∧ v = j
+    · have hij : i ≠ j := fun h ↦ hu (ha.1.trans (h.trans ha.2.symm))
+      simp [ha, hij, B.image]
+    · by_cases hb : u = j ∧ v = i
+      · have hij : j ≠ i := fun h ↦ hu (hb.1.trans (h.trans hb.2.symm))
+        simp [hb, hij, B.conj, B.image]
+      · simp [ha, hb]
+  · change u = v at huv
+    subst v
+    change t.val = 0 at ht
+    have hb : basisScalar t.val = 1 := by rw [ht]; rfl
+    by_cases hij : i = j
+    · subst j
+      simp [ScalarBasis.entry, diagonalEntry, entryMatrix, hb, apply_ite B.embed, B.unit]
+    · have hp : ¬ (i = u ∧ j = u) := fun h ↦ hij (h.1.trans h.2.symm)
+      have hq : ¬ (j = u ∧ i = u) := fun h ↦ hp ⟨h.2, h.1⟩
+      simp [ScalarBasis.entry, diagonalEntry, entryMatrix, hij, hp, hq]
 
+omit [StarModule ℝ K] in
 /-- On or above the diagonal only the matching pair of vertices can contribute. -/
 private theorem ScalarBasis.upper (a : Entry n k) {i j : Fin (n + 1)} (hij : i ≤ j) :
     (B.entry a).val i j =
@@ -114,11 +139,13 @@ private theorem ScalarBasis.upper (a : Entry n k) {i j : Fin (n + 1)} (hij : i �
     have hc : ¬ (i = a.val.1 ∧ j = a.val.2.1) := by grind
     simp [entryMatrix, ha, hb, hc]
 
+omit [StarModule ℝ K] in
 /-- Every diagonal entry is recovered from the real coordinate of its quaternion image. -/
 private theorem ScalarBasis.diag (z : K) (hz : star z = z) : (B.embed z).re • 1 = z := by
   apply B.injective
   have hh : star (B.embed z) = B.embed z := (B.conj z).symm.trans (congrArg B.embed hz)
-  simpa [B.unit, Algebra.smul_def] using (Quaternion.star_eq_self.mp hh).symm
+  rw [map_smul, B.unit]
+  simpa [Algebra.smul_def] using (Quaternion.star_eq_self.mp hh).symm
 
 /-- Expansion of a Hermitian matrix on the finite real basis used by the certificates. -/
 theorem ScalarBasis.sum_entry (X : HermMat K (n + 1)) :
@@ -148,10 +175,11 @@ theorem ScalarBasis.sum_entry (X : HermMat K (n + 1)) :
       · intro b _ hba
         have hne : ¬ (b.val.1 = i ∧ b.val.2.1 = i) := by
           intro hh
-          have ht := b.property
-          apply hba
-          apply Subtype.ext
-          exact Prod.ext hh.1 (Prod.ext hh.2 (Fin.ext (by dsimp [z]; grind)))
+          have ht : b.val.2.2.val = 0 := by
+            rcases b.property with hb | hb
+            · exact (hb.ne (hh.1.trans hh.2.symm)).elim
+            · exact hb.2
+          exact hba (Subtype.ext (Prod.ext hh.1 (Prod.ext hh.2 (Fin.ext ht))))
         simp [hne]
       · simp
     · have hlt : i < j := lt_of_le_of_ne hij h
@@ -165,7 +193,14 @@ theorem ScalarBasis.sum_entry (X : HermMat K (n + 1)) :
       rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.map e)) (by
         intro b _ hb
         simp [he b hb]), Finset.sum_map]
-      simpa [e, ScalarBasis.coord] using B.expand (X.val i j)
+      calc
+        _ = ∑ t : Fin k, axis t.val (B.embed (X.val i j)) • B.element t := by
+          apply Finset.sum_congr rfl
+          intro t _
+          change axis t.val (B.embed (X.val i j)) •
+            (if i = i ∧ j = j then B.element t else 0) = _
+          simp
+        _ = _ := B.expand (X.val i j)
   apply HermMat.ext
   ext i j
   change Y.val i j = X.val i j
@@ -178,17 +213,21 @@ theorem ScalarBasis.coord_double (a b z : Entry n k) :
     B.coord ((2 : ℝ) • (B.entry a * B.entry b)) z = tableCoeff a b z := by
   have he (a b : Entry n k) (i j : Fin (n + 1)) :
       B.embed (((B.entry a).val * (B.entry b).val) i j) = (entryMatrix a * entryMatrix b) i j := by
-    simp [mul_apply, B.mul, B.embed_entry]
+    simp [Matrix.mul_apply, B.mul, B.embed_entry]
   simp only [ScalarBasis.coord, HermMat.smul_val, HermMat.mul_val, smul_smul,
     mul_inv_cancel₀ (by norm_num : (2 : ℝ) ≠ 0), one_smul, Matrix.add_apply, map_add, he]
-  unfold tableCoeff axis
-  split <;> rfl
+  rw [← map_add]
+  change axis z.val.2.2.val ((entryMatrix a * entryMatrix b + entryMatrix b * entryMatrix a)
+    z.val.1 z.val.2.1) = _
+  unfold tableCoeff
+  generalize z.val.2.2.val = t
+  rcases t with _ | _ | _ | _ <;> rfl
 
 /-- Each real scalar component is bounded in square by the quaternion squared length. -/
 private theorem axis_sq_le (t : ℕ) (x : ℍ[ℝ]) : (axis t x) ^ 2 ≤ Quaternion.normSq x := by
   rw [Quaternion.normSq_def']
   unfold axis
-  split <;> change _ ^ 2 ≤ _ <;>
+  split <;>
     dsimp [QuaternionAlgebra.reₗ, QuaternionAlgebra.imIₗ, QuaternionAlgebra.imJₗ,
       QuaternionAlgebra.imKₗ] <;> nlinarith [sq_nonneg x.re, sq_nonneg x.imI,
       sq_nonneg x.imJ, sq_nonneg x.imK]
@@ -203,7 +242,7 @@ theorem ScalarBasis.abs_coord_le (X : HermMat K (n + 1)) (a : Entry n k) :
   have hr : r 1 = 1 := by simp [r, B.unit, QuaternionAlgebra.reₗ]
   let i := a.val.1
   let j := a.val.2.1
-  let v := Pi.single j (1 : K)
+  let v : Fin (n + 1) → K := Pi.single j 1
   have he (z : K) : r (star z * z) = Quaternion.normSq (B.embed z) := by
     change (B.embed (star z * z)).re = _
     rw [B.mul, B.conj, Quaternion.star_mul_self]
@@ -212,8 +251,15 @@ theorem ScalarBasis.abs_coord_le (X : HermMat K (n + 1)) (a : Entry n k) :
   have hq : quadratic r (X * X).val v = ∑ t, Quaternion.normSq (B.embed (X.val t j)) := by
     have hs : (X * X).val = X.val * X.val := by
       simp [← two_smul ℝ, smul_smul]
-    simp [quadratic, hs, v, Pi.single_apply, dotProduct, mulVec_single_one, col_apply, mul_apply,
-      ← X.isHermitian.apply j, he]
+    have hv : star v = v := by
+      ext t
+      by_cases ht : t = j <;> simp [v, ht]
+    rw [quadratic, hs, hv]
+    change r (Pi.single j 1 ⬝ᵥ ((X.val * X.val) *ᵥ Pi.single j 1)) = _
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul, col_apply, Matrix.mul_apply, map_sum]
+    apply Finset.sum_congr rfl
+    intro t _
+    rw [← X.isHermitian.apply j t, he]
   have H := (norm_le_iff_quadratic r hr (X * X) (norm_nonneg _)).1 le_rfl v
   rw [hq, hmass, mul_one, (HermMat.unitalJBLaws (𝕜 := K) (n := n + 1)).norm_sq] at H
   have h := (Finset.single_le_sum (f := fun t ↦ Quaternion.normSq (B.embed (X.val t j)))
@@ -230,14 +276,21 @@ theorem entry_card_le {l k : ℕ} (hl : l ≤ 10) (hk : k ∈ [1, 2, 4]) :
         t.castLE (by simp only [List.mem_cons, List.not_mem_nil, or_false] at hk; omega)⟩, by
         rcases h with h | ⟨h, ht⟩
         · exact Or.inl h
-        · exact Or.inr ⟨by subst b; rfl, ht⟩⟩
+        · exact Or.inr ⟨Fin.ext (congrArg (fun z : Fin (l + 1) ↦ z.val) h), ht⟩⟩
     inj' := by
       rintro ⟨⟨a, b, t⟩, h⟩ ⟨⟨a', b', t'⟩, h'⟩ e
       apply Subtype.ext
       exact Prod.ext (Fin.ext (congrArg (fun z : Entry 10 4 ↦ z.val.1.val) e))
         (Prod.ext (Fin.ext (congrArg (fun z : Entry 10 4 ↦ z.val.2.1.val) e))
           (Fin.ext (congrArg (fun z : Entry 10 4 ↦ z.val.2.2.val) e))) }
-  exact (Fintype.card_le_of_embedding encode).trans (by decide)
+  let entries := ReplayChecker.basisList 10 4
+  have hall : entries.toFinset = Finset.univ :=
+    Finset.eq_univ_of_forall fun a ↦ List.mem_toFinset.mpr (ReplayChecker.mem_basisList a)
+  have hcard : Fintype.card (Entry 10 4) = entries.length := by
+    rw [← Finset.card_univ, ← hall]
+    exact List.toFinset_card_of_nodup (ReplayChecker.basisList_nodup 10 4)
+  have hlength : (ReplayChecker.basisList 10 4).length ≤ 231 := by decide +kernel
+  exact (Fintype.card_le_of_embedding encode).trans (by simpa only [hcard] using hlength)
 
 /-- The coefficient one-norm in an enlarged local source costs at most 231 input norms. -/
 theorem ScalarBasis.sum_abs_coord_le (hn : n ≤ 10) (X : HermMat K (n + 1)) :

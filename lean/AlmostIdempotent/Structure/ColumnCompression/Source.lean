@@ -18,6 +18,8 @@ the square-cone definition on Hermitian matrices.
 
 namespace AlmostIdempotent.N2
 
+open scoped Matrix
+
 variable {K : Type} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
 variable [∀ n, HermMat.StandardCase K n] [Nontrivial K]
 
@@ -39,14 +41,14 @@ theorem classicalModelTests {s : ModelSpec} {n : ℕ} [Nonempty (Fin n)]
   obtain ⟨μ, hμ, h⟩ := modelProduct s
   constructor
   · intro x y
-    simpa [hμ, ← hm] using h.norm_mul_le (g x) (g y)
+    simpa only [hμ, ← hm, g.norm_map, add_zero, one_mul] using h.norm_mul_le (g x) (g y)
   intro x hx
-  have hh := spectralSigns s (g x) (by simpa using hx)
+  have hh := spectralSigns s (g x) (by simpa only [g.norm_map] using hx)
   let T := {z : HermMat K n | z * z = 1 ∧ ‖z‖ ≤ 1}
   have hsub : {z : JBModel s | z * z = 1 ∧ ‖z‖ ≤ 1} ⊆ g '' T := by
     intro z hz
     obtain ⟨hz, hzn⟩ := hz
-    refine ⟨g.symm z, ⟨g.injective ?_, by simpa using hzn⟩, by simp⟩
+    refine ⟨g.symm z, ⟨g.injective ?_, by simpa only [g.symm.norm_map] using hzn⟩, by simp⟩
     simp [hm, hg, hz]
   have h' := convexHull_mono hsub hh
   change g x ∈ convexHull ℝ (g.toLinearEquiv.toLinearMap '' T) at h'
@@ -54,12 +56,13 @@ theorem classicalModelTests {s : ModelSpec} {n : ℕ} [Nonempty (Fin n)]
   obtain ⟨y, hy, he⟩ := h'
   exact g.injective he ▸ hy
 
+omit [Nontrivial K] in
 /-- Source norm bounds for the coefficient matrices of the two-anchor formula. A maximizing
 eigenprojection, padded with a zero final row and column, tests the norm of the principal
 block. The half-difference with conjugation by a diagonal sign extracts the last column.
 A second diagonal sign splits its first row off. Multiplying the two parts by the real
 anchor matrix units gives the two old coefficient matrices. -/
-theorem columnCoefficientNorms (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) {n : ℕ}
+theorem columnCoefficientNorms [Nontrivial K] (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) {n : ℕ}
     (i j : Fin n) (hij : i ≠ j) (X : HermMat K (n + 1)) :
     let last := Fin.last n
     ‖principalBlockLinear X‖ ≤ 4 * ‖X‖ ∧
@@ -76,8 +79,11 @@ theorem columnCoefficientNorms (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) {n : ℕ
   let g (k : Fin n) := Equiv.swap i.castSucc j.castSucc (f k)
   have hg : Function.Injective g := (Equiv.swap _ _).injective.comp hf
   have gi : g i = last := by
-    rw [g, fi, Equiv.swap_apply_of_ne_of_ne] <;> exact (Fin.castSucc_ne_last _).symm
-  have gj : g j = i.castSucc := by rw [g, fk hij.symm, Equiv.swap_apply_right]
+    change Equiv.swap i.castSucc j.castSucc (f i) = last
+    rw [fi, Equiv.swap_apply_of_ne_of_ne] <;> exact (Fin.castSucc_ne_last _).symm
+  have gj : g j = i.castSucc := by
+    change Equiv.swap i.castSucc j.castSucc (f j) = i.castSucc
+    rw [fk hij.symm, Equiv.swap_apply_right]
   let Z := ColumnCompression.across i (ColumnCompression.restrict X f)
   let W := ColumnCompression.across i (ColumnCompression.across j (ColumnCompression.restrict X g))
   have hz : (∑ b ∈ Finset.univ.erase i, edgeEntry b i (X.val b.castSucc last)) = Z := by
@@ -89,25 +95,34 @@ theorem columnCoefficientNorms (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) {n : ℕ
     rw [Matrix.sum_apply]
     by_cases ha : a = i <;> by_cases hb : b = i <;>
       simp_all [Z, ColumnCompression.across, ColumnCompression.restrict, edgeEntry,
-        Matrix.single_apply, Matrix.conjTranspose_apply, Finset.sum_add_distrib,
-        Matrix.submatrix_apply, apply_ite star, X.isHermitian.apply]
+        Matrix.single_apply, Finset.sum_add_distrib, Matrix.submatrix_apply,
+        X.isHermitian.apply, eq_comm]
   have hw : edgeEntry j i (X.val i.castSucc last) = W := by
+    clear hz
     apply HermMat.ext
     ext a b
     by_cases ha : a = i <;> by_cases hb : b = i <;> by_cases hc : a = j <;> by_cases hd : b = j <;>
       simp_all [W, ColumnCompression.across, ColumnCompression.restrict, edgeEntry,
-        Matrix.single_apply, Matrix.conjTranspose_apply, apply_ite star, X.isHermitian.apply]
+        Matrix.single_apply, X.isHermitian.apply, eq_comm]
   have ho : ‖principalBlockLinear X‖ ≤ ‖X‖ :=
     ColumnCompression.norm_restrict_le re hr X Fin.castSucc (Fin.castSucc_injective n)
   have hZ : ‖Z‖ ≤ ‖X‖ := (ColumnCompression.norm_across_le re hr i _).trans
     (ColumnCompression.norm_restrict_le re hr X f hf)
   have hW : ‖W‖ ≤ ‖X‖ := (ColumnCompression.norm_across_le re hr i _).trans
-    ((ColumnCompression.norm_across_le re hr j _).trans (ColumnCompression.norm_restrict_le re hr X g hg))
-  have hμ := (ColumnCompression.norm_le_iff_quadratic re hr X (norm_nonneg X)).1 le_rfl
-    (Pi.single last 1)
-  have hμ' : |re (X.val last last)| ≤ ‖X‖ := by
-    simpa [ColumnCompression.quadratic, ColumnCompression.mass, dotProduct, Matrix.mulVec_single_one,
-      Pi.single_apply, hr] using hμ
+    ((ColumnCompression.norm_across_le re hr j _).trans
+      (ColumnCompression.norm_restrict_le re hr X g hg))
+  let v : Fin (n + 1) → K := Pi.single last 1
+  have hv : star v = v := by
+    ext a
+    by_cases ha : a = last <;> simp [v, ha]
+  have hmass : ColumnCompression.mass re v = 1 := by
+    simp [ColumnCompression.mass, dotProduct, v, Pi.single_apply, hr]
+  have he : ColumnCompression.quadratic re X.val v = re (X.val last last) := by
+    rw [ColumnCompression.quadratic, hv]
+    change re (Pi.single last 1 ⬝ᵥ (X.val *ᵥ Pi.single last 1)) = _
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul, Matrix.col_apply]
+  have hμ := (ColumnCompression.norm_le_iff_quadratic re hr X (norm_nonneg X)).1 le_rfl v
+  have hμ' : |re (X.val last last)| ≤ ‖X‖ := by simpa only [he, hmass, mul_one] using hμ
   dsimp only
   change _ ∧ ‖∑ b ∈ Finset.univ.erase i, edgeEntry b i (X.val b.castSucc last)‖ ≤ _ ∧
     ‖edgeEntry j i (X.val i.castSucc last)‖ ≤ _ ∧ _ ∧ _
