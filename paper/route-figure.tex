@@ -1,0 +1,116 @@
+% The route: every lemma on the way to the results, with the uses between them.
+% Edges: site/data/proofmap.json restricted to the lemmas of route.tex (generated from dag.md);
+% t3-repair-matrix is not on the route (t3-repair-sums does not use it). Marks: route.tex.
+\makeatletter
+\newcommand\routemark[1]{%
+  \expandafter\let\expandafter\ps@m\csname ps@main@#1\endcsname
+  \expandafter\let\expandafter\ps@k\csname ps@kind@#1\endcsname
+  \ifx\ps@m\@empty\ifx\ps@k\ps@bothword\markdisc\else\markring\fi\else\marksquare\fi}
+\newcommand\rl[4][]{% [style] id, x column, y row; name read from \routename
+  \node[rlemma,#1] (#2) at (#3,-#4) {\routemark{#2}\hskip3pt{\ps@num\ref*{node:#2}}\hskip3pt
+    \csname rn@#2\endcsname};}
+\def\rnset#1#2{\expandafter\def\csname rn@#1\endcsname{#2}}
+\rnset{n1-spectral}{spectral idempotent}
+\rnset{n1-weighted-kadison}{weighted Kadison}
+\rnset{n1-holes}{holes}
+\rnset{n1-jordan}{Jordan identity}
+\rnset{n1-sharp}{linear rate optimal}
+\rnset{s-corner}{faithful corner}
+\rnset{s-spin}{spin family}
+\rnset{s-simplex}{simplex family}
+\rnset{t2-class-unit}{exact unit}
+\rnset{t2-idempotent}{first idempotent}
+\rnset{t2-peirce}{Peirce splitting}
+\rnset{t2-rank2}{rank two}
+\rnset{t2-bounded-dim}{bounded dimension}
+\rnset{t2-approx-hurwitz}{approximate Hurwitz}
+\rnset{t2-reset-linf}{coordinate reset}
+\rnset{t2-albert-reset-structural}{Albert reset}
+\rnset{t2-reset-bijective}{bijective reset}
+\rnset{t2-uniformity}{corners}
+\rnset{t2-links}{links}
+\rnset{t2-blocks}{blocks}
+\rnset{t2-assembly}{assembly}
+\rnset{t2-effective}{explicit threshold}
+\rnset{t3-signed-legs}{signed legs}
+\rnset{t3-product-free}{product for free}
+\rnset{t3-no-albert}{no Albert summand}
+\rnset{t3-repair-sums}{positive repair}
+\rnset{t3-theorem}{rate $\sqrt\eta$}
+\rnset{t3-linear-general}{linear rate}
+\rnset{t3-albert-effective}{explicit threshold}
+\noindent\makebox[\textwidth][l]{%
+\begin{tikzpicture}[x=1mm,y=8.2mm,
+  rlemma/.style={anchor=west,inner sep=1.2pt,font=\fontsize{6.9}{8.5}\selectfont,fill=paper},
+  dep/.style={draw=rule,line width=0.45pt,-{Stealth[length=3.2pt,width=2.6pt]}},
+  cross/.style={draw=pink,line width=0.7pt,-{Stealth[length=3.6pt,width=3pt]}},
+  colhead/.style={anchor=west,font=\fontsize{6.4}{8}\selectfont\ps@labelface,text=muted}]
+% column heads
+\node[colhead] at (0,0.75) {\MakeUppercase{First theorem}};
+\node[colhead] at (31,0.75) {\MakeUppercase{Side result}};
+\node[colhead] at (60,0.75) {\MakeUppercase{Second theorem}};
+\node[colhead] at (127,0.75) {\MakeUppercase{Third theorem}};
+% first theorem
+\rl{n1-spectral}{0}{0}
+\rl{n1-weighted-kadison}{0}{1}
+\rl{n1-holes}{0}{2}
+\rl{n1-jordan}{0}{3}
+\rl{n1-sharp}{0}{4}
+% side result
+\rl{s-corner}{31}{0}
+\rl{s-spin}{31}{1}
+\rl{s-simplex}{31}{2}
+% second theorem
+\rl{t2-class-unit}{60}{0}
+\rl{t2-idempotent}{60}{1}
+\rl{t2-peirce}{60}{2}
+\rl{t2-rank2}{60}{3}
+\rl[densely dotted,draw=rule]{t2-bounded-dim}{60}{4}
+\rl{t2-approx-hurwitz}{60}{6}
+\rl{t2-reset-linf}{93}{0}
+\rl{t2-albert-reset-structural}{93}{1}
+\rl{t2-reset-bijective}{93}{2}
+\rl{t2-uniformity}{93}{3}
+\rl{t2-links}{93}{4}
+\rl{t2-blocks}{93}{5}
+\rl{t2-assembly}{93}{6}
+\rl{t2-effective}{93}{7}
+% third theorem
+\rl{t3-signed-legs}{127}{0}
+\rl{t3-product-free}{127}{1}
+\rl{t3-no-albert}{127}{2}
+\rl{t3-repair-sums}{127}{3}
+\rl{t3-theorem}{127}{4}
+\rl{t3-linear-general}{127}{5}
+\rl{t3-albert-effective}{127}{6}
+% uses inside each part (arrow from the lemma used to the lemma that uses it); every arrow is an
+% edge of site/data/proofmap.json; not every edge is drawn
+\begin{scope}[on background layer]
+\foreach \a/\b in {n1-spectral/n1-weighted-kadison, n1-weighted-kadison/n1-holes,
+  n1-holes/n1-jordan, s-corner/s-spin, t2-class-unit/t2-idempotent, t2-peirce/t2-rank2,
+  t2-albert-reset-structural/t2-reset-bijective, t2-uniformity/t2-links, t2-links/t2-blocks,
+  t2-blocks/t2-assembly, t2-assembly/t2-effective, t3-repair-sums/t3-theorem,
+  t3-theorem/t3-linear-general, t3-linear-general/t3-albert-effective}
+  \draw[dep] ([xshift=2.2mm]\a.south west) -- ([xshift=2.2mm]\b.north west);
+\end{scope}
+\draw[dep] ([xshift=1mm]n1-spectral.south west) to[bend right=28] ([xshift=1mm]n1-jordan.north west);
+\draw[dep] ([xshift=1mm]n1-spectral.south west) to[bend right=36] ([xshift=1mm]n1-sharp.north west);
+\draw[dep] ([xshift=1mm]s-corner.south west) to[bend right=30] ([xshift=1mm]s-simplex.north west);
+\draw[dep] ([xshift=1mm]t2-class-unit.south west) to[bend right=30] ([xshift=1mm]t2-peirce.north west);
+\draw[dep] (t2-class-unit.east) to[out=0,in=180] (t2-uniformity.west);
+\draw[dep] (t2-idempotent.east) to[out=0,in=180] (t2-uniformity.west);
+\draw[dep] (t2-peirce.east) to[out=0,in=180] (t2-uniformity.west);
+\draw[dep] (t2-rank2.east) to[out=0,in=180] (t2-blocks.west);
+\draw[dep,densely dotted] (t2-bounded-dim.east) to[out=0,in=180] (t2-blocks.west);
+\draw[dep] ([xshift=1mm]t2-reset-linf.south west) to[bend right=24] ([xshift=1mm]t2-uniformity.north west);
+\draw[dep] (t2-reset-bijective.south east) to[out=-30,in=30] (t2-assembly.north east);
+\draw[dep] (t2-approx-hurwitz.east) to[out=0,in=180] (t2-effective.west);
+\draw[dep] ([xshift=1mm]t3-signed-legs.south west) to[bend right=24] ([xshift=1mm]t3-repair-sums.north west);
+\draw[dep] (t3-product-free.east) to[out=-10,in=10] (t3-theorem.east);
+\draw[dep] (t3-no-albert.east) to[out=-10,in=10] (t3-theorem.east);
+% the first and second theorems feed the third
+\draw[cross] (n1-jordan.east) -- ++(4mm,0) coordinate (j) -- (j |- 0,-7.75) -- (124,-7.75) -- (124,-5) -- (t3-linear-general.west);
+\draw[cross] (t2-effective.east) -- (124,-7) |- (t3-linear-general.west);
+\draw[cross] (n1-spectral.north east) -- ++(0,0.12) -| (124.5,0.12) |- (t3-signed-legs.west);
+\end{tikzpicture}}
+\makeatother

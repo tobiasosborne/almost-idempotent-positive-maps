@@ -205,9 +205,7 @@ completely positive, entanglement-breaking maps with defect tending to zero that
 at least $1/64$ from every exactly idempotent positive unital map. The reason is a count of
 dimensions. By the theorem of Effros and St{\o}rmer, the range of a positive unital idempotent on
 $B(H)$ is a Jordan algebra that acts faithfully on a subspace of $H$ itself
-(Lemma~\ref{node:s-corner}). The first family nearly keeps a spin factor that needs a much larger
-space; the second nearly keeps a commutative algebra with more minimal projections than $H$ has
-dimensions. The second family is due to Tian \cite[Theorem~1.1]{tian} and to Li, Lin and
+(Lemma~\ref{node:s-corner}). The first family lives on a space of dimension $2^k-1$ and nearly keeps a spin factor that acts faithfully only on spaces of dimension at least $2^k$; the second nearly keeps a commutative algebra with more minimal projections than $H$ has dimensions. The second family is due to Tian \cite[Theorem~1.1]{tian} and to Li, Lin and
 Ragone \cite[Proposition~C.4]{llr}, who proved that it stays far from every
 \emph{completely} positive idempotent; here the competitor may be any positive unital
 idempotent. The compactness argument of the first section shows that such families must have
@@ -385,14 +383,113 @@ See the outline in the phase-one report. Not to be written before the reports
 
 % ------------------------------------------------------------------ 4 overview
 \division{How the proof goes}{The route through the lemmas, and why each step is needed}
-\begin{placeholder}[overview, about three pages, with a figure of the route]
-First theorem: Kadison's inequality, the spectral idempotent, the weighted Kadison estimate, the
-holes, the projected Jordan identity. Second theorem: exact unit, a first idempotent, Peirce
-decomposition, the two resets, corners and links, blocks, binary assembly, explicit thresholds.
-Third theorem: signed legs from the second theorem, positive repair by blocks, the three-cycle
-decoder at the linear rate, exclusion of the exceptional algebra. Side result: the corner of a
-positive idempotent, and two families. A figure: the route as drawn in the edition's proof map.
-\end{placeholder}
+This division follows the route through the lemmas without proofs. The figure shows every lemma on the route, by number. An arrow runs from a lemma to a lemma of the same part that uses it; only the main uses are drawn, and the margin beside each lemma lists all the lemmas it uses. Pink arrows mark where the first and second theorems enter the third. Lemmas that the route does not
+need are not printed in this volume; the last division says what they were.
+
+\medskip
+\input{route-figure}
+\par\smallskip
+{\railsize\color{muted}\noindent The route. Marks as in the key on the contents page: a ring is
+a lemma reviewed on paper, a disc one that a Lean module also names as its blueprint, a square
+one whose statement is a theorem checked in Lean. The dotted lemma is used only by a step that a later lemma replaces by an explicit estimate.\par}
+
+\section{The first theorem}
+Everything rests on Kadison's inequality $\Phi(a)^2\le\Phi(a^2)$ for hermitian $a$, which holds
+for every positive unital map (Lemma~\ref{node:n1-spectral}, step $\langle1\rangle1$). Kitaev's
+spectral formula turns $\Phi$ into an exact idempotent $P$ within $4\eta$ of $\Phi$ on hermitian
+operators, and Kadison's inequality, applied to $\Phi$ and its powers, gives the three rules of
+the first theorem that involve only one element of the range: the product bound, the norm of a
+square and the positivity of squares, each up to a multiple of $\eta$
+(Lemma~\ref{node:n1-spectral}).
+
+The Jordan identity involves two elements, and here the naive estimate loses a square root. For
+$r,s$ in the range $R$ of $P$ the \emph{hole} $h=r\circ s-P(r\circ s)$ measures how far the
+symmetrised product leaves $R$. Kadison's inequality only bounds $\norm h$ by a multiple of
+$\sqrt\eta$. Lemma~\ref{node:n1-weighted-kadison} weights Kadison's inequality by a state, which
+gives an estimate that can be fed back into itself; Lemma~\ref{node:n1-holes} uses it to show that
+the holes are \emph{doubly small}: the projections $P(b\circ h)$ are of order $\eta$ for every
+contraction $b$ in the range, although $h$ itself may be of order $\sqrt\eta$.
+Lemma~\ref{node:n1-jordan} expands the Jordan identity of $(R,\bullet)$ so that only such projected
+holes appear, and obtains the constant $485$. Lemma~\ref{node:n1-sharp} gives explicit maps that
+violate each rule by a multiple of their defect, so the rate $\eta$ cannot be improved.
+
+\section{The side result}
+Lemma~\ref{node:s-corner} recasts the theorem of Effros and St{\o}rmer: if $E$ is a positive unital
+idempotent on $B(H)$ and $e$ is the support projection of an invariant state of largest support,
+then compression by $e$ maps the range of $E$, with the product $E(a\circ b)$, isometrically and
+Jordan-isomorphically onto a Jordan algebra of operators on $eH$. So an exactly idempotent
+positive map can only keep a Jordan algebra that acts faithfully on $H$ itself.
+Lemma~\ref{node:s-spin} builds positive unital maps on a hyperplane of $(\C^2)^{\otimes k}$ that almost keep a spin factor needing all $2^k$ dimensions, and Lemma~\ref{node:s-simplex} treats the simplex channel of Tian and of Li, Lin and
+Ragone, which almost keeps the diagonal algebra $\ell_\infty^n$ on an $(n-1)$-dimensional space.
+In both cases every exact positive unital idempotent stays at a fixed distance.
+
+\section{The second theorem}
+The second theorem is about an abstract finite-dimensional algebra, with no Hilbert space in
+sight; it uses only the norm rules, so it applies to the order-free \emph{norm-only} class of
+approximate JB-algebras defined in the Preliminaries, which contains the algebras of the first
+theorem. The proof recognises the algebra piece by piece, in the way the finite-dimensional
+JB-algebras are classified: by a maximal family of orthogonal idempotents and the way they are
+linked.
+\begin{itemize}
+\item \emph{Exact unit and idempotents.} Lemma~\ref{node:t2-class-unit} passes to the norm-only
+  class and changes the product slightly so that the unit becomes exact. With an exact unit and
+  dimension above one there is an exact nontrivial idempotent (Lemma~\ref{node:t2-idempotent});
+  near any approximate idempotent the algebra splits into three Peirce spaces
+  (Lemma~\ref{node:t2-peirce}); and when one Peirce splitting has one-dimensional outer pieces, the algebra is close to a spin factor (Lemma~\ref{node:t2-rank2}).
+\item \emph{Resets.} An approximate copy of a known algebra, with a small but fixed error, can be
+  replaced by one whose error is a fixed multiple of the defect $\varepsilon$: for the diagonal
+  algebras $\ell_\infty^n$ (Lemma~\ref{node:t2-reset-linf}, the \emph{coordinate reset}) and for
+  bijections from any finite-dimensional JB-algebra (Lemma~\ref{node:t2-reset-bijective}, the
+  \emph{bijective reset}, with the Albert algebra handled by Lemma~\ref{node:t2-albert-reset-structural}).
+  The constants do not depend on the size of the algebra. A reset is an existence statement: the
+  corrected map may lie much farther from the original than the error it achieves.
+\item \emph{Corners, links and blocks.} A maximal diagonal of approximately orthogonal
+  idempotents is fixed, and the corners it cuts out are approximate JB-algebras in their own right
+  (Lemma~\ref{node:t2-uniformity}). The mixed Peirce spaces between pairs of idempotents have
+  well-defined dimensions, which group the idempotents into linked components
+  (Lemma~\ref{node:t2-links}). Each component is recognised as a block: a spin factor, or
+  hermitian matrices over the real numbers, the complex numbers, the quaternions or the octonions
+  (Lemma~\ref{node:t2-blocks}).
+\item \emph{Assembly.} The blocks are merged two at a time, and the bijective reset after each
+  merge restores the error to a fixed multiple of $\varepsilon$, so errors do not accumulate however
+  many blocks there are (Lemma~\ref{node:t2-assembly}).
+\item \emph{Explicit threshold.} The proof above was first written with arguments by compactness,
+  which give a threshold with no value. Lemma~\ref{node:t2-effective} replaces each of them by an
+  explicit estimate, with a computer certificate for a finite check, and gives
+  $\varepsilon\le10^{-1105}$; Lemma~\ref{node:t2-approx-hurwitz} supplies an elementary bound on
+  the dimension of a linked triangle that it needs. Lemma~\ref{node:t2-bounded-dim}, the bounded
+  dimensional version by compactness, is used only in one step of
+  Lemma~\ref{node:t2-blocks}, the three-vertex initial model, and Lemma~\ref{node:t2-effective}
+  replaces that step by an explicit construction.
+\end{itemize}
+
+\section{The third theorem}
+The second theorem gives a JB-algebra $J$ and a $\delta$-isomorphism $v$ from $J$ onto the range
+algebra $(R,\bullet)$ of the first theorem, with $\delta$ of order $\eta$. The maps $v$ and
+$v^{-1}P$ already factor $\Phi$ with linear errors (Lemma~\ref{node:t3-signed-legs}), but they
+need not be positive. The rest of the proof makes them positive.
+\begin{itemize}
+\item \emph{The product comes for free.} For positive unital maps, a small error
+  $\norm{\Upsilon\Delta-I}\le t$ already forces the product error to be at most $3t$
+  (Lemma~\ref{node:t3-product-free}); only two of the three errors need to be controlled.
+\item \emph{No Albert summand.} For small $\eta$ the range algebra contains no approximate copy of
+  the Albert algebra, which is not an algebra of operators; so $J$ has no Albert summand
+  (Lemma~\ref{node:t3-no-albert}, with the explicit thresholds of
+  Lemma~\ref{node:t3-albert-effective}).
+\item \emph{Positive repair.} Lemma~\ref{node:t3-repair-sums} builds positive unital encoders and
+  decoders near $v$ and $v^{-1}P$ for any finite sum of matrix blocks, spin factors and scalars,
+  uniformly in the ranks and the number of blocks, at the cost of a square root. With
+  Lemma~\ref{node:t3-theorem} this proves the third theorem at the rate $\sqrt\eta$.
+\item \emph{The linear rate.} Lemma~\ref{node:t3-linear-general} removes the square root. The
+  decoder becomes ``a positive map $L$ after $\Phi$'', and for blocks of complex and quaternionic
+  matrices the encoder averages over a cycle through three orthogonal subspaces; Cohn's theorem on
+  reversal-symmetric polynomials in three variables controls the products that appear. Part (b) of
+  the same lemma is the lower bound, by the four-term identity
+  \[
+    \Phi^2-\Phi=\Phi(\Phi-\Delta\Upsilon)+(\Phi-\Delta\Upsilon)\Delta\Upsilon
+      +\Delta(\Upsilon\Delta-I)\Upsilon+(\Delta\Upsilon-\Phi).
+  \]
+\end{itemize}
 
 % ------------------------------------------------------------------ 5 preliminaries
 \division{Preliminaries}{Every notation and definition, each stated once}

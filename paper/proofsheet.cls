@@ -84,6 +84,7 @@
 
 % ---------------------------------------------------------------- hairlines and furniture
 \RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
 \newcommand\hair{\par\noindent{\color{ink}\rule{\linewidth}{0.35pt}}\par}
 \newcommand\railwidth{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}
 \newcommand\widehair[1][ink]{\par\nointerlineskip\noindent
