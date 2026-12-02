@@ -6,6 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Factorization.StateRepair
+import AlmostIdempotent.Factorization.TraceRepair.Symmetry
+import AlmostIdempotent.Jordan.Models.ModelLaws
 public import AlmostIdempotent.Factorization.JordanRequirements
 public import AlmostIdempotent.Structure.JordanRequirements
 public import AlmostIdempotent.ForMathlib.Analysis.InnerProductSpace.TraceDual
@@ -58,13 +60,15 @@ theorem Small.delta_le_budget (h : Small v η δ) : δ ≤ budget η δ := by
 /-- Every normalized functional positive on squares is contractive in the model norm. -/
 theorem TraceState.abs_apply_le {f : JBModel s →ₗ[ℝ] ℝ} (hf : TraceState f) (x : JBModel s) :
     |f x| ≤ ‖x‖ := by
-  let L := f.smulRight (1 : SA ℂ)
-  have hu : L 1 = 1 := by simp [L, hf.unit]
-  have hp : EncPos L := fun a ↦ show (0 : Op ℂ) ≤ f (a * a) • 1 from
-    smul_nonneg (hf.positive a) zero_le_one
-  have hn := encoderContractive L hp hu x
-  change ‖f x • (1 : Op ℂ)‖ ≤ _ at hn
-  simpa [norm_smul, Real.norm_eq_abs] using hn
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  have pos (z : JBModel s) (hz : IsSquare z) : 0 ≤ f z := by
+    obtain ⟨b, rfl⟩ := hz
+    exact hf.positive b
+  obtain ⟨hs, ha⟩ := (RealJordanAlgebra.norm_le_iff_square_bounds x (norm_nonneg x)).1 le_rfl
+  have hu := pos _ hs
+  have hl := pos _ ha
+  simp only [map_sub, map_add, map_smul, smul_eq_mul, hf.unit, mul_one] at hu hl
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 /-- Selecting a density close to fT, `t3-repair-sums` ⟨1⟩4 ⟨2⟩1. -/
 theorem densityRepair (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ[ℝ] ℝ)
@@ -95,14 +99,15 @@ private theorem trace_star_mul_columns (A B : Op E)
 
 /-- At a model symmetry only the two endpoint states of positive weight are required. -/
 private theorem symmetry_commutator (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ[ℝ] ℝ)
-    (hf : TraceState f) (d : Op E) (hd : 0 ≤ d) (hu : realTrace d = 1)
+    (hf : TraceState f) (d : Op E) (hd : 0 ≤ d) (_hu : realTrace d = 1)
     (hc : Close (2 * budget η δ) (fun X : SA E ↦ realTrace (d * X.val)) (fun X ↦ f (p.T X)))
     (y : JBModel s) (hy : y * y = 1) (hy₁ : ‖y‖ ≤ 1) :
     hsNorm (CFC.sqrt d * (p.D y).val - (p.D y).val * CFC.sqrt d) ≤
       commutatorConst * Real.sqrt (budget η δ) := by
-  -- The remaining estimates are the endpoint block-row inequality and the
-  -- square-root trace-distance bound comparing its row density with d.
-  sorry
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  obtain ⟨_, hT1, hinv, _, hD, hT⟩ := signedBounds h p
+  exact endpoint_commutator_le p.D p.T h.delta_nonneg h.delta_lt.le h.delta_le_budget hD hT hT1
+    hinv f hf.positive hf.unit hf.trace d hd hc y hy hy₁
 
 /-- Commutator estimate (4), `t3-repair-sums` ⟨1⟩5 ⟨2⟩1–2. -/
 theorem traceCommutator (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ[ℝ] ℝ)
@@ -111,6 +116,7 @@ theorem traceCommutator (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ
     (y : JBModel s) :
     hsNorm (CFC.sqrt d * (p.D y).val - (p.D y).val * CFC.sqrt d) ≤
       commutatorConst * Real.sqrt (budget η δ) * ‖y‖ := by
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
   let b := stdOrthonormalBasis ℂ E
   let S := CFC.sqrt d
   let F : JBModel s →ₗ[ℝ] PiLp 2 (fun _ : Fin (Module.finrank ℂ E) ↦ E) :=
@@ -243,6 +249,7 @@ theorem tracePair (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ[ℝ] 
     (a y : JBModel s) :
     |realTrace (CFC.sqrt d * (p.D a).val * CFC.sqrt d * (p.D y).val) - f (a * y)| ≤
       tracePairConst * budget η δ * ‖a‖ * ‖y‖ := by
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
   let z := jordanMul (p.D a) (p.D y)
   let t := budget η δ
   have ht : 0 ≤ t := h.delta_nonneg.trans h.delta_le_budget
@@ -258,7 +265,7 @@ theorem tracePair (h : Small v η δ) (p : Signed v) (f : JBModel s →ₗ[ℝ] 
   have h₁ := sandwich_sub_trace d hd (p.D a) (p.D y)
   have h₂ := hc z
   have h₃ := hf.abs_apply_le (p.T z - a * y)
-  rw [map_sub] at h₃
+  rw [f.map_sub] at h₃
   have hc' (x : JBModel s) := traceCommutator h p f hf d hd hu hc x
   have hcomm := mul_le_mul (hc' a) (hc' y) (Real.sqrt_nonneg _)
     (show 0 ≤ commutatorConst * Real.sqrt t * ‖a‖ by unfold commutatorConst; positivity)
