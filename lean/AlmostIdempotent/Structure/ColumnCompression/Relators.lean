@@ -109,4 +109,31 @@ theorem incident_values (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : r
     exact raw_framed_last D re hr F
   · rw [← B.link_entry p hp u hu, B.extend_entry, hv, ite_eq_left hu]
 
+/-- Old entries nearly annihilate the last atom. This estimate uses the original
+old inclusion, before any projection of the two inputs. -/
+theorem old_new_pair (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (F : Frame K D.n l) (B : ScalarBasis K k) (V : Entry l k → A)
+    (hv : ∀ u, V u = if u.val.1.val = 0 ∧ u.val.2.1.val = l ∧ u.val.2.2.val = 0
+      then (D.link : A) else D.raw re (sandwich F.withLast.matrix (B.entry u)))
+    (a b : Entry l k) (ha : a.val.2.1.val < l) (hb : b.val.1.val = l) :
+    ‖pairError m V a b‖ ≤ 2 * relatorBound * grid h := by
+  let x := sandwich F.matrix (principalBlockLinear (B.entry a))
+  have h₀ : 0 < l := by omega
+  have hva : V a = D.old x := by
+    rw [hv, ite_eq_right (by rintro ⟨_, hx, _⟩; omega),
+      raw_framed_block D re F _ (fun j ↦ B.old_last a ha j.castSucc),
+      B.old_last a ha, map_zero, zero_smul, add_zero]
+  have hvb : V b = d.p {D.j} := by
+    rw [hv, ite_eq_right (by rintro ⟨hx, _, _⟩; omega), B.last_entry b hb,
+      raw_framed_last D re hr F]
+  have hc : ‖principalBlockLinear (B.entry a)‖ ≤ ‖B.entry a‖ :=
+    norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective _)
+  have hn : ‖x‖ ≤ 1 := (F.norm_sandwich_le re hr _).trans (hc.trans (B.norm_entry_le a))
+  rw [B.pair_eq, B.last_entry b hb, old_mul_last _ (B.old_last a ha), smul_zero, map_zero,
+    sub_zero, hva, hvb, norm_smul]
+  have hs := (anchorBounds d).nonneg
+  grw [D.old_new, hn]
+  norm_num [relatorBound]
+  linarith
+
 end AlmostIdempotent.N2.ColumnCompression
