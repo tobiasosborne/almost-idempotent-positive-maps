@@ -43,7 +43,8 @@ CHECK PASSED
 * **PROVED:** `n1`; `side_simplex`; `n3_lower_bound_abstract`; `jbModel_laws` (every `JBModel s`
   satisfies the unital JB laws, so N2/N3 certify a genuine JB-algebra); `n3_lower_bound` (model
   version); `side_spin`; `n2` (2026-12-02).
-* **Not yet:** `n3`, which rests only on 2 classical inputs (Lieb, Powers–Størmer; Phase B).
+* **Not yet:** `n3`, which rests only on ONE classical input, `Inputs.lieb_skewInformation_add`
+  (Lieb 1973 Thm 1; Phase B; route awaiting the advisor's choice).
 
 ## Open leaves (`scripts/SorryLeaves.lean`, 2026-12-02 11:40) and the resume list
 
@@ -55,7 +56,7 @@ CHECK PASSED
 | ~~`Factorization.singletonPolynomial`, `realAnchorReadout`~~ | — | Phase A | — | PROVED 2026-12-02 (constants close: 2736, 205200 ≤ 206000, 344, 3096), merged |
 | ~~`Inputs.cohn_reversal`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; from the existing three-letter induction `JordanPolynomial.Cohn.bounded` with cutoff `|w|`) |
 | `Inputs.lieb_skewInformation_add` | n3 | classical | — | Phase B |
-| `Inputs.powersStormer_sqrt_sub` | n3 | classical | — | Phase B |
+| ~~`Inputs.powersStormer_sqrt_sub`~~ | — | classical | — | PROVED 2026-12-02 (Phase B; eigenbasis form of the Powers–Størmer argument) |
 
 Not reached by any headline theorem (Track B, parked): `Structure/Composition/Division`
 (`sphereFrameBound_of_adams`), the four `ForMathlib/AlgebraicTopology/EquivariantKTheory` and
