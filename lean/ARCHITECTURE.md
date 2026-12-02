@@ -117,19 +117,16 @@ Root namespace `AlmostIdempotent`, directory `lean/AlmostIdempotent/`. Imports g
 | 6 | `SideResult/` | Effros–Størmer corner, spin and simplex families | `s-*` |
 | 7 | `Main.lean` | the headline statements only | — |
 
-The detailed per-file module map and dependency graph is in `lean/STATUS.md` (kept current;
-it is what tells the orchestrator which modules are unblocked).
+Within each directory the files and their imports are the module map; `lake` builds them in
+dependency order.
 
-## 5. Interfaces and the worker contract
+## 5. Unfinished statements and the worker contract
 
-**Pitfall (found by a worker).** A `sorry` proof inside a definition or instance can make Lean
-drop an unused instance hypothesis from the exported signature, so the interface silently says
-more than intended. For every data-carrying interface declaration with a `sorry`, check the
-exported signature with `#print sig` before committing it.
-
-Interfaces come first: every layer has statement files (definitions final, theorems with `sorry`
-bodies) committed to `main` before its proofs start, so layers are proved in parallel against
-stable interfaces. Files with `sorry` are listed in `lean/SORRY_ALLOWLIST`.
+Every headline theorem in `Main.lean` is proved and depends only on `[propext, Classical.choice,
+Quot.sound]`. The only `sorry`s left are five statements that no headline theorem reaches (the
+Adams route to N2, which was replaced by an elementary argument); they are listed in
+`lean/STATUS.md`, their files in `lean/SORRY_ALLOWLIST`, and whether to keep them is the user's
+decision.
 
 A worker task names: the ONE file it owns; the files it may read; its imports; the fixed
 statements it must prove; the blueprint (node id, step numbers, dictionary entries); and the
