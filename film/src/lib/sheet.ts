@@ -10,7 +10,7 @@
 import type { DisplayList, Item, TextInk } from '../../../site/core/display.ts';
 import { REG_SCALE } from '../../../site/core/svg.ts';
 import type { BallSlot } from './ball.ts';
-import { KEY_TEXT } from '../data/words.ts';
+import { CROSS_TEXT, KEY_TEXT } from '../data/words.ts';
 import { SLUG } from '../data/slug.ts';
 
 /** The second impression of a mark: pink offset by η, or green in register (η = 0). */
@@ -76,16 +76,18 @@ const NAME_TO_ID: Record<string, KeyId2> = {
 };
 /** Each entry: the ink and its meaning, as the page's key states it. */
 export const KEY: Record<string, string> = Object.fromEntries(KEY_TEXT.split('; ').flatMap((part) => {
-  if (part.startsWith('the offset')) return [['crosses', part.replace(/\.$/, '')]];
   const i = part.indexOf(', ');
   const id = NAME_TO_ID[part.slice(0, i)];
   if (!id) return [];
-  let rest = part.slice(i + 2);
+  let rest = part.slice(i + 2).replace(/\.$/, "");
   const cut = rest.indexOf(', a hairline');
   if (cut > 0) rest = rest.slice(0, cut);
   return [[id, rest]];
-}));
-export const key = (id: KeyId2): KeyLine => ({ id, text: KEY[id] });
+}).concat([['crosses', CROSS_TEXT]]));
+export const key = (id: KeyId2): KeyLine => {
+  if (!KEY[id]) throw new Error(`the page's key has no entry for ${id}`);
+  return { id, text: KEY[id] };
+};
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };

@@ -104,4 +104,5 @@ export const WORDS: { n: number; beat: string; lines: string[] }[] = [
   }
 ];
 export const SHEET_NAME = "Almost idempotent positive maps";
-export const KEY_TEXT = "near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies; the offset between the black and pink registration marks is the defect η.";
+export const KEY_TEXT = "near-black, Φ applied once, and all text; pink, Φ applied twice, and every error; green, exact: P and what it keeps; cyan, the ball before the map, a hairline where only its edge is drawn; pink over cyan, an error inside the ball; yellow, where the first theorem applies.";
+export const CROSS_TEXT = "registration crosses: second impression offset by η";

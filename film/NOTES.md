@@ -129,6 +129,10 @@ into sound:
   - Sheet 8 grew lemma names and became taller (1296 × 1039). Shot 11 now travels down the map
     close up, then pulls back.
   - Cut 4 measures −15.9 LUFS with true peak −3.7 dBTP. Something arrives on 101 of 180 beats.
+  - Sheet 1's key then lost its sentence about the crosses; the page now states it as `slugNote`
+    in `01-twice.md`. `prep.ts` reads it from there, and `key()` throws if the page's key loses
+    an entry the film prints. The stills were re-rendered; the cut 4 contact sheet still shows the
+    old wording at small size.
 
 ## Weak, and open
 
