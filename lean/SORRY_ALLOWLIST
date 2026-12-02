@@ -27,6 +27,7 @@ AlmostIdempotent/Factorization/SingletonInterpolation.lean
 AlmostIdempotent/Factorization/StateRepair.lean
 AlmostIdempotent/Factorization/TracePairing.lean
 AlmostIdempotent/Factorization/TraceRepair.lean
+AlmostIdempotent/ForMathlib/Analysis/Matrix/OrthogonalRotations.lean
 AlmostIdempotent/Inputs/Cohn.lean
 AlmostIdempotent/Inputs/EffrosStormer.lean
 AlmostIdempotent/Inputs/EvenTangentField.lean
@@ -45,7 +46,6 @@ AlmostIdempotent/Resets/Coordinate.lean
 AlmostIdempotent/Resets/DirectSum.lean
 AlmostIdempotent/Resets/Infinitesimal.lean
 AlmostIdempotent/Resets/JordanRequirements.lean
-AlmostIdempotent/Resets/Matrix.lean
 AlmostIdempotent/Resets/Newton.lean
 AlmostIdempotent/Resets/PowerCalculus.lean
 AlmostIdempotent/Resets/Spin.lean
