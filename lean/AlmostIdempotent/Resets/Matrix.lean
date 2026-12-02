@@ -5,16 +5,14 @@ Authors: Tobias Osborne
 -/
 module
 
+public import AlmostIdempotent.Resets.Averaging
 public import AlmostIdempotent.Resets.Matrix.OrbitEstimates
 public import AlmostIdempotent.Resets.Spin
 
 /-!
 # t2-reset-bijective 3–5
 
-## Implementation notes
-
-In ranks zero and one the unit spans the block. In larger ranks the group average
-and the trace extension of the diagonal correction are combined with their separate costs.
+The output is the normalized cochain estimate used in the direct sum.
 -/
 
 @[expose] public section
@@ -22,6 +20,13 @@ and the trace extension of the diagonal correction are combined with their separ
 namespace AlmostIdempotent.N2
 
 open scoped Quaternion
+
+/-- Conjugations by unitary matrices, including orthogonals in the real case
+(t2-reset-bijective 3–4). -/
+def matrixActions (K : Type) [Ring K] [StarRing K] [Module ℝ K] [StarModule ℝ K]
+    (n : ℕ) [HermMat.StandardCase K n] : Set (HermMat K n ≃ₗ[ℝ] HermMat K n) :=
+  {g | ∃ U : Matrix (Fin n) (Fin n) K, U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧
+    ∀ x, (g x).val = U * x.val * U.conjTranspose}
 
 /-- Quaternionic and complex unitary conjugations have a uniformly bounded averaging cost
 (t2-reset-bijective 3.2–3, 4). -/
