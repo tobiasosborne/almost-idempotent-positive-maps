@@ -40,9 +40,9 @@ lower bound and an obstruction, for positive maps on matrices that are almost id
 \noindent\rule{96mm}{0.35pt}\par\vskip 3mm
 \begin{minipage}{96mm}\small
 A map is idempotent if applying it twice is the same as applying it once. This volume proves,
-in full, what remains of the theorems on almost-idempotent quantum channels when complete
-positivity is dropped: the product that survives is a Jordan product, and every constant is
-independent of the dimension. It is the companion of the edition \emph{Twice is almost once},
+in full, analogues of the theorems on almost-idempotent quantum channels for maps that are
+positive but need not be completely positive: the product that survives is a Jordan product, and
+every constant is independent of the dimension. It is the companion of the edition \emph{Twice is almost once},
 which states the results for a general reader.
 \end{minipage}
 \vfill
@@ -68,13 +68,13 @@ $a\circ b=\frac12(ab+ba)$ in place of the operator product, and with every const
 independent of the dimension. First, if $\eta\le1/16$, the spectral idempotent $P$ built from
 $\Phi$ lies within $4\eta$ of $\Phi$ on hermitian operators, and the hermitian part of its range,
 with the product $P(a\circ b)$, satisfies each rule of a JB-algebra up to $485\eta$; the order
-$\eta$ cannot be improved. Second, every finite-dimensional real normed algebra that satisfies
-the rules of a JB-algebra up to $\varepsilon\le10^{-1105}$ is $C\varepsilon$-isomorphic to a JB-algebra,
-with $C=4096\cdot10^{7}$. Third, if $\eta\le10^{-1108}$, $\Phi$ factors through a
+$\eta$ cannot be improved. Second, every finite-dimensional real normed space with a commutative product and an
+approximate unit that satisfies the norm rules and the Jordan identity of a JB-algebra up to
+$\varepsilon\le10^{-1105}$ is $C\varepsilon$-isomorphic to a JB-algebra, with $C=4096\cdot10^{7}$. Third, if $\eta\le10^{-1108}$, $\Phi$ factors through a
 finite-dimensional JB-algebra without exceptional summand by positive unital maps, with all three
 factorisation errors at most $C'\eta$, $C'\approx6\cdot10^{82}$; for every such factorisation one of
-the errors is at least $\eta/8$, so the linear rate is optimal. Finally, $\Phi$ need not be close
-to an exactly idempotent positive unital map: two families with defect tending to zero stay at
+the first two errors is at least $\eta/8$, so the linear rate is optimal. Finally, $\Phi$ need not
+be close, uniformly in the dimension, to an exactly idempotent positive unital map: two families with defect tending to zero stay at
 distance at least $1/3$ and $1/64$ from all of them, the second being the simplex channel of Tian
 and of Li, Lin and Ragone. All of these statements except the optimality of the first rate and
 the entanglement breaking of the simplex channel are checked in Lean~4 with Mathlib.
@@ -122,21 +122,23 @@ dimension-free bounds are the ones that need new arguments: in a fixed dimension
 unital maps form a compact set, so as $\eta\to0$ every such map comes arbitrarily close to an
 exactly idempotent positive unital map, at a rate that depends on the dimension and that the
 compactness argument does not make explicit. (If maps $\Phi_k$ of a fixed dimension have defects
-tending to zero, a subsequence converges, and its limit is positive, unital and idempotent.) Through the theorem of Effros and St{\o}rmer
-recalled below, this already gives the first and third theorems of this volume in a fixed
-dimension, without a rate. The same compactness, together with the rigidity of the
-finite-dimensional JB-algebras under small changes of their product, gives the second theorem in
-a fixed dimension without a rate; that version is Lemma~\ref{node:t2-bounded-dim}. The content of
+tending to zero, a subsequence converges, and its limit is positive, unital and idempotent.)
+Through the theorem of Effros and St{\o}rmer recalled below, this already gives the bounds of the
+first and third theorems of this volume in a fixed dimension, without a rate; for the first,
+because the spectral idempotent depends continuously on $\Phi$ and so has the same limit. The
+same compactness, applied to the norms and products of the algebras themselves, gives the second
+theorem in a fixed dimension without a rate: the limit of a convergent subsequence is a
+JB-algebra and serves as the model. That version is Lemma~\ref{node:t2-bounded-dim}. The content of
 the theorems below is that they hold uniformly in the dimension and at a linear rate in the
 defect.
 
 \section{Kitaev's theorems for quantum channels}
 Kitaev \cite{kitaev} answered the question for maps that are \emph{completely positive}, that
-is, positive even after tensoring with the identity on any matrix algebra; these are the
-Heisenberg-picture forms of quantum channels. He measured the defect in the completely bounded
+is, positive even after tensoring with the identity on any matrix algebra; the unital ones are
+the Heisenberg-picture forms of quantum channels. He measured the defect in the completely bounded
 norm, the supremum of $\norm{\mathrm{id}_n\otimes L}$ over $n$. For a unital completely positive
-$\Phi$ with $\norm{\Phi^2-\Phi}_{\rm cb}\le\eta$ he proved three things, with constants
-independent of the dimension but not computed:
+$\Phi$ with $\norm{\Phi^2-\Phi}_{\rm cb}\le\eta$ and $\eta$ sufficiently small he proved three
+things, with constants independent of the dimension but not computed:
 \begin{enumerate}[label=(K\arabic*)]
 \item The range of the idempotent $\tilde\Phi$ obtained from $\Phi$ by moving each eigenvalue to
   $0$ or $1$ (his Proposition~3.1), with the product $X\star Y=\tilde\Phi(XY)$, is an approximate
@@ -149,23 +151,27 @@ independent of the dimension but not computed:
   \cite[Theorem~12.3]{kitaev}.
 \end{enumerate}
 He left open whether every such $\Phi$ is close, uniformly in the dimension, to an exactly
-idempotent unital completely positive map \cite[\S1.2]{kitaev}.
+idempotent unital completely positive map \cite[\S1.2]{kitaev}. That question has since been
+answered in the negative by Tian \cite[Theorem~1.1]{tian} and by Li, Lin and Ragone
+\cite[Proposition~C.4]{llr}; the latter also prove that the answer is positive, at the rate
+$\eta^{1/3}$, when the rank of the spectral idempotent is bounded \cite[Theorem~3.3]{llr}.
 
 \section{What changes without complete positivity}
-Kitaev's arguments use complete positivity throughout, for instance through the Stinespring
-representation of $\Phi$ \cite[\S11.1]{kitaev}, which controls products of \emph{different}
-operators. A map that is only positive satisfies the weaker inequality
+Kitaev's arguments about $\Phi$ itself use complete positivity, through the Choi and Stinespring
+representations of $\Phi$ \cite[\S11.1, \S12]{kitaev}, which control products of \emph{different}
+operators. A map that is only positive and unital satisfies the weaker inequality
 $\Phi(a)^2\le\Phi(a^2)$ for hermitian $a$, known as Kadison's inequality; its proof here is step
 $\langle1\rangle1$ of Lemma~\ref{node:n1-spectral}. It controls squares of single hermitian
 operators, and through them the symmetrised product $a\circ b=\frac12(ab+ba)=\frac12((a+b)^2-a^2-b^2)$,
-which keeps hermitian operators hermitian. The ordinary product $ab$ is out of reach: the
-transpose $X\mapsto X^{T}$ is positive and unital, it preserves $\circ$, and it reverses the order
-of every product, so no estimate that holds for all positive maps can control $ab$ itself.
+which keeps hermitian operators hermitian. The ordinary product $ab$ is out of reach. The map
+$X\mapsto\frac12(X+X^{T})$, with $X^T$ the transpose, is positive, unital and exactly idempotent;
+its range, the symmetric matrices, is closed under $\circ$ but not under the ordinary product.
 
 For exactly idempotent maps this is the whole story. Effros and St{\o}rmer proved that the range
 of a positive unital idempotent $E$ on the hermitian operators, with the product
-$E(a\circ b)$, is a JC-algebra \cite[Theorem~1.4(1)]{es}: a real Jordan algebra of hermitian
-operators. Jordan algebras are commutative but not associative; their defining identity is
+$E(a\circ b)$, is a JC-algebra \cite[Theorem~1.4(1)]{es}: it is isometrically Jordan-isomorphic
+to a norm-closed real space of hermitian operators that is closed under $\circ$. Jordan algebras
+are commutative but need not be associative; their defining identity is
 $(x^2y)x=x^2(yx)$. A \emph{JB-algebra} is a real Jordan algebra with a complete norm that satisfies
 $\norm{xy}\le\norm x\norm y$, $\norm{x^2}=\norm x^2$ and $\norm{x^2}\le\norm{x^2+y^2}$
 \cite[3.1.4]{hos}. The finite-dimensional ones are the finite direct sums of the real
@@ -185,12 +191,14 @@ $\Phi$ by Kitaev's spectral formula lies within $4\eta$ of $\Phi$ on hermitian o
 hermitian part of its range, with the product $P(a\circ b)$, satisfies each rule of a JB-algebra
 up to an error $485\eta$. The order $\eta$ cannot be improved: explicit positive unital maps
 violate each rule by a constant multiple of their defect. The idempotent $P$ itself need not be
-positive, so the theorem of Effros and St{\o}rmer does not apply to it.
+positive, so the theorem of Effros and St{\o}rmer does not apply to it: for the maps of the side
+result below, in large dimension, $P$ lies within $4\eta$ of $\Phi$ and so cannot be positive.
 
 \emph{The second theorem} is the analogue of (K2). Call a finite-dimensional real normed space
 with a commutative product an approximate JB-algebra with defect $\varepsilon$ if it satisfies the norm
-rules and the Jordan identity of a JB-algebra up to $\varepsilon$ and has an element that is a unit up
-to $\varepsilon$; this notion needs no order, and it contains the algebras of the first theorem. If
+rules and the Jordan identity of a JB-algebra up to $\varepsilon$ and has an element, of norm within
+$\varepsilon$ of one, that is a unit up to $\varepsilon$; this notion needs no order, and it contains
+the nonzero algebras of the first theorem. If
 $\varepsilon\le10^{-1105}$, such an algebra is $C\varepsilon$-close to a genuine JB-algebra, with
 $C=4096\cdot10^{7}$: there is a unit-preserving linear bijection from a JB-algebra that changes
 norms by a factor within $1\pm C\varepsilon$ and products by at most $C\varepsilon$.
@@ -211,29 +219,31 @@ at least $1/64$ from every exactly idempotent positive unital map. The reason is
 dimensions. By the theorem of Effros and St{\o}rmer, the range of a positive unital idempotent on
 $B(H)$ is a Jordan algebra that acts faithfully on a subspace of $H$ itself
 (Lemma~\ref{node:s-corner}). The first family lives on a space of dimension $2^k-1$ and nearly keeps a spin factor that acts faithfully only on spaces of dimension at least $2^k$; the second nearly keeps a commutative algebra with more minimal projections than $H$ has dimensions. The second family is due to Tian \cite[Theorem~1.1]{tian} and to Li, Lin and
-Ragone \cite[Proposition~C.4]{llr}, who proved that it stays far from every
+Ragone \cite[Proposition~C.4]{llr}, who proved that it stays far from every unital
 \emph{completely} positive idempotent; here the competitor may be any positive unital
 idempotent. The compactness argument of the first section shows that such families must have
 growing dimension.
 
-The four statements are Jordan analogues of Kitaev's, but they are not his theorems with words
+The three theorems are Jordan analogues of Kitaev's, but they are not his theorems with words
 changed. Kitaev's tools for products of different operators are not available, and the
-algebras that appear have no associative product to fall back on. Two points need ideas of
-their own. In the first theorem, the error terms of the product must be shown to be of order
-$\eta$ rather than $\sqrt\eta$, using Kadison's inequality only. In the third theorem, the
+range algebra has no associative product of its own to fall back on. Two points need ideas of
+their own. In the first theorem, the Jordan identity must be shown to hold up to an error of
+order $\eta$ rather than $\sqrt\eta$, using Kadison's inequality only. In the third theorem, the
 encoder and decoder must be positive at a cost linear in $\eta$; for blocks of complex and
-quaternionic hermitian matrices the encoder averages over a cycle through three orthogonal
-subspaces, and the estimates rest on Cohn's theorem that a polynomial in three variables that is
+quaternionic hermitian matrices of rank at least three the encoder averages over a cycle through
+three orthogonal subspaces, and the estimates rest on Cohn's theorem that a polynomial in three variables that is
 unchanged by reversing every product is a Jordan polynomial \cite[Theorem~4.2]{cohn}. The section ``How
 the proof goes'' describes the route.
 
 \section{Constants, thresholds and how sure we are}
 Every constant and threshold is explicit, and none is claimed to be close to optimal. The thresholds $10^{-1105}$ and $10^{-1108}$ come from making explicit, step by step, a proof
 that was first written with compactness arguments; we state them because they are what the proof
-gives, not because they are close to optimal.
+gives.
 
 The written proofs were produced by AI models, and each lemma was reviewed and accepted by a
-different model, in at most two rounds. The three theorems, the lower bound and both families of
+different model, in at most two rounds. For some of the longer lemmas the accepting review read
+the draft from which the printed file was made; the printed files were then read in end-to-end
+audits by further models. The three theorems, the lower bound and both families of
 the side result were, in addition, formalised in the proof assistant Lean~4 with its library
 Mathlib, with the same constants and thresholds. The Lean kernel checked these statements from
 the three standard axioms of Lean's logic and nothing else; the division on the formalisation
@@ -244,8 +254,8 @@ either the written or the formal proofs.
 
 \section{How this volume is organised}
 The Results division states the theorems exactly. The related work follows, then an overview
-of the proof with a map of the lemmas, and the Preliminaries, which define every notation used
-later, each once. The proofs come in four parts: the first theorem, the side result, the second
+of the proof with a map of the lemmas, and the Preliminaries, which define the notation shared
+between the lemmas, each once. The proofs come in four parts: the first theorem, the side result, the second
 theorem and the third theorem. Each lemma is printed with its status in the margin and is proved
 by a structured proof: numbered steps $\langle1\rangle1$, $\langle1\rangle2$,~\dots, each with its
 claim and the earlier steps, lemmas or references it uses, and sub-steps $\langle2\rangle k$ where
@@ -253,7 +263,7 @@ a step is not immediate. The volume ends with the formalisation and with what re
 what failed.
 
 % ------------------------------------------------------------------ 2 results
-\division{Results}{The exact statements, as checked in Lean}
+\division{Results}{The exact statements, and what Lean checks of them}
 This division states the results exactly; the later divisions prove them. There are three
 theorems, a lower bound and a side result. Beside each statement, the margin gives the hypothesis
 under which it applies, its constants, the lemmas whose proofs make it up, and the name of the
@@ -262,7 +272,7 @@ two). The written proofs of all of these lemmas have been reviewed and accepted.
 was also checked by the Lean kernel, except two points that the margin names: that the first
 theorem's rate cannot be improved, and that the second family of the side result is
 entanglement breaking. Every constant is an explicit number and none depends on the dimension of
-the Hilbert space or of any algebra. The thresholds are absurdly small and the constants
+the Hilbert space or of any algebra. The thresholds of the second and third theorems are absurdly small and their constants
 absurdly large; we state them anyway, because they are what the proofs give.
 
 \section{Setting}
@@ -280,7 +290,7 @@ depends on the dimension of $H$.
   \railitem{Checked in Lean}{\leanname{n1}\\ \marksquare\ statement checked by the Lean kernel}%
   \railitem{Not checked in Lean}{that the rate $\eta$ cannot be improved: proved on paper only
     (\texttt{n1-sharp})}%
-  \railitem{Proved in}{\texttt{n1-spectral}, \texttt{n1-jordan}}}
+  \railitem{Proved in}{\texttt{n1-spectral} to \texttt{n1-jordan}}}
 \begin{headline}{thm:first}{First theorem}{approximate Jordan algebra}
 Suppose \hl{$\eta\le1/16$}. Let
 \[
@@ -305,7 +315,7 @@ explicit positive unital maps violate each rule by an amount proportional to $\e
   \railitem{Applies}{\railvalue{\hl{$\varepsilon\le10^{-1105}$}}}%
   \railitem{Constant}{\railvalue{$C=4096\cdot10^{7}$}}%
   \railitem{Checked in Lean}{\leanname{n2}\\ \marksquare\ statement checked by the Lean kernel}%
-  \railitem{Proved in}{\texttt{t2-class-unit} to \texttt{t2-effective}}}
+  \railitem{Proved in}{\texttt{t2-class-unit} to \texttt{t2-approx-hurwitz}; \texttt{t2-bounded-dim} is not needed}}
 \begin{headline}{thm:second}{Second theorem}{structure}
 Call $A$ an \emph{approximate JB-algebra with defect $\varepsilon$} if it is a finite-dimensional
 real normed space with a commutative bilinear product and an element $e$ such that, for all
@@ -318,7 +328,9 @@ $x,y\in A$,
   \norm{ex-x}&\le\varepsilon\norm x,\\
   \bigl|\norm e-1\bigr|&\le\varepsilon.
 \end{align*}
-Every nonzero algebra $R$ of the first theorem is one, with the same $\varepsilon$. If
+Every nonzero algebra $R$ of the first theorem is one, with the same $\varepsilon$. (The
+Preliminaries call this class \emph{norm-only}, and keep the unqualified name for a class with an
+order.) If
 \hl{$0\le\varepsilon\le10^{-1105}$}, there are a genuine JB-algebra $J$, a finite direct sum of
 spin factors, of hermitian matrices over $\R$, $\C$ and $\Hq$, and of the exceptional algebra
 $H_3(\Oc)$, and a linear bijection $v:J\to A$ with $v(1)=e$ and, for all $x,y\in J$,
@@ -335,7 +347,8 @@ $H_3(\Oc)$, and a linear bijection $v:J\to A$ with $v(1)=e$ and, for all $x,y\in
   \railitem{Checked in Lean}{\leanname{n3}\\ \marksquare\ statement checked by the Lean kernel}%
   \railitem{Proved in}{\texttt{t3-signed-legs} to \texttt{t3-albert-effective}}}
 \begin{headline}{thm:third}{Third theorem}{factorisation}
-Suppose \hl{$\eta\le10^{-1108}$}. There are a genuine JB-algebra $J$ with no exceptional summand
+Suppose \hl{$\eta\le10^{-1108}$}. There are a genuine finite-dimensional JB-algebra $J$ with no
+exceptional summand
 and positive unital real-linear maps $\Delta:J\to B(H)_{sa}$ (an encoder) and
 $\Upsilon:B(H)_{sa}\to J$ (a decoder) such that, for all hermitian $X$ and all $x,y\in J$,
 \begin{align*}
@@ -381,54 +394,72 @@ unital real-linear $\Delta,\Upsilon$ as above,
 % ------------------------------------------------------------------ 3 related work
 \division{Related work}{Kitaev's theorems, Jordan structure from positive projections, and
 stability}
-We searched for earlier proofs of the results of this volume in December 2026. The search covered
-the arXiv listings, Zenodo, zbMATH Open, the papers listed by Semantic Scholar, INSPIRE and OpenAlex
-as citing Kitaev's article or the article of Effros and St{\o}rmer, the Consensus search engine,
-MathOverflow and other Stack Exchange sites, and general web search. It did not cover MathSciNet,
-Google Scholar, full-text search of arXiv, or work in languages other than English. When we say
+We searched for earlier proofs of the results of this volume in December 2026; the searches were
+run by AI models. They covered the arXiv listings, Zenodo, zbMATH Open, the papers listed by
+Semantic Scholar, INSPIRE and OpenAlex as citing Kitaev's article, a screening by keyword of the
+papers listed by Semantic Scholar as citing the article of Effros and St{\o}rmer, the Consensus
+search engine, MathOverflow and other Stack Exchange sites, and general web search. They did not
+cover MathSciNet, Google Scholar, full-text search of arXiv, or work in languages other than
+English, and several older sources named below could not be obtained and were not read. When we say
 below that we are not aware of a result, we mean that this search did not find it.
 
 \section{Kitaev's theorems}
 The three theorems of this volume are Jordan analogues of Kitaev's theorems (K1)--(K3) for unital
 completely positive maps, recalled in the introduction \cite[Theorems~12.1, 2.3 and 12.3]{kitaev}.
 His constants are dimension-free but written with $O(\cdot)$, and his defect is measured in the
-completely bounded norm. In our reading, his theorems imply the first and third theorems for unital
-completely positive maps whose completely bounded defect is small, with constants that are not
-explicit. Symmetrising his product $X\star Y=\tilde\Phi(XY)$ gives $\tilde\Phi(X\circ Y)$, the
-product of the first theorem, and the hermitian part of an approximate C*-algebra satisfies the
-rules of an approximate JB-algebra. The maps of (K3), restricted to hermitian operators, are
+completely bounded norm. In our reading, his theorems imply the bounds of the first and third theorems for
+unital completely positive maps whose completely bounded defect is small, with constants that are
+not explicit. Symmetrising his product $X\star Y=\tilde\Phi(XY)$ gives $\tilde\Phi(X\circ Y)$, the
+product of the first theorem. For the hermitian part of his approximate C*-algebra, the product
+bound, the lower bound on the norm of a square and the Jordan identity follow from his rules; the
+positivity of squares, which is not among his rules, follows from the positivity of $\Phi$ and
+$\norm{\tilde\Phi-\Phi}=O(\eta)$. The maps of (K3), restricted to hermitian operators, are
 positive and unital, and their product estimate implies the symmetrised one; the hermitian part
 of a C*-algebra is a JB-algebra without exceptional summand. This reading is ours and is not
-stated in \cite{kitaev}. For maps that are only positive we are not aware of an earlier proof of
-any of the three theorems.
+stated in \cite{kitaev}. A companion project on the commutative case, cited below, records that
+one step of the printed proof of his Theorem~12.3 needs a repair (a diagonal element that is
+used as central is not), and gives one; we use that theorem only for this comparison. We are not
+aware of an earlier proof of the first or third theorem for maps that are only positive, or of
+the second theorem.
 
 The exact idempotent near an almost-idempotent element is not ours. Kitaev constructs it, with
 $\norm{\tilde P-P}\le\norm{2P-I}\,O(\delta)$, for any element $P$ of a Banach algebra with
 $\norm{P^2-P}\le\delta<1/4$ \cite[Proposition~3.1]{kitaev}; applied to $\Phi$ in the algebra of
-linear maps on $B(H)$ it gives the idempotent $P$ of the first theorem and $\norm{P-\Phi}=O(\eta)$,
-with no positivity needed. Li, Lin and Ragone prove $\norm{P_\Phi-\Phi}_{\rm cb}=O(\norm{\Phi^2-\Phi}_{\rm
-cb})$ for unital completely positive $\Phi$ \cite[Proposition~2.1]{llr}, and Ranard, Walter and
+linear maps on $B(H)$ it gives the idempotent $P$ of the first theorem and $\norm{P-\Phi}=O(\eta)$;
+of positivity it uses only that a positive unital map has norm one. Li, Lin and Ragone prove
+$\norm{P_\Phi-\Phi}_{\rm cb}=O(\norm{\Phi^2-\Phi}_{\rm cb})$ for unital completely positive $\Phi$ with
+$\norm{\Phi^2-\Phi}_{\rm cb}<1/4$ \cite[Proposition~2.1]{llr}, and Ranard, Walter and
 Witteveen round any linear map $F$ with $\norm{F-F^2}\le\varepsilon\le1/8$ in a submultiplicative
-norm to an idempotent $Q$ with $\norm{F-Q}\le O(\varepsilon)(\norm F+1)$, keeping $F(x^*)=F(x)^*$
-\cite[Lemma~6.8]{rww}. What the first theorem adds is the explicit bound $4\eta$ on hermitian
-operators and, above all, the Jordan structure of the range.
+norm to an idempotent $Q$ with $\norm{F-Q}\le O(\varepsilon)(\norm F+1)$, where $Q$ preserves adjoints
+if $F$ does \cite[Lemma~6.8]{rww}. What the first theorem adds is the Jordan structure of the
+range; its explicit bound $4\eta$ comes from the same series.
 
 \section{Exact positive idempotents}
 For $\eta=0$ the first theorem is a theorem of Effros and St{\o}rmer: the range of a positive
-unital idempotent, with the product $E(a\circ b)$, is a JC-algebra \cite[Theorem~1.4(1)]{es}. They attribute the completely positive case, in which the range is a C*-algebra under $E(ab)$, to Choi and Effros (\emph{Injectivity and operator spaces}, J.\ Funct.\ Anal.\ 24) \cite[Introduction]{es}; we have not read that paper. Lemma~\ref{node:s-corner}
+unital idempotent, with the product $E(a\circ b)$, is a JC-algebra \cite[Theorem~1.4(1)]{es}. They attribute the completely positive case, in which the range is a C*-algebra under $E(ab)$,
+to Choi and Effros \cite{choieffros}, a paper we have not read \cite[Introduction]{es}. Lemma~\ref{node:s-corner}
 recasts the theorem of Effros and St{\o}rmer in the form the side result needs.
 
 \section{No exact idempotent nearby}
 Kitaev asked whether every almost-idempotent unital completely positive map is close, uniformly
 in the dimension, to an idempotent one \cite[\S1.2]{kitaev}. Tian answered this in the negative,
-with the simplex channel on $M_d$: its completely bounded defect is $2(d^2-d-1)/d^3$, and its distance to every idempotent unital completely positive map is at least $(d-1)/(d+1)$ in the completely bounded norm and at least $\min\{2/3,(d-1)/(d+1)\}$ in the induced norm
-\cite[Theorem~1.1]{tian}. Li, Lin and Ragone give the same maps, with defect at most $2/m$ and
+with the simplex channel on $M_d$, $d\ge2$: its completely bounded defect is $2(d^2-d-1)/d^3$, and its distance to every idempotent unital completely positive map is at least $(d-1)/(d+1)$ in the completely bounded norm and at least $\min\{2/3,(d-1)/(d+1)\}$ in the induced norm
+\cite[Theorem~1.1]{tian}. Li, Lin and Ragone give the same maps, on $M_{m-1}$ with $m\ge9$, with defect at most $2/m$ and
 distance at least $1-2(2m-3)/(m(m-1))$ in the completely bounded norm, again from every
-idempotent unital completely positive map \cite[Proposition~C.4]{llr}. The second family of
+idempotent unital completely positive map \cite[Proposition~C.4]{llr}. In the other direction
+they prove that a unital completely positive map of small completely bounded defect $\eta$ whose
+spectral idempotent has rank at most $r$ lies within $C_r\eta^{1/3}$ of an idempotent unital
+completely positive map, with $C_r$ independent of the dimension \cite[Theorem~3.3]{llr}. The second family of
 our side result is this channel: with $n$ as in the Results division, it is the map of Li, Lin and
 Ragone with $m=n$, and Tian's map on $M_{n-1}$. What the side result adds is the comparison
 with every positive unital idempotent, at the smaller distance $1/64$ on hermitian operators. We
 are not aware of a published proof of that, or of the first family, built from spin factors.
+
+In the commutative case the answer is the opposite. A companion project to this one, whose
+proofs were written and checked by AI models and are not formalised, proves that a stochastic matrix with defect $\eta$ lies within a constant times
+$\sqrt\eta$ of an exactly idempotent stochastic matrix, with a constant independent of the
+dimension, and that $\sqrt\eta$ cannot be improved (repository
+\texttt{github.com/tobiasosborne/almost-idempotent-stochastic-maps}).
 
 \section{The lower bound}
 The lower bound is an elementary converse: if $\Delta\Upsilon$ is close to $\Phi$ and $\Upsilon\Delta$
@@ -441,60 +472,70 @@ itself.
 
 \section{Fixed dimension}
 In a fixed dimension, compactness gives versions of the three theorems without a rate, as the
-introduction explains; for the second theorem it is combined with the rigidity of the
-finite-dimensional JB-algebras under small changes of the product, and
-Lemma~\ref{node:t2-bounded-dim} proves that version. Perturbation theory of algebras gives
-statements of this kind for one algebra at a time. Johnson, and Raeburn and Taylor, proved that a
-Banach algebra whose second and third Hochschild cohomology vanish is stable: every product close
-enough to the given one, in a neighbourhood that depends on the algebra, gives an isomorphic
-algebra \cite[Theorem~5.31]{russo}. Dosi proved the analogous result for Banach Lie algebras and,
-according to Russo's survey, ``an entirely similar result for Banach Jordan algebras''
-\cite[\S5.4.2, Theorem~5.33]{russo}; we have not read Dosi's paper \cite{dosi}. Such results fix
+introduction explains; for the second theorem one passes to a limit of the algebras themselves,
+and Lemma~\ref{node:t2-bounded-dim} proves that version. Salzmann, Bergh and Datta use
+compactness in the same way, in finite dimension, to show that approximate fixed points of
+quantum channels are close to exact ones \cite{sbd}. Perturbation theory of algebras gives
+related stability statements, for one algebra at a time and for exact perturbations. According
+to Russo's survey, Johnson, and Raeburn and Taylor, proved that a Banach algebra whose second and
+third Hochschild cohomology vanish is stable: every other Banach algebra product close enough to
+the given one, in a neighbourhood that depends on the algebra, gives an isomorphic algebra
+\cite[Theorem~5.31]{russo}; and Dosi proved the analogous result for Banach Lie algebras and
+``an entirely similar result for Banach Jordan algebras'' \cite[\S5.4.2, Theorem~5.33]{russo}.
+We have not read the papers of Johnson, of Raeburn and Taylor, or of Dosi \cite{dosi}. Such results fix
 the algebra and assume that the perturbed product is exactly a product of the same kind; the
 second theorem assumes only approximate rules and is uniform over all finite-dimensional
 algebras. Kitaev's theorem (K2) is the associative analogue that is uniform in the dimension.
 
 \section{The commutative ambient}
-A classical theorem of Zippin concerns the commutative shadow of the question. If a
-finite-dimensional real normed space has absolute projection constant at most $1+\varepsilon$ (for
-instance, the range of a projection of norm at most $1+\varepsilon$ on some $\ell_\infty^N$), it is
-$(1+\varphi(\varepsilon))$-isomorphic to $\ell_\infty^k$, with $\varphi(\varepsilon)\to0$ and
-$\varphi$ independent of the dimension \cite{zippin}, as stated in \cite[Introduction]{dereg} and
+A classical theorem of Zippin concerns the commutative shadow of the question. There are
+$\varepsilon_0>0$ and a function $\varphi$ with $\varphi(\varepsilon)\to0$, both independent of the
+dimension, such that every finite-dimensional real normed space with absolute projection constant
+at most $1+\varepsilon$, $\varepsilon<\varepsilon_0$ (for instance, the range of a projection of norm
+at most $1+\varepsilon$ on some $\ell_\infty^N$), is $(1+\varphi(\varepsilon))$-isomorphic to
+$\ell_\infty^k$ \cite{zippin}, as stated in \cite[Introduction]{dereg} and
 \cite[Introduction]{kobos}; we have not read Zippin's papers. Kobos obtains the rate
 $\varepsilon^{1/3}$ in each fixed dimension and describes Zippin's estimate as of order
-$\varepsilon^{1/8}$ \cite[Abstract]{kobos}. Zippin's theorem is dimension-free but has no linear rate
-and says nothing about a product or about noncommutative ranges.
+$\varepsilon^{1/8}$ \cite[Abstract]{kobos}. Zippin's theorem is dimension-free but gives no linear rate; Der\k{e}gowska and Lewandowska prove
+a linear one in codimension at most two and conjecture it in general \cite{dereg}. None of these
+results concerns a product or noncommutative ranges.
 
 % ------------------------------------------------------------------ 4 overview
 \division{How the proof goes}{The route through the lemmas, and why each step is needed}
-This division follows the route through the lemmas without proofs. The figure shows every lemma on the route, by number. An arrow runs from a lemma to a lemma of the same part that uses it; only the main uses are drawn, and the margin beside each lemma lists all the lemmas it uses. Pink arrows mark where the first and second theorems enter the third. Lemmas that the route does not
-need are not printed in this volume; the last division says what they were.
+This division follows the route through the lemmas without proofs. The figure shows every lemma on the route, by number. An arrow runs from a lemma to a lemma of the same part that uses it; only the main uses are
+drawn. The margin beside each lemma lists the lemmas named at the head of its file; references
+forward to the lemmas that later make a threshold explicit are not listed there. Pink arrows
+mark the main places where the first and second theorems enter the third. Lemmas that were
+proved but that the route does not use are not printed in this volume, with the one exception
+drawn dotted; the last division says what they were.
 
 \medskip
 \input{route-figure}
 \par\smallskip
 {\railsize\color{muted}\noindent The route. Marks as in the key on the contents page: a ring is
 a lemma reviewed on paper, a disc one that a Lean module also names as its blueprint, a square
-one whose statement is a theorem checked in Lean. The dotted lemma is used only by a step that a later lemma replaces by an explicit estimate.\par}
+one whose main statement is a theorem checked in Lean (for Lemma~\ref{node:s-simplex}, without
+entanglement breaking). The dotted lemma is used only by a step that a later lemma replaces by an explicit estimate.\par}
 
 \section{The first theorem}
 Everything rests on Kadison's inequality $\Phi(a)^2\le\Phi(a^2)$ for hermitian $a$, which holds
 for every positive unital map (Lemma~\ref{node:n1-spectral}, step $\langle1\rangle1$). Kitaev's
 spectral formula turns $\Phi$ into an exact idempotent $P$ within $4\eta$ of $\Phi$ on hermitian
-operators, and Kadison's inequality, applied to $\Phi$ and its powers, gives the three rules of
-the first theorem that involve only one element of the range: the product bound, the norm of a
-square and the positivity of squares, each up to a multiple of $\eta$
-(Lemma~\ref{node:n1-spectral}).
+operators. The product bound then follows from the bound on $P-\Phi$, and Kadison's inequality
+for $\Phi$ gives the norm of a square and the positivity of squares, each up to a multiple of
+$\eta$ (Lemma~\ref{node:n1-spectral}).
 
-The Jordan identity involves two elements, and here the naive estimate loses a square root. For
+For the Jordan identity the naive estimate loses a square root. For
 $r,s$ in the range $R$ of $P$ the \emph{hole} $h=r\circ s-P(r\circ s)$ measures how far the
-symmetrised product leaves $R$. Kadison's inequality only bounds $\norm h$ by a multiple of
-$\sqrt\eta$. Lemma~\ref{node:n1-weighted-kadison} weights Kadison's inequality by a state, which
-gives an estimate that can be fed back into itself; Lemma~\ref{node:n1-holes} uses it to show that
-the holes are \emph{doubly small}: the projections $P(b\circ h)$ are of order $\eta$ for every
-contraction $b$ in the range, although $h$ itself may be of order $\sqrt\eta$.
-Lemma~\ref{node:n1-jordan} expands the Jordan identity of $(R,\bullet)$ so that only such projected
-holes appear, and obtains the constant $485$. Lemma~\ref{node:n1-sharp} gives explicit maps that
+symmetrised product leaves $R$. A hole need not be small in norm, even when $\eta=0$. Kadison's
+inequality controls it in the seminorms $\omega(h^2)^{1/2}$, for states $\omega$ of the form
+$\rho\circ\Phi$, and there only by a multiple of $\sqrt\eta$.
+Lemma~\ref{node:n1-weighted-kadison} weights Kadison's inequality by a state, which gives an
+estimate that can be fed back into itself; Lemma~\ref{node:n1-holes} uses it to show that the
+projections $P(b\circ h)$ are of order $\eta$ for every contraction $b$ in the range, and so are
+the projections $P(h\circ k)$ of a product of two holes.
+Lemma~\ref{node:n1-jordan} expands the Jordan identity of $(R,\bullet)$ so that holes appear only
+under $P$, multiplied by elements of the range or by one another, and obtains the constant $485$. Lemma~\ref{node:n1-sharp} gives explicit maps that
 violate each rule by a multiple of their defect, so the rate $\eta$ cannot be improved.
 
 \section{The side result}
@@ -502,16 +543,16 @@ Lemma~\ref{node:s-corner} recasts the theorem of Effros and St{\o}rmer: if $E$ i
 idempotent on $B(H)$ and $e$ is the support projection of an invariant state of largest support,
 then compression by $e$ maps the range of $E$, with the product $E(a\circ b)$, isometrically and
 Jordan-isomorphically onto a Jordan algebra of operators on $eH$. So an exactly idempotent
-positive map can only keep a Jordan algebra that acts faithfully on $H$ itself.
+positive unital map can only keep a Jordan algebra that acts faithfully on a subspace of $H$.
 Lemma~\ref{node:s-spin} builds positive unital maps on a hyperplane of $(\C^2)^{\otimes k}$ that almost keep a spin factor needing all $2^k$ dimensions, and Lemma~\ref{node:s-simplex} treats the simplex channel of Tian and of Li, Lin and
 Ragone, which almost keeps the diagonal algebra $\ell_\infty^n$ on an $(n-1)$-dimensional space.
 In both cases every exact positive unital idempotent stays at a fixed distance.
 
 \section{The second theorem}
 The second theorem is about an abstract finite-dimensional algebra, with no Hilbert space in
-sight; it uses only the norm rules, so it applies to the order-free \emph{norm-only} class of
-approximate JB-algebras defined in the Preliminaries, which contains the algebras of the first
-theorem. The proof recognises the algebra piece by piece, in the way the finite-dimensional
+sight; it does not use the order, so it applies to the order-free \emph{norm-only} class of
+approximate JB-algebras defined in the Preliminaries, which contains the nonzero algebras of the
+first theorem. The proof recognises the algebra piece by piece, in the way the finite-dimensional
 JB-algebras are classified: by a maximal family of orthogonal idempotents and the way they are
 linked.
 \begin{itemize}
@@ -525,8 +566,9 @@ linked.
   algebras $\ell_\infty^n$ (Lemma~\ref{node:t2-reset-linf}, the \emph{coordinate reset}) and for
   bijections from any finite-dimensional JB-algebra (Lemma~\ref{node:t2-reset-bijective}, the
   \emph{bijective reset}, with the Albert algebra handled by Lemma~\ref{node:t2-albert-reset-structural}).
-  The constants do not depend on the size of the algebra. A reset is an existence statement: the
-  corrected map may lie much farther from the original than the error it achieves.
+  The constants do not depend on the size of the algebra. A reset moves the map by at most a
+  constant times its old error, which may be much larger than the new error, a multiple of
+  $\varepsilon$; the construction never uses that the corrected map is close to the old one.
 \item \emph{Corners, links and blocks.} A maximal diagonal of approximately orthogonal
   idempotents is fixed, and the corners it cuts out are approximate JB-algebras in their own right
   (Lemma~\ref{node:t2-uniformity}). The mixed Peirce spaces between pairs of idempotents have
@@ -566,7 +608,8 @@ need not be positive. The rest of the proof makes them positive.
   Lemma~\ref{node:t3-theorem} this proves the third theorem at the rate $\sqrt\eta$.
 \item \emph{The linear rate.} Lemma~\ref{node:t3-linear-general} removes the square root. The
   decoder becomes ``a positive map $L$ after $\Phi$'', and for blocks of complex and quaternionic
-  matrices the encoder averages over a cycle through three orthogonal subspaces; Cohn's theorem on
+  matrices of rank at least three the encoder averages over a cycle through three orthogonal
+  subspaces; Cohn's theorem on
   reversal-symmetric polynomials in three variables controls the products that appear. Part (b) of
   the same lemma is the lower bound, by the four-term identity
   \[
@@ -576,9 +619,9 @@ need not be positive. The rest of the proof makes them positive.
 \end{itemize}
 
 % ------------------------------------------------------------------ 5 preliminaries
-\division{Preliminaries}{Every notation and definition, each stated once}
-This division fixes every notation and definition used in the proofs, each stated once; the
-lemmas use them without restating them, and refer to an entry as ``the dictionary entry'' on
+\division{Preliminaries}{The shared notation and definitions, each stated once}
+This division fixes the notation and the definitions that the lemmas share, each stated once;
+the lemmas use them without restating them, add local notation of their own, and refer to an entry as ``the dictionary entry'' on
 its subject. Hilbert spaces are complex and finite-dimensional, algebras are finite-dimensional
 unless said otherwise, and $\norm\cdot$ without a subscript is the operator norm on operators
 and the induced norm on maps. Where an entry rests on the literature, it names the source and
@@ -588,8 +631,8 @@ the numbered statement used.
 % ------------------------------------------------------------------ 6 first theorem
 \division{The first theorem}{An almost-idempotent positive map nearly keeps a Jordan algebra}
 This part proves the first theorem. Lemma~\ref{node:n1-spectral} proves Kadison's inequality,
-builds the spectral idempotent $P$, bounds $\norm{P-\Phi}_{sa}$, and proves the three rules of the
-range algebra that involve one element. Lemmas~\ref{node:n1-weighted-kadison}
+builds the spectral idempotent $P$, bounds $\norm{P-\Phi}_{sa}$, and proves the product bound, the
+bound on the norm of a square and the positivity of squares. Lemmas~\ref{node:n1-weighted-kadison}
 and~\ref{node:n1-holes} prepare the estimate on the holes $r\circ s-P(r\circ s)$, and
 Lemma~\ref{node:n1-jordan} proves the Jordan identity up to a multiple of $\eta$ and collects the
 constants into the first theorem: $4\eta$ and $485\eta$ for $\eta\le1/16$. The constants proved in
@@ -597,7 +640,8 @@ Lemma~\ref{node:n1-spectral} are sharper than these; the theorem, and its Lean s
 rounder ones. Lemma~\ref{node:n1-sharp} shows that the order $\eta$ cannot be improved; it is
 proved on paper only.
 
-The only property of $\Phi$ used in this part is that it is positive and unital. Complete
+Apart from the bound on its defect, the only properties of $\Phi$ used in this part are that it
+is positive and unital. Complete
 positivity is never used, and nothing here depends on the dimension of $H$.
 \nodefile{n1-spectral}
 \nodefile{n1-weighted-kadison}
@@ -612,12 +656,12 @@ positive unital idempotent, following Effros and St{\o}rmer \cite[Lemma~1.2, The
 Lemmas~\ref{node:s-spin} and~\ref{node:s-simplex} build the two families and show, by counting
 dimensions in that corner, that no exact positive unital idempotent comes close to them. The maps
 of Lemma~\ref{node:s-simplex} are those of Tian \cite[Theorem~1.1]{tian} and of Li, Lin and
-Ragone \cite[Proposition~C.4]{llr}, who compared them with completely positive idempotents;
+Ragone \cite[Proposition~C.4]{llr}, who compared them with unital completely positive idempotents;
 we are not aware of a published comparison with all positive unital idempotents, or of the spin family of Lemma~\ref{node:s-spin} (the related work says how we searched). That the simplex
 maps are entanglement breaking is proved on paper and not checked in Lean.
 
 The families show that the first and third theorems cannot be strengthened to the statement
-that $\Phi$ is close to an exactly idempotent positive map, uniformly in the dimension. The
+that $\Phi$ is close to an exactly idempotent positive unital map, uniformly in the dimension. The
 constant $1/64$ is not claimed to be sharp.
 \nodefile{s-corner}
 \nodefile{s-spin}
@@ -626,7 +670,8 @@ constant $1/64$ is not claimed to be sharp.
 % ------------------------------------------------------------------ 8 second theorem
 \division{The second theorem}{Approximate JB-algebras are close to genuine ones}
 This part proves the second theorem. Its objects are abstract: a finite-dimensional real normed
-space with a commutative product, satisfying the norm rules of a JB-algebra up to a defect.
+space with a commutative product, satisfying the norm rules and the Jordan identity of a
+JB-algebra up to a defect, with an element that is a unit up to the defect.
 The approximate JB-algebras of the Results division form the \emph{norm-only} class of the Preliminaries. Lemma~\ref{node:t2-class-unit} shows that the ordered class, to which the algebras of the first theorem belong, lies in it with the same defect, and that the unit can be made exact at a cost of a constant factor in the defect. From then on only the norm-only class is used.
 
 The lemmas come in four groups.
@@ -649,9 +694,12 @@ The lemmas come in four groups.
   $10^{-1105}$. One step of Lemma~\ref{node:t2-effective} rests on a computer certificate that
   the Lean formalisation replays row by row; a remark there says where it is. Lemma~\ref{node:t2-approx-hurwitz} gives, by an elementary argument, a restriction on dimensions that Adams's theorem on vector fields on spheres \cite[Theorem~1.1]{adams} would also give; the remark in Lemma~\ref{node:t2-effective} that mentions Adams's theorem is marked as not used.
 \end{enumerate}
-The lemmas cross-refer to one another out of order in two places: the bijective reset and the
-Albert reset, and the explicit threshold and the approximate Hurwitz lemma, each use a step of
-the other. In both cases a later step of one lemma uses earlier steps of the other, so the argument is not circular.
+Two pairs of lemmas use each other's steps: the bijective reset and the Albert reset, and the
+explicit threshold and the approximate Hurwitz lemma. In both cases a later step of one lemma
+uses earlier steps of the other, so the argument is not circular. Separately, the statements of
+Lemmas~\ref{node:t2-assembly}, \ref{node:t3-theorem} and~\ref{node:t3-linear-general} quote the
+explicit thresholds that Lemmas~\ref{node:t2-effective} and~\ref{node:t3-albert-effective} prove
+later.
 \nodefile{t2-class-unit}
 \nodefile{t2-idempotent}
 \nodefile{t2-peirce}
@@ -778,9 +826,8 @@ formalisation or is in Mathlib, in the generality needed and not always in the g
 source. The written proofs cite some results that the formal proofs avoid by another route. Proved
 inside the formalisation are, among others: the case of Cohn's theorem on reversal-symmetric
 polynomials in three variables that is needed here, for real algebras \cite[Theorem~4.2]{cohn};
-the Wigner--Yanase case of Lieb's concavity theorem (E.~H.~Lieb, Adv.\ Math.\ 11 (1973),
-Theorem~1) and the Powers--St{\o}rmer inequality $\norm{\sqrt A-\sqrt B}_2^2\le\norm{A-B}_1$
-(R.~T.~Powers and E.~St{\o}rmer, Comm.\ Math.\ Phys.\ 16 (1970), Lemma~4.1), both in finite
+the Wigner--Yanase case of Lieb's concavity theorem \cite{lieb} and the Powers--St{\o}rmer
+inequality $\norm{\sqrt A-\sqrt B}_2^2\le\norm{A-B}_1$ \cite{powersstormer}, both in finite
 dimension, whose originals we have not read and whose formal statements were checked against
 their standard form; the facts on rank two from Hanche-Olsen and St{\o}rmer \cite{hos}, for the
 finite-dimensional algebras that occur; the Jordan identity of the Albert algebra; Hurwitz's
@@ -846,9 +893,9 @@ the formal statements and the definitions they use say what this volume says; th
 statements are short, and the file \texttt{lean/STATEMENTS.md} is the guide.
 
 Each lemma of this volume is printed from one file of the directory \texttt{nodes/} of the
-repository; the review verdicts are in \texttt{reviews/}, under the same name (for the lemma on the explicit
-threshold, under \texttt{t2-effective-part1} and \texttt{t2-effective-part2}, which reviewed its
-two halves in draft). The table lists, for each lemma, its file and the main Lean modules that
+repository; the review verdicts are in \texttt{reviews/}, under the same name (for the two lemmas on explicit
+thresholds, Lemmas~\ref{node:t2-effective} and~\ref{node:t3-albert-effective}, under
+\texttt{t2-effective-part1} and \texttt{t2-effective-part2}, which reviewed them in draft). The table lists, for each lemma, its file and the main Lean modules that
 name it as their blueprint (the modules are in \texttt{lean/AlmostIdempotent/}).
 
 \medskip
@@ -869,7 +916,7 @@ name it as their blueprint (the modules are in \texttt{lean/AlmostIdempotent/}).
   positive unital map of small defect is close to an exactly idempotent positive unital map (the
   compactness argument of the introduction), and the side result shows that this fails uniformly
   in the dimension. How the best distance depends on the defect and the dimension together is
-  open.
+  not known to us.
 \item \emph{A direct proof of the linear rate.} The third theorem reaches the linear rate through
   the second theorem and a construction for each kind of block; a shorter route, for instance a
   decoder built from $\Phi$ alone that works for every block at once, is not known to us.
@@ -881,12 +928,16 @@ what came of it. ``Accepted'' means the written proof was reviewed and accepted,
 lemmas printed here; ``drafted'' means it was written but never reviewed; ``explored'' means a
 research note with partial arguments, not a proof.
 \begin{itemize}
-\item \emph{Resets with a small displacement} (accepted, as a counterexample). One would like to
-  correct an approximate embedding of a spin factor by a \emph{small} change. That is impossible:
-  there are $\delta_k$-inclusions of the spin factor with $2k$ generators into complex hermitian
-  matrices, with $\delta_k=\pi/k^2$, at distance at least $1/(2k)$ from every exact inclusion. This
-  is why the resets of the second theorem are existence statements.
-\item \emph{Resets for one kind of block at a time} (planned, dropped). Separate resets for spin factors, for matrix blocks, for the Albert algebra and for direct sums were planned, and the one for spin factors drafted; all were dropped when the bijective reset covered them at once. A reset for maps into an exact
+\item \emph{Resets with a displacement linear in the error} (accepted, as a counterexample). One
+  would like to correct an approximate embedding of a spin factor by a change proportional to its
+  error. That is impossible: there are unital $\delta_k$-inclusions of the spin factor with $2k$
+  generators into complex hermitian matrices, with $\delta_k=\pi/k^2$, at distance at least
+  $1/(2k)$ and at most $\pi/k$ from every exact unital inclusion, so of order $\sqrt{\delta_k}$ and
+  not $\delta_k$. This is why the second theorem resets only inclusions of $\ell_\infty^n$ and
+  bijections, and never uses that a corrected map is close to the old one.
+\item \emph{Resets for one kind of block at a time} (planned, dropped). Separate resets for spin factors, for matrix blocks, for the Albert algebra and for direct sums
+  were planned, and the one for spin factors explored in a research note; all were dropped when
+  the bijective reset covered them at once. A reset for maps into an exact
   algebra of operators was dropped after a draft recorded an obstruction: positive unital
   isometries of spin factors into matrices with small defect at distance one from every exact
   homomorphism.
@@ -894,11 +945,13 @@ research note with partial arguments, not a proof.
   block merging} (drafted, dropped). The first plan for the second theorem decomposed the algebra
   for many idempotents at once and recognised blocks through rigidity of the coordinates. Its
   parts were drafted but not reviewed, and the corner, link and block lemmas of the printed route
-  replaced them. One of the drafts records that the literal link space between two idempotents can have dimension three.
+  replaced them. A research note of that plan records that the literal link space between two idempotents can
+  have dimension three.
 \item \emph{A coarse route to the second theorem} (explored, open). A structure theorem with a
   non-explicit modulus, uniform in the dimension, followed by the bijective reset, would also give
-  the second theorem. The exploration proved such a coarse statement for algebras of uniformly
-  bounded cotype, and found that a norm ultraproduct can forget the dimensions of summands; the
+  the second theorem. The research note argues such a coarse statement for algebras of uniformly
+  bounded cotype, and that a norm ultraproduct can forget the dimensions of summands; it was not
+  reviewed; the
   general case was not settled, and the route was not needed.
 \item \emph{Two further proofs of the coordinate reset} (drafted, not reviewed). Kept as backups after the printed reset was accepted.
 \item \emph{Positive repair, one kind of block at a time} (accepted, off the route). Positive
@@ -939,16 +992,19 @@ research note with partial arguments, not a proof.
 \bibitem[Coh54]{cohn} P.~M.~Cohn, \emph{On homomorphic images of special Jordan algebras},
   Canad.\ J.\ Math.\ 6 (1954), 253--264.
   \citedfor{Theorem 4.2 (p.~259), Scholium 4.3. Local copy: refs/cohn-1954.}
-\bibitem[DL26]{dereg} B.~Deregowska, B.~Lewandowska, \emph{Projection constants and
+\bibitem[CE77]{choieffros} M.-D.~Choi, E.~G.~Effros, \emph{Injectivity and operator spaces},
+  J.\ Funct.\ Anal.\ 24 (1977), 156--209.
+  \citedfor{Not read by us; cited through [ES79, Introduction].}
+\bibitem[DL26]{dereg} B.~Der\k{e}gowska, B.~Lewandowska, \emph{Projection constants and
   Banach--Mazur distance in codimension two}, arXiv:2610.06141v1.
-  \citedfor{Introduction (its account of Zippin's theorem). Local copy:
-  refs/deregowska-2610.06141.}
+  \citedfor{Introduction (its account of Zippin's theorem, and its own linear bound in
+  codimension at most two). Local copy: refs/deregowska-2610.06141.}
 \bibitem[Dos09]{dosi} A.~Dosi, \emph{Perturbations of nonassociative Banach algebras}, Rocky
   Mountain J.\ Math.\ 39 (2009), 509--526.
   \citedfor{Not read by us; cited through [Rus12, \S5.4.2].}
 \bibitem[ES79]{es} E.~G.~Effros, E.~St{\o}rmer, \emph{Positive projections and Jordan structure
   in operator algebras}, Math.\ Scand.\ 45 (1979), 127--138.
-  \citedfor{Lemma 1.2(2)--(3), Theorem 1.4(1). Local copy: refs/effros-stormer-1979.}
+  \citedfor{Introduction; Lemma 1.2(2)--(3), Theorem 1.4(1). Local copy: refs/effros-stormer-1979.}
 \bibitem[HOS84]{hos} H.~Hanche-Olsen, E.~St{\o}rmer, \emph{Jordan Operator Algebras}, Pitman,
   1984.
   \citedfor{2.2.6, 2.6.2--5, 2.7.8, 2.8.1, 2.8.5, 2.8.9--20, 2.9.6--7, 2.9.8, 3.1.3--4, 3.2.4,
@@ -961,9 +1017,13 @@ research note with partial arguments, not a proof.
 \bibitem[Kob26]{kobos} T.~Kobos, \emph{A simple proof of the characterization of
   $\ell_\infty^n$ by norm-one projections and a stability estimate}, arXiv:2611.19902v1.
   \citedfor{Introduction (its account of Zippin's theorem). Local copy: refs/kobos-2611.19902.}
+\bibitem[Lie73]{lieb} E.~H.~Lieb, \emph{Convex trace functions and the
+  Wigner--Yanase--Dyson conjecture}, Adv.\ Math.\ 11 (1973), 267--288.
+  \citedfor{Not read by us; the Wigner--Yanase case of its concavity theorem is proved in the
+  formalisation.}
 \bibitem[LLR26]{llr} H.-E.~Li, L.~Lin, M.~Ragone, \emph{Quantum Markov state models for
-  metastable dynamics}, arXiv:2609.40214.
-  \citedfor{Proposition 2.1; Proposition C.4 and its proof. Local copy:
+  metastable dynamics}, arXiv:2609.40214v3.
+  \citedfor{Proposition 2.1; Theorem 3.3; Proposition C.4 and its proof. Local copy:
   refs/li-lin-ragone-2609.40214.}
 \bibitem[Lor11]{loring} T.~A.~Loring, \emph{Factorization of matrices of quaternions},
   arXiv:1107.0500v2.
@@ -971,12 +1031,19 @@ research note with partial arguments, not a proof.
 \bibitem[McC04]{mccrimmon} K.~McCrimmon, \emph{A Taste of Jordan Algebras}, Springer, 2004.
   \citedfor{Definition B.5.2 (p.~469), Theorem B.5.3 (p.~470), \S B.5.2 (pp.~471--473). Local
   copy: refs/mccrimmon-taste.}
+\bibitem[PS70]{powersstormer} R.~T.~Powers, E.~St{\o}rmer, \emph{Free states of the canonical
+  anticommutation relations}, Comm.\ Math.\ Phys.\ 16 (1970), 1--33.
+  \citedfor{Not read by us; its inequality for square roots is proved in the formalisation.}
 \bibitem[RWW26]{rww} D.~Ranard, M.~Walter, F.~Witteveen, \emph{Approximate QCAs in one dimension
   using approximate algebras}, arXiv:2603.08702v1.
   \citedfor{Lemma 6.8. Local copy: refs/ranard-walter-witteveen-2603.08702.}
 \bibitem[Rus12]{russo} B.~Russo, \emph{Derivations and projections on Jordan triples},
   arXiv:1206.0694v2.
   \citedfor{\S5.4.2, Theorems 5.31--5.33. Local copy: refs/russo-1206.0694.}
+\bibitem[SBD24]{sbd} R.~Salzmann, B.~Bergh, N.~Datta, \emph{Robustness of fixed points of quantum
+  channels and application to approximate quantum Markov chains}, arXiv:2405.01532.
+  \citedfor{Introduction (rounding by compactness). Local copy:
+  refs/salzmann-bergh-datta-2405.01532.}
 \bibitem[Tia26]{tian} C.~Tian, \emph{Almost-idempotent quantum channels need not be close to
   idempotent channels}, Zenodo 10.5281/zenodo.22906336, 2026.
   \citedfor{Theorem 1.1; Corollary 7.5. Local copy: refs/tian-zenodo-22906336.}

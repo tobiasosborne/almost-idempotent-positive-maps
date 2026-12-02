@@ -129,11 +129,12 @@ the sense of the project's definition with error at most $485\eta$, a constant i
 dimension. Here $P$ is within $4\eta$ of $\Phi$ on hermitian inputs. The rate $\eta$ cannot be improved:
 explicit examples violate each JB-algebra rule by an amount proportional to $\eta$ (one map on
 $4\times4$ matrices for three of the four rules, and a family of maps built from spin factors for the
-fourth, the rule $\norm{x\bullet x}\ge(1-\varepsilon)\norm{x}^2$). The key step is that certain error terms of the product (differences between the symmetrised
-product of two almost-fixed observables and its projection) are small to order $\eta$ rather than merely
+fourth, the rule $\norm{x\bullet x}\ge(1-\varepsilon)\norm{x}^2$). The key step concerns certain error terms of the product (differences between the symmetrised
+product of two almost-fixed observables and its projection). These need not be small themselves, but their
+contributions to the Jordan identity, after projection, are of order $\eta$ rather than merely
 $\sqrt\eta$; this uses only Kadison's inequality and a self-consistency (``self-bounding'') argument, so
-complete positivity is not needed. This settles a question left open in earlier work, where only
-$\sqrt\eta$ had been claimed for merely positive maps.
+complete positivity is not needed. An earlier stage of this project had obtained only
+$\sqrt\eta$ for merely positive maps.
 
 \paragraph{N2 (proved; audited end to end).} Call a finite-dimensional real normed space with a commutative product an
 \emph{approximate JB-algebra with defect $\varepsilon$} if it satisfies the JB-algebra norm rules up to
@@ -158,9 +159,10 @@ orthogonal projections is chosen; the ways they are linked are classified; each 
 recognised as a matrix algebra over the reals, complexes, quaternions or octonions (or a spin factor);
 the blocks are merged two at a time, resetting after each merge so that errors do not accumulate.
 Partial result also proved: in bounded dimension a (non-explicit) modulus. Recorded negative finding:
-correcting an approximate embedding of a spin factor by a \emph{small} change is impossible in general (an
-embedding with error $\delta$ can sit about $\sqrt\delta$ away from every exact one), which is why the resets are
-existence statements.
+correcting an approximate embedding of a spin factor by a change \emph{proportional to its error} is impossible in
+general (an embedding with error $\delta$ can sit about $\sqrt\delta$ away from every exact one), which is why the
+proof resets only inclusions of commutative algebras and bijections, and never uses that a corrected map is close
+to the one it replaces.
 
 \paragraph{N3 (proved, at the optimal linear rate).} \emph{Main theorem (linear rate).} There are a universal
 threshold $\eta_*>0$ and a universal constant $C$ (explicitly, $\eta_*=10^{-1108}$ and

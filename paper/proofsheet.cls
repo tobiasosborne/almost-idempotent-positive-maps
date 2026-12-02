@@ -382,8 +382,9 @@
 % ---------------------------------------------------------------- bibliography
 % Each entry: key in the number face, hanging; then the source; then what is cited from it,
 % by theorem or equation number, and where the local copy is.
-\renewenvironment{thebibliography}[1]{\divisionstar{References}{Every source cited here was
-  read in the local copy named under its entry; theorems are cited by their numbers there.}%
+\renewenvironment{thebibliography}[1]{\divisionstar{References}{Unless an entry says that we
+  have not read it, each source was read in the local copy named under the entry; theorems are
+  cited by their numbers there.}%
   \small\list{}{\settowidth\labelwidth{\ps@num[#1]}\leftmargin\labelwidth
     \advance\leftmargin 3mm\labelsep 3mm\itemsep 4pt\parsep 0pt
     \def\makelabel##1{\hss{\ps@num##1}}}}{\endlist}
