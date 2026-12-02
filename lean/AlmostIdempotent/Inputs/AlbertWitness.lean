@@ -289,6 +289,7 @@ theorem exists_ne_zero : ∃ a b c : Albert, glennie (· * ·) a b c ≠ 0 := by
   have hk := congrArg (fun T : Matrix (Fin 3) (Fin 3) Octonion ↦ (T 0 2).snd.imK) he
   change (0 : ℝ) = (((((1/27 : ℚ) • edge 0 2).2.imK : ℚ)) : ℝ) at hk
   have hrat : ((1/27 : ℚ) • edge 0 2).2.imK = 1/27 := by decide +kernel
-  norm_num [hrat] at hk
+  rw [hrat] at hk
+  norm_num at hk
 
 end AlmostIdempotent.Inputs.AlbertWitness

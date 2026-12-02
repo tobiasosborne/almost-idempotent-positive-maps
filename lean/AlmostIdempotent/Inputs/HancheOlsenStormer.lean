@@ -55,12 +55,8 @@ def SimpleIn (C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))) :=
 
 open RealJordanAlgebra
 
-/-- Self-adjoint operators on the concrete Hilbert space. -/
-private abbrev Herm (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] := selfAdjoint (E →L[ℂ] E)
-
 /-- Multiplication and unit closure for the local instances on the subspace. -/
-private class ClosedUnderJordan (C : Submodule ℝ (Herm E)) : Prop where
+class ClosedUnderJordan (C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))) : Prop where
   /-- The ambient identity belongs to the subspace. -/
   unit_mem : 1 ∈ C
   /-- The subspace contains every product of two of its elements. -/
@@ -68,7 +64,7 @@ private class ClosedUnderJordan (C : Submodule ℝ (Herm E)) : Prop where
 
 noncomputable section Concrete
 
-variable {C : Submodule ℝ (Herm E)} [hc : ClosedUnderJordan C]
+variable {C : Submodule ℝ (selfAdjoint (E →L[ℂ] E))} [hc : ClosedUnderJordan C]
 
 /-- The ambient identity regarded as an element of the closed subspace. -/
 private local instance : One C := ⟨⟨1, hc.unit_mem⟩⟩
@@ -139,7 +135,7 @@ private local instance : IsFormallyReal C where
 
 /-- The concrete Jordan subspace is finite-dimensional over the reals. -/
 private local instance : FiniteDimensional ℝ C := by
-  letI : FiniteDimensional ℝ (Herm E) :=
+  letI : FiniteDimensional ℝ (selfAdjoint (E →L[ℂ] E)) :=
     FiniteDimensional.of_injective (selfAdjoint.submodule ℝ (E →L[ℂ] E)).subtype
       Subtype.val_injective
   infer_instance
@@ -203,11 +199,11 @@ private theorem pair_of_no_three (h₂ : ¬ HasThree C) (hd : 2 < Module.finrank
     refine ⟨fun k ↦ (F.point (i k)).val, fun k ↦ ?_, fun k l hkl ↦ ?_⟩
     · exact ⟨(F.point _).property, fun he ↦ (F.minimal _).2.1 (Subtype.ext he),
         congrArg Subtype.val (F.idem _).eq⟩
-    · exact op_orth (F.idem _) (F.idem _) (F.orthogonal fun he ↦ hkl (Fin.ext (congrArg Fin.val he)))
+    · exact op_orth (F.idem _) (F.idem _) (F.orthogonal fun he ↦ hkl (Fin.castLE_injective _ he))
   interval_cases n
   · have hu : (0 : C) = 1 := by simpa using F.sum_eq_one
     have hdim := finrank_le_one (R := ℝ) (0 : C) fun x ↦ ⟨0, by
-      have hh := Std.LawfulLeftIdentity.left_id (op := (· * ·)) (o := (1 : C)) x
+      have hh : (1 : C) * x = x := Std.LawfulLeftIdentity.left_id x
       simpa [← hu] using hh⟩
     omega
   · have hu : F.point 0 = 1 := by simpa using F.sum_eq_one
