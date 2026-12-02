@@ -171,9 +171,70 @@
 		}
 	}
 
+	// The characters that only the mono face has (print.css sends them to Noto Sans Mono) sit in
+	// monospace cells, a fifth of an em of air either side. Each run is drawn in, without changing a
+	// character, so the text reads and copies out as written.
+	const MONO = /[⁻⁺⁼⁽⁾ⁿⁱᵀᵏₐₑₒₓₕₖₗₘₙₚₛₜ]+/g;
+	function tightenMono(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+			MONO.lastIndex = 0;
+			if (MONO.test(t.textContent) && !t.parentElement.closest('pre, code, .pe-nm')) hits.push(t);
+		}
+		for (const t of hits) {
+			const inSvg = !!t.parentElement.closest('svg');
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(MONO)) {
+				frag.append(s.slice(last, m.index));
+				const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
+				el.setAttribute('class', 'pe-nm');
+				if (inSvg) el.setAttribute('dx', '-0.1em');
+				el.textContent = m[0];
+				frag.append(el);
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
+
+	// Unicode superscript figures are drawn at about 60 % of the text; the exponent is the number that
+	// matters (10⁻¹¹⁰⁸), so each run is set larger (print.css .pe-sx), its characters unchanged.
+	const SUPS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁼⁽⁾ⁿⁱᵀᵏ]+/g;
+	function enlargeSups(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+			SUPS.lastIndex = 0;
+			if (SUPS.test(t.textContent) && !t.parentElement.closest('pre, code, .pe-sx')) hits.push(t);
+		}
+		for (const t of hits) {
+			const inSvg = !!t.parentElement.closest('svg');
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(SUPS)) {
+				frag.append(s.slice(last, m.index));
+				const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
+				el.setAttribute('class', 'pe-sx');
+				el.textContent = m[0];
+				frag.append(el);
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
+
 	function prepare(root) {
-		superscripts(root);
-		subscripts(root);
+		enlargeSups(root);
+		tightenMono(root);
+		// superscripts(root) and subscripts(root) are no longer run: print.css gives the characters that
+		// the text faces lack a face of the edition (Noto Sans Mono), so they print, and copy out, as
+		// themselves. They stay here for a face that might need them.
 		stripInteraction(root);
 		// print-only figures declare where they go: data-pe-place="s<n>-<what>"
 		for (const el of root.querySelectorAll('[data-pe-place]')) {

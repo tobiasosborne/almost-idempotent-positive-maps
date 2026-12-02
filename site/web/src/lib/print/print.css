@@ -17,6 +17,11 @@
 /* ↦ ℂ ⊗ are in the maths fallback face but outside the range tokens.css gives it (Commissioner lacks them) */
 @font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); unicode-range: U+21A6, U+2102, U+2297, U+2022; }
 
+/* Superscript and subscript characters that neither Commissioner nor Cutive Mono has (⁻ ⁺ ᵀ ᵏ ₐ … ₜ,
+   and ⁰ ⁴–⁹ for the number face) come from Noto Sans Mono, already embedded for code, through the text
+   stacks' fallback family. They print as the characters themselves, so they copy out as written. */
+@font-face { font-family: "NSMath"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); unicode-range: U+2070-207F, U+2080-209C, U+1D2C-1D6A; }
+
 /* the code face of the page's Lean excerpts (sheet 8): Noto Sans Mono covers every character of them */
 @font-face { font-family: "PE Code"; src: url(../../../../design/fonts/NotoSansMono-Regular.ttf) format("truetype"); }
 
@@ -227,7 +232,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-cover-sphere { position: absolute; left: -44mm; top: 52mm; width: 290mm; }
 .pe-cover-sphere .pe-ball { margin: 0; }
 .pe-cover-sphere .pe-ball-art { width: 100%; margin: 0; }
-.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; width: 100%; color: var(--pink); mix-blend-mode: multiply; }
+.pe-cover-title.twice h1 .imp2 { position: absolute; left: var(--off); top: 0; max-width: none; mix-blend-mode: multiply; }
 .pe-cover-title.twice h1 { font-size: 30px; width: 74mm; }
 .pe-cover-regnote { position: absolute; left: 17mm; top: 7.6mm; margin: 0; font: 400 9.4px/1 var(--f-num); color: var(--muted-text); white-space: nowrap; }
 .pe-ramp-label { font: 400 3.2px var(--f-num); fill: var(--ink); }
@@ -295,7 +300,7 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
    13.9 pt in one maths face (Noto Sans Math), with air; a rail with where the result applies
    (yellow), its constant (the maths face, large) and the Lean theorem (green). */
 @font-face { font-family: "PE Math"; src: url(../../../../design/fonts/NotoSansMath-Regular.ttf) format("truetype"); }
-.pe-res { page: results; break-before: right; --m: "PE Math", "Commissioner", sans-serif; }
+.pe-res { page: results; break-before: right; --m: "PE Math", "Commissioner", "NSMath", sans-serif; }
 .pe-res-page + .pe-res-page { break-before: page; }
 .pe-res .m, .pe-thm .disp { font-family: var(--m); font-feature-settings: normal; }
 .pe-res-title { font: var(--fw-title) 26px/1.15 var(--f-title); letter-spacing: var(--ls-title); text-transform: uppercase; margin: 26mm 0 6mm; }
@@ -324,8 +329,15 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .62em; font-size: .72em; line-height: 1.08; text-align: center; margin: 0 .12em; }
 .pe-res .frac > span:first-child { border-bottom: .9px solid currentColor; padding: 0 .12em; }
 .pe-res .ff { font-feature-settings: "frac"; }
+.pe-res .u { white-space: nowrap; }
+/* a run of mono-face superscripts or subscripts (paginate.js): drawn in to the width of the text face's */
+.pe .pe-nm { letter-spacing: -.24em; margin-left: -.13em; margin-right: .13em; }
+.pe svg .pe-nm { letter-spacing: -.1em; }
+.pe .pe-sx { font-size: 115%; line-height: 0; }
+.pe svg .pe-sx { font-size: 130%; }
+.pe-res .sl { font-size: .8em; margin: 0 -.06em; } /* on the baseline, so it is read out between ¹ and ² */
 .pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .22em; margin: 0 -.05em; }
-.pe-thm .rail { border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
+.pe-thm .rail { hyphens: manual; border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
 .pe-thm .rail .r { margin: 0 0 4.5mm; }
 .pe-thm .rail .k { display: block; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 1.2mm; }
 .pe-thm .rail .v { display: block; }

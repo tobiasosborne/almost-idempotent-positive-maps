@@ -18,6 +18,7 @@
 	 * In `ball` and `twice` the title is printed twice, the pink impression off by the η of the worked
 	 * example at the page's registration scale (1 = 140 px = 37 mm), as the crosses are.
 	 */
+	import { onMount } from 'svelte';
 	import cover from '../../../../print/data/cover.json';
 	import { front } from '#lib/content.ts';
 	import { REG_SCALE, regCrossFigure, regLabel, toSvg, press, WORKED_DELTA } from '../../../../core/index.ts';
@@ -46,6 +47,45 @@
 	/** the author: the `## Author` block of site/content/00-front.md; none is printed while it is absent */
 	const author = front.prose['Author'] ?? [];
 	const twiceTitle = study === 'ball' || study === 'twice';
+
+	// The second impression of the title is an image of the first, not a second title, so the title
+	// is read out of the PDF once (critique 2, B11). Each letter is drawn where the layout put it in
+	// the first impression, in pink on white at 1200 dpi, and printed with multiply: white leaves the
+	// paper as it is, so the image has no edge and needs no transparency.
+	let h1El: HTMLElement | undefined = $state();
+	let imp2 = $state('');
+	const DPI = 1200;
+	onMount(() => {
+		if (!twiceTitle || !h1El) return;
+		const el = h1El;
+		(window as unknown as { __peTitle?: Promise<void> }).__peTitle = (async () => {
+			await document.fonts.ready;
+			const box = el.getBoundingClientRect();
+			const cs = getComputedStyle(el);
+			const tn = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) as Text | undefined;
+			if (!tn) return;
+			const pad = 2; // CSS px of white around the letters, for their overhang
+			const k = DPI / 96, w = box.width + 2 * pad, h = box.height + 2 * pad;
+			const cv = document.createElement('canvas');
+			cv.width = Math.ceil(w * k); cv.height = Math.ceil(h * k);
+			const ctx = cv.getContext('2d')!;
+			ctx.fillStyle = '#fff';
+			ctx.fillRect(0, 0, cv.width, cv.height);
+			ctx.scale(k, k);
+			ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+			ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#e8457a';
+			const asc = ctx.measureText('H').fontBoundingBoxAscent;
+			const t = tn.textContent ?? '', r = document.createRange();
+			for (let i = 0; i < t.length; i++) {
+				if (!t[i].trim()) continue;
+				r.setStart(tn, i); r.setEnd(tn, i + 1);
+				const q = r.getClientRects()[0];
+				if (!q) continue;
+				ctx.fillText(cs.textTransform === 'uppercase' ? t[i].toUpperCase() : t[i], q.left - box.left + pad, q.top - box.top + asc + pad);
+			}
+			imp2 = `<img class="imp2" alt="" aria-hidden="true" src="${cv.toDataURL('image/png')}" style="width:${w}px;height:${h}px;margin:${-pad}px 0 0 ${-pad}px">`;
+		})();
+	});
 
 	// ── holes ───────────────────────────────────────────────────────────────────────
 	const PER = 20; // non-blank lines per hole
@@ -133,7 +173,7 @@
 	<p class="pe-back-fact" class:on-names={study === 'decls'}>{#if study === 'decls'}The Lean development by name, every theorem and lemma in the order of the files, the eight theorems of Main.lean on green:{:else}The Lean development, one paper hole for every {PER} non-blank lines of each file:{/if} {n(cover.totals.files)} files, {n(cover.totals.nonBlank)} non-blank lines, {n(cover.totals.decls)} theorems and lemmas. The counting rules are in the colophon.</p>
 	{:else}
 	<div class="pe-cover-title" class:twice={twiceTitle} style="--off:{off}mm">
-		<h1>{front.title}{#if twiceTitle}<span class="imp2" aria-hidden="true">{front.title}</span>{/if}</h1>
+		<h1 bind:this={h1El}>{front.title}{#if twiceTitle}{@html imp2}{/if}</h1>
 		{#each front.prose['Subtitle'] ?? [] as p}<p class="sub">{@html p}</p>{/each}
 		{#each author as a}<p class="author">{@html a}</p>{/each}
 	</div>
