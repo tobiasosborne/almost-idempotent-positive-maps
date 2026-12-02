@@ -30,15 +30,17 @@ direct sum (Mathlib's product/`Pi` sup norm and componentwise product) of
 `HermMat 𝕜 r` for `𝕜 = ℝ, ℂ, ℍ[ℝ]` (hermitian `r×r` matrices, `x∘y = (xy+yx)/2`), and
 `Albert = HermMat Octonion 3` (octonions by Cayley–Dickson from `ℍ[ℝ]`). Norm of `HermMat`:
 `jordanNorm x = inf{t ≥ 0 : t1 − x and t1 + x are squares}` (`Jordan/Models/JordanNorm.lean`),
-the order-unit norm of the cone of squares, which is the JB-norm (HOS 3.3.10) and equals the
-operator norm for `𝕜 = ℝ, ℂ` (to be proved in the Jordan library). Scalar summands are `H₁(ℝ)`.
+the order-unit norm of the cone of squares, which is the JB-norm (HOS 3.3.10). That it is the
+intended norm follows from `jbModel_laws` below and the uniqueness of a JB-norm
+(`Jordan/Models/SpecialModel.lean`, `norm_map_of_injective`); no separate "equals the operator
+norm" lemma is stated. Scalar summands are `H₁(ℝ)`.
 
 *Difference 2 (stronger).* NORTHSTAR says "a genuine finite-dimensional JB-algebra"; the Lean
 statements produce one of the explicit models, i.e. they include the classification output
 (dictionary: "direct sums of H_n(ℝ/ℂ/ℍ), spin factors, Albert") as the nodes do. That each
-`JBModel s` is a JB-algebra (Jordan identity, `‖x²‖ = ‖x‖²`, `‖x²‖ ≤ ‖x²+y²‖`) will be a separate
-theorem of the Jordan library; it is not part of the statements. The advisor should check the
-model definitions, since the statements' meaning depends on them.
+`JBModel s` is a JB-algebra (commutativity, Jordan identity, `‖xy‖ ≤ ‖x‖‖y‖`, `‖x²‖ = ‖x‖²`,
+`‖x²‖ ≤ ‖x²+y²‖`, completeness: HOS Def. 3.1.4 with a unit) is the separate headline theorem
+`jbModel_laws` in `Main.lean`, proved.
 
 *Difference 3 (encoding of positivity on `J`).* `Δ : J → B(H)_sa` positive is written
 `∀ x, 0 ≤ Δ (x * x)` and `Υ : B(H)_sa → J` positive is written `∀ X ≥ 0, ∃ y, Υ X = y * y`: the
@@ -58,6 +60,11 @@ on `R = rangeAlgebra Φ = range (spectralIdempotentSA Φ)` with the subtype norm
 finite-dim; `IsOrderUnitNormed` (`OrderUnit/Defs.lean`: ordered vector space, closed cone, `e`
 an Archimedean order unit, norm = order-unit norm); commutative; `m e x = x`;
 `‖xy‖ ≤ (1+ε)‖x‖‖y‖`; `‖x²‖ ≥ (1−ε)‖x‖²`; `x² ≥ −ε‖x‖²e`; `‖(x²y)x − x²(yx)‖ ≤ ε‖x‖³‖y‖`.
+
+*Not stated in the headline (harmless).* The node's sharper constants (`‖P − Φ‖_sa ≤
+(3/2)((1−4η)^{-1/2} − 1)`, and `4η, 12η, 4η` for the first three axioms) are replaced by `4η` and
+`485η`. The passage from N1's ordered class to N2's norm-only class is not a headline theorem; it
+is `N2.forgetOrder` (`Approx/ClassUnit.lean`), proved, with the same `ε`, for a nonzero algebra.
 
 *Difference 4 (device).* `R` and `•` are built from `herm ∘ P ∘ herm` so that the definitions are
 total and need no proof that `P` preserves hermiticity; the conclusion states that this map
@@ -91,8 +98,24 @@ positive (Difference 3) and unital, with, for `C = 3·10⁶⁹(5 + 485 R_B)` (`n
 For every positive unital `Φ` (no smallness assumption), every model `JBModel s`, all positive
 unital real-linear `Δ, Υ`, and every `c`: if `‖ΔΥ − Φ‖_sa ≤ c` and `‖ΥΔ − I‖ ≤ c` then
 `‖Φ² − Φ‖ ≤ 8c` (full norm on `B(H)`). This is "the larger of the first two errors is at least
-`‖Φ²−Φ‖/8`". *Difference 7.* Quantified over the models `JBModel s` (all finite-dim JB-algebras up
-to isomorphism, Albert allowed), not over an abstract class.
+`‖Φ²−Φ‖/8`". *Difference 7 (removed by a second theorem).* `n3_lower_bound` is quantified over
+the models `JBModel s`. `n3_lower_bound_abstract`, added after sign-off, is the same statement for
+an arbitrary finite-dimensional `UnitalJBAlgebra J`, which is the node's statement and does not
+rely on the classification of JB-algebras.
+
+## The models are JB-algebras — `theorem jbModel_laws` (added after sign-off)
+
+For every `ModelSpec s`: `UnitalJBAlgebra.Laws (JBModel s)` for the product, unit and sup norm that
+the statements of N2 and N3 use. Without it "genuine JB-algebra" in N2 and N3 would rest on the
+reader's trust in the model definitions.
+
+## Independent audit (2026-12-02)
+
+A reviewer who did not write the statements (Claude Opus 5.5) compared all eight statements and
+the definitions they unfold to with NORTHSTAR, the summary, the dictionary and the nodes, with
+Lean checks of the orders, norms, model instances and non-vacuity. Verdict: every statement is
+the informal theorem or slightly stronger; `side_simplex` is weaker only by Difference 8. No
+finding affected a statement; the documentation gaps it found are fixed in this file.
 
 ## Side result — `side_spin`, `side_simplex` (NORTHSTAR side result; nodes `s-spin`, `s-simplex`)
 
