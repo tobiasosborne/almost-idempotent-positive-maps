@@ -6,10 +6,10 @@ import { chooseStretch, press, qubitModel, thresholdDeltas } from './press.ts';
 import { SYMMETRISATION_T, TRANSPOSE_T, IDENTITY_T, DEPHASING_T } from '../engine/index.ts';
 import {
   BALL_BOX, DEFAULT_POINT, HOLE_STEP, MAG_BOX, STRIP_STEP, ballFigure, magnifiedFigure, sixDeltas, sixStates,
-  sixStretch, stripFigure, stripX,
+  sixStretch, stripFigure, stripX, ballRows, magBox,
 } from './section1.ts';
 import { formsWithRole, inksUsed, withRole } from './display.ts';
-import type { DisplayList, Form, Ring } from './display.ts';
+import type { DisplayList, Form, Outline, Ring, SubPath } from './display.ts';
 import { REG_ARM, REG_RING, REG_SCALE, toSvg } from './svg.ts';
 
 const close = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
@@ -75,30 +75,45 @@ test('magnified view: pink height at the pole equals η × stretch, in Bloch uni
   }
 });
 
-test('magnified view: holes are 0.1 across and 0.1/K in height, and all lie inside the pink region', () => {
-  const d = WORKED_DELTA, K = chooseStretch(d);
-  assert.equal(K, 10);
-  const [err] = formsWithRole(magnifiedFigure(st(d)), 'error');
-  const h = err.holes!;
-  close(h.measures[0], HOLE_STEP, 1e-15);
-  close(h.measures[1], HOLE_STEP / K, 1e-15);
-  assert.ok(h.centres.length > 50);
-  const [o, i] = ellipses(err);
-  for (const [x, y] of h.centres) {
-    const u = x - o.cx, v = y - o.cy;
-    assert.ok((u / o.rx) ** 2 + (v / o.ry) ** 2 < 1);
-    assert.ok((u / i.rx) ** 2 + (v / i.ry) ** 2 > 1);
+test('magnified view: ink row k at height δ·z_k and pink row k at δ²·z_k, on the stated scale; the gap at the pole is η', () => {
+  for (const style of ['dots', 'chords'] as const) {
+    for (const d of [WORKED_DELTA, 0.3, 0.5, 0.94]) {
+      const K = chooseStretch(d), M = magBox(K), V = M.U * K;
+      const list = magnifiedFigure({ ...st(d), rows: style });
+      const heights = (role: string) => {
+        const it = list.items.find((x) => (x.kind === 'form' || x.kind === 'outline') && x.role === role)!;
+        const ys = (it as { paths: SubPath[] }).paths.map((p) => (p.kind === 'ellipse' ? p.cy : p.pts[0][1]));
+        return new Set(ys.map((y) => +((M.cy - y) / V).toFixed(9)));
+      };
+      const once = heights('once-rows'), twice = heights('twice-rows');
+      for (const { z } of ballRows()) {
+        if (Math.abs(V * d * z) <= M.halfH - 2) assert.ok(once.has(+(d * z).toFixed(9)), `ink row at δz, δ=${d}`);
+        if (Math.abs(V * d * d * z) <= M.halfH - 2) assert.ok(twice.has(+(d * d * z).toFixed(9)), `pink row at δ²z, δ=${d}`);
+      }
+      if (style === 'dots') assert.ok(once.size > 5 && twice.size > 5);
+      // bracket at the pole: from height δ to δ², which is η
+      const br = list.items.find((x) => x.kind === 'outline' && x.role === 'bracket') as Outline;
+      const ys = br.paths.flatMap((p) => (p.kind === 'poly' ? p.pts.map((q) => q[1]) : []));
+      close((Math.max(...ys) - Math.min(...ys)) / V, press(d).eta, 1e-9);
+    }
   }
-  // neighbouring centres are one pitch apart
-  const xs = [...new Set(h.centres.map((c) => +c[0].toFixed(6)))].sort((a, b) => a - b);
-  close(xs[1] - xs[0], h.pitch[0], 1e-6);
+});
+
+test('the rows are the 3D screen\'s rows: heights 0.1 apart, dots 0.1 apart along each', () => {
+  const rows = ballRows();
+  assert.equal(rows.length, 20);
+  close(rows[1].z - rows[0].z, 0.1, 1e-12);
+  for (const r of rows) close((2 * Math.PI * r.rho) / r.n, 0.1, 0.03);
 });
 
 test('no pink is printed where once and twice agree: δ = 0 and δ = 1', () => {
   for (const d of [0, 1]) {
     for (const list of [ballFigure(st(d)), magnifiedFigure(st(d))]) {
       assert.equal(formsWithRole(list, 'error').length, 0, `δ = ${d}`);
-      assert.ok(!list.items.some((it) => it.kind !== 'label' && it.kind !== 'regcross' && it.ink === 'pink' && it.kind === 'form'));
+      assert.ok(!list.items.some((it) => it.kind === 'form' && it.ink === 'pink' && it.role !== 'twice-rows'));
+      // the second impression of the rows is printed, in register with the first
+      const rows = list.items.filter((it): it is Form => it.kind === 'form' && (it.role === 'once-rows' || it.role === 'twice-rows'));
+      if (rows.length === 2) assert.deepEqual(rows[0].paths.map((p) => p.kind === 'ellipse' && [p.cx, p.cy]), rows[1].paths.map((p) => p.kind === 'ellipse' && [p.cx, p.cy]));
     }
   }
   // and the rings of once and twice coincide at δ = 1
@@ -129,9 +144,9 @@ test('the six states use one stretch, and the fourth sits exactly on the thresho
   assert.equal(K, 5);
   for (const { delta, list } of sixStates()) {
     const [err] = formsWithRole(list, 'error');
-    close(err.holes!.measures[1], HOLE_STEP / K, 1e-15);
     const [o, i] = ellipses(err);
     close((o.ry - i.ry) / 64, press(delta).eta * K, 1e-12);
+    assert.ok(list.items.some((it) => it.role === 'once-rows') && list.items.some((it) => it.role === 'twice-rows'));
   }
 });
 

@@ -11,7 +11,7 @@
  * - six states: t staggers the same build-up across the panels, left to right.
  * - strip: a control, t is ignored.
  */
-import type { DisplayList, Form, Item, Label, Outline, Ring, TextInk } from './display.ts';
+import type { DisplayList, Form, Item, Label, Outline, Pt, Ring, TextInk } from './display.ts';
 import { ellipse, lerp, phase, poly } from './display.ts';
 import { at, ballInWindow, discInsideEllipse, discOutsideEllipse, errorForm, fmt, holeGrid, imageEllipse, sideAxes } from './geometry.ts';
 import type { Frame } from './geometry.ts';
@@ -39,7 +39,33 @@ export type Section1State = {
   axis?: 1 | 2;
   /** Stretch of the magnified view; by default chooseStretch(δ). */
   stretch?: number;
+  /** How the side views print the ball's rows (default ROW_STYLE). */
+  rows?: RowStyle;
 };
+
+/** The default printing of the rows in the side views. */
+export const ROW_STYLE: RowStyle = 'dots';
+
+/** Coverage of the light pink tint where once and twice disagree, under the rows. */
+export const TINT = 0.14;
+
+/**
+ * The rows printed twice: ink where Φ puts them (row k at height up·z_k), pink where Φ² puts them,
+ * so each pink row sits below its ink row by (up₁ − up₂)·z_k, which is η·z_k for the worked example.
+ * In the 'chords' style the pink rows are hairlines only, and the ink rows carry their dots.
+ */
+function rowsTwice(fr: Frame, T: Mat3, T2: Mat3, axis: 1 | 2, style: RowStyle, halfH: number, second: number, size: { dot: number; dotPink: number; hair: number }): Item[] {
+  const out: Item[] = [];
+  if (style === 'dots') {
+    out.push(...rowsLayer(fr, T, axis, 'ink', 'dots', halfH, size.dot, 0, 'once-rows'));
+    if (second > 0) out.push(...rowsLayer(fr, T2, axis, 'pink', 'dots', halfH, size.dotPink, 0, 'twice-rows'));
+  } else {
+    out.push(...rowsLayer(fr, T, axis, 'ink', 'chords', halfH, 0, size.hair, 'once-rows'));
+    out.push(...rowsLayer(fr, T, axis, 'ink', 'dots', halfH, size.dot, 0, 'once-dots'));
+    if (second > 0) out.push(...rowsLayer(fr, T2, axis, 'pink', 'chords', halfH, 0, size.hair, 'twice-rows'));
+  }
+  return out;
+}
 
 export const DEFAULT_POINT: BlochPt3 = [0.4, 0.45, 0.6];
 
@@ -127,6 +153,67 @@ export function magBox(K: number): typeof MAG_BOX {
 export const HOLE_STEP = 0.1;
 
 /**
+ * The rows of dots printed on the ball (the 3D view's surface screen, ball3d.ts SCREENS.rows): rows at
+ * the heights z_k = (k + ½)·ROW_DZ, k = −10 … 9, each a circle of radius ρ_k = √(1 − z_k²) carrying
+ * n_k = round(2πρ_k / ROW_DS) dots at the angles 2πj/n_k.
+ */
+export const ROW_DZ = 0.1, ROW_DS = 0.1;
+
+export type BallRow = { z: number; rho: number; n: number };
+
+export function ballRows(): BallRow[] {
+  const out: BallRow[] = [];
+  for (let k = -Math.round(1 / ROW_DZ); k < Math.round(1 / ROW_DZ); k++) {
+    const z = (k + 0.5) * ROW_DZ, rho = Math.sqrt(1 - z * z);
+    out.push({ z, rho, n: Math.max(1, Math.round((2 * Math.PI * rho) / ROW_DS)) });
+  }
+  return out;
+}
+
+/** How the side views print the rows: dots as on the ball, or one hairline chord per row. */
+export type RowStyle = 'dots' | 'chords';
+
+/**
+ * The ball's rows under a diagonal side matrix D = diag(across, 1, up) (sideModel), seen from the
+ * side with vertical axis a: every dot (ρ cos φ, ρ sin φ, z) goes to (across·x, up·(its a-coordinate)).
+ * Returns, per row, its image as sheet points (the dots, duplicates seen through the ball merged)
+ * and the closed or open polyline of the whole row circle (the chord).
+ */
+function rowImages(fr: Frame, D: Mat3, axis: 1 | 2): { z: number; dots: Pt[]; chord: Pt[] }[] {
+  return ballRows().map(({ z, rho, n }) => {
+    const seen = new Set<string>();
+    const dots: Pt[] = [];
+    const pt = (phi: number): Pt => {
+      const v = [rho * Math.cos(phi), rho * Math.sin(phi), z];
+      return [fr.cx + fr.U * D[0][0] * v[0], fr.cy - fr.V * D[2][2] * v[axis]];
+    };
+    for (let j = 0; j < n; j++) {
+      const q = pt((2 * Math.PI * j) / n);
+      const key = `${Math.round(q[0] * 100)},${Math.round(q[1] * 100)}`;
+      if (!seen.has(key)) { seen.add(key); dots.push(q); }
+    }
+    const chord: Pt[] = [];
+    for (let j = 0; j <= 96; j++) chord.push(pt((2 * Math.PI * j) / 96));
+    return { z, dots, chord };
+  });
+}
+
+/**
+ * One impression of the rows: dots (a form of small discs) or chords (hairlines), in one ink,
+ * clipped to the window |y − cy| ≤ halfH. `role` names it for tests ('once-rows', 'twice-rows').
+ */
+function rowsLayer(fr: Frame, D: Mat3, axis: 1 | 2, ink: 'ink' | 'pink', style: RowStyle, halfH: number, dotR: number, weight: number, role: string): Item[] {
+  const rows = rowImages(fr, D, axis);
+  const inWin = (p: Pt) => Math.abs(p[1] - fr.cy) <= halfH;
+  if (style === 'dots') {
+    const paths = rows.flatMap((r) => r.dots.filter(inWin).map((p) => ellipse(p[0], p[1], dotR, dotR)));
+    return paths.length ? [{ kind: 'form', ink, coverage: 1, role, paths }] : [];
+  }
+  const paths = rows.map((r) => r.chord.filter(inWin)).filter((c) => c.length > 1).map((c) => poly(c));
+  return paths.length ? [{ kind: 'outline', ink, weight, role, paths }] : [];
+}
+
+/**
  * The ball from the side, at true scale. A flat cyan disc perforated at 0.1 (the ruler of the
  * figure; holes only where they lie wholly inside the ball and outside Φ's image), the ink outline
  * of Φ's image, the pink error region, the pink hairline of Φ²'s image, P in green, the point's
@@ -201,13 +288,13 @@ export function magnifiedFigure(st: Section1State, t = 1, words = MAG_WORDS): Di
   const im = impressions(st, t);
   const items: Item[] = [];
   items.push({ kind: 'outline', ink: 'cyan', weight: W_FRAME, role: 'window', paths: [ballInWindow(fr, M.halfH)] });
-  const pitch = HOLE_STEP * M.U;
   if (im.second > 0) {
-    const e = errorForm(fr, im.T, im.T2, { px: pitch, py: pitch, r: HOLE_R * pitch * 1 });
+    const e = errorForm(fr, im.T, im.T2, undefined, TINT);
     if (e) items.push(e);
   }
   const showLate = t >= 0.9;
   if (showLate && p.TP) items.push(exactOutline(fr, p.TP, M.halfH));
+  items.push(...rowsTwice(fr, im.T, im.T2, st.axis ?? 2, st.rows ?? ROW_STYLE, M.halfH, im.second, { dot: 1.6, dotPink: 1.6, hair: 0.6 }));
   items.push({ kind: 'outline', ink: 'ink', weight: W_ONCE, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: W_TWICE, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   const yTop = M.cy - fr.V * im.T[2][2], yBot = M.cy - fr.V * im.T2[2][2];
@@ -250,28 +337,28 @@ export function sixStretch(deltas = sixDeltas()): number {
  * One of the six small states: the band at the common stretch K, holes 0.1 apart across and
  * 0.1/K in height, the window outlined as the part of the ball inside it, P in green.
  */
-export function smallStateFigure(delta: number, K: number, t = 1): DisplayList {
+export function smallStateFigure(delta: number, K: number, t = 1, style: RowStyle = ROW_STYLE): DisplayList {
   const S = SMALL_BOX;
   const fr: Frame = { cx: S.cx, cy: S.cy, U: S.U, V: S.U * K };
   const p = press(delta);
   const im = impressions({ delta, point: DEFAULT_POINT }, t);
   const items: Item[] = [];
   items.push({ kind: 'outline', ink: 'cyan', weight: 1, role: 'window', paths: [ballInWindow(fr, S.halfH, 16)] });
-  const pitch = HOLE_STEP * S.U;
   if (im.second > 0) {
-    const e = errorForm(fr, im.T, im.T2, { px: pitch, py: pitch, r: 0.24 * pitch });
+    const e = errorForm(fr, im.T, im.T2, undefined, TINT);
     if (e) items.push(e);
   }
   if (t >= 0.9 && p.TP) items.push(exactOutline(fr, p.TP, S.halfH));
+  items.push(...rowsTwice(fr, im.T, im.T2, 2, style, S.halfH, im.second, { dot: 0.7, dotPink: 0.7, hair: 0.35 }));
   items.push({ kind: 'outline', ink: 'ink', weight: 0.9, role: 'once', paths: [imageEllipse(fr, im.T)] });
   if (im.second > 0) items.push({ kind: 'outline', ink: 'pink', weight: 0.7, role: 'twice', paths: [imageEllipse(fr, im.T2)] });
   return { width: S.width, height: S.height, items, alt: `δ = ${fmt(delta, 3)}, η = ${fmt(p.eta, 4)}, heights ×${K}` };
 }
 
 /** The six states at progress t, staggered left to right. */
-export function sixStates(t = 1): { delta: number; list: DisplayList }[] {
+export function sixStates(t = 1, style: RowStyle = ROW_STYLE): { delta: number; list: DisplayList }[] {
   const ds = sixDeltas(), K = sixStretch(ds);
-  return ds.map((d, i) => ({ delta: d, list: smallStateFigure(d, K, phase(t, i / 12, 0.5 + i / 12)) }));
+  return ds.map((d, i) => ({ delta: d, list: smallStateFigure(d, K, phase(t, i / 12, 0.5 + i / 12), style) }));
 }
 
 export const STRIP_BOX = { width: 340, height: 46, x0: 12, x1: 328, cy: 23, halfH: 9 };

@@ -24,6 +24,7 @@ import { mat3Mul } from '../engine/index.ts';
 import type { Press } from './press.ts';
 import { applyT } from './press.ts';
 import type { BlochPt3 } from './section1.ts';
+import { ROW_DS, ROW_DZ } from './section1.ts';
 
 export type View = { azimuth: number; elevation: number };
 
@@ -154,7 +155,7 @@ export const SCREENS: Record<'perforation' | 'halftone' | 'lattice' | 'rows' | '
   perforation: { kind: 'perforation', pitch: 0.1, holeRadius: 0.024 },
   halftone: { kind: 'halftone-z', cell: 7 },
   lattice: { kind: 'lattice', step: Math.PI / 30 },
-  rows: { kind: 'rows', dz: 0.1, ds: 0.1, r: 0.03 },
+  rows: { kind: 'rows', dz: ROW_DZ, ds: ROW_DS, r: 0.03 },
   flat: { kind: 'flat' },
 };
 

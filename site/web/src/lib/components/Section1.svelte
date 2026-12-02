@@ -6,9 +6,9 @@
 	 */
 	import {
 		DEFAULT_POINT, DEFAULT_VIEW, SCREENS, WORKED_DELTA, ball3d, ballFigure,
-		chooseStretch, fmt, keyFor, magnifiedFigure, modelOf, press, sixStates, stripFigure, toSvg
+		chooseStretch, fmt, keyFor, magnifiedFigure, ROW_STYLE, modelOf, press, sixStates, stripFigure, toSvg
 	} from '../../../../core/index.ts';
-	import type { BlochPt3, Section1State, View } from '../../../../core/index.ts';
+	import type { BlochPt3, RowStyle, Section1State, View } from '../../../../core/index.ts';
 	import { SYMMETRISATION_T, TRANSPOSE_T } from '../../../../engine/index.ts';
 	import { onMount } from 'svelte';
 	import { figureWords, keyEntries, label, pointLine, readoutLine, sentences, steps, text } from '../s1.ts';
@@ -34,7 +34,8 @@
 	const st: Section1State = $derived(preset ? { delta: NaN, point, T: PRESET_T[preset], axis: 1 } : { delta, point });
 	const p = $derived(modelOf(st));
 	const K = $derived(preset ? 1 : chooseStretch(delta));
-	const stK = $derived({ ...st, stretch: K });
+	let rowStyle: RowStyle = $state(ROW_STYLE);
+	const stK = $derived({ ...st, stretch: K, rows: rowStyle });
 	const side = $derived(ballFigure(stK, 1, figureWords.ball));
 	const mag = $derived(magnifiedFigure(stK, 1, figureWords.mag));
 	const strip = $derived(stripFigure(preset ? null : delta));
@@ -43,7 +44,7 @@
 		axes: ['x', 'y', 'z'] as [string, string, string]
 	};
 	const scene = $derived(ball3d(p, point, view, SCREENS[screenKind], 1, words3d));
-	const six = sixStates();
+	const six = $derived(sixStates(1, rowStyle));
 	// the key: inks printed by the overlay and the side figures, plus those of the 3D solids
 	const present = $derived.by(() => {
 		const k = keyFor([scene.overlay, mag, strip, ...six.map((s) => s.list)]);
@@ -83,6 +84,8 @@
 		if (v.length === 2 && v.every(Number.isFinite)) view = { azimuth: v[0], elevation: v[1] };
 		const sc = h.get('screen');
 		if (sc && sc in SCREENS) screenKind = sc as keyof typeof SCREENS;
+		const rs = h.get('rows');
+		if (rs === 'dots' || rs === 'chords') rowStyle = rs;
 	});
 </script>
 
