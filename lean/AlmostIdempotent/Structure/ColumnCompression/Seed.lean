@@ -170,4 +170,20 @@ theorem frameRepresentative_restore (m : Product A) (hn : 3 ≤ n) (hk : 0 < k)
     · simp [frameRepresentative, hb, ht, hw, hC]
   · simpa only [frameRepresentative, ite_eq_right hb, sub_self, norm_zero] using hC
 
+/-- With the first-column word identity, only the real link changes its raw image. -/
+theorem frameRepresentative_eq (m : Product A) (hn : 3 ≤ n) (hk : 0 < k)
+    (link : A) (G : Entry n k → A)
+    (hword : ∀ t, G (columnEntry 0 (by omega) t) =
+      (2 : ℝ) • m (G (anchorEntry hn hk)) (G (columnEntry 1 (by omega) t)))
+    (b : Entry n k) : frameRepresentative m hn hk link G b =
+      if b.val.1.val = 0 ∧ b.val.2.1.val = n ∧ b.val.2.2.val = 0 then link else G b := by
+  by_cases hb : b.val.1.val = 0 ∧ b.val.2.1.val = n
+  · have eb : b = columnEntry 0 (by omega) b.val.2.2 :=
+      entry_eq_of_label (Prod.ext hb.1 (Prod.ext hb.2 rfl))
+    have hw := (hword b.val.2.2).symm.trans (congrArg G eb.symm)
+    simp [frameRepresentative, hb.1, hb.2, hw]
+  · have hnot : ¬ (b.val.1.val = 0 ∧ b.val.2.1.val = n ∧ b.val.2.2.val = 0) :=
+      fun h ↦ hb ⟨h.1, h.2.1⟩
+    simp only [frameRepresentative, ite_eq_right hb, ite_eq_right hnot]
+
 end AlmostIdempotent.N2.ColumnCompression
