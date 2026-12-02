@@ -69,3 +69,6 @@ Worked example checked by hand against the first theorem: P = diag(1, 1, 0) on B
   unusual, but along the lines explored by picogpt and bennett-workspace."
 - Of the first studies: "i agree with your criticisms, i want more diversity in typeface, etc."
 - Of study A: "drop the pretend found card too skeuomorphic".
+- Of the first built sheet: "I think the ball should use a three.js 3d render (it *is* a ball),
+  find a fitting shader"; "the older version had the wall-of-text problem. once the text
+  stabilises use a gemini neon subagent to find the minimal content that carries everything." 
