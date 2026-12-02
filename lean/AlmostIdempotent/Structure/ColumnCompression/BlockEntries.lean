@@ -149,4 +149,50 @@ theorem sandwich_single_apply (U : Matrix (Fin n) (Fin l) K)
     · simp [ht, mul_single_apply_of_ne _ _ _ _ _ ht]
   simp [Matrix.mul_apply, he, ite_mul, conjTranspose_apply]
 
+/-- A non-anchor column entry evaluates to the doubled product of the corresponding
+oriented old edge and the link, in the original target. -/
+theorem raw_framed_column_edge (re : K →ₗ[ℝ] ℝ) (F : Frame K D.n l)
+    (j i : Fin l) (hij : i ≠ j) (hj : ∀ t, F.matrix t j = if t = D.a then 1 else 0)
+    (v : K) :
+    D.raw re (sandwich F.withLast.matrix (edgeEntry i.castSucc (Fin.last l) v)) =
+      (2 : ℝ) • m (D.old (sandwich F.matrix (edgeEntry i j v))) D.link := by
+  let X := edgeEntry i.castSucc (Fin.last l) v
+  let Y := sandwich F.withLast.matrix X
+  have hc (p : Fin l) : X.val p.castSucc (Fin.last l) = if i = p then v else 0 := by
+    simp [X, edgeEntry, Matrix.single_apply, Fin.castSucc_ne_last]
+  have hp : principalBlockLinear X = 0 := by
+    apply HermMat.ext
+    ext x y
+    change X.val x.castSucc y.castSucc = 0
+    simp [X, edgeEntry, fun t ↦ (Fin.castSucc_ne_last t).symm]
+  obtain ⟨hb, hcol, hlast⟩ := F.sandwich_blocks X
+  change principalBlockLinear Y = _ at hb
+  rw [hp, map_zero] at hb
+  have hz (x : Fin D.n) : Y.val x.castSucc (Fin.last D.n) = F.matrix x i * v := by
+    rw [show Y.val x.castSucc (Fin.last D.n) = _ from hcol x]
+    simp [hc, mul_ite]
+  have hall : Y.val (Fin.last D.n) (Fin.last D.n) = 0 := by
+    rw [show Y.val (Fin.last D.n) (Fin.last D.n) = _ from hlast]
+    simp [X, edgeEntry, Fin.castSucc_ne_last]
+  have ha : F.matrix D.a i = 0 := by simp [F.anchor_row j D.a hj, hij]
+  have he : (∑ p ∈ Finset.univ.erase D.a, edgeEntry p D.a (F.matrix p i * v)) =
+      sandwich F.matrix (edgeEntry i j v) := by
+    apply HermMat.ext
+    rw [show (∑ p ∈ Finset.univ.erase D.a, edgeEntry p D.a (F.matrix p i * v)).val =
+        ∑ p ∈ Finset.univ.erase D.a, (edgeEntry p D.a (F.matrix p i * v)).val from
+      map_sum (HermMat.valAddHom K D.n) _ _]
+    ext x y
+    simp only [Matrix.sum_apply, edgeEntry, Matrix.add_apply, conjTranspose_single,
+      sandwich, LinearMap.coe_mk, AddHom.coe_mk, Matrix.mul_add, Matrix.add_mul,
+      sandwich_single_apply, Finset.sum_add_distrib, Matrix.single_apply]
+    by_cases hx : x = D.a <;> by_cases hy : y = D.a <;>
+      simp [hx, hy, hj, ha, eq_comm]
+  have hezero : edgeEntry D.b D.a (0 : K) = 0 := by
+    apply HermMat.ext
+    simp [edgeEntry]
+  change D.raw re Y = _
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change columnValue D.old (principalBlockLinear Y) _ _ _ _ _ _ _ = _
+  simp [hb, hall, hz, ha, he, hezero, columnValue]
+
 end AlmostIdempotent.N2.ColumnCompression
