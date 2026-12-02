@@ -81,4 +81,38 @@ theorem ScalarBasis.norm_entry_le (B : ScalarBasis K k) (a : Entry n k) :
   change ‖X‖ ≤ 1
   nlinarith [jb.norm_sq X, sq_nonneg (‖X * X‖ - 1), norm_nonneg X]
 
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+variable {m : Product A} {e : A} {h : ℝ} {r : ℕ} {d : Diagonal m e h r}
+
+/-- The four summands of the raw column formula on a source contraction fit in the
+replay basis norm budget. -/
+theorem raw_contraction_le [Nontrivial K] (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1)
+    (D : AdaptedColumn d K) (X : HermMat K (D.n + 1)) (hX : ‖X‖ ≤ 1) :
+    ‖D.raw re X‖ ≤ basisNorm := by
+  let z := ∑ b ∈ Finset.univ.erase D.a, edgeEntry b D.a (X.val b.castSucc (Fin.last D.n))
+  let a := edgeEntry D.b D.a (X.val D.a.castSucc (Fin.last D.n))
+  let b := edgeEntry (K := K) D.a D.b 1
+  let μ := re (X.val (Fin.last D.n) (Fin.last D.n))
+  obtain ⟨hx, hz, ha, hb, hμ⟩ := columnCoefficientNorms re hr D.a D.b D.distinct X
+  change ‖z‖ ≤ _ at hz
+  change ‖a‖ ≤ _ at ha
+  change ‖b‖ ≤ _ at hb
+  change |μ| ≤ _ at hμ
+  have H := anchorBounds d
+  have old (Y : HermMat K D.n) : ‖D.old Y‖ ≤ (11/10 : ℝ) * ‖Y‖ :=
+    (D.incl.norm_le Y).trans (mul_le_mul_of_nonneg_right
+      (by linarith [H.small, H.inclusion]) (norm_nonneg Y))
+  have hm (x y : A) : ‖m x y‖ ≤ (11/10 : ℝ) * ‖x‖ * ‖y‖ := by
+    apply (d.algebra.norm_mul_le x y).trans
+    gcongr
+    linarith [H.ambient]
+  have hlink : ‖(D.link : A)‖ = 1 := D.norm_link
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change ‖D.old (principalBlockLinear X) + μ • d.p {D.j} + (2 : ℝ) • m (D.old z) D.link +
+    (4 : ℝ) • m (D.old b) (m (D.old a) D.link)‖ ≤ _
+  grw [norm_add_le, norm_add_le, norm_add_le, norm_smul, norm_smul, norm_smul,
+    Real.norm_eq_abs μ, hμ, partialSum_norm d, hm, hm, hm, old, old, old, old,
+    hlink, hx, hz, ha, hb, hX]
+  norm_num [basisNorm]
+
 end AlmostIdempotent.N2.ColumnCompression
