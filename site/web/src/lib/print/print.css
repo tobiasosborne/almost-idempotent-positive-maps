@@ -131,7 +131,8 @@
 .pe .pe-s2 .sheet .distfig { margin-left: 7mm; }
 .pe .pe-s2 .sheet .ballfig { break-before: page; }
 .pe .pe-s2 .sheet .ballfig svg { max-width: 62mm; display: block; margin: 0 auto; }
-.pe .pe-s2 .sheet .gallery { grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+/* the seven maps in two rows, each twice the size of a row of seven: the shapes are what they show */
+.pe .pe-s2 .sheet .gallery { grid-template-columns: repeat(4, 1fr); gap: 5mm 8mm; }
 .pe .pe-s2 .sheet .gallery .nm { font-size: 9.4px; min-height: 3.9em; }
 
 /* 3 · the three named pairs, each a row of the four coefficient columns */
@@ -165,10 +166,11 @@
 .pe .pe-s5 .sheet .multiples .mu { break-inside: avoid; }
 .pe .pe-s5 .sheet .multiples .mu .label { break-after: avoid; }
 
-/* 6 · the ruler of 1,111 decades on a page of its own (the narrow form, 50 decades a row) */
-.pe .pe-s6 .sheet .ruler { break-before: page; break-after: page; }
-.pe .pe-s6 .sheet .rul100 { display: none !important; }
-.pe .pe-s6 .sheet .rul50 { display: block !important; }
+/* 6 · the ruler of 1,111 decades in its wide form (100 decades a row, as on the screen) at the full
+   measure, under the opener: the narrow form on a page of its own used a third of the page's width */
+.pe .pe-s6 .sheet .ruler { break-inside: avoid; }
+.pe .pe-s6 .sheet .rul100 { display: block !important; }
+.pe .pe-s6 .sheet .rul50 { display: none !important; }
 .pe .pe-s6 .sheet .ruler .cap { display: block !important; }
 .pe .pe-s6 .sheet .states { grid-template-columns: repeat(3, 1fr); gap: 5mm; font-size: var(--fs-small); }
 
@@ -211,7 +213,7 @@
 html.pe-paged, html.pe-paged body { overflow: visible !important; }
 
 /* full-page figures: as large as the page allows, never taller than the text block */
-.pe .pe-s6 .sheet .ruler svg { display: block; max-height: 182mm; width: auto; max-width: 100%; margin: 0 auto; }
+.pe .pe-s6 .sheet .ruler svg { display: block; width: 100%; height: auto; }
 .pe .pe-s8 .sheet .fig.map .mapbox svg { display: block; max-height: 150mm; width: auto; max-width: 100%; margin: 0 auto; }
 .pe .pe-s8 .sheet .fig.map .mapbox { width: auto !important; }
 

@@ -29,8 +29,11 @@
 			const html = el.innerHTML;
 			// split into sentences at ". " / "; " boundaries followed by a capital, keeping markup
 			const parts = html.split(/(?<=[.;])\s+(?=[A-Z])/);
-			const kept = parts.filter((s) => !INTERACTIVE.test(s.replace(/<[^>]+>/g, '').trim()));
-			if (kept.length === parts.length) continue;
+			// a closing clause that sends the reader to a control (": press <em>slanted eigenvectors</em> below.")
+			// is cut at its colon; the sentence before it stands on its own
+			const kept = parts.filter((s) => !INTERACTIVE.test(s.replace(/<[^>]+>/g, '').trim()))
+				.map((s) => s.replace(/:\s+(?:press|drag|tap|click|hover)\b[^.;]*\.(?=(?:\s|<!--[^>]*-->)*$)/i, '.'));
+			if (kept.length === parts.length && kept.every((s, i) => s === parts[i])) continue;
 			if (!kept.length) el.remove();
 			else el.innerHTML = kept.join(' ');
 		}
@@ -257,6 +260,13 @@
 			back.className = 'pe-back6';
 			back.innerHTML = `<a href="#results">${plate6.querySelector('#plate-title')?.textContent ?? ''}</a>`;
 			plate6.replaceWith(back);
+		}
+		// sheets 1 and 3: a half page of text, a plate, a half page of text would leave two pages half
+		// empty; the text goes with the opener and the plate (the ball, the four overprints) follows
+		for (const [n, plate] of [[1, '[data-pe-place="s1-ball"]'], [3, '.multiples']]) {
+			const sh = root.querySelector(`.pe-s${n} .sheet`);
+			const prose = sh?.querySelector(':scope > .prose'), fig = sh?.querySelector(`:scope > ${plate}`);
+			if (prose && fig && fig.compareDocumentPosition(prose) & Node.DOCUMENT_POSITION_FOLLOWING) fig.before(prose);
 		}
 		// the key to the inks (the colour bar) goes where its inks first appear: after the sheet's
 		// first figure, not at the sheet's end
