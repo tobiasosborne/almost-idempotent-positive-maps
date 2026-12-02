@@ -289,7 +289,7 @@
 			const reg = w.querySelector('.reg.tl svg') ?? w.querySelector('.reg svg');
 			const head = w.querySelectorAll('.sheethead span');
 			// the sheet's one label for its crosses, with the screen's scale (1 = 140 px) restated on paper
-			const note = (w.querySelector('.reg-note')?.textContent ?? '').trim()
+			const note = ((w.querySelector('.reg-note .long') ?? w.querySelector('.reg-note'))?.textContent ?? '').trim()
 				.replace(/\(1 = (\d+(?:\.\d+)?) px\)/, (_, px) => `(1 = ${Math.round((Number(px) * 25.4) / 96)} mm)`);
 			const off = Number(note.match(/=\s*(\d+\.\d+)\b/)?.[1] ?? 0);
 			sheets[n] = {
