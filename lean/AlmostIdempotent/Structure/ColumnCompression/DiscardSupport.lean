@@ -40,6 +40,7 @@ theorem Frame.fix_edge (F : Frame K n l) {a b : Fin n}
     · simp [mul_single_apply_of_ne _ _ _ _ _ hy, Ne.symm hy]
   simp [edgeEntry, Matrix.mul_add, act a b ha, act b a hb]
 
+omit [Algebra ℝ K] [StarModule ℝ K] in
 /-- The coefficient obtained by moving all non-anchor rows of the column to an old
 anchor is supported on the frame containing that anchor and the column. -/
 theorem Frame.fix_column_coefficient (F : Frame K n l) {a : Fin n} {v : Fin n → K}
