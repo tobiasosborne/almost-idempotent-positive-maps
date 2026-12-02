@@ -8,6 +8,7 @@
 	import type { Sci } from '../../../../core/section6.ts';
 	import { onMount } from 'svelte';
 	import { writeHash } from '../hash.ts';
+	import { surfaceDrag } from '../drag.ts';
 	import { clauses, fmtText, keyEntries, label, readoutLine, reading, rulerWords, sentences, text } from '../s6.ts';
 	import { label as label1 } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -38,7 +39,8 @@
 		eta = m >= 10 ? { m: 1, e: s.e + 1 } : { m, e: s.e };
 	}
 
-	let dragging = false;
+	// a touch that swipes down the ruler scrolls the page; a tap or a drag across sets η (../drag.ts)
+	const rulerDrag = { 100: surfaceDrag({ move: (e) => fromPointer(e, 100) }), 50: surfaceDrag({ move: (e) => fromPointer(e, 50) }) };
 	function fromPointer(e: PointerEvent, per: 100 | 50) {
 		const el = e.currentTarget as HTMLElement;
 		const svg = el.querySelector('svg');
@@ -123,10 +125,7 @@
 				aria-valuemax={ETA_MAX_LOG}
 				aria-valuenow={sciLog(eta)}
 				aria-valuetext={valuetext}
-				onpointerdown={(e) => { dragging = true; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); fromPointer(e, per); }}
-				onpointermove={(e) => dragging && fromPointer(e, per)}
-				onpointerup={() => (dragging = false)}
-				onpointercancel={() => (dragging = false)}
+				{...rulerDrag[per]}
 				onkeydown={keydown}
 			>
 				{@html toSvg(list)}
@@ -197,7 +196,7 @@
 	.text h2 { margin: var(--sp-5) 0 var(--sp-3); }
 	.text .claim { max-width: 32ch; }
 	.readout :global(sup) { font-size: .7em; vertical-align: .5em; line-height: 0; letter-spacing: -.02em; }
-	.rul { touch-action: none; cursor: crosshair; }
+	.rul { touch-action: pan-y; cursor: crosshair; }
 	.rul :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
 	.rul:focus-visible { outline: 1px dashed var(--ink); outline-offset: 6px; }
 	.rul50 { display: none; }

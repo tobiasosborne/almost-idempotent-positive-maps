@@ -35,7 +35,7 @@ main{display:block}
 .s1 h1{margin:var(--sp-5) 0 var(--sp-3)}
 .claim{margin:0 0 var(--sp-4);max-width:30ch}
 .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small)}
-.strip{margin-top:4px;cursor:ew-resize;touch-action:none}
+.strip{margin-top:4px;cursor:ew-resize;touch-action:pan-y} /* a swipe down it scrolls (drag.ts) */
 .strip svg{display:block;width:100%;height:auto;overflow:visible}
 .strip:focus-visible,.drag:focus-visible,.st:focus-visible,.presets button:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
 .scale{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);margin:2px 0 var(--sp-2)}
@@ -98,6 +98,15 @@ main{display:block}
   .colourbar{display:grid;gap:var(--sp-1)}
 }
 
+/* touch screens: every control takes a tap of at least 44 × 44 px. The marks keep their size; the
+   text buttons get an invisible hit area, and their rows just enough room that the areas do not
+   overlap (44 px from row to row, 16 px between neighbours) */
+@media screen and (pointer:coarse){
+  .presets{row-gap:18px;column-gap:16px}
+  .presets button{position:relative}
+  .presets button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 
 /* print stub (no Paged.js yet): the controls give way to the six states as small multiples */
@@ -121,7 +130,7 @@ main{display:block}
 }
 
 /* ---- sheet 1: the 3D ball (Ball3D.svelte) ---- */
-.b3d{position:relative;aspect-ratio:420/400;touch-action:none;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.b3d{position:relative;aspect-ratio:420/400;touch-action:pan-y;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .b3d.on-point{cursor:move}
 .b3d:focus-visible{outline:1px dashed var(--ink)}
 .b3d canvas,.b3d .overlay{position:absolute;inset:0;width:100%;height:100%}
@@ -129,6 +138,9 @@ main{display:block}
 .b3d.ready canvas{visibility:visible}
 .b3d.ready .fallback{display:none}
 .b3d .overlay svg{display:block;width:100%;height:100%;overflow:visible}
+/* the point's touch handle: invisible, 44 px, grabs a drag in every direction (the ball itself scrolls on a vertical swipe) */
+.b3d .pt-handle{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;touch-action:none;cursor:move}
+@media print{.b3d .pt-handle{display:none}}
 .presets.others{margin-top:calc(-1 * var(--sp-2));align-items:baseline}
 .presets.others span{color:var(--muted-text)}
 @media print{.b3d canvas,.b3d .overlay{display:none}.b3d.ready .fallback{display:block}.presets.others{display:none}.fig .cap.b3d-only{display:none}.fig .cap.side-only{display:block}}

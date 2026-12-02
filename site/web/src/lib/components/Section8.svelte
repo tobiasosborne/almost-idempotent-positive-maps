@@ -79,10 +79,29 @@
 		}
 	}
 	const pct = (v: number, of: number) => `${(100 * v) / of}%`;
+	/**
+	 * A tap (touch or pen) selects the nearest mark within 22 px, so every mark takes a 44 px tap
+	 * although it is drawn 18 px across; where two marks are nearer than that, the nearer one wins.
+	 */
+	function tap(e: MouseEvent, fig: ProofMap) {
+		const kind = (e as PointerEvent).pointerType;
+		if (kind !== 'touch' && kind !== 'pen') return;
+		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		const k = r.width / fig.width;
+		const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+		let best: Hit | null = null, d = 22 / k;
+		for (const h of fig.hits) {
+			const dh = Math.hypot(h.x - x, h.y - y);
+			if (dh < d) { best = h; d = dh; }
+		}
+		if (!best) return;
+		e.stopPropagation();
+		select(best.id);
+	}
 </script>
 
 {#snippet map(fig: ProofMap, cls: string)}
-	<div class="mapbox {cls}" role="group" aria-label={fig.alt}>
+	<div class="mapbox {cls}" role="group" aria-label={fig.alt} onclickcapture={(e) => tap(e, fig)}>
 		{@html toSvg(fig, { decorative: true })}
 		{#each fig.hits as h (h.id)}
 			<button
@@ -332,6 +351,11 @@
 		details[open] summary { margin-bottom: var(--sp-2); }
 		.prose { grid-template-columns: minmax(0, 1fr); }
 		.prose :global(p) { grid-column: 1 !important; }
+	}
+	/* touch: the rows of the list and the two disclosures take a tap of at least 44 px */
+	@media screen and (pointer: coarse) {
+		.lean li button { min-height: 44px; align-content: center; }
+		details summary { min-height: 44px; box-sizing: border-box; padding-top: 11px; padding-bottom: 11px; }
 	}
 	@media print {
 		.s8 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'legend' 'key' 'map' 'lean' 'prose' 'foot'; }

@@ -5,10 +5,10 @@
 	 * (with Shift ±0.001), Page Up/Down one hole (±0.05), Home 0, End 1.
 	 */
 	import { fmt, STRIP_BOX, STRIP_STEP, stripDelta, stripFigure, toSvg } from '../../../../core/index.ts';
+	import { surfaceDrag } from '../drag.ts';
 	type Preset = { name: string; delta: number };
 	let { delta, set, label, keyText, presets }: { delta: number | null; set: (d: number) => void; label: string; keyText: string; presets: Preset[] } = $props();
 	let el: HTMLDivElement | undefined = $state();
-	let dragging = false;
 	const svg = $derived(toSvg(stripFigure(delta), { decorative: true }));
 	const snap = (v: number) => Math.min(1, Math.max(0, Math.round(v * 1000) / 1000));
 	function fromPointer(e: PointerEvent) {
@@ -16,11 +16,8 @@
 		const r = el.getBoundingClientRect();
 		set(snap(stripDelta(((e.clientX - r.left) * STRIP_BOX.width) / r.width)));
 	}
-	function down(e: PointerEvent) {
-		dragging = true;
-		el?.setPointerCapture(e.pointerId);
-		fromPointer(e);
-	}
+	// a touch that swipes down the strip scrolls the page; across it, it drags (../drag.ts)
+	const drag = surfaceDrag({ move: fromPointer });
 	function key(e: KeyboardEvent) {
 		const small = e.shiftKey ? 0.001 : 0.01;
 		const steps: Record<string, number> = { ArrowLeft: -small, ArrowDown: -small, ArrowRight: small, ArrowUp: small, PageDown: -STRIP_STEP, PageUp: STRIP_STEP };
@@ -43,10 +40,7 @@
 	aria-valuemax={1}
 	aria-valuenow={delta ?? undefined}
 	aria-valuetext={delta === null ? '' : `δ = ${fmt(delta, 3)}`}
-	onpointerdown={down}
-	onpointermove={(e) => dragging && fromPointer(e)}
-	onpointerup={() => (dragging = false)}
-	onpointercancel={() => (dragging = false)}
+	{...drag}
 	onkeydown={key}
 >
 	{@html svg}

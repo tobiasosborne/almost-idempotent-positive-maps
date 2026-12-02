@@ -94,8 +94,8 @@
 			delta: preset ? null : String(delta),
 			map: preset,
 			// the point and the view only once moved, so a plain visit keeps a short address
-			point: point === DEFAULT_POINT ? null : point.join(','),
-			view: view === DEFAULT_VIEW ? null : `${view.azimuth.toFixed(3)},${view.elevation.toFixed(3)}`
+			point: point.every((c, i) => c === DEFAULT_POINT[i]) ? null : point.join(','),
+			view: view.azimuth === DEFAULT_VIEW.azimuth && view.elevation === DEFAULT_VIEW.elevation ? null : `${view.azimuth.toFixed(3)},${view.elevation.toFixed(3)}`
 		};
 		if (ready) writeHash(keys);
 	});
