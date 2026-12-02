@@ -31,7 +31,16 @@
 			const r = m.createBallRenderer(canvas);
 			if (r && host) {
 				const blob = await r.stillCanvas(scene, m.readInks(host), PX);
-				src = await new Promise<string>((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result)); fr.readAsDataURL(blob); });
+				// printed onto the paper here (multiply), so the PDF needs no blend over a raster
+				const bmp = await createImageBitmap(blob);
+				const out = document.createElement('canvas');
+				out.width = bmp.width; out.height = bmp.height;
+				const ctx = out.getContext('2d')!;
+				ctx.fillStyle = getComputedStyle(host).getPropertyValue('--paper').trim();
+				ctx.fillRect(0, 0, out.width, out.height);
+				ctx.globalCompositeOperation = 'multiply';
+				ctx.drawImage(bmp, 0, 0);
+				src = out.toDataURL('image/png');
 				r.dispose();
 			}
 			canvas.remove();

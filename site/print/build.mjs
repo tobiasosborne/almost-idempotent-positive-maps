@@ -97,6 +97,7 @@ try {
 	await page.addScriptTag({ path: path.join(HERE, 'paginate.js') });
 	result = await page.evaluate(() => window.__pePaginate());
 	if (result.error) die(`Paged.js: ${result.error}`);
+	if (result.pages > 80) die(`${result.pages} pages: a block taller than a page is repeating (see the first "runs below" warnings)\n  ${result.diagnostics.warnings.slice(0, 6).join('\n  ')}`);
 	if (errors.length) die(`errors during pagination:\n  ${errors.join('\n  ')}`);
 	log(`${result.pages} pages in ${(result.ms / 1000).toFixed(1)} s; smallest type ${result.diagnostics.minType.pt} pt (${result.diagnostics.minType.at})`);
 	for (const w of result.diagnostics.warnings) warn(w);

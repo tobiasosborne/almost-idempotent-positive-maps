@@ -35,7 +35,78 @@
 		}
 	}
 
+	// Blocks drawn for a 1440 px screen that are wider than the text block are scaled to fit it
+	// (CSS zoom, so the layout follows); then every label inside a figure is brought up to the type
+	// floor at the size the figure prints: a figure scaled down to its column gets larger labels,
+	// up to 1.6 times its own, rather than unreadable ones. Both are reported.
+	const LABEL_PX = 7 / 0.75; // labels print at 7 pt at least, where the figure allows
+	function fit(root) {
+		const block = root.getBoundingClientRect().width;
+		for (const el of root.querySelectorAll('.pe-sheet .sheet > *, .pe-sheet .plate, .pe-sheet .colourbar')) {
+			const w = el.scrollWidth;
+			if (w > block + 1 && el.getBoundingClientRect().width <= block + 1) {
+				const z = block / w;
+				el.style.zoom = String(z);
+				diag.notes.push(`scaled to fit: ${el.className} × ${z.toFixed(2)}`);
+			}
+		}
+		for (const svg of root.querySelectorAll('.pe svg')) {
+			const vb = svg.viewBox.baseVal;
+			const w = svg.getBoundingClientRect().width;
+			if (!vb || !vb.width || !w) continue;
+			let k = w / vb.width;
+			for (let a = svg.parentElement; a && a !== root; a = a.parentElement) { const z = parseFloat(a.style.zoom); if (z) k *= z; }
+			for (const t of svg.querySelectorAll('text')) {
+				const px = parseFloat(getComputedStyle(t).fontSize);
+				if (px * k >= LABEL_PX) continue;
+				const want = Math.min(LABEL_PX / k, px * 1.6);
+				t.style.fontSize = `${want.toFixed(2)}px`;
+			}
+		}
+	}
+
+	// Superscript characters that none of the edition's faces has (⁻ ᵀ ᵏ) would print in a system
+	// fallback font. A run of superscript characters containing one is set instead as a raised,
+	// smaller run of the ordinary characters (− T k and the digits), in the edition's own faces.
+	const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', 'ᵀ': 'T', 'ᵏ': 'k', '⁺': '+' };
+	const RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀᵏ⁺]+/g;
+	function superscripts(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const hits = [];
+		for (let t = walker.nextNode(); t; t = walker.nextNode()) if (/[⁻ᵀᵏ⁺]/.test(t.textContent)) hits.push(t);
+		for (const t of hits) {
+			const inSvg = !!t.parentElement.closest('svg');
+			const s = t.textContent;
+			const frag = document.createDocumentFragment();
+			let last = 0;
+			for (const m of s.matchAll(RUN)) {
+				if (!/[⁻ᵀᵏ⁺]/.test(m[0])) continue;
+				frag.append(s.slice(last, m.index));
+				const plain = [...m[0]].map((c) => SUP[c]).join('');
+				if (inSvg) {
+					const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+					ts.setAttribute('dy', '-0.38em');
+					ts.setAttribute('font-size', '72%');
+					ts.textContent = plain;
+					const back = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+					back.setAttribute('dy', '0.38em');
+					back.textContent = ' ';
+					frag.append(ts, back);
+				} else {
+					const sup = document.createElement('sup');
+					sup.className = 'pe-sup';
+					sup.textContent = plain;
+					frag.append(sup);
+				}
+				last = m.index + m[0].length;
+			}
+			frag.append(s.slice(last));
+			t.replaceWith(frag);
+		}
+	}
+
 	function prepare(root) {
+		superscripts(root);
 		stripInteraction(root);
 		// print-only figures declare where they go: data-pe-place="s<n>-<what>"
 		for (const el of root.querySelectorAll('[data-pe-place]')) {
@@ -47,6 +118,7 @@
 				if (after) after.after(el);
 			}
 		}
+		fit(root);
 		// per sheet: the registration cross (as the sheet prints it) and the header words
 		const sheets = {};
 		for (const w of root.querySelectorAll('.pe-sheet')) {
@@ -142,11 +214,15 @@
 				const cs = getComputedStyle(el);
 				if (cs.display === 'none' || cs.visibility === 'hidden') continue;
 				let px = parseFloat(cs.fontSize);
+				for (let a = el; a && a !== pg; a = a.parentElement) { const z = parseFloat(a.style?.zoom); if (z) px *= z; }
 				const svg = el.closest('svg');
 				if (svg) {
 					const vb = svg.viewBox.baseVal;
 					const w = svg.getBoundingClientRect().width;
-					if (vb && vb.width && w) px *= w / vb.width;
+					// the rect already includes any zoom: undo the zoom applied above, use the drawn scale
+					let zz = 1;
+					for (let a = el; a && a !== pg; a = a.parentElement) { const z = parseFloat(a.style?.zoom); if (z) zz *= z; }
+					if (vb && vb.width && w) px = (px / zz) * (w / vb.width);
 				}
 				const rect = el.getBoundingClientRect();
 				if (rect.width === 0 && rect.height === 0) continue;
