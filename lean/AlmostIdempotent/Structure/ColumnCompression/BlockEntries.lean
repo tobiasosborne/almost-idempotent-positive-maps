@@ -86,4 +86,15 @@ theorem ScalarBasis.old_last (B : ScalarBasis K k) (u : Entry l k) (hu : u.val.2
   apply B.injective
   simp [B.embed_entry, entryMatrix, h₁, h₂]
 
+omit [∀ n, HermMat.StandardCase K n] [StarModule ℝ K] in
+/-- The basis letter whose row is the new vertex is its real diagonal projection. -/
+theorem ScalarBasis.last_entry (B : ScalarBasis K k) (u : Entry l k) (hu : u.val.1.val = l) :
+    B.entry u = diagonalEntry (Fin.last l) := by
+  have ha : u.val.1 = Fin.last l := Fin.ext hu
+  have hb : u.val.1 = u.val.2.1 := by
+    rcases u.property with h | h
+    · exact False.elim (by have := Fin.le_last u.val.2.1; omega)
+    · exact h.1
+  rw [ScalarBasis.entry, ite_eq_left hb, ha]
+
 end AlmostIdempotent.N2.ColumnCompression
