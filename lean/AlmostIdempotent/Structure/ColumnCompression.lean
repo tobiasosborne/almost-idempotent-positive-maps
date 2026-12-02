@@ -10,7 +10,7 @@ public import AlmostIdempotent.Structure.ColumnCompression.Adapted
 public import AlmostIdempotent.Structure.ColumnCompression.Approximation
 public import AlmostIdempotent.Structure.ColumnCompression.Presentation
 public import AlmostIdempotent.Structure.ColumnCompression.EntryBasis
-public import AlmostIdempotent.Structure.ColumnCompression.BasisNorms
+public import AlmostIdempotent.Structure.ColumnCompression.BlockEntries
 public import AlmostIdempotent.Structure.ColumnCompression.BasisWords
 public import AlmostIdempotent.Structure.ColumnCompression.Source
 public import AlmostIdempotent.Structure.ColumnCompression.Target
@@ -167,9 +167,30 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
     · rw [show ‖(D.link : A)‖ = 1 from D.norm_link]
       norm_num [basisNorm]
     · exact hg b
-  have hbounds :
-      (∀ a, (a.val.2.1.val < l ∨ a.val.1.val = l ∨
-        (a.val.1.val = 0 ∧ a.val.2.2.val = 0)) → ‖V a‖ ≤ 2) ∧
+  have hletter (u : Entry l k) (hu : u.val.2.1.val < l ∨ u.val.1.val = l ∨
+      (u.val.1.val = 0 ∧ u.val.2.2.val = 0)) : ‖V u‖ ≤ 2 := by
+    change ‖frameRepresentative m hl hk.1 (D.link : A) G u‖ ≤ _
+    rw [hV]
+    split
+    · rw [show ‖(D.link : A)‖ = 1 from D.norm_link]
+      norm_num
+    · rename_i hnot
+      change ‖D.raw re (sandwich F.withLast.matrix (B.entry u))‖ ≤ 2
+      by_cases ho : u.val.2.1.val < l
+      · rw [raw_framed_block D re F _ (fun i ↦ B.old_last u ho i.castSucc), B.old_last u ho,
+          map_zero, zero_smul, add_zero]
+        have hp : ‖principalBlockLinear (B.entry u)‖ ≤ ‖B.entry u‖ :=
+          norm_restrict_le re hr _ Fin.castSucc (Fin.castSucc_injective _)
+        have hn := (F.norm_sandwich_le re hr _).trans (hp.trans (B.norm_entry_le u))
+        calc
+          _ ≤ 2 * ‖sandwich F.matrix (principalBlockLinear (B.entry u))‖ := D.old_le _
+          _ ≤ 2 * 1 := mul_le_mul_of_nonneg_left hn zero_le_two
+          _ = 2 := mul_one _
+      · have hlast : u.val.2.1.val = l := by have := u.val.2.1.isLt; omega
+        have hdiag : u.val.1.val = l := by tauto
+        rw [B.last_entry u hdiag, raw_framed_last D re hr F]
+        exact partialSum_norm d _
+  have hprimitive :
       (∀ a b, Seed a b →
         ((a.val.2.1.val < l ∧ a.val.1.val ≠ 0 ∧ b.val.1.val = 0 ∧ b.val.2.1.val = l) ∨
          (b.val.2.1.val < l ∧ b.val.1.val ≠ 0 ∧ a.val.1.val = 0 ∧ a.val.2.1.val = l) → False) →
@@ -180,7 +201,7 @@ private theorem localFrame (hm : d.Maximal) (re : K →ₗ[ℝ] ℝ) (hr : re 1 
     (firstColumnWord D re F hl hanchors B hk.1)
     (mul_nonneg (by norm_num [tableCost]) (anchorBounds d).nonneg)
   exact ⟨l, k, V, G, B.coord X', B.coord Y', hl, B.size,
-    ⟨hvnorm, hbounds.1, hbounds.2, hexact⟩, hg, hrestore, hu, hv, hsum⟩
+    ⟨hvnorm, hletter, hprimitive, hexact⟩, hg, hrestore, hu, hv, hsum⟩
 
 /-- Local matrix-basis estimate before projection (effective 7.1–7.5). In a frame for the
 common support, the entries obey the relators of TableInput. After replay and restoration,
