@@ -87,7 +87,8 @@ theorem averageOfBoundedMatrixLogs {K : Type} [NormedRing K] [StarRing K] [Norme
     (fun t x ↦ (congrArg (‖·‖) (hE t x)).trans (hermitianAction_norm _ _))
     (fun x ↦ HermMat.ext (by
       rw [hE, hact]
-      change NormedSpace.exp ((1 : ℝ) • _) * _ * _ = _
+      change NormedSpace.exp ((1 : ℝ) • commutatorLog S) * x.val *
+        (NormedSpace.exp ((1 : ℝ) • commutatorLog S))ᴴ = _
       simp))
   exact p.correction
 
