@@ -14,15 +14,40 @@ A second family, of quantum channels, stays at distance at least 1/64. Tian (202
 
 ## Caption
 
-One column for each of k = 4, 5 and 6, that is n = 15, 31 and 63. The pink bar is the defect of Φ: its outline is the proved bound 2/n, and its solid part is the defect over hermitian inputs as computed in the page, (n − 1)/n². The black line at 1/3 is the proved lower bound on the distance from Φ to every exactly idempotent positive unital map. The defect shrinks as k grows; the line does not move. Both 2/n and 1/3 are bounds from the theorem, not computations: no finite computation ranges over all idempotent maps.
+Rows k = 4, 5, 6, that is n = 15, 31, 63, all on one scale; the holes of the strip below are {step} apart. Each form has 2ᵏ squares, the dimensions a faithful copy of the spin factor needs; the hole is the one cut away. It is printed once in near-black and again in pink, offset by the defect over hermitian inputs. Under it, solid pink is that defect, computed exactly; the bracket holds the full defect; the outline ends at the proved bound 2/n. The green begins at the proved 1/3: no exactly idempotent positive unital map is closer.
 
 ## Key
 
-How to read: pink, the defect; black line, the distance that no exact positive idempotent can beat.
+How to read: near-black, Φ applied once; pink, Φ applied twice, and the defect; green, exact: every exactly idempotent positive unital map lies in the green; the registration marks are offset by the defect over hermitian inputs of the row pressed.
 
 ## Readouts
 
 - `member`: `k = {k}: {m} anticommuting matrices on n = {n} dimensions, one short of {twoToK}.`
-- `defect`: `Defect at most 2/n = {bound} (proved). Over hermitian inputs, computed: {defectSa}.`
-- `distance`: `Distance to every exactly idempotent positive unital map: at least 1/3 (proved).`
+- `defect`: `Defect at most 2/n = {bound} (proved). Over hermitian inputs, computed exactly: {defectSa}. In the full norm it lies between {lo} (computed) and {hi} (twice the hermitian value, a bound).`
+- `distance`: `Distance to every exactly idempotent positive unital map: at least 1/3 (proved). No finite computation ranges over all of them, so this is a bound, not a computation.`
 - `simplex`: `Second family, quantum channels on n − 1 dimensions, n ≥ 256: defect at most 2/n, distance at least 1/64 (proved).`
+
+## Readout line
+
+- `k`: `k`
+- `m`: `m = 2k`
+- `n`: `n = 2ᵏ − 1`
+- `bound`: `defect, bound 2/n`
+- `sa`: `defect on hermitian inputs, exact`
+- `full`: `defect, full norm, bracket`
+- `dist`: `distance to exact, bound`
+- `atLeast`: `≥ {v}`
+
+## Labels
+
+- `rowK`: `k = {k}`
+- `rowN`: `n = {n} = {twoToK} − 1`
+- `rowM`: `m = {m}`
+- `legendSa`: `solid: hermitian inputs, exact, {v}`
+- `legendFull`: `bracket: full norm, {lo} to {hi}`
+- `legendBound`: `outline: proved bound 2/n, {v}`
+- `greenEdge`: `1/3`
+- `greenLabel`: `every exactly idempotent positive unital map is at least 1/3 from Φ (proved)`
+- `axis0`: `0`
+- `rowAria`: `k = {k}, n = {n}: defect over hermitian inputs {v}`
+- `figLabel`: `distance from Φ, one common scale`
