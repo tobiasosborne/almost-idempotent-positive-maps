@@ -157,4 +157,31 @@ theorem Frame.localPair (F : Frame K n l) (hl : 3 ≤ l) (hu : l ≤ 10) (a b : 
   rw [hQ] at hx hy
   exact ⟨hx, hy⟩
 
+/-- Restricting a padded old matrix to its initial principal block recovers it. -/
+theorem principal_old (X : HermMat K n) :
+    principalBlockLinear (sandwich (oldFrame K n).matrix X) = X := by
+  apply HermMat.ext
+  ext i j
+  change (sandwich _ X).val i.castSucc j.castSucc = _
+  simp [oldFrame_sandwich]
+
+/-- Every last-column coefficient of a padded old input is zero. -/
+theorem old_column_zero (X : HermMat K n) (i : Fin (n + 1)) :
+    (sandwich (oldFrame K n).matrix X).val i (Fin.last n) = 0 := by
+  induction i using Fin.lastCases <;> simp [oldFrame_sandwich]
+
+/-- Conjugating an old compression along its coordinate inclusion pads it with zero,
+so the raw column formula evaluates it by the old map alone. -/
+theorem raw_padded {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    {m : Product A} {e : A} {h : ℝ} {r : ℕ} {d : Diagonal m e h r}
+    [∀ n, HermMat.StandardCase K n] (D : AdaptedColumn d K) (re : K →ₗ[ℝ] ℝ)
+    (X : HermMat K D.n) :
+    D.raw re (sandwich (oldFrame K D.n).matrix X) = D.old X := by
+  rw [AdaptedColumn.raw, rawColumnLinear_apply]
+  change columnValue D.old (principalBlockLinear _) _ _ _ _ _ _ _ = _
+  have hz (a b : Fin D.n) : edgeEntry a b (0 : K) = 0 := by
+    apply HermMat.ext
+    simp [edgeEntry]
+  simp [columnValue, principal_old, old_column_zero, hz]
+
 end AlmostIdempotent.N2.ColumnCompression
