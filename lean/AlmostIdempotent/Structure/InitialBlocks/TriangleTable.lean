@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import AlmostIdempotent.Structure.BlockTypes
-public import AlmostIdempotent.Structure.InitialBlocks.FrameTests
+import AlmostIdempotent.Structure.InitialBlocks.FrameTests
 
 /-!
 # Reassembling the six entries of a triangle
