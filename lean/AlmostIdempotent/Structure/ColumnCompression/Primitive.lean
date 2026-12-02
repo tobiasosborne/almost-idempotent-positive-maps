@@ -90,4 +90,32 @@ theorem old_pair (re : K →ₗ[ℝ] ℝ) (hr : re 1 = 1) (F : Frame K D.n l) (B
   norm_num [relatorBound]
   linarith [(anchorBounds d).nonneg]
 
+omit [∀ n, HermMat.StandardCase K n] [StarModule ℝ K] in
+/-- Each real coordinate selects its matching basis matrix. -/
+theorem ScalarBasis.coord_entry (B : ScalarBasis K k) (u v : Entry l k) :
+    B.coord (B.entry u) v = if v = u then 1 else 0 := by
+  have axes (i j : ℕ) (hi : i < 4) (hj : j < 4) :
+      axis i (basisScalar j) = if i = j then 1 else 0 := by
+    interval_cases i <;> interval_cases j <;> rfl
+  have hk : k ≤ 4 := by have H := B.size; simp at H; omega
+  have hle (x : Entry l k) : x.val.1 ≤ x.val.2.1 :=
+    x.property.elim le_of_lt (fun h ↦ le_of_eq h.1)
+  simp only [ScalarBasis.coord, B.embed_entry, entryMatrix]
+  split
+  · rename_i h
+    rw [axes _ _ (v.val.2.2.isLt.trans_le hk) (u.val.2.2.isLt.trans_le hk)]
+    congr 1
+    apply propext
+    constructor
+    · exact fun ht ↦ Subtype.ext (Prod.ext h.1 (Prod.ext h.2 (Fin.ext ht)))
+    · rintro rfl
+      rfl
+  · rename_i h
+    have hh : ¬ (v.val.2.1 = u.val.1 ∧ v.val.1 = u.val.2.1) := by
+      have := hle u
+      have := hle v
+      grind
+    have hne : v ≠ u := fun h' ↦ h (h' ▸ ⟨rfl, rfl⟩)
+    simp [hh, hne]
+
 end AlmostIdempotent.N2.ColumnCompression
