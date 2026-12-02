@@ -157,7 +157,6 @@ public import AlmostIdempotent.Structure.Components
 public import AlmostIdempotent.Structure.Composition
 public import AlmostIdempotent.Structure.Composition.Anticommutation
 public import AlmostIdempotent.Structure.Composition.Correction
-public import AlmostIdempotent.Structure.Composition.Division
 public import AlmostIdempotent.Structure.Composition.Gram
 public import AlmostIdempotent.Structure.Composition.Multipliers
 public import AlmostIdempotent.Structure.Composition.Orthogonality
@@ -331,18 +330,4 @@ public import AlmostIdempotent.Jordan.Models.Albert.ConceptualProduct
 public import AlmostIdempotent.Jordan.Models.Albert.ConceptualTrace
 public import AlmostIdempotent.Jordan.Models.Albert
 public import AlmostIdempotent.Jordan.Models.SpinGeometry
-public import AlmostIdempotent.ForMathlib.Topology.Matrix.OddFamily
 public import AlmostIdempotent.ForMathlib.RingTheory.Polynomial.CoprimeFactors
-public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskFactor
-public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskContinuity
-public import AlmostIdempotent.ForMathlib.Analysis.Complex.Polynomial.UnitDiskRootsSq
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.SignSymbol
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialLoop
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.CharacterCount
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.ProjectionClutch
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.PolynomialIndex
-public import AlmostIdempotent.ForMathlib.AlgebraicTopology.EquivariantKTheory.Divisibility
-public import AlmostIdempotent.Topology.MatrixPencil
-public import AlmostIdempotent.Topology.ComplexSymbol
-public import AlmostIdempotent.Topology.DimensionArithmetic
-public import AlmostIdempotent.Topology.DivisionDimensions

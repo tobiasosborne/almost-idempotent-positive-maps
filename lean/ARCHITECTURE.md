@@ -120,13 +120,12 @@ Root namespace `AlmostIdempotent`, directory `lean/AlmostIdempotent/`. Imports g
 Within each directory the files and their imports are the module map; `lake` builds them in
 dependency order.
 
-## 5. Unfinished statements and the worker contract
+## 5. Final state and the worker contract
 
 Every headline theorem in `Main.lean` is proved and depends only on `[propext, Classical.choice,
-Quot.sound]`. The only `sorry`s left are five statements that no headline theorem reaches (the
-Adams route to N2, which was replaced by an elementary argument); they are listed in
-`lean/STATUS.md`, their files in `lean/SORRY_ALLOWLIST`, and whether to keep them is the user's
-decision.
+Quot.sound]`. There is no `sorry` in `lean/`; `lean/SORRY_ALLOWLIST` is empty. The unfinished side
+library towards Adams's theorem, which nothing used, lives on the `archive/adams-*` branches
+(`lean/STATUS.md`).
 
 A worker task names: the ONE file it owns; the files it may read; its imports; the fixed
 statements it must prove; the blueprint (node id, step numbers, dictionary entries); and the

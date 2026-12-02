@@ -23,24 +23,18 @@ CHECK PASSED
 
 All eight are **PROVED**: `n1`, `n2`, `n3`, `n3_lower_bound` (model version),
 `n3_lower_bound_abstract` (any finite-dimensional JB-algebra), `side_spin`, `side_simplex`,
-`jbModel_laws` (every model `JBModel s` satisfies the unital JB laws). The linter set is clean;
-the only build warnings are the five "declaration uses `sorry`" below.
+`jbModel_laws` (every model `JBModel s` satisfies the unital JB laws). The linter set is clean
+and the build has no warnings. There is no `sorry` anywhere in `lean/`; `SORRY_ALLOWLIST` is empty.
 
-## Unused `sorry` statements (awaiting the user's decision)
+## The Adams side library (removed from `main`, 2026-12-02, user decision)
 
-Reached by no headline theorem (`scripts/SorryLeaves.lean`); their files are in `SORRY_ALLOWLIST`.
-They belong to the Adams route to N2, which the elementary argument `Structure/ApproxHurwitz`
-(node `t2-approx-hurwitz`) replaced. Whether to finish or delete them is the user's call.
-
-| declaration | file |
-|---|---|
-| `N2.sphereFrameBound_of_adams` | `Structure/Composition/Division.lean` |
-| `PolynomialIndex.exists_cokernelProjection` | `ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialIndex.lean` |
-| `PolynomialLoop.SignSymbol.exists_polynomialLoop` | `ForMathlib/AlgebraicTopology/EquivariantKTheory/PolynomialLoop.lean` |
-| `ProjectionClutch.DiskProjection.exists_symbol` | `ForMathlib/AlgebraicTopology/EquivariantKTheory/ProjectionClutch.lean` |
-| `UnitDiskContinuity.continuousOn_unitDiskFactor_det` | `ForMathlib/Analysis/Complex/Polynomial/UnitDiskContinuity.lean` |
-
-Related branches (kept): `t3/topology-loop-determinant`, `t3/prove-cokernel-radial-transport`.
+An earlier route to N2 used Adams's vector-fields theorem; the elementary argument
+`Structure/ApproxHurwitz` (node `t2-approx-hurwitz`) replaced it. The unfinished library towards
+Adams's theorem (equivariant K-theory of polynomial loops; five unproved statements, used by no
+headline theorem) was removed from `main`. It is kept on the branches
+`archive/adams-side-library` (the last state on `main`, also the tag
+`lean-headline-theorems-proved`), `archive/adams-loop-determinant` and
+`archive/adams-cokernel-transport` (two workers' unfinished drafts).
 
 ## Classical inputs: all PROVED inside the formalisation
 
