@@ -213,12 +213,12 @@
 
 % ---------------------------------------------------------------- where the sources are
 % one row per lemma of the route: number, source file, Lean modules naming it as blueprint
-\newcommand\ps@srcrow[1]{\par\noindent
+\newcommand\ps@srcrow[1]{\par\noindent\makebox[\textwidth][l]{%
   \hbox to 9mm{\ps@num\ref*{node:#1}\hss}%
   \hbox to 6mm{\ps@statusmarkshort{#1}\hss}%
   \hbox to 52mm{\ps@num\detokenize{#1}.tex\hss}%
   \parbox[t]{\dimexpr\textwidth+\marginparsep+\marginparwidth-67mm\relax}{\raggedright
-    \strut\csname ps@lean@#1\endcsname\strut}\par}
+    \strut\csname ps@lean@#1\endcsname\strut}}\par}
 \newcommand\sourcetable{\begingroup\railsize\setlength\parskip{1.2pt}\ps@routelist\endgroup}
 
 % ---------------------------------------------------------------- the lemma (one node)
