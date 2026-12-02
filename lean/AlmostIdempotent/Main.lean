@@ -36,9 +36,8 @@ This file contains the statements of the main results and nothing else; see
   idempotent nearby (side result; nodes `s-spin`, `s-simplex`).
 
 ## Status
-Each theorem here is a one-line appeal to the layer that proves it. Which of them are fully
-proved, and what the others still rest on, is recorded in `lean/STATUS.md` together with the
-output of `#print axioms`.
+Each theorem here is a one-line appeal to the layer that proves it. All of them are fully
+proved; the output of `#print axioms` for each is recorded in `lean/STATUS.md`.
 -/
 
 @[expose] public section

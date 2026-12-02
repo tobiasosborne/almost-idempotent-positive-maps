@@ -116,7 +116,8 @@ theorem linkEquivalence (hm : d.Maximal) : Equivalence d.Linked := by
 /-- All distinct pairs in a clique are linked (t2-links (b)). -/
 def Clique (S : Finset (Fin r)) : Prop := ∀ i ∈ S, ∀ j ∈ S, d.Linked i j
 
-/-- Adams dimension test on a triangle (t2-effective 2.2). -/
+/-- Dimension test on a triangle (t2-effective 2.2, by the elementary argument of
+t2-approx-hurwitz). -/
 theorem triangleDimensions (hm : d.Maximal) (S : Finset (Fin r)) (hc : Clique d S)
     (hs : 3 ≤ S.card) {i j : Fin r} (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j) :
     d.mixedDim {i} {j} ∈ [1, 2, 4, 8] := by
