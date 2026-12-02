@@ -6,7 +6,6 @@ import { GRID_WORDS, HOLE5, PAD_WORDS, blockOf, cellEntries, unitV } from '../..
 import type { PeirceModel, Section5State } from '../../../core/section5.ts';
 import type { KeyId } from '../../../core/index.ts';
 import { docNumber, fill, fillText, num, sections, template } from './content.ts';
-import { small } from './s3.ts';
 
 const D = sections.find((d) => docNumber(d) === 5)!;
 const tpl = (list: string, key: string) => template(D, list, key);
@@ -38,7 +37,7 @@ export function keyEntries(): KeyEntry[] {
 	});
 }
 
-/** The largest rounding residual of the identities the sheet checks. */
+/** The largest rounding residual of the identities the sheet checks (tested to be below 1e-14). */
 export function worst(m: PeirceModel): number {
 	return Math.max(...Object.values(m.residuals));
 }
@@ -58,8 +57,7 @@ export function sentences(st: Section5State, m: PeirceModel): string[] {
 	}
 	return [
 		R('pieces', { rank: num(String(r)), n1: num(size(r, r)), nHalf: num(`${size(r, q)}, ${size(q, r)}`), n0: num(size(q, q)) }),
-		R('half', { big: num(big.toFixed(3)), bigHalf: num(bigHalf.toFixed(3), 'exact') }),
-		R('check', { residual: num(small(worst(m)), 'err') })
+		R('half', { big: num(big.toFixed(3)), bigHalf: num(bigHalf.toFixed(3), 'exact') })
 	];
 }
 
@@ -68,19 +66,16 @@ export type ReadoutItem = { name: string; value: string; tone: '' | 'err' | 'exa
 export function readoutLine(st: Section5State, m: PeirceModel): ReadoutItem[] {
 	const L = (k: string) => fillText(tpl('Readout line', k));
 	const v = unitV(st.v).map((x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(2));
-	const r = m.residuals;
+	// the identities are exact; the engine checks them, and the page says so once
+	const checked = worst(m) < 1e-12;
 	return [
 		{ name: L('rank'), value: String(st.rank), tone: '', highlight: false },
 		{ name: L('v'), value: `(${v.join(', ')})`, tone: '', highlight: false },
-		{ name: L('idem'), value: small(r.idempotent, true), tone: 'err', highlight: false },
-		{ name: L('one'), value: small(r.one, true), tone: 'err', highlight: false },
-		{ name: L('half'), value: small(r.half, true), tone: 'err', highlight: false },
-		{ name: L('zero'), value: small(r.zero, true), tone: 'err', highlight: false },
-		{ name: L('sum'), value: small(r.sum, true), tone: 'err', highlight: false }
+		{ name: L('rules'), value: checked ? L('exact') : L('failed'), tone: checked ? 'exact' : 'err', highlight: false }
 	];
 }
 
 export const steps = { hole: String(HOLE5) };
 
-export const gridWords = { ...GRID_WORDS, a: label('gridA'), pa: label('gridPA') };
+export const gridWords = GRID_WORDS;
 export const padWords = PAD_WORDS;
