@@ -25,9 +25,9 @@ npm run preview    # serves web/build/ on http://localhost:4173
 npm run dev        # development server
 ```
 
-A state can be linked: `/#delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38&screen=rows`, or
+A state can be linked: `/#delta=0.94&point=0.3,0.2,0.5&view=-0.6,0.38`, or
 `/#map=symmetrisation` and `/#map=transpose` for the two maps off the strip. `view` is azimuth,
-elevation in radians; `screen` is `rows` (default), `lattice`, `halftone`, `perforation` or `flat`.
+elevation in radians.
 
 ## The contract of a figure
 
@@ -97,12 +97,12 @@ renderer (three 0.186.1, pinned, loaded lazily by `Ball3D.svelte`):
 - Every solid multiplies the framebuffer (blend dst · src), front faces only, so each solid prints
   once per pixel and no depth sorting is needed; the canvas is composited onto the paper with
   `mix-blend-mode: multiply`. Pink prints only in once minus twice, through the stencil buffer.
-- No lighting. The cyan carries a screen that encodes a stated number. The default, `rows`, is a
-  dot screen on the surface itself: rows of dots at heights 0.1 apart, dots 0.1 apart along each
-  row, so the pattern foreshortens towards the limb and a still reads as a ball. `lattice` puts
-  dots on circles of latitude with dot area = |z|; `halftone` is the screen-space version (dot area
-  = |z| in fixed screen cells); then `perforation` and `flat`. With a surface screen the image
-  under Φ² is printed again in pink with the same dots, carried by the map. Studies:
+- No lighting. The cyan carries one screen, `rows`: a dot screen on the surface itself, rows of
+  dots at heights 0.1 apart, dots 0.1 apart along each row, so the pattern foreshortens towards the
+  limb and a still reads as a ball. The image under Φ² is printed again in pink with the same dots,
+  carried by the map. (The optional screens were removed on 2 Dec 2026: `halftone` and
+  `perforation` lived in the plane and could not carry the second impression; `lattice` showed
+  nothing `rows` does not.) Studies:
   `design/renders/ball3d/surface/`.
 - Rendering is on demand (only when the scene or the size changes), deterministic, with the pixel
   ratio capped at 2. `Ball3D.svelte` exports `exportStill(pxWidth)` for a still at a given width.

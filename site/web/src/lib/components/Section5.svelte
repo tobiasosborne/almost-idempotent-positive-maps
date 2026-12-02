@@ -9,6 +9,8 @@
 	import type { Section5State } from '../../../../core/section5.ts';
 	import { keyFor, toSvg } from '../../../../core/index.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
+	import { surfaceDrag } from '../drag.ts';
 	import { gridWords, keyEntries, label, padWords, readoutLine, sentences, text, worst } from '../s5.ts';
 	import { label as sheetLabel } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -65,7 +67,6 @@
 
 	// dragging the cuts: near a cut (or its knob) the pointer takes it, and it snaps to rank 1 or 2
 	let gridEl: HTMLDivElement | undefined = $state();
-	let cutting = false;
 	let nearCut = $state(false);
 	function gridXY(e: PointerEvent): [number, number] | null {
 		const svg = gridEl?.querySelector('svg');
@@ -74,17 +75,15 @@
 		return [((e.clientX - b.left) * GRID.width) / b.width, ((e.clientY - b.top) * GRID.height) / b.height];
 	}
 	const onCut = (x: number, y: number) => Math.min(Math.abs(x - cutAt(rank)), Math.abs(y - (GRID.y0 + rank * GRID.C))) < 30;
-	function gridDown(e: PointerEvent) {
-		const p = gridXY(e);
-		if (!p || !onCut(p[0], p[1])) return;
-		cutting = true;
-		gridEl?.setPointerCapture(e.pointerId);
-	}
+	// a touch that swipes down the grids scrolls the page; across a cut, it drags it (../drag.ts)
+	const cutDrag = surfaceDrag({
+		start: (e) => { const p = gridXY(e); return Boolean(p && onCut(p[0], p[1])); },
+		move: (e) => { const p = gridXY(e); if (p) rank = rankNear(p[0], p[1]); }
+	});
 	function gridMove(e: PointerEvent) {
+		cutDrag.onpointermove(e);
 		const p = gridXY(e);
-		if (!p) return;
-		if (cutting) rank = rankNear(p[0], p[1]);
-		else nearCut = onCut(p[0], p[1]);
+		if (p && e.pointerType === 'mouse') nearCut = onCut(p[0], p[1]);
 	}
 	function gridKey(e: KeyboardEvent) {
 		if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') rank = 1;
@@ -107,11 +106,7 @@
 	$effect(() => {
 		const s = `${v.join(',')}|${rank}|${seed}`;
 		if (!ready || !s) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set('s5.v', v.join(','));
-		h.set('s5.rank', String(rank));
-		h.set('s5.seed', String(seed));
-		history.replaceState(history.state, '', '#' + h.toString().replace(/%2C/g, ','));
+		writeHash({ 's5.v': v.join(','), 's5.rank': String(rank), 's5.seed': String(seed) });
 	});
 	const vt = $derived(unitV(v).map((x) => x.toFixed(2)).join(', '));
 </script>
@@ -171,10 +166,10 @@
 			aria-valuemin={1}
 			aria-valuemax={2}
 			aria-valuenow={rank}
-			onpointerdown={gridDown}
+			onpointerdown={cutDrag.onpointerdown}
 			onpointermove={gridMove}
-			onpointerup={() => (cutting = false)}
-			onpointercancel={() => (cutting = false)}
+			onpointerup={cutDrag.onpointerup}
+			onpointercancel={cutDrag.onpointercancel}
 			onpointerleave={() => (nearCut = false)}
 			onkeydown={gridKey}
 		>
@@ -222,7 +217,7 @@
 	.text h2 { margin: var(--sp-5) 0 var(--sp-3); }
 	.text .claim { max-width: 32ch; }
 	.grids figcaption { margin: var(--sp-5) 0 var(--sp-2); }
-	.g { max-width: 720px; touch-action: none; }
+	.g { max-width: 720px; touch-action: pan-y; }
 	.g.near { cursor: grab; }
 	.g :global(.fig-small) { font-size: 18px; }
 	.g:focus-visible, .pad:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }

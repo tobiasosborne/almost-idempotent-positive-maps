@@ -19,6 +19,12 @@ main{display:block}
 .reg.tr,.reg.br{clip-path:inset(-60px -8px -60px -4000px)} /* the slipped pink leaves the sheet at its edge */
 .reg-frame{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .reg-note{position:absolute;left:8px;top:52px;margin:0;max-width:calc(100% - 16px);font:var(--fs-label)/1.2 var(--f-num);color:var(--muted-text);pointer-events:none}
+.reg-note .short{display:none}
+/* a phone or a narrow window: the short form, on one line, so it never runs onto the running head */
+@media screen and (max-width:760px){
+  .reg-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reg-note .long{display:none} .reg-note .short{display:inline}
+}
 
 /* sheet 1 */
 .s1{display:grid;grid-template-columns:340px minmax(0,1.25fr) minmax(0,1fr);column-gap:var(--sp-6);
@@ -27,9 +33,16 @@ main{display:block}
 .s1 .prose{grid-area:prose;columns:1;border-top:0;padding-top:0;margin-top:var(--sp-4)} .s1 .foot{grid-area:foot}
 
 .s1 h1{margin:var(--sp-5) 0 var(--sp-3)}
+/* the title printed twice (Section1.svelte TITLE_TWICE): the pink impression, the same type in the
+   same box, off to the right by η × --reg-scale like the corner crosses; clipped at the column's
+   edge so a large η never widens the page. Reduced motion: printed once, since it follows the drag */
+.s1 h1.twice{position:relative;overflow-x:clip}
+.s1 h1.twice .imp2{position:absolute;inset:0;display:block;transform:translateX(var(--off));color:var(--pink);mix-blend-mode:multiply;pointer-events:none;user-select:none}
+@media (prefers-reduced-motion:reduce){.s1 h1.twice .imp2{display:none}}
+@media print{.s1 h1.twice .imp2{display:none}}
 .claim{margin:0 0 var(--sp-4);max-width:30ch}
 .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-small)}
-.strip{margin-top:4px;cursor:ew-resize;touch-action:none}
+.strip{margin-top:4px;cursor:ew-resize;touch-action:pan-y} /* a swipe down it scrolls (drag.ts) */
 .strip svg{display:block;width:100%;height:auto;overflow:visible}
 .strip:focus-visible,.drag:focus-visible,.st:focus-visible,.presets button:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
 .scale{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);margin:2px 0 var(--sp-2)}
@@ -92,6 +105,15 @@ main{display:block}
   .colourbar{display:grid;gap:var(--sp-1)}
 }
 
+/* touch screens: every control takes a tap of at least 44 × 44 px. The marks keep their size; the
+   text buttons get an invisible hit area, and their rows just enough room that the areas do not
+   overlap (44 px from row to row, 16 px between neighbours) */
+@media screen and (pointer:coarse){
+  .presets{row-gap:18px;column-gap:16px}
+  .presets button{position:relative}
+  .presets button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 
 /* print stub (no Paged.js yet): the controls give way to the six states as small multiples */
@@ -115,7 +137,7 @@ main{display:block}
 }
 
 /* ---- sheet 1: the 3D ball (Ball3D.svelte) ---- */
-.b3d{position:relative;aspect-ratio:420/400;touch-action:none;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.b3d{position:relative;aspect-ratio:420/400;touch-action:pan-y;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .b3d.on-point{cursor:move}
 .b3d:focus-visible{outline:1px dashed var(--ink)}
 .b3d canvas,.b3d .overlay{position:absolute;inset:0;width:100%;height:100%}
@@ -123,6 +145,9 @@ main{display:block}
 .b3d.ready canvas{visibility:visible}
 .b3d.ready .fallback{display:none}
 .b3d .overlay svg{display:block;width:100%;height:100%;overflow:visible}
+/* the point's touch handle: invisible, 44 px, grabs a drag in every direction (the ball itself scrolls on a vertical swipe) */
+.b3d .pt-handle{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;touch-action:none;cursor:move}
+@media print{.b3d .pt-handle{display:none}}
 .presets.others{margin-top:calc(-1 * var(--sp-2));align-items:baseline}
 .presets.others span{color:var(--muted-text)}
 @media print{.b3d canvas,.b3d .overlay{display:none}.b3d.ready .fallback{display:block}.presets.others{display:none}.fig .cap.b3d-only{display:none}.fig .cap.side-only{display:block}}

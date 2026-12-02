@@ -103,7 +103,7 @@ export function readoutLine(p: Press): ReadoutItem[] {
 		{ name: L('range'), value: L(p.inside ? 'inside' : 'outside'), tone: '', highlight: p.inside },
 		{ name: L('dist'), value: dist, tone: '', highlight: false },
 		{ name: L('bound'), value: fmt(p.bound485, 2), tone: '', highlight: false },
-		{ name: L('rangeError'), value: p.rangeError === null ? L('undefined') : fmt(p.rangeError, 4), tone: 'exact', highlight: false },
+		{ name: L('rangeError'), value: p.rangeError === null ? L('undefined') : fmt(p.rangeError, 4), tone: p.rangeError === null ? '' : 'exact', highlight: false }, // "no P" is not exact: ink
 		{ name: L('cp'), value: L(p.cp ? 'yes' : 'no'), tone: '', highlight: false }
 	];
 }

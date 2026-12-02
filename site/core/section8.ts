@@ -615,7 +615,9 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
   }
   // marks
   const hits: Hit[] = [];
-  const tallIndex = new Map([...THEOREMS].sort((a, b) => pos.get(a.name)![1] - pos.get(b.name)![1]).map((th, i) => [th.name, i + 1]));
+  // the number of a theorem is its place among the statements (THEOREMS: first, second, third
+  // theorem, the lower bounds, the side results), wherever its square stands on the map
+  const tallIndex = new Map(THEOREMS.map((th, i) => [th.name, i + 1]));
   for (const l of LEMMAS) {
     const p = xy(pos.get(l.id)!);
     const r = rOf(l.id);
@@ -631,7 +633,7 @@ export function proofMapFigure(st: ProofMapState, t = 1, words: ProofMapWords = 
       items.push(label(p[0] + g.square + 14, p[1] - 1, words.theorems[th.short] ?? th.short, { size: 'small' }));
       items.push(label(p[0] + g.square + 14, p[1] + 14, th.short, { face: 'num', ink: 'muted' }));
     } else {
-      // tall: numbered in the order across, matching the list printed under the figure
+      // tall: numbered in the statements' order, matching the list printed under the figure
       items.push(label(p[0], p[1] + g.square + 14, String(tallIndex.get(th.name)), { face: 'num', anchor: 'middle' }));
     }
   }

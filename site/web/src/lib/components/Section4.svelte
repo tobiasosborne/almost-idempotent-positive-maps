@@ -9,6 +9,7 @@
 	import type { Member } from '../../../../core/section4.ts';
 	import { toSvg } from '../../../../core/svg.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { familyName, key, label, memberCaption, readoutLine, rowName, text } from '../s4.ts';
 	import { label as s1label } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -34,9 +35,7 @@
 	const HASH = 's4.member';
 	function choose(x: Member) {
 		current = x;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.set(HASH, memberId(x));
-		history.replaceState(null, '', '#' + h.toString());
+		writeHash({ [HASH]: memberId(x) });
 	}
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
@@ -184,6 +183,8 @@
 		.colourbar { display: grid; gap: var(--sp-1); }
 		.colourbar .entry { white-space: normal; }
 	}
+	/* touch: a member takes a tap of at least 44 × 44 px (the narrowest, n = 1, is 23 px wide) */
+	@media screen and (pointer: coarse) { .mem { min-width: 44px; min-height: 44px; } }
 	@media print {
 		.mem[aria-pressed='true']::before { display: none; }
 		.plate { break-inside: avoid; grid-template-columns: minmax(0, 1fr) 220px; }

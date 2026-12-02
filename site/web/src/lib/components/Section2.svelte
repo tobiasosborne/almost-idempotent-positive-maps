@@ -12,6 +12,7 @@
 		SNAP, linValue, linX, smallMapFigure, snapDecadesFigure, snapLineFigure, snapRowY
 	} from '../../../../core/section2.ts';
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { figureWords, keyEntries, label, model, presets, readoutLine, sentences, text } from '../s2.ts';
 	import { label as label1 } from '../s1.ts';
 	import RegMarks from './RegMarks.svelte';
@@ -82,11 +83,7 @@
 	$effect(() => {
 		const s = `s2.map=${st.preset}&s2.l=${st.lambdas.join(',')}`;
 		if (!mounted) return;
-		const h = new URLSearchParams(location.hash.slice(1));
-		h.delete('s2.map');
-		h.delete('s2.l');
-		const rest = h.toString();
-		history.replaceState(null, '', '#' + (rest ? rest + '&' : '') + s);
+		writeHash({ 's2.map': st.preset, 's2.l': st.lambdas.join(',') });
 	});
 </script>
 
@@ -184,7 +181,7 @@
 	.snaprow { display: grid; grid-template-columns: 440fr 470fr; column-gap: var(--sp-5); align-items: start; }
 	/* the snap at full width: the drawing scales up, its labels are set smaller to stay near 13 px */
 	.snapfig :global(svg .fig-label), .snapfig :global(svg .fig-num) { font-size: 9.5px; }
-	.snapwrap { position: relative; touch-action: none; }
+	.snapwrap { position: relative; } /* only the handles grab a touch; the rest of the figure scrolls */
 	.handle {
 		position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
 		cursor: ew-resize; touch-action: none;
@@ -208,6 +205,8 @@
 		.snapfig :global(svg .fig-num) { font-size: 15px; }
 		.handle { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
 	}
+	/* touch: the handles take a tap of 44 × 44 px (they are invisible; the rings are drawn) */
+	@media screen and (pointer: coarse) { .handle { width: 44px; height: 44px; margin: -22px 0 0 -22px; } }
 	@media print {
 		.s2 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'cap' 'snap' 'gal' 'body' 'foot'; }
 		.handle { display: none; }

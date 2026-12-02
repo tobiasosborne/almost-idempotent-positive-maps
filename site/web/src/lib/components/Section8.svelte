@@ -5,8 +5,9 @@
 	 * site/core/section8.ts; the words from site/content/08-how-sure.md through s8.ts.
 	 */
 	import { onMount } from 'svelte';
+	import { writeHash } from '../hash.ts';
 	import { toSvg } from '../../../../core/svg.ts';
-	import { isMark, keyGlyph, proofMapFigure, resolveMark, theoremOrder, THEOREMS } from '../../../../core/section8.ts';
+	import { isMark, keyGlyph, proofMapFigure, resolveMark, THEOREMS } from '../../../../core/section8.ts';
 	import type { Hit, ProofMap } from '../../../../core/section8.ts';
 	import {
 		axioms, keyItems, kindOf, label, markName, printAxioms, readoutLine, sentences, statementLines,
@@ -27,7 +28,6 @@
 	const live = $derived(sentences(selected));
 	const shownTheorem = $derived(THEOREMS.find((t) => t.name === selected) ?? THEOREMS.find((t) => t.short === 'n1')!);
 	const key = keyItems();
-	const tallOrder = theoremOrder('tall');
 	// print: three named states as small multiples
 	const printStates = ['AlmostIdempotent.n1', 'AlmostIdempotent.n2', 'AlmostIdempotent.n3'].map((id) => ({
 		id, list: proofMapFigure({ selected: id }, 1, wordsTall, 'tall'), name: markName(id)
@@ -35,13 +35,8 @@
 
 	function select(id: string | null) {
 		selected = id && isMark(id) ? id : null;
-		try {
-			const h = new URLSearchParams(location.hash.slice(1));
-			// a theorem is written by its short Lean name (n1, side_spin), a lemma by its id
-			if (selected) h.set('s8.mark', THEOREMS.find((t) => t.name === selected)?.short ?? selected); else h.delete('s8.mark');
-			const s = h.toString();
-			history.replaceState(null, '', s ? `#${s}` : location.pathname + location.search);
-		} catch { /* no history in this context */ }
+		// a theorem is written by its short Lean name (n1, side_spin), a lemma by its id
+		writeHash({ 's8.mark': selected ? THEOREMS.find((t) => t.name === selected)?.short ?? selected : null });
 	}
 	// the verbatim statement and the #print axioms output: open on a wide screen and in print, one
 	// press away on a phone
@@ -83,10 +78,29 @@
 		}
 	}
 	const pct = (v: number, of: number) => `${(100 * v) / of}%`;
+	/**
+	 * A tap (touch or pen) selects the nearest mark within 22 px, so every mark takes a 44 px tap
+	 * although it is drawn 18 px across; where two marks are nearer than that, the nearer one wins.
+	 */
+	function tap(e: MouseEvent, fig: ProofMap) {
+		const kind = (e as PointerEvent).pointerType;
+		if (kind !== 'touch' && kind !== 'pen') return;
+		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		const k = r.width / fig.width;
+		const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+		let best: Hit | null = null, d = 22 / k;
+		for (const h of fig.hits) {
+			const dh = Math.hypot(h.x - x, h.y - y);
+			if (dh < d) { best = h; d = dh; }
+		}
+		if (!best) return;
+		e.stopPropagation();
+		select(best.id);
+	}
 </script>
 
 {#snippet map(fig: ProofMap, cls: string)}
-	<div class="mapbox {cls}" role="group" aria-label={fig.alt}>
+	<div class="mapbox {cls}" role="group" aria-label={fig.alt} onclickcapture={(e) => tap(e, fig)}>
 		{@html toSvg(fig, { decorative: true })}
 		{#each fig.hits as h (h.id)}
 			<button
@@ -142,7 +156,7 @@
 		<div class="tall-only">
 			{@render map(tall, 'mt')}
 			<ol class="tallnames" aria-hidden="true">
-				{#each tallOrder as t (t.name)}<li>{words.theorems[t.short]}</li>{/each}
+				{#each THEOREMS as t (t.name)}<li>{words.theorems[t.short]}</li>{/each}
 			</ol>
 		</div>
 	</figure>
@@ -336,6 +350,11 @@
 		details[open] summary { margin-bottom: var(--sp-2); }
 		.prose { grid-template-columns: minmax(0, 1fr); }
 		.prose :global(p) { grid-column: 1 !important; }
+	}
+	/* touch: the rows of the list and the two disclosures take a tap of at least 44 px */
+	@media screen and (pointer: coarse) {
+		.lean li button { min-height: 44px; align-content: center; }
+		details summary { min-height: 44px; box-sizing: border-box; padding-top: 11px; padding-bottom: 11px; }
 	}
 	@media print {
 		.s8 { grid-template-columns: 1fr; grid-template-areas: 'head' 'text' 'legend' 'key' 'map' 'lean' 'prose' 'foot'; }

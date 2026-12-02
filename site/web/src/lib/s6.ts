@@ -60,7 +60,10 @@ export function sentences(r: Reading): string[] {
 	return [R(!r.first ? 'firstOut' : r.bites ? 'first' : 'firstVacuous')];
 }
 
-/** The readout line; values are HTML (exponents as <sup>, which the number face sets from its own digits). */
+/**
+ * The readout line; values are HTML (exponents as <sup>, which the number face sets from its own digits).
+ * "no claim" is printed in ink: it is neither an error nor Φ twice.
+ */
 export function readoutLine(r: Reading): ReadoutItem[] {
 	const L = (k: string) => fillText(tpl('Readout line', k));
 	const T = (s: Sci, sig = 3) => sciFormat(s, sig, true);
@@ -68,11 +71,11 @@ export function readoutLine(r: Reading): ReadoutItem[] {
 	return [
 		{ name: L('eta'), value: T(r.eta), tone: '', highlight: false },
 		{ name: L('first'), value: yn(r.first), tone: '', highlight: r.first },
-		{ name: L('four'), value: r.first ? T(r.fourEta, 4) : L('noClaim'), tone: 'err', highlight: false },
-		{ name: L('b485'), value: r.first ? T(r.bound485, 4) : L('noClaim'), tone: 'err', highlight: false },
+		{ name: L('four'), value: r.first ? T(r.fourEta, 4) : L('noClaim'), tone: r.first ? 'err' : '', highlight: false },
+		{ name: L('b485'), value: r.first ? T(r.bound485, 4) : L('noClaim'), tone: r.first ? 'err' : '', highlight: false },
 		{ name: L('second'), value: yn(r.second), tone: '', highlight: r.second },
 		{ name: L('third'), value: yn(r.third), tone: '', highlight: r.third },
-		{ name: L('cEta'), value: r.third ? T(r.boundC) : L('noClaim'), tone: 'err', highlight: false },
+		{ name: L('cEta'), value: r.third ? T(r.boundC) : L('noClaim'), tone: r.third ? 'err' : '', highlight: false },
 		{ name: L('lower'), value: T(r.lower), tone: 'err', highlight: false },
 		{ name: L('decades'), value: r.decades.toFixed(1), tone: '', highlight: false }
 	];

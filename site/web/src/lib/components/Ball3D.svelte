@@ -5,10 +5,13 @@
 	 * print, the SVG side view (`fallback`) is shown instead.
 	 *
 	 * Drag the ball to turn it; drag the point's ring to move the point (in the plane of the screen).
-	 * Keyboard: arrows turn the ball; Shift + arrows move the point.
+	 * Keyboard: arrows turn the ball; Shift + arrows move the point. On a touch screen a swipe down the
+	 * ball scrolls the page and a drag across it turns the ball (../drag.ts); the ring carries a
+	 * transparent 44 px handle that takes a drag in every direction.
 	 */
 	import { onMount } from 'svelte';
 	import { toSvg } from '../../../../core/index.ts';
+	import { surfaceDrag } from '../drag.ts';
 	import type { Ball3D, BlochPt3, DisplayList, View } from '../../../../core/index.ts';
 	import type { BallRenderer, InkValues } from '../three/ballRenderer.ts';
 
@@ -98,20 +101,45 @@
 		const v = scene.view;
 		setView({ azimuth: v.azimuth - dx * 0.008, elevation: Math.max(-1.45, Math.min(1.45, v.elevation + dy * 0.008)) });
 	}
+	// the point: grabbed by a press near its ring, or on its touch handle
 	function down(e: PointerEvent) {
 		if (!ready) return;
 		const s = toSheet(e);
-		mode = nearPoint(s) ? 'point' : 'turn';
-		last = s;
-		wrap!.setPointerCapture(e.pointerId);
+		const onHandle = (e.target as Element).classList?.contains('pt-handle');
+		if (onHandle || (e.pointerType !== 'touch' && nearPoint(s))) {
+			mode = 'point';
+			last = s;
+			wrap!.setPointerCapture(e.pointerId);
+		} else turning.onpointerdown(e);
 	}
+	// turning: a surface drag, so a vertical swipe on a phone scrolls the page
+	const turning = surfaceDrag({
+		start: (e) => { mode = 'turn'; last = toSheet(e); },
+		move: (e) => {
+			const s = toSheet(e);
+			turn(s[0] - last[0], s[1] - last[1]);
+			last = s;
+		},
+		end: () => (mode = null)
+	});
 	function move(e: PointerEvent) {
 		if (!ready) return;
 		const s = toSheet(e);
-		if (!mode) { hoverPoint = nearPoint(s); return; }
-		const dx = s[0] - last[0], dy = s[1] - last[1];
-		last = s;
-		if (mode === 'point') movePoint(dx, dy); else turn(dx, dy);
+		if (mode === 'point') {
+			movePoint(s[0] - last[0], s[1] - last[1]);
+			last = s;
+			return;
+		}
+		turning.onpointermove(e);
+		if (!mode && e.pointerType === 'mouse') hoverPoint = nearPoint(s);
+	}
+	function up(e: PointerEvent) {
+		if (mode === 'point') mode = null;
+		else turning.onpointerup(e);
+	}
+	function cancel(e: PointerEvent) {
+		if (mode === 'point') mode = null;
+		else turning.onpointercancel(e);
 	}
 	function key(e: KeyboardEvent) {
 		const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -133,11 +161,14 @@
 	aria-label={label}
 	onpointerdown={down}
 	onpointermove={move}
-	onpointerup={() => (mode = null)}
-	onpointercancel={() => (mode = null)}
+	onpointerup={up}
+	onpointercancel={cancel}
 	onkeydown={key}
 >
 	<div class="fallback">{@html toSvg(fallback)}</div>
 	<canvas bind:this={canvas} aria-hidden="true"></canvas>
-	{#if ready}<div class="overlay">{@html toSvg(scene.overlay)}</div>{/if}
+	{#if ready}
+		<div class="overlay">{@html toSvg(scene.overlay)}</div>
+		<div class="pt-handle" aria-hidden="true" style:left="{(100 * scene.pointAt[0]) / scene.box.width}%" style:top="{(100 * scene.pointAt[1]) / scene.box.height}%"></div>
+	{/if}
 </div>

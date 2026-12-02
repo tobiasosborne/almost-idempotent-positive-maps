@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SYMMETRISATION_T, TRANSPOSE_T, mat3Mul } from '../engine/index.ts';
-import { BALL3D_BOX, DEFAULT_VIEW, SCREENS, ball3d, outlineAxes, project, viewBasis } from './ball3d.ts';
+import { BALL3D_BOX, BALL3D_WORDS, DEFAULT_VIEW, SCREENS, ball3d, labelWidth, outlineAxes, project, viewBasis } from './ball3d.ts';
 import { press, qubitModel } from './press.ts';
 import { DEFAULT_POINT } from './section1.ts';
 import { withRole } from './display.ts';
@@ -65,5 +65,21 @@ test('a surface screen is printed again in pink on the image under Φ² (the sam
   const tw = s.solids.filter((x) => x.role === 'twice' && x.use === 'print');
   assert.equal(tw.length, 1);
   assert.equal(tw[0].screen.kind, 'rows');
-  assert.ok(!ball3d(press(0.5), DEFAULT_POINT, DEFAULT_VIEW, SCREENS.halftone).solids.some((x) => x.role === 'twice' && x.use === 'print'));
+  assert.deepEqual(Object.keys(SCREENS).sort(), ['flat', 'rows']); // the one screen of the ball, and flat ink
+});
+
+test('with fit, every label of the overlay stays inside the box (a phone), for any view and point', () => {
+  const inside = (it: { x: number; text: string; anchor: string }) => {
+    const w = labelWidth(it.text);
+    const x0 = it.anchor === 'start' ? it.x : it.anchor === 'end' ? it.x - w : it.x - w / 2;
+    return x0 >= 0 && x0 + w <= BALL3D_BOX.width;
+  };
+  const words = { ...BALL3D_WORDS, pDisc: 'P: the disc', pAll: 'P: all of the ball' };
+  for (const d of [0.06, 0.5, 1]) for (const az of [-0.6, 0.4, 2.5]) for (const pt of [DEFAULT_POINT, [0.95, 0, 0.1], [0, 0.95, 0.1]] as [number, number, number][]) {
+    const s = ball3d(press(d), pt, { azimuth: az, elevation: 0.38 }, SCREENS.rows, 1, words, true);
+    for (const it of s.overlay.items) if (it.kind === 'label' && it.text.length > 1) assert.ok(inside(it), `${it.text} at ${it.x.toFixed(0)}, δ=${d}, az=${az}`);
+  }
+  // without fit, P's label stands to the left of the ball, as on a wide screen
+  const wide = ball3d(press(0.06), DEFAULT_POINT, DEFAULT_VIEW, SCREENS.rows, 1, words);
+  assert.ok(wide.overlay.items.some((it) => it.kind === 'label' && it.text === 'P: the disc' && it.anchor === 'end'));
 });
