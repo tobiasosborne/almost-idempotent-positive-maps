@@ -82,6 +82,21 @@ theorem lieb_skewInformation_add (a b k : E →L[ℂ] E) (ha : 0 ≤ a) (hb : 0 
     let comm := fun r : E →L[ℂ] E ↦ CFC.sqrt r * k - k * CFC.sqrt r
     let q := fun x : E →L[ℂ] E ↦ ContinuousLinearMap.reTraceLinear (star x * x)
     q (comm (a + b)) ≤ q (comm a) + q (comm b) := by
-  sorry
+  let e := stdOrthonormalBasis ℂ E
+  let T (r : B) := e.leftMul (CFC.sqrt r) * e.rightMul (CFC.sqrt r)
+  have hT : T a + T b ≤ T (a + b) := sqrt_actions_add_le e a b ha hb
+  have heval (r : B) : T r (e.columns k) = e.columns (CFC.sqrt r * (k * CFC.sqrt r)) := by
+    change e.leftMul (CFC.sqrt r) (e.rightMul (CFC.sqrt r) (e.columns k)) = _
+    simp
+  have H := (ContinuousLinearMap.le_def.mp hT).re_inner_nonneg_right (e.columns k)
+  simp only [sub_apply, add_apply, heval,
+    inner_sub_right, inner_add_right, e.inner_columns, hk.star_eq,
+    map_sub, map_add] at H
+  change 0 ≤ tr (k * (CFC.sqrt (a + b) * (k * CFC.sqrt (a + b)))) -
+    (tr (k * (CFC.sqrt a * (k * CFC.sqrt a))) + tr (k * (CFC.sqrt b * (k * CFC.sqrt b)))) at H
+  dsimp only
+  rw [skew_trace_eq _ _ (add_nonneg ha hb) hk, skew_trace_eq _ _ ha hk, skew_trace_eq _ _ hb hk,
+    mul_add, add_mul, map_add]
+  linarith
 
 end AlmostIdempotent.Inputs
