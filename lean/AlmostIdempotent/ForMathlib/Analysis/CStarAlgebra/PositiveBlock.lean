@@ -54,6 +54,18 @@ theorem le_mul_of_block_of_unit (p : Aˣ) {q s : A} (hp : 0 ≤ (p : A)) (hq : 0
   have hr : (p : A) * (u * q) * p = p * q := by rw [hpu, hc.eq]
   rwa [hl, hr] at H'
 
+/-- Commuting self-adjoint entries give a positive Gram block with diagonal
+entries `p * p` and `q * q`. -/
+theorem gram_block_le {p q : A} (hp : IsSelfAdjoint p) (hq : IsSelfAdjoint q)
+    (hc : Commute p q) (x y : A) :
+    star x * (p * q) * y + star y * (p * q) * x ≤
+      star x * (p * p) * x + star y * (q * q) * y := by
+  apply sub_nonneg.mp
+  convert star_mul_self_nonneg (p * x - q * y) using 1
+  rw [star_sub, star_mul, star_mul, hp.star_eq, hq.star_eq]
+  have hswap : q * (p * x) = p * (q * x) := hc.symm.left_comm x
+  noncomm_ring [hswap]
+
 open Filter Topology
 
 /-- A positive block with commuting diagonal entries has off-diagonal entry bounded by
