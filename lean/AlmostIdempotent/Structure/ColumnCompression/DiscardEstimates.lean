@@ -104,4 +104,62 @@ theorem discard_comm (g y z : HermMat K D.n) (hg : ‖g‖ ≤ 1) (hy : ‖y‖ 
     commBound d, commBound d, commBound d, nG, nZ, nY, a, b, c]
   linarith
 
+/-- A discarded old matrix orthogonal to the first anchor almost annihilates the link. -/
+theorem discard_link (y : HermMat K D.n) (hy : ‖y‖ ≤ 2)
+    (hc : ‖diagonalEntry (K := K) D.a‖ ≤ 1) (hcy : diagonalEntry D.a * y = 0) :
+    ‖m (D.old y) D.link‖ ≤ 10 ^ 6 * grid h := by
+  let Y := D.old y
+  let T := (D.link : A)
+  let c := diagonalEntry (K := K) D.a
+  let S : Finset (Fin r) := {D.i, D.j}
+  let P := d.p S
+  have H := anchorBounds d
+  have hs := H.nonneg
+  have hh := (gridBounds d).1
+  have hij : D.i ≠ D.j := fun h ↦ D.newVertex (h ▸ D.oldVertex)
+  have pe : P = d.p {D.i} + d.p {D.j} := pairSum d hij
+  have nT : ‖T‖ = 1 := D.norm_link
+  have nY : ‖Y‖ ≤ 4 := (D.old_le y).trans (by linarith)
+  have h₁ := D.old_product c y
+  change c * y = 0 at hcy
+  rw [hcy, map_zero, sub_zero] at h₁
+  have hpY : ‖m P Y‖ ≤ 3000 * grid h := by
+    have hm : m P Y = m (d.p {D.i} - D.old c) Y + m (D.old c) Y + m Y (d.p {D.j}) := by
+      simp [pe, map_sub, d.algebra.comm Y (d.p {D.j})]
+    have hn : ‖d.p {D.i} - D.old c‖ ≤ 170 * grid h := by rw [norm_sub_rev]; exact D.anchor
+    rw [hm]
+    grw [norm_add_le, norm_add_le, d.mul_bound, hn, nY, h₁, D.old_new, hy, hc]
+    linarith
+  have hpT : ‖m P T - T‖ ≤ 2 * grid h := by
+    obtain ⟨hi, hj, _⟩ := mixedAction d {D.i} {D.j} ∅ (by simpa) (by simp) (by simp) D.link
+    rw [D.norm_link, mul_one] at hi hj
+    have he : m P T - T = (m (d.p {D.i}) T - (1 / 2 : ℝ) • T) +
+        (m (d.p {D.j}) T - (1 / 2 : ℝ) • T) := by
+      simp only [pe, map_add, LinearMap.add_apply]
+      module
+    rw [he]
+    exact (norm_add_le ..).trans (by linarith)
+  have nP := (d.partial_bounds S).1
+  have PP : ‖m P P - P‖ ≤ grid h := (d.residual_le S).trans (gridBounds d).2.1
+  have hT := d.endpoint_commutator nP nT.le 1 (Or.inr rfl) Y
+  rw [one_smul] at hT
+  have hT' : ‖mulCommutator m P T Y‖ ≤ (28 * grid h + 8 * grid h + 32 * (2 * grid h)) * 4 := by
+    exact hT.trans (by gcongr)
+  have hscaled : ‖(1/4 : ℝ) • Y‖ ≤ 1 := by rw [norm_smul]; norm_num; linarith
+  have hY := d.endpoint_commutator nP hscaled 0 (Or.inl rfl) T
+  have heq : mulCommutator m P ((1/4 : ℝ) • Y) T = (1/4 : ℝ) • mulCommutator m P Y T := by
+    simp [mulCommutator, smul_sub]
+  rw [heq, zero_smul, sub_zero, map_smul, norm_smul, norm_smul, nT, mul_one] at hY
+  norm_num at hY
+  have hY' : ‖mulCommutator m P Y T‖ ≤ 10 ^ 5 * grid h := by linarith
+  have he : m Y T = (mulCommutator m P T Y - mulCommutator m P Y T) +
+      m T (m P Y) - m Y (m P T - T) := by
+    simp only [mulCommutator, map_sub, d.algebra.comm T Y]
+    abel
+  change ‖m Y T‖ ≤ _
+  rw [he]
+  grw [norm_sub_le, norm_add_le, norm_sub_le, hT', hY', d.mul_bound T, d.mul_bound Y, hpY, hpT,
+    nT, nY]
+  linarith
+
 end AlmostIdempotent.N2.ColumnCompression
