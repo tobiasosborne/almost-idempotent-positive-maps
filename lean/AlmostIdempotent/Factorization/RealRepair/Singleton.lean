@@ -9,6 +9,7 @@ public import AlmostIdempotent.Factorization.RealRepair.Mask
 public import AlmostIdempotent.Factorization.RealRepair.Lift
 public import AlmostIdempotent.Factorization.RealRepair.Compression
 public import AlmostIdempotent.ForMathlib.Analysis.Normed.Module.FiniteMean
+public import AlmostIdempotent.Jordan.Models.ModelLaws
 
 /-!
 # Covariance of the positive singleton encoders
@@ -31,19 +32,25 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
 variable {s : ModelSpec} {Φ : Op E →ₗ[ℂ] Op E} {η δ : ℝ} {v : JBModel s ≃ₗ[ℝ] rangeAlgebra Φ}
 variable {n : ℕ}
 
+/-- The supported block inclusion places the input in its coordinate. -/
+theorem insert_apply (i : Fin s.real.length) (x : HermMat ℝ (s.real.get i)) :
+    insert i x = ((0, Pi.single i x, 0) : JBModel s) := rfl
+
 /-- The supported block inclusion respects the Jordan product. -/
 theorem insert_mul (i : Fin s.real.length) (x y : HermMat ℝ (s.real.get i)) :
     insert i (x * y) = insert i x * insert i y := by
   classical
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))) <;> funext k
-  all_goals first | exact (zero_mul _).symm | skip
-  change Function.update 0 i (x * y) k = Function.update 0 i x k * Function.update 0 i y k
-  by_cases hk : k = i <;> subst_vars <;> simp [*]
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
+  have h0 := congrArg (fun z : JBModel s ↦ z.2.2) (mul_zero (0 : JBModel s))
+  rw [insert_apply, insert_apply, insert_apply, Prod.mk_mul_mk, Prod.mk_mul_mk, mul_zero,
+    Pi.single_mul]
+  exact congrArg (Prod.mk 0) (congrArg (Prod.mk _) h0.symm)
 
 /-- A supported quadratic representation on two supported inputs. -/
 theorem insert_quadratic (i : Fin s.real.length) (a b : HermMat ℝ (s.real.get i)) :
     insert i (quadratic a b) = quadratic (insert i a) (insert i b) := by
-  simp [quadratic, two_smul, insert_mul]
+  unfold quadratic
+  rw [map_sub, map_nsmul, insert_mul, insert_mul, insert_mul, insert_mul]
 
 /-- A coordinate projection is idempotent. -/
 theorem proj_idem (q : Finset (Fin n)) : proj q * proj q = proj q := by
@@ -55,16 +62,27 @@ theorem proj_idem (q : Finset (Fin n)) : proj q * proj q = proj q := by
   funext k
   by_cases hk : k ∈ q <;> simp [hk]
 
+/-- Nonnegative real multiples of positive self-adjoint operators are positive. -/
+theorem smul_nonneg_SA {c : ℝ} (hc : 0 ≤ c) {X : SA E} (hX : 0 ≤ X) : 0 ≤ c • X := by
+  change (0 : Op E) ≤ c • (X : Op E)
+  exact smul_nonneg hc hX
+
 /-- Translating the signed image of an idempotent by half the norm defect makes it positive. -/
 private theorem shifted_pos (h : Small v η δ) (p : Signed v) (a : JBModel s) (ha : a * a = a) :
     0 ≤ p.D a + (δ / 2) • (1 : SA E) := by
+  let := UnitalJBAlgebra.ofLaws (JBModel.unitalJBLaws s)
   let b := a + a - 1
-  have hb : b * b = 1 := by simp [b, sub_mul, mul_sub, mul_add, add_mul, ha]; abel
+  have hb : b * b = 1 := by
+    simp only [b, sub_mul, mul_sub, mul_add, add_mul, ha, one_mul, mul_one]
+    abel
   have hunit := IsJBNorm.norm_sq (1 : JBModel s)
   rw [one_mul] at hunit
   have hs := IsJBNorm.norm_sq b
   rw [hb] at hs
-  have hn : ‖b‖ ≤ 1 := by nlinarith [norm_nonneg b, sq_nonneg (‖(1 : JBModel s)‖ - 1 / 2)]
+  have hu : ‖(1 : JBModel s)‖ ≤ 1 := by nlinarith [hunit]
+  have hn : ‖b‖ ≤ 1 := by
+    have hb2 : ‖b‖ ^ 2 ≤ 1 := hs ▸ hu
+    exact (abs_le.mp ((sq_le_one_iff_abs_le_one _).mp hb2)).2
   have hD := ((signedBounds h p).2.2.2.2.1 b).trans
     (mul_le_of_le_one_right (by linarith [h.delta_nonneg]) hn)
   have he : -((1 + δ) • (1 : Op E)) ≤ p.D b := by
@@ -88,20 +106,26 @@ noncomputable def covariance {V : Type*} [AddCommGroup V] [Module ℝ V]
 theorem covariance_square {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] V) (y : HermMat ℝ n) :
     covariance B (y * y) = ∑ j, B (fun k ↦ y.val k j) (fun k ↦ y.val k j) := by
-  let c (j : Fin n) := fun k ↦ y.val k j
-  have he (j) : c j = ∑ k, y.val k j • Pi.single k (1 : ℝ) := by
+  have he (j : Fin n) : (fun k ↦ y.val k j) = ∑ k, y.val k j • Pi.single k (1 : ℝ) := by
     ext k
-    simp [c, Pi.single_apply, Finset.sum_apply, mul_ite]
-  change _ = ∑ j, B (c j) (c j)
+    simp [Pi.single_apply, Finset.sum_apply]
+  have hsq (k l : Fin n) : (y * y).val k l = ∑ j, y.val k j * y.val l j := by
+    rw [square_val, Matrix.mul_apply]
+    exact Finset.sum_congr rfl fun j _ ↦ by rw [y.isHermitian.isSymm.apply l j]
+  have hc : covariance B (y * y) =
+      ∑ k, ∑ l, (y * y).val k l • B (Pi.single k 1) (Pi.single l 1) := by
+    simp only [covariance, LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.comp_apply,
+      LinearMap.proj_apply]
+    rfl
+  rw [hc]
   simp_rw [he, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum,
-    smul_smul]
-  simp only [covariance, LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.comp_apply,
-    LinearMap.proj_apply, valMap, LinearMap.coe_mk, AddHom.coe_mk, square_val,
-    Matrix.mul_apply, Finset.sum_smul]
-  conv_rhs => rw [Finset.sum_comm]; arg 2; ext k; rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [show y.val j l = y.val l j from y.isHermitian.isSymm.apply l j]
-  ring_nf
+    smul_smul, hsq, Finset.sum_smul]
+  conv_rhs => enter [2, j]; rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
+  conv_rhs => enter [2, b]; rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦
+    Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [mul_comm]
 
 /-- Signed block coordinate inclusion. -/
 noncomputable def signedBlock (p : Signed v) (i : Fin s.real.length) := p.D.comp (insert i)
@@ -110,7 +134,7 @@ noncomputable def signedBlock (p : Signed v) (i : Fin s.real.length) := p.D.comp
 noncomputable def singleton (h : Small v η δ) (p : Signed v) (i : Fin s.real.length)
     (j : Fin (s.real.get i)) : HermMat ℝ (s.real.get i) →ₗ[ℝ] SA E :=
   (s.real.get i : ℝ)⁻¹ • covariance (sandwichBilin h.data ((signedBlock p i).comp (lift j))
-    (signedBlock p i (proj {j}) + (δ / 2) • 1))
+    (signedBlock p i (proj {j}) + (δ / 2) • (1 : SA E)))
 
 /-- The positive matrix encoder is the sum over the distinguished columns. -/
 noncomputable def singletonSum (h : Small v η δ) (p : Signed v) (i : Fin s.real.length) :
@@ -122,8 +146,8 @@ theorem singletonSum_pos (h : Small v η δ) (p : Signed v) (i : Fin s.real.leng
   intro y
   simp only [singletonSum, singleton, LinearMap.sum_apply, LinearMap.smul_apply,
     covariance_square, sandwichBilin_self]
-  apply Finset.sum_nonneg fun j _ ↦ smul_nonneg (by positivity) (Finset.sum_nonneg fun k _ ↦ ?_)
-  apply compress_pos
+  refine Finset.sum_nonneg fun j _ ↦ smul_nonneg_SA (by positivity) ?_
+  refine Finset.sum_nonneg fun k _ ↦ compress_pos _ _ _ ?_
   exact shifted_pos h p _ (by rw [← insert_mul, proj_idem])
 
 /-- At a singleton the cyclic permutation mean is precisely the covariance contraction. -/
@@ -135,6 +159,8 @@ theorem singleton_mean (h : Small v η δ) (p : Signed v) (i : Fin s.real.length
   simp only [singleton, LinearMap.smul_apply, covariance_square, sandwichBilin_self,
     LinearMap.comp_apply, mask_singleton, Fintype.realMean, Fintype.card_fin]
   congr 1
-  exact (Equiv.addLeft j).sum_comp _
+  exact Equiv.sum_comp (Equiv.addLeft j)
+    (fun k ↦ compress h.data (signedBlock p i (lift j fun l ↦ y.val l k))
+      (signedBlock p i (proj {j}) + (δ / 2) • (1 : SA E)))
 
 end AlmostIdempotent.Factorization.RealRepair

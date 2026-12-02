@@ -25,6 +25,13 @@ open RepairSums
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
 variable {Φ : Op E →ₗ[ℂ] Op E} {η : ℝ} {n : ℕ}
 
+/-- Real scalars commute on self-adjoint operators. Instance search for this times out through
+the generic route, which blocks scalar multiples of linear maps into `SA E`. -/
+instance smulCommClass_SA : SMulCommClass ℝ ℝ (SA E) :=
+  ⟨fun a b X ↦ Subtype.ext (by
+    change a • b • (X : Op E) = b • a • (X : Op E)
+    rw [smul_smul, smul_smul, mul_comm])⟩
+
 /-- Polarization of a sandwich in its two column arguments. -/
 noncomputable def sandwichBilin (h : Data Φ η) (L : (Fin n → ℝ) →ₗ[ℝ] SA E) (X : SA E) :
     (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] SA E :=
