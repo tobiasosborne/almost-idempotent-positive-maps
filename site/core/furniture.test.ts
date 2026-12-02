@@ -1,0 +1,27 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { REG_BOX, keyFor, regCrossFigure } from './furniture.ts';
+import { DEFAULT_POINT, ballFigure, magnifiedFigure, stripFigure } from './section1.ts';
+import { toSvg } from './svg.ts';
+
+test('registration cross: exactly registered at η = 0, offset by η × reg-scale otherwise', () => {
+  assert.match(toSvg(regCrossFigure(0)), /translate\(0 0\)[^>]*var\(--pink\)/);
+  const s = toSvg(regCrossFigure(0.0564));
+  const dx = (0.0564 * 140) / Math.SQRT2;
+  assert.ok(s.includes(`translate(${Math.round(dx * 100) / 100} ${Math.round(dx * 100) / 100})`), s);
+  assert.ok(regCrossFigure(2).capped && !regCrossFigure(0.0564).capped);
+});
+
+test('registration box equals --reg-size', () => {
+  const css = readFileSync(new URL('../design/tokens.css', import.meta.url), 'utf8');
+  assert.equal(Number(css.match(/--reg-size:(\d+)px/)![1]), REG_BOX);
+});
+
+test('the key of section 1 carries pink over cyan only where the true-scale view prints it', () => {
+  const st = { delta: 0.06, point: DEFAULT_POINT };
+  const k = keyFor([ballFigure(st), magnifiedFigure(st), stripFigure(0.06)]);
+  assert.deepEqual([...k].sort(), ['cyan', 'green', 'ink', 'pink', 'pink-over-cyan', 'yellow']);
+  const k1 = keyFor([ballFigure({ delta: 1, point: DEFAULT_POINT }), magnifiedFigure({ delta: 1, point: DEFAULT_POINT })]);
+  assert.ok(!k1.has('pink-over-cyan'));
+});
