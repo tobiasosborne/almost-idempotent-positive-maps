@@ -17,6 +17,13 @@ const OUT = process.env.AIPM_BUILD || 'build';
 const EDITION_LIST = path.resolve(process.cwd(), 'static', 'edition', 'edition.json');
 const edition = fs.existsSync(EDITION_LIST) ? JSON.parse(fs.readFileSync(EDITION_LIST, 'utf8')) : null;
 
+/**
+ * The paper and the film beside the page (site/tools/stage-also.mjs puts them and this list in
+ * static/also/, which is not committed). Absent in a fresh clone: the page then offers neither.
+ */
+const ALSO_LIST = path.resolve(process.cwd(), 'static', 'also', 'also.json');
+const also = fs.existsSync(ALSO_LIST) ? JSON.parse(fs.readFileSync(ALSO_LIST, 'utf8')) : null;
+
 export default defineConfig({
 	plugins: [
 		sveltekit({
@@ -27,6 +34,6 @@ export default defineConfig({
 			version: { name: 'twice' }
 		})
 	],
-	define: { __EDITION__: JSON.stringify(edition) },
+	define: { __EDITION__: JSON.stringify(edition), __ALSO__: JSON.stringify(also) },
 	server: { fs: { allow: [SITE] } }
 });

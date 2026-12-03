@@ -44,10 +44,9 @@
 {/if}
 
 <style>
+	/* the foot of the page (routes/+page.svelte) places this block and gives it its margins */
 	.edition {
-		max-width: 1440px; margin: 0 auto; box-sizing: border-box;
-		padding: var(--sp-6) var(--sp-7) var(--sp-7);
-		border-top: var(--hair) solid var(--ink);
+		grid-area: edition;
 		display: grid; grid-template-columns: 168px minmax(0, 46ch); column-gap: var(--sp-6); align-items: end;
 	}
 	.pic { width: 168px; aspect-ratio: 189 / 246; outline: var(--hair) solid var(--ink); background: var(--paper); }
@@ -62,8 +61,7 @@
 	.acts a { border-bottom: var(--hair-strong) solid var(--ink); }
 	.acts a:focus-visible, .acts button:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
 	@media (max-width: 700px) {
-		.edition { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-4); padding: var(--sp-5) var(--sp-4) var(--sp-6); align-items: start; }
+		.edition { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-4); align-items: start; }
 		.pic { width: 112px; }
 	}
-	@media print { .edition { display: none; } }
 </style>

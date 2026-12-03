@@ -5,3 +5,5 @@ src/lib/slug.json
 build-*/
 # the PDF edition in its five covers: printed by site/print/build.mjs --release
 static/edition/
+# the paper and the film beside the page: staged by site/tools/stage-also.mjs
+static/also/

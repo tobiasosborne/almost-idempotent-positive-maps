@@ -28,3 +28,16 @@ The completely positive case, for quantum channels, is due to Alexei Kitaev, *Al
 - `map`: `the proof map`
 - `ball`: `the ball of the first sheet`
 - `twice`: `once against twice, for every δ from 0 to 1`
+
+## Also
+
+- `paperTitle`: `The paper`
+- `paperFacts`: `{pages} pages: the results with every proof written out, the related work, and what the Lean formalisation checks.`
+- `paperGet`: `Read the paper ({mb} MB)`
+- `filmTitle`: `The film`
+- `filmFacts`: `{seconds} seconds, without narration. Its sound is made from what happens on screen.`
+- `filmPlay`: `Play the film ({mb} MB)`
+- `sourceTitle`: `The source`
+- `sourceFacts`: `The written proofs, the Lean development and this page:`
+- `sourceLink`: `github.com/tobiasosborne/almost-idempotent-positive-maps`
+- `address`: `tobiasosborne.github.io/almost-idempotent-positive-maps`
