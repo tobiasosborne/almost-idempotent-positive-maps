@@ -1,0 +1,42 @@
+{
+ "commit": "53feda1",
+ "pages": 36,
+ "own": "ball",
+ "covers": [
+  {
+   "study": "decls",
+   "file": "twice-is-almost-once-decls.pdf",
+   "pages": 36,
+   "kb": 5200,
+   "picture": "cover-decls.jpg"
+  },
+  {
+   "study": "holes",
+   "file": "twice-is-almost-once-holes.pdf",
+   "pages": 36,
+   "kb": 5199,
+   "picture": "cover-holes.jpg"
+  },
+  {
+   "study": "map",
+   "file": "twice-is-almost-once-map.pdf",
+   "pages": 36,
+   "kb": 5339,
+   "picture": "cover-map.jpg"
+  },
+  {
+   "study": "ball",
+   "file": "twice-is-almost-once-ball.pdf",
+   "pages": 36,
+   "kb": 6903,
+   "picture": "cover-ball.jpg"
+  },
+  {
+   "study": "twice",
+   "file": "twice-is-almost-once-twice.pdf",
+   "pages": 36,
+   "kb": 5216,
+   "picture": "cover-twice.jpg"
+  }
+ ]
+}

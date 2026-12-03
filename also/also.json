@@ -1,0 +1,16 @@
+{
+ "paper": {
+  "file": "almost-idempotent-positive-maps.pdf",
+  "pages": 143,
+  "kb": 982,
+  "picture": "paper.jpg"
+ },
+ "film": {
+  "file": "twice-is-almost-once.mp4",
+  "seconds": 90,
+  "width": 1920,
+  "height": 1080,
+  "kb": 12185,
+  "picture": "film.jpg"
+ }
+}
