@@ -66,7 +66,7 @@ No human mathematician has checked either yet.
 </td>
 <td width="50%" valign="top">
 <a href="https://tobiasosborne.github.io/almost-idempotent-positive-maps/also/twice-is-almost-once.mp4"><img src="design/renders/readme/film.png" alt="Four frames of the film."></a>
-<p><b><a href="https://tobiasosborne.github.io/almost-idempotent-positive-maps/also/twice-is-almost-once.mp4">The film</a></b><br>90 seconds, without narration. Every shot is one of the page's figures, and the sound is made from what happens on screen.</p>
+<p><b><a href="https://tobiasosborne.github.io/almost-idempotent-positive-maps/also/twice-is-almost-once.mp4">The film</a></b><br>90 seconds, without narration. Most shots are the page's own figures set in motion, and the sound is made from what happens on screen.</p>
 </td>
 </tr>
 </table>
