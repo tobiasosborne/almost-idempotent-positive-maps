@@ -331,13 +331,24 @@ html.pe-paged, html.pe-paged body { overflow: visible !important; }
 .pe-res .frac { display: inline-flex; flex-direction: column; vertical-align: .62em; font-size: .72em; line-height: 1.08; text-align: center; margin: 0 .12em; }
 .pe-res .frac > span:first-child { border-bottom: .9px solid currentColor; padding: 0 .12em; }
 .pe-res .ff { font-feature-settings: "frac"; }
+/* the maths face has no numerator and denominator figures: its "frac" only swaps the slash for a
+   narrow one that touches the full-size figures. There a fraction is set as written, like 2/n beside it. */
+.pe-res .m .ff, .pe-thm .disp .ff { font-feature-settings: normal; }
 .pe-res .u { white-space: nowrap; }
 /* a run of mono-face superscripts or subscripts (paginate.js): drawn in to the width of the text face's */
 .pe .pe-nm { letter-spacing: -.24em; margin-left: -.13em; margin-right: .13em; }
 .pe svg .pe-nm { letter-spacing: -.1em; }
 .pe .pe-sx { font-size: 115%; line-height: 0; }
 .pe svg .pe-sx { font-size: 115%; }
-.pe-res .sl { font-size: .8em; margin: 0 -.06em; } /* on the baseline, so it is read out between ¹ and ² */
+/* The slash of a fractional exponent (⁻¹⁄²). It keeps its place on the baseline of the line, so that
+   the text copied out of the PDF has it between ¹ and ² (a slash raised by vertical-align is read
+   out on a line of its own). A window that ends --r above the baseline shows only its upper part,
+   which stands at the height of the superscript figures. The strut makes the line inside the window
+   exactly --h + --r tall above its baseline, whatever the metrics of the face, so the two baselines
+   agree. */
+.pe-res .sl { --r: .29em; --h: .6em; font-size: 1.05em; display: inline-block; overflow: hidden; line-height: 0;
+	height: var(--h); vertical-align: var(--r); padding: 0 .3em; margin: 0 -.14em 0 -.32em; }
+.pe-res .sl::before { content: ""; display: inline-block; width: 0; height: calc(var(--h) + var(--r)); }
 .pe-res .hyp { background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .22em; margin: 0 -.05em; }
 .pe-thm .rail { hyphens: manual; border-left: var(--hair) solid var(--ink); padding-left: 4mm; font-size: var(--fs-small); line-height: 1.38; align-self: start; }
 .pe-thm .rail .r { margin: 0 0 4.5mm; }
