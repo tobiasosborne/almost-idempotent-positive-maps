@@ -71,9 +71,10 @@ No human mathematician has checked either yet.
 </tr>
 </table>
 
-All four are made from the same sources: the words in [`site/content/`](site/content/), the
-figures in [`site/core/`](site/core/), the numbers computed by [`site/engine/`](site/engine/)
-or read from the Lean development. Each carries the commit it was built from.
+The page, the edition and the film are made from the same sources: the words in [`site/content/`](site/content/),
+the figures in [`site/core/`](site/core/), the numbers computed by [`site/engine/`](site/engine/) or read
+from the Lean development. The paper is typeset from the lemma files in [`nodes/`](nodes/). Each of the
+four carries the commit it was built from.
 
 ## In this repository
 
