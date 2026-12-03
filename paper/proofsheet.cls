@@ -338,7 +338,7 @@
   \advance\displaywidth-\leftskip\fi}
 \newenvironment{proof}[1][]{\par\vskip3pt\begingroup
   \noindent\pslabel{Proof}\par\nointerlineskip\vskip2pt\ignorespaces}
-  {\par\endgroup\global\ps@instepfalse\ps@levelattr=\unsetattribute
+  {\par\endgroup\global\ps@instepfalse\unsetattribute\ps@levelattr
   \leftskip0pt\vskip2pt}
 % \loadnodemacros{file}: read nodes/macros.tex for its notation (\R, \norm, \BHsa, ...), skip
 % its theorem declarations, then put this class's layout versions of \nodehead, \step, \pf,
